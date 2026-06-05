@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_general_dentistry_process_steps",
+  "info": { "displayName": "Process Step" },
+  "options": {},
+  "attributes": {
+    "num": { "type": "string", "required": true },
+    "title": { "type": "string", "required": true },
+    "desc": { "type": "text" }
+  }
+}

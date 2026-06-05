@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_dental_braces_brace_type_items",
+  "info": { "displayName": "Brace Type" },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Upload custom icon or image"
+    },
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "string" },
+    "desc": { "type": "text" },
+    "pros": { "type": "json", "description": "Array of pro strings" },
+    "cons": { "type": "json", "description": "Array of con strings" },
+    "price_range": { "type": "string" },
+    "duration": { "type": "string" },
+    "accent_color": {
+      "type": "enumeration",
+      "enum": ["sky", "indigo", "violet", "emerald", "amber"],
+      "default": "sky"
+    }
+  }
+}

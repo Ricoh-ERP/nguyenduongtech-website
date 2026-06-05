@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_about_philosophy_tabs",
+  "info": {
+    "displayName": "Philosophy Tab",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "key": { "type": "string" },
+    "label": { "type": "string", "required": true },
+    "icon": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text", "required": true },
+    "highlight": { "type": "string" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

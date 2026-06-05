@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_dental_implants_structure_parts",
+  "info": { "displayName": "Structure Part" },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "desc": { "type": "text" },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_dental_bleaching_what_is_bleachings",
+  "info": {
+    "displayName": "What Is Bleaching",
+    "description": "Educational intro section — definition, body text, read-more accordion, key highlight stats, image"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "What Is Dental Bleaching?"
+    },
+    "short_def": {
+      "type": "text",
+      "required": false,
+      "description": "One-sentence definition shown as the bold intro paragraph"
+    },
+    "body": {
+      "type": "text",
+      "required": false,
+      "description": "Main paragraph shown below short definition"
+    },
+    "read_more": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-bleaching.read-more-item",
+      "description": "Additional paragraphs revealed in Read More accordion"
+    },
+    "highlights": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-bleaching.highlight-item",
+      "description": "Key stat chips (e.g. In-Office Concentration: 25-40%)"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "note": {
+      "type": "text",
+      "required": false,
+      "description": "Important notice shown at bottom (e.g. bleaching does not affect crowns/veneers)"
+    }
+  }
+}

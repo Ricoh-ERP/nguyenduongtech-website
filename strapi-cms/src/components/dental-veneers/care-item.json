@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_dental_veneers_care_items",
+  "info": { "displayName": "Care Item" },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Upload custom icon or image"
+    },
+    "title": { "type": "string", "required": true },
+    "desc": { "type": "text" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_dental_veneers_pricing_rows",
+  "info": { "displayName": "Pricing Row" },
+  "options": {},
+  "attributes": {
+    "type": { "type": "string", "required": true },
+    "per_tooth": { "type": "string" },
+    "package": { "type": "string" },
+    "origin": { "type": "string" },
+    "warranty": { "type": "string" }
+  }
+}

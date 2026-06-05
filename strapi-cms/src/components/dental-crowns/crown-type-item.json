@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_dental_crowns_crown_type_items",
+  "info": { "displayName": "Crown Type" },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "material": { "type": "string" },
+    "lifespan": { "type": "string" },
+    "best_for": { "type": "text" },
+    "pros": { "type": "json" },
+    "cons": { "type": "json" },
+    "price_range": { "type": "string" },
+    "recommended": { "type": "boolean", "default": false }
+  }
+}

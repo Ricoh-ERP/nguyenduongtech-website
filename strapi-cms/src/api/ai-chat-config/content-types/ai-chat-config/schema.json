@@ -1,0 +1,37 @@
+{
+  "kind": "singleType",
+  "collectionName": "ai_chat_configs",
+  "info": {
+    "displayName": "AI Chat Config",
+    "singularName": "ai-chat-config",
+    "pluralName": "ai-chat-configs",
+    "description": "Configuration settings for the AI Chat Widget"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ai_name": {
+      "type": "string",
+      "required": true,
+      "default": "AI Dental Assistant"
+    },
+    "ai_avatar": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "welcome_message": {
+      "type": "text",
+      "required": false,
+      "default": "Xin chào! Tôi là Trợ lý Nha khoa AI. Tôi có thể giúp gì cho bạn hôm nay?"
+    },
+    "common_questions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "chat.common-question"
+    }
+  }
+}

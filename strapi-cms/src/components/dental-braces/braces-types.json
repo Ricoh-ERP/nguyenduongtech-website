@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_dental_braces_braces_types",
+  "info": { "displayName": "Braces Types" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "subtitle": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-braces.brace-type-item"
+    },
+    "comparison": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-braces.comparison-row"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_homepage_video_heroes",
+  "info": {
+    "displayName": "Video Hero Section",
+    "description": "Premium video hero section with background video - 2026 design"
+  },
+  "options": {},
+  "attributes": {
+    "titleLines": {
+      "type": "component",
+      "repeatable": true,
+      "component": "homepage.title-line"
+    },
+    "subtitle": {
+      "type": "text",
+      "required": true
+    },
+    "ctaText": {
+      "type": "string",
+      "required": true
+    },
+    "videoMedia": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["videos"]
+    },
+    "posterImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "mobileBackgroundImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

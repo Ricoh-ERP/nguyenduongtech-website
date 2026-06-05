@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_contact_map_sections",
+  "info": {
+    "displayName": "Map Section",
+    "description": "Google Maps section. Location details are sourced from CLINIC_INFO constants in the frontend."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Find Us & Get in Touch"
+    }
+  }
+}

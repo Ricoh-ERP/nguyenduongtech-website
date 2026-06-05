@@ -1,0 +1,60 @@
+{
+  "collectionName": "components_dental_crowns_decision_guides",
+  "info": {
+    "displayName": "Decision Guide"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string"
+    },
+    "h2": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.decision-row"
+    },
+    "crown_title": {
+      "type": "string",
+      "default": "Dental Crown"
+    },
+    "crown_description": {
+      "type": "text",
+      "default": "Fully caps a severely damaged, decayed, or root-canal treated tooth to restore functionality and strength."
+    },
+    "veneer_title": {
+      "type": "string",
+      "default": "Porcelain Veneer"
+    },
+    "veneer_description": {
+      "type": "text",
+      "default": "A thin ceramic shell bonded to the front surface of a tooth, ideal for cosmetic chips, gaps, or staining."
+    },
+    "implant_title": {
+      "type": "string",
+      "default": "Dental Implant"
+    },
+    "implant_description": {
+      "type": "text",
+      "default": "An artificial tooth root placed in the jawbone to replace a completely missing tooth from root to crown."
+    },
+    "comparison_title": {
+      "type": "string",
+      "default": "Detailed Treatment Comparison"
+    },
+    "comparison_footnote": {
+      "type": "text",
+      "default": "Prices and outcomes vary based on individual cases. Consult our dental specialists for advice."
+    },
+    "comparison_rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.comparison-row"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_dental_crowns_cares",
+  "info": { "displayName": "Care" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "subtitle": { "type": "text" },
+    "daily_habits": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.care-tip-item"
+    },
+    "things_to_avoid": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.care-tip-item"
+    },
+    "avoid_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_dental_veneers_testimonial_items",
+  "info": { "displayName": "Testimonial Item" },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "country": { "type": "string" },
+    "treatment": { "type": "string" },
+    "stars": { "type": "integer", "default": 5 },
+    "quote": { "type": "text" },
+    "before": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "after": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

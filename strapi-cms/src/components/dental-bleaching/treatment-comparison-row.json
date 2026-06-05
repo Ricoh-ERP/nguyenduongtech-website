@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_dental_bleaching_treatment_comparison_rows",
+  "info": {
+    "displayName": "Treatment Comparison Row",
+    "description": "Row in the Treatment Methods comparison table (Method, Agent, Session Time, Results, Sensitivity)"
+  },
+  "options": {},
+  "attributes": {
+    "method": {
+      "type": "string",
+      "required": true
+    },
+    "agent": {
+      "type": "string",
+      "required": false
+    },
+    "time": {
+      "type": "string",
+      "required": false
+    },
+    "timeline": {
+      "type": "string",
+      "required": false
+    },
+    "sensitivity": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_dental_veneers_comparison_rows",
+  "info": { "displayName": "Veneer Comparison Row" },
+  "options": {},
+  "attributes": {
+    "feature": { "type": "string", "required": true },
+    "veneer": { "type": "text" },
+    "crown": { "type": "text" }
+  }
+}

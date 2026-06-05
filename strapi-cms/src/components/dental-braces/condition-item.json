@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_dental_braces_condition_items",
+  "info": { "displayName": "Condition Item" },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Upload custom icon or image"
+    },
+    "title": { "type": "string", "required": true },
+    "desc": { "type": "text" }
+  }
+}

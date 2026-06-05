@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_general_dentistry_services_sections",
+  "info": { "displayName": "Services" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "subtitle": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general-dentistry.service-item"
+    }
+  }
+}

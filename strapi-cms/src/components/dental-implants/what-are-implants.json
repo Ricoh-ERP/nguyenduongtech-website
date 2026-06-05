@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_dental_implants_what_are_implants",
+  "info": { "displayName": "What Are Implants" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "body": { "type": "text" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

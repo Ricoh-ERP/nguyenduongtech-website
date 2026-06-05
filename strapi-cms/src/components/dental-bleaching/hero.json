@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_dental_bleaching_heroes",
+  "info": {
+    "displayName": "Hero",
+    "description": "Hero section — page title, subtitle, CTA buttons, hero image, badge chips"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string",
+      "required": false,
+      "default": "Clinically Verified · ADA-Aligned Protocols"
+    },
+    "title_highlight": {
+      "type": "string",
+      "required": true,
+      "default": "Dental Bleaching Professional Teeth Whitening That Lasts"
+    },
+    "subtitle": {
+      "type": "text",
+      "required": false
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

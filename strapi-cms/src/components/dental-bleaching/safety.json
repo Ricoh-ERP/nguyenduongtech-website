@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_dental_bleaching_safeties",
+  "info": {
+    "displayName": "Safety",
+    "description": "Safety, Side Effects & Contraindications — accordion items with icon, title, and content"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string",
+      "default": "Safety Verified"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Safety, Side Effects & Contraindications"
+    },
+    "subtitle": {
+      "type": "text",
+      "required": false
+    },
+    "reassurance": {
+      "type": "text",
+      "required": false,
+      "description": "Green callout text shown at bottom of section"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-bleaching.safety-item",
+      "description": "Accordion items (Tooth Sensitivity, Gingival Irritation, Carcinogenicity, etc.)"
+    }
+  }
+}

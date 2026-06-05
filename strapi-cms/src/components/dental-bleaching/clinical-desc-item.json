@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_dental_bleaching_clinical_desc_items",
+  "info": {
+    "displayName": "Clinical Description Paragraph",
+    "description": "Individual paragraph in the Clinic Standards clinical description block"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

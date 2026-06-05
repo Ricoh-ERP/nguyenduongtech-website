@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_contact_heroes",
+  "info": {
+    "displayName": "Hero",
+    "description": "Contact page hero section with background image and contact form"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "location_badge": {
+      "type": "string"
+    },
+    "location_detail": {
+      "type": "text"
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "contact.hero-feature"
+    },
+    "background_desktop": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "background_mobile": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "contact_form": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.contact-form"
+    }
+  }
+}

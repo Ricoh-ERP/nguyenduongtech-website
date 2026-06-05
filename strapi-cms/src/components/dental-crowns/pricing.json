@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_dental_crowns_pricings",
+  "info": {
+    "displayName": "Pricing",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "payment_subtitle": {
+      "type": "text"
+    },
+    "bg_desktop": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "bg_mobile": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "payment_methods": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.payment-method"
+    },
+    "pricing_rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.pricing-row"
+    }
+  }
+}

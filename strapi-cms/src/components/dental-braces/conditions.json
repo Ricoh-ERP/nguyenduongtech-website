@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_dental_braces_conditions",
+  "info": { "displayName": "Conditions" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "subtitle": { "type": "text" },
+    "note": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-braces.condition-item"
+    }
+  }
+}

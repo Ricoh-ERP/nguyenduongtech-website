@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_about_philosophies",
+  "info": {
+    "displayName": "Philosophy Section",
+    "icon": "leaf"
+  },
+  "options": {},
+  "attributes": {
+    "titleLines": {
+      "type": "component",
+      "repeatable": true,
+      "component": "homepage.title-line"
+    },
+    "quote": {
+      "type": "text"
+    },
+    "tabs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.philosophy-tab"
+    }
+  }
+}

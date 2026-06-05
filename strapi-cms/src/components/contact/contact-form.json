@@ -1,0 +1,81 @@
+{
+  "collectionName": "components_contact_contact_forms",
+  "info": {
+    "displayName": "Contact Form",
+    "description": "Contact/booking form configuration"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Request Consultation"
+    },
+    "description": {
+      "type": "text"
+    },
+    "name_label": {
+      "type": "string",
+      "default": "Full Name"
+    },
+    "name_placeholder": {
+      "type": "string",
+      "default": "Enter your full name"
+    },
+    "phone_label": {
+      "type": "string",
+      "default": "Phone Number"
+    },
+    "phone_placeholder": {
+      "type": "string",
+      "default": "+84 xxx xxx xxx"
+    },
+    "email_label": {
+      "type": "string",
+      "default": "Email Address"
+    },
+    "email_placeholder": {
+      "type": "string",
+      "default": "your.email@example.com"
+    },
+    "service_label": {
+      "type": "string",
+      "default": "Service of Interest"
+    },
+    "service_placeholder": {
+      "type": "string",
+      "default": "Select a service"
+    },
+    "service_options": {
+      "type": "json",
+      "default": [
+        "Dental Implants",
+        "Veneers",
+        "Teeth Whitening",
+        "Braces",
+        "General Dentistry",
+        "Other"
+      ]
+    },
+    "message_label": {
+      "type": "string",
+      "default": "Message (Optional)"
+    },
+    "message_placeholder": {
+      "type": "string",
+      "default": "Tell us about your dental needs..."
+    },
+    "submit_button_text": {
+      "type": "string",
+      "default": "Request Consultation"
+    },
+    "success_message": {
+      "type": "text",
+      "default": "Thank you! We'll contact you within 24 hours."
+    },
+    "error_message": {
+      "type": "text",
+      "default": "Something went wrong. Please try again or call us directly."
+    }
+  }
+}

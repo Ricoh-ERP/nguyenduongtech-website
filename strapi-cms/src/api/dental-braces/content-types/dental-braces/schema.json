@@ -1,0 +1,49 @@
+{
+  "kind": "singleType",
+  "collectionName": "dental_braces_pages",
+  "info": {
+    "singularName": "dental-braces",
+    "pluralName": "dental-braces-pages",
+    "displayName": "Dental Braces",
+    "description": "Dental braces service page — dynamic zone layout with 11 independently controlled sections"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "overview_title": {
+      "type": "string"
+    },
+    "overview_description": {
+      "type": "text"
+    },
+    "metadata_title": {
+      "type": "string"
+    },
+    "metadata_description": {
+      "type": "text"
+    },
+    "metadata_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "layout": {
+      "type": "dynamiczone",
+      "components": [
+        "dental-braces.hero",
+        "dental-braces.what-are-braces",
+        "dental-braces.braces-types",
+        "dental-braces.conditions",
+        "dental-braces.process",
+        "dental-braces.duration",
+        "dental-braces.why-us",
+        "dental-braces.care",
+        "dental-braces.faq",
+        "dental-braces.cta"
+      ]
+    }
+  }
+}

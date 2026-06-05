@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_footer_social_links",
+  "info": {
+    "displayName": "Social Link",
+    "description": "Social media link for footer"
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "icon_class": {
+      "type": "string",
+      "required": false,
+      "default": "fab fa-link"
+    }
+  }
+}

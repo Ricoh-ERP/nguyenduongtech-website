@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_dental_implants_pricing_rows",
+  "info": { "displayName": "Pricing Row" },
+  "options": {},
+  "attributes": {
+    "type": { "type": "string" },
+    "price": { "type": "string" },
+    "brand": { "type": "string" },
+    "warranty": { "type": "string" },
+    "recommended": { "type": "boolean", "default": false },
+    "price_each": { "type": "string" },
+    "price_from_2": { "type": "string" },
+    "allon4": { "type": "string" },
+    "allon6": { "type": "string" },
+    "price_16": { "type": "string" },
+    "origin": { "type": "string" },
+    "highlight": { "type": "string" },
+    "table_type": {
+      "type": "enumeration",
+      "enum": [
+        "implant",
+        "crown"
+      ]
+    }
+  }
+}

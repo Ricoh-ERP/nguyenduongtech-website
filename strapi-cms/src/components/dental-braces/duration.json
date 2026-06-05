@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_dental_braces_durations",
+  "info": { "displayName": "Duration" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "subtitle": { "type": "text" },
+    "snippet": { "type": "text" },
+    "note": { "type": "text" },
+    "rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-braces.duration-row"
+    }
+  }
+}

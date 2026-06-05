@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_dental_bleaching_treatment_options",
+  "info": {
+    "displayName": "Treatment Option",
+    "description": "Individual treatment protocol card (In-Office, At-Home, Combination, Non-Vital)"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "best_for": {
+      "type": "text",
+      "required": false
+    },
+    "time": {
+      "type": "string",
+      "required": false
+    },
+    "concentration": {
+      "type": "string",
+      "required": false
+    },
+    "summary": {
+      "type": "text",
+      "required": false,
+      "description": "First paragraph of clinical explanation (shown as preview)"
+    },
+    "summary_detail": {
+      "type": "text",
+      "required": false,
+      "description": "Second paragraph shown in expanded clinical explanation"
+    },
+    "accent_color": {
+      "type": "enumeration",
+      "enum": ["sky", "indigo", "violet", "emerald"],
+      "default": "sky"
+    }
+  }
+}

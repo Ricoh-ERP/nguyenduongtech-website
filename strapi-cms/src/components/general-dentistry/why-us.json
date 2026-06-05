@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_general_dentistry_why_us",
+  "info": { "displayName": "Why Us" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "subtitle": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general-dentistry.why-us-item"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_dental_crowns_decision_rows",
+  "info": { "displayName": "Decision Row" },
+  "options": {},
+  "attributes": {
+    "situation": { "type": "string", "required": true },
+    "recommendation": { "type": "text" },
+    "crown_type": { "type": "string" }
+  }
+}

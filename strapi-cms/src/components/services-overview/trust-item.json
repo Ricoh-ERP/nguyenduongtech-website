@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_services_overview_trust_items",
+  "info": {
+    "displayName": "Trust Item",
+    "description": "Trust metrics displayed in the hero section"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "sub": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_dental_bleaching_process_steps",
+  "info": {
+    "displayName": "Process Step",
+    "description": "Numbered step in the Pre-Treatment Examination process (01 Consultation, 02 Assessment, etc.)"
+  },
+  "options": {},
+  "attributes": {
+    "num": {
+      "type": "string",
+      "required": true,
+      "description": "Display number (e.g. 01, 02, 03, 04)"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "desc": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

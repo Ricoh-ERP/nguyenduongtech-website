@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_dental_bleaching_read_more_items",
+  "info": {
+    "displayName": "Read More Item",
+    "description": "Additional paragraph revealed in What Is Bleaching section"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

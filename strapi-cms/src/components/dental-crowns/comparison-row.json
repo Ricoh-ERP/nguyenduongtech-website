@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_dental_crowns_comparison_rows",
+  "info": {
+    "displayName": "Crown Comparison Row",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "feature": {
+      "type": "string",
+      "required": true
+    },
+    "zirconia": {
+      "type": "text"
+    },
+    "emax": {
+      "type": "text"
+    },
+    "pfm": {
+      "type": "text"
+    }
+  }
+}

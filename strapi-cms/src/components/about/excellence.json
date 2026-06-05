@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_about_excellences",
+  "info": {
+    "displayName": "Excellence Section",
+    "icon": "award"
+  },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.excellence-stat"
+    }
+  }
+}

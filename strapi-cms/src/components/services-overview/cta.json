@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_services_overview_ctas",
+  "info": {
+    "displayName": "Services CTA",
+    "description": "Call-to-action section for services page"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "text",
+      "required": true
+    },
+    "highlight_text": {
+      "type": "string",
+      "required": false
+    },
+    "button_label": {
+      "type": "string",
+      "required": true
+    },
+    "button_link": {
+      "type": "string",
+      "required": true
+    },
+    "background_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "human_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

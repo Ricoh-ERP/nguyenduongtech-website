@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_dental_veneers_doctor_items",
+  "info": { "displayName": "Doctor Item" },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "role": { "type": "string" },
+    "years": { "type": "string" },
+    "avatar": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

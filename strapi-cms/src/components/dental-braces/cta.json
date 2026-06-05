@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_dental_braces_ctas",
+  "info": { "displayName": "CTA" },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "button_link": { "type": "string" },
+    "background_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_dental_braces_heroes",
+  "info": { "displayName": "Hero" },
+  "options": {},
+  "attributes": {
+    "h1": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

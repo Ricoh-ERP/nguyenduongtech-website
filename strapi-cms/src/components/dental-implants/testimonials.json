@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_dental_implants_testimonials",
+  "info": { "displayName": "Testimonials" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-implants.testimonial-item"
+    }
+  }
+}

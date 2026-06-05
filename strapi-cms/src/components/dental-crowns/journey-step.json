@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_dental_crowns_journey_steps",
+  "info": { "displayName": "Journey Step" },
+  "options": {},
+  "attributes": {
+    "num": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "desc": { "type": "text" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

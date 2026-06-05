@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_dental_implants_brand_items",
+  "info": { "displayName": "Brand" },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "country": { "type": "string" },
+    "desc": { "type": "text" },
+    "logo": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

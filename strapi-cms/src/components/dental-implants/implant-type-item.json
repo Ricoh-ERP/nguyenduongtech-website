@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_dental_implants_implant_type_items",
+  "info": { "displayName": "Implant Type" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "desc": { "type": "text" },
+    "best_for": { "type": "string" }
+  }
+}

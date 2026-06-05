@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_dental_crowns_why_chooses",
+  "info": { "displayName": "Why Choose" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "subtitle": { "type": "text" },
+    "trust_info": { "type": "string" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.why-choose-item"
+    }
+  }
+}

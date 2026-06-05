@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_dental_braces_duration_rows",
+  "info": { "displayName": "Duration Row" },
+  "options": {},
+  "attributes": {
+    "type": { "type": "string", "required": true },
+    "duration": { "type": "string" },
+    "factors": { "type": "text" },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_dental_implants_indication_items",
+  "info": { "displayName": "Indication" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "desc": { "type": "text" },
+    "suitable": { "type": "boolean", "default": true }
+  }
+}

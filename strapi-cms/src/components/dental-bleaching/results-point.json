@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_dental_bleaching_results_points",
+  "info": {
+    "displayName": "Results Point",
+    "description": "Bullet point in the Results & Longevity section key outcomes list"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

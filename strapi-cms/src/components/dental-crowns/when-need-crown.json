@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_dental_crowns_when_need_crowns",
+  "info": {
+    "displayName": "Clinical Indications",
+    "description": "Clinical indications section for when you need a dental crown"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string"
+    },
+    "h2": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.when-need-crown-item"
+    }
+  }
+}

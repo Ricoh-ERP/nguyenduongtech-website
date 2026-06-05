@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_dental_crowns_faqs",
+  "info": { "displayName": "FAQ" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "questions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-crowns.faq-item"
+    }
+  }
+}

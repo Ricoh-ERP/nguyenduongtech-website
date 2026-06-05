@@ -1,0 +1,53 @@
+{
+  "kind": "singleType",
+  "collectionName": "dental_implants_pages",
+  "info": {
+    "singularName": "dental-implants",
+    "pluralName": "dental-implants-pages",
+    "displayName": "Dental Implants",
+    "description": "Dental implants service page — dynamic zone layout with 13 independently controlled sections"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "overview_title": {
+      "type": "string"
+    },
+    "overview_description": {
+      "type": "text"
+    },
+    "metadata_title": {
+      "type": "string"
+    },
+    "metadata_description": {
+      "type": "text"
+    },
+    "metadata_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "layout": {
+      "type": "dynamiczone",
+      "components": [
+        "dental-implants.hero",
+        "dental-implants.what-are-implants",
+        "dental-implants.structure",
+        "dental-implants.procedure",
+        "dental-implants.why-choose-us",
+        "dental-implants.doctors",
+        "dental-implants.brands",
+        "dental-implants.testimonials",
+        "dental-implants.pricing",
+        "dental-implants.indications",
+        "dental-implants.types",
+        "dental-implants.benefits",
+        "dental-implants.faq",
+        "customer.combined-testimonial-result"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_dental_implants_benefits",
+  "info": { "displayName": "Benefits" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "subtitle": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-implants.benefit-item"
+    }
+  }
+}

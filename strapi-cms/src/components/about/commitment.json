@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_about_commitments",
+  "info": {
+    "displayName": "Commitment Section",
+    "icon": "shield-check"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "commitments": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.commitment-item"
+    },
+    "patient_avatars": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

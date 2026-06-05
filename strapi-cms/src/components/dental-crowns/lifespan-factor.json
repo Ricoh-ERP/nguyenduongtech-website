@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_dental_crowns_lifespan_factors",
+  "info": { "displayName": "Lifespan Factor" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "desc": { "type": "text" },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Upload custom icon or image"
+    }
+  }
+}

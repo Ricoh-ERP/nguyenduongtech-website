@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_dental_veneers_pros_con_items",
+  "info": { "displayName": "Pros/Cons Item" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "desc": { "type": "text" }
+  }
+}

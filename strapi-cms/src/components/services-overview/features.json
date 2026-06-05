@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_services_overview_features",
+  "info": {
+    "displayName": "Features",
+    "description": "Container for features"
+  },
+  "options": {},
+  "attributes": {
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "services-overview.feature-item"
+    }
+  }
+}

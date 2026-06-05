@@ -1,0 +1,51 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_pages",
+  "info": {
+    "singularName": "about-page",
+    "pluralName": "about-pages",
+    "displayName": "About Page",
+    "description": "About Us page with hero, excellence stats, why choose us, philosophy tabs, core values, commitment, and CTA sections"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "about.hero"
+    },
+    "excellence": {
+      "type": "component",
+      "repeatable": false,
+      "component": "about.excellence"
+    },
+    "why_choose_us": {
+      "type": "component",
+      "repeatable": false,
+      "component": "about.why-choose-us"
+    },
+    "philosophy": {
+      "type": "component",
+      "repeatable": false,
+      "component": "about.philosophy"
+    },
+    "core_values": {
+      "type": "component",
+      "repeatable": false,
+      "component": "about.core-values"
+    },
+    "commitment": {
+      "type": "component",
+      "repeatable": false,
+      "component": "about.commitment"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "about.cta"
+    }
+  }
+}

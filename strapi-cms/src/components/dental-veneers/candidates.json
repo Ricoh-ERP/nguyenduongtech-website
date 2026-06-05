@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_dental_veneers_candidates",
+  "info": { "displayName": "Candidates" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "suitable": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-veneers.candidate-item"
+    },
+    "not_suitable": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-veneers.candidate-item"
+    }
+  }
+}

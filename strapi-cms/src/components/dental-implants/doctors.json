@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_dental_implants_doctors_sections",
+  "info": { "displayName": "Doctors" },
+  "options": {},
+  "attributes": {
+    "badge": { "type": "string" },
+    "h2": { "type": "string" },
+    "doctors": {
+      "type": "component",
+      "repeatable": true,
+      "component": "dental-implants.doctor-item"
+    }
+  }
+}
