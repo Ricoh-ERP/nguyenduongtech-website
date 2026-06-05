@@ -195,11 +195,11 @@ async function run() {
       "  1. Update strapi-cms/src/components/homepage/certification.json",
     );
     console.log("  2. Restart Strapi to pick up schema changes");
-    console.log("  3. Update dental-frontend/src/types/strapi.ts");
+    console.log("  3. Update frontend/src/types/strapi.ts");
     console.log(
-      "  4. Update dental-frontend/src/components/blocks/CertificationSection.tsx",
+      "  4. Update frontend/src/components/blocks/CertificationSection.tsx",
     );
-    console.log("  5. Update dental-frontend/src/lib/api/queries.ts\n");
+    console.log("  5. Update frontend/src/lib/api/queries.ts\n");
   } catch (err) {
     console.error("\n[ERROR]", err.message);
     if (err.stack) console.error(err.stack);

@@ -12,8 +12,8 @@
 const fs = require("fs");
 const path = require("path");
 
-// Load environment variables from dental-frontend/.env.local
-const envPath = path.join(__dirname, "../dental-frontend/.env.local");
+// Load environment variables from frontend/.env.local
+const envPath = path.join(__dirname, "../frontend/.env.local");
 if (fs.existsSync(envPath)) {
   const envContent = fs.readFileSync(envPath, "utf-8");
   envContent.split("\n").forEach((line) => {
@@ -35,7 +35,7 @@ const API_TOKEN = process.env.STRAPI_API_TOKEN;
 
 if (!API_TOKEN) {
   console.error("❌ ERROR: STRAPI_API_TOKEN is not set");
-  console.error("Please set STRAPI_API_TOKEN in dental-frontend/.env.local");
+  console.error("Please set STRAPI_API_TOKEN in frontend/.env.local");
   process.exit(1);
 }
 

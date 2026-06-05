@@ -73,10 +73,8 @@ async function migrate() {
     console.log("\n✅ Migration 049 completed successfully!");
     console.log("\n📝 Next steps:");
     console.log("   1. Restart Strapi CMS to pick up schema changes");
-    console.log(
-      "   2. Run type check: cd dental-frontend && npm run type-check",
-    );
-    console.log("   3. Run lint: cd dental-frontend && npm run lint");
+    console.log("   2. Run type check: cd frontend && npm run type-check");
+    console.log("   3. Run lint: cd frontend && npm run lint");
     console.log(
       "   4. Test in browser - papers section should show 3 items on desktop",
     );

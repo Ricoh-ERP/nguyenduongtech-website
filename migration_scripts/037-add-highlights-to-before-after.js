@@ -183,8 +183,8 @@ async function run() {
     console.log("\nNext steps:");
     console.log("  1. Restart Strapi to pick up new component schema");
     console.log("  2. Update strapi-cms/types/generated/components.d.ts");
-    console.log("  3. Update dental-frontend/src/types/strapi.ts");
-    console.log("  4. Update dental-frontend/src/lib/api/queries.ts");
+    console.log("  3. Update frontend/src/types/strapi.ts");
+    console.log("  4. Update frontend/src/lib/api/queries.ts");
     console.log("  5. Update BeforeAfterSection.tsx to use CMS highlights");
     console.log(
       "  6. Edit highlights in Strapi Admin → Homepage → Before/After block\n",

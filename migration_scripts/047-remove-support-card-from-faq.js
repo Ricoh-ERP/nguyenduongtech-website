@@ -136,9 +136,7 @@ async function run() {
       "  1. Update strapi-cms/src/components/homepage/faq.json schema",
     );
     console.log("  2. Restart Strapi to pick up schema changes");
-    console.log(
-      "  3. Update dental-frontend/src/components/blocks/FAQSection.tsx",
-    );
+    console.log("  3. Update frontend/src/components/blocks/FAQSection.tsx");
     console.log("  4. Remove SupportCard component from frontend");
     console.log("  5. Test FAQ section on homepage\n");
   } catch (err) {

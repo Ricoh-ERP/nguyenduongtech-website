@@ -1,0 +1,106 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "about": "Giới thiệu",
+    "solutions": "Giải pháp AI",
+    "technology": "Công nghệ",
+    "cases": "Dự án tiêu biểu",
+    "pricing": "Báo giá",
+    "contact": "Liên hệ",
+    "blog": "Tin tức",
+    "solutions_list": {
+      "visionguard": "VisionGuard AI",
+      "omniflow": "OmniFlow AI",
+      "dentamind": "DentaMind AI",
+      "custom": "May đo thuật toán"
+    }
+  },
+  "home": {
+    "hero": {
+      "tagline": "Nguyễn Dương Solutions LLC",
+      "title": "Hệ Điều Hành AI Doanh Nghiệp Thế Hệ Mới",
+      "subtitle": "OMNISYNC AI đồng hành cùng doanh nghiệp Việt tối ưu hóa vận hành, quản trị thông minh và tăng trưởng vượt trội thông qua 4 lớp giải pháp AI tích hợp sâu.",
+      "cta_primary": "Khám phá giải pháp",
+      "cta_secondary": "Yêu cầu tư vấn"
+    },
+    "philosophy": {
+      "badge": "Triết lý phát triển",
+      "title": "Kiến trúc AI 4 Lớp Tiêu Chuẩn Doanh Nghiệp",
+      "description": "Chúng tôi không chỉ cung cấp các mô hình AI riêng lẻ. OMNISYNC AI mang đến một kiến trúc toàn diện từ quản trị, luồng công việc, thuật toán đến tối ưu hóa dữ liệu."
+    },
+    "solutions": {
+      "badge": "Danh mục giải pháp",
+      "title": "Sản Phẩm AI Đóng Gói & May Đo Thuật Toán",
+      "subtitle": "Lựa chọn các giải pháp sẵn sàng triển khai (Track 01) hoặc hợp tác phát triển thuật toán riêng biệt (Track 02).",
+      "track1": "Track 01: Giải pháp đóng gói",
+      "track2": "Track 02: Phát triển may đo"
+    },
+    "cta": {
+      "title": "Sẵn sàng tối ưu hóa doanh nghiệp với AI?",
+      "subtitle": "Đăng ký tư vấn giải pháp AI phù hợp với mô hình kinh doanh và hạ tầng công nghệ hiện tại của bạn.",
+      "button": "Đăng ký ngay"
+    }
+  },
+  "contact": {
+    "title": "Yêu Cầu Giải Pháp AI",
+    "subtitle": "Điền thông tin dự án, chuyên gia của Nguyễn Dương Solutions sẽ phản hồi trong vòng 24 giờ.",
+    "company": "Tên công ty",
+    "person": "Người liên hệ",
+    "email": "Email liên hệ",
+    "phone": "Số điện thoại",
+    "industry": "Lĩnh vực hoạt động",
+    "type": "Hình thức hợp tác",
+    "desc": "Mô tả dự án & yêu cầu",
+    "budget": "Ngân sách dự kiến",
+    "submit": "Gửi yêu cầu",
+    "success": "Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ lại sớm nhất.",
+    "submitting": "Đang gửi...",
+    "types": {
+      "ready-made": "Triển khai giải pháp có sẵn (Track 01)",
+      "custom-build": "Phát triển may đo thuật toán (Track 02)",
+      "partnership": "Hợp tác đối tác R&D",
+      "other": "Yêu cầu khác"
+    },
+    "budgets": {
+      "under-50M": "Dưới 50 Triệu VND",
+      "50M-200M": "Từ 50M - 200 Triệu VND",
+      "200M-500M": "Từ 200M - 500 Triệu VND",
+      "above-500M": "Trên 500 Triệu VND"
+    }
+  },
+  "about": {
+    "title": "Nguyễn Dương Solutions LLC",
+    "subtitle": "Tiên phong kiến tạo tương lai số bằng giải pháp Trí Tuệ Nhân Tạo thuần Việt.",
+    "philosophy_title": "Triết lý OMNISYNC AI",
+    "philosophy_body": "Chúng tôi tin rằng AI chỉ thực sự mang lại giá trị khi được tích hợp sâu vào quy trình vận hành thực tế và kết nối mượt mà với dữ liệu di sản của doanh nghiệp.",
+    "team_title": "Đội ngũ chuyên gia",
+    "team_subtitle": "Quy tụ những kỹ sư và kiến trúc sư AI tâm huyết hàng đầu."
+  },
+  "technology": {
+    "title": "Kiến Trúc OMNISYNC 4-Layer Stack",
+    "subtitle": "Phân lớp tối ưu hóa từ hạ tầng phần cứng, dữ liệu đến trải nghiệm người dùng.",
+    "layer4": "Lớp 4: Governance (Quản trị & Giám sát)",
+    "layer3": "Lớp 3: Workflow (Tự động hóa luồng)",
+    "layer2": "Lớp 2: AI Capabilities (Thuật toán lõi)",
+    "layer1": "Lớp 1: Data Infrastructure (Hạ tầng dữ liệu)"
+  },
+  "cases": {
+    "title": "Dự Án Tiêu Biểu",
+    "subtitle": "Minh chứng thực tế về hiệu quả vượt trội khi ứng dụng OMNISYNC AI vào vận hành doanh nghiệp.",
+    "client": "Doanh nghiệp",
+    "industry": "Lĩnh vực",
+    "solution": "Giải pháp sử dụng",
+    "challenge": "Thách thức ban đầu",
+    "approach": "Phương pháp triển khai",
+    "results": "Kết quả đạt được"
+  },
+  "pricing": {
+    "title": "Mô Hình Hợp Tác & Báo Giá",
+    "subtitle": "Linh hoạt tối ưu chi phí theo nhu cầu và quy mô doanh nghiệp.",
+    "track1_title": "Track 01: License Đóng Gói",
+    "track1_desc": "Trả phí thuê bao theo tháng/năm. Thích hợp cho phòng khám nha khoa, doanh nghiệp thương mại điện tử nhỏ.",
+    "track2_title": "Track 02: May Đo Dự Án",
+    "track2_desc": "Chi phí theo cột mốc bàn giao dự án. Bàn giao mã nguồn hoàn toàn và hỗ trợ vận hành 12 tháng.",
+    "cta": "Liên hệ nhận báo giá chi tiết"
+  }
+}

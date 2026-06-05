@@ -29,8 +29,10 @@ function loadEnv(filePath) {
       if (match) {
         const key = match[1];
         let value = match[2] || "";
-        if (value.startsWith('"') && value.endsWith('"')) value = value.slice(1, -1);
-        else if (value.startsWith("'") && value.endsWith("'")) value = value.slice(1, -1);
+        if (value.startsWith('"') && value.endsWith('"'))
+          value = value.slice(1, -1);
+        else if (value.startsWith("'") && value.endsWith("'"))
+          value = value.slice(1, -1);
         if (!process.env[key]) process.env[key] = value.trim();
       }
     });
@@ -38,7 +40,7 @@ function loadEnv(filePath) {
 }
 
 loadEnv(path.join(__dirname, "../strapi-cms/.env"));
-loadEnv(path.join(__dirname, "../dental-frontend/.env"));
+loadEnv(path.join(__dirname, "../frontend/.env"));
 
 const DB_CONFIG = {
   host: process.env.DATABASE_HOST || "194.127.192.146",
@@ -54,10 +56,14 @@ const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN || "";
 
 // ─── Image URLs (from uploaded Strapi media) ──────────────────────────────────
 // After uploading to Strapi Media Library, update these URLs to use the CMS host.
-const IMPLANT_IMAGE_URL = "https://guild-biblical-expectations-easily.trycloudflare.com/uploads/Chat_GPT_Image_Jun_3_2026_09_24_00_AM_1b6397b78e.png";
-const CROWN_ICON_URL    = "https://guild-biblical-expectations-easily.trycloudflare.com/uploads/Chat_GPT_Image_Jun_3_2026_09_01_33_AM_3bb463e9cf.png";
-const ABUTMENT_ICON_URL = "https://guild-biblical-expectations-easily.trycloudflare.com/uploads/Chat_GPT_Image_Jun_3_2026_09_05_30_AM_60ba7a162f.png";
-const POST_ICON_URL     = "https://guild-biblical-expectations-easily.trycloudflare.com/uploads/Chat_GPT_Image_Jun_3_2026_09_21_48_AM_7d620833cc.png";
+const IMPLANT_IMAGE_URL =
+  "https://guild-biblical-expectations-easily.trycloudflare.com/uploads/Chat_GPT_Image_Jun_3_2026_09_24_00_AM_1b6397b78e.png";
+const CROWN_ICON_URL =
+  "https://guild-biblical-expectations-easily.trycloudflare.com/uploads/Chat_GPT_Image_Jun_3_2026_09_01_33_AM_3bb463e9cf.png";
+const ABUTMENT_ICON_URL =
+  "https://guild-biblical-expectations-easily.trycloudflare.com/uploads/Chat_GPT_Image_Jun_3_2026_09_05_30_AM_60ba7a162f.png";
+const POST_ICON_URL =
+  "https://guild-biblical-expectations-easily.trycloudflare.com/uploads/Chat_GPT_Image_Jun_3_2026_09_21_48_AM_7d620833cc.png";
 
 // ─── Structure section seed data ─────────────────────────────────────────────
 const STRUCTURE_COMPONENT = {
@@ -138,7 +144,9 @@ async function run() {
   console.log("\n[Phase 1] Applying database schema changes...");
   const dbClient = new Client(DB_CONFIG);
   await dbClient.connect();
-  console.log(`[OK] Connected to ${DB_CONFIG.host}:${DB_CONFIG.port}/${DB_CONFIG.database}`);
+  console.log(
+    `[OK] Connected to ${DB_CONFIG.host}:${DB_CONFIG.port}/${DB_CONFIG.database}`,
+  );
 
   try {
     await dbClient.query("BEGIN");
@@ -148,7 +156,9 @@ async function run() {
       ALTER TABLE components_dental_implants_structures
       ADD COLUMN IF NOT EXISTS implant_image_id INTEGER
     `);
-    console.log("  -> Added implant_image_id to components_dental_implants_structures");
+    console.log(
+      "  -> Added implant_image_id to components_dental_implants_structures",
+    );
 
     // Add num column to structure_parts component table
     await dbClient.query(`
@@ -172,12 +182,12 @@ async function run() {
 
   // Fetch current layout
   const current = await strapiGet(
-    "/api/dental-implants?populate[layout][populate][parts]=*&populate[layout][populate][implant_image]=*"
+    "/api/dental-implants?populate[layout][populate][parts]=*&populate[layout][populate][implant_image]=*",
   );
   const existingLayout = current?.data?.layout || [];
 
   const structureIdx = existingLayout.findIndex(
-    (c) => c.__component === "dental-implants.structure"
+    (c) => c.__component === "dental-implants.structure",
   );
 
   const hasStructure = structureIdx !== -1;
@@ -188,7 +198,7 @@ async function run() {
     const hasParts = existing.parts && existing.parts.length > 0;
     if (hasParts) {
       console.log(
-        `[SKIP] Structure section already has ${existing.parts.length} parts. Use --force to overwrite.`
+        `[SKIP] Structure section already has ${existing.parts.length} parts. Use --force to overwrite.`,
       );
       return summarize();
     }
@@ -207,9 +217,12 @@ async function run() {
   } else {
     // Insert after what-are-implants (index 1) if present
     const insertIdx = existingLayout.findIndex(
-      (c) => c.__component === "dental-implants.what-are-implants"
+      (c) => c.__component === "dental-implants.what-are-implants",
     );
-    const base = existingLayout.map((c) => ({ __component: c.__component, id: c.id }));
+    const base = existingLayout.map((c) => ({
+      __component: c.__component,
+      id: c.id,
+    }));
     if (insertIdx !== -1) {
       base.splice(insertIdx + 1, 0, STRUCTURE_COMPONENT);
     } else {
@@ -218,8 +231,12 @@ async function run() {
     newLayout = base;
   }
 
-  console.log(`[INFO] Sending PUT with ${newLayout.length} layout components...`);
-  const putData = await strapiPut("/api/dental-implants", { layout: newLayout });
+  console.log(
+    `[INFO] Sending PUT with ${newLayout.length} layout components...`,
+  );
+  const putData = await strapiPut("/api/dental-implants", {
+    layout: newLayout,
+  });
   const documentId = putData?.data?.documentId;
   console.log(`[OK] Layout updated. Document ID: ${documentId}`);
 
@@ -242,11 +259,21 @@ function summarize() {
   console.log("=".repeat(70));
   console.log("");
   console.log("Next steps:");
-  console.log("  1. Open Strapi Admin → Media Library → upload the 4 transparent PNGs:");
-  console.log("     - Full implant image   → assign to Structure > Implant Image");
-  console.log("     - Crown icon           → assign to Structure > Parts[0] > Icon");
-  console.log("     - Abutment icon        → assign to Structure > Parts[1] > Icon");
-  console.log("     - Implant Post icon    → assign to Structure > Parts[2] > Icon");
+  console.log(
+    "  1. Open Strapi Admin → Media Library → upload the 4 transparent PNGs:",
+  );
+  console.log(
+    "     - Full implant image   → assign to Structure > Implant Image",
+  );
+  console.log(
+    "     - Crown icon           → assign to Structure > Parts[0] > Icon",
+  );
+  console.log(
+    "     - Abutment icon        → assign to Structure > Parts[1] > Icon",
+  );
+  console.log(
+    "     - Implant Post icon    → assign to Structure > Parts[2] > Icon",
+  );
   console.log("  2. Restart Strapi CMS to pick up schema changes.");
   console.log("  3. Run: node migration_scripts/152-trigger-revalidate-all.js");
 }

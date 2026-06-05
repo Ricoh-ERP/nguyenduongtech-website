@@ -275,7 +275,7 @@ async function migrate() {
     console.log(
       "  2. Verify FAQ data in Strapi admin at https://guild-biblical-expectations-easily.trycloudflare.com/admin",
     );
-    console.log("  3. Start frontend: cd dental-frontend && npm run dev");
+    console.log("  3. Start frontend: cd frontend && npm run dev");
     console.log("  4. Check contact page at http://localhost:3000/contact\n");
   } catch (err) {
     await client.query("ROLLBACK");

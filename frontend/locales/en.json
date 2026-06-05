@@ -1,0 +1,106 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "solutions": "AI Solutions",
+    "technology": "Technology",
+    "cases": "Case Studies",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "blog": "Blog",
+    "solutions_list": {
+      "visionguard": "VisionGuard AI",
+      "omniflow": "OmniFlow AI",
+      "dentamind": "DentaMind AI",
+      "custom": "Custom AI Training"
+    }
+  },
+  "home": {
+    "hero": {
+      "tagline": "Nguyen Duong Solutions LLC",
+      "title": "Next-Gen Enterprise AI Operating System",
+      "subtitle": "OMNISYNC AI empowers Vietnamese enterprises to optimize operations, govern intelligently, and scale exponentially via 4 integrated AI solution layers.",
+      "cta_primary": "Explore Solutions",
+      "cta_secondary": "Request Advisory"
+    },
+    "philosophy": {
+      "badge": "Core Philosophy",
+      "title": "Enterprise 4-Layer AI Architecture",
+      "description": "We do not just supply disconnected AI models. OMNISYNC AI delivers a cohesive blueprint across governance, workflow integration, core models, and data pipelines."
+    },
+    "solutions": {
+      "badge": "Solution Stack",
+      "title": "Packaged AI & Proprietary Algorithm Dev",
+      "subtitle": "Choose off-the-shelf deployment packages (Track 01) or partner for custom proprietary algorithms (Track 02).",
+      "track1": "Track 01: Packaged Solutions",
+      "track2": "Track 02: Custom Development"
+    },
+    "cta": {
+      "title": "Ready to Optimize Your Business with AI?",
+      "subtitle": "Book a strategic consultation aligned to your business model and current digital stack.",
+      "button": "Book Demo"
+    }
+  },
+  "contact": {
+    "title": "AI Project Inquiry",
+    "subtitle": "Provide your project scope. Nguyen Duong Solutions' architects will respond within 24 hours.",
+    "company": "Company Name",
+    "person": "Contact Person",
+    "email": "Work Email",
+    "phone": "Phone Number",
+    "industry": "Industry Sector",
+    "type": "Collaboration Model",
+    "desc": "Project Scope & Objectives",
+    "budget": "Estimated Budget",
+    "submit": "Submit RFP",
+    "success": "RFP Submitted! Our team will contact you shortly.",
+    "submitting": "Submitting...",
+    "types": {
+      "ready-made": "Deploy Packaged Solution (Track 01)",
+      "custom-build": "Build Custom Algorithms (Track 02)",
+      "partnership": "Strategic R&D Alliance",
+      "other": "Other Request"
+    },
+    "budgets": {
+      "under-50M": "Under 50M VND",
+      "50M-200M": "50M - 200M VND",
+      "200M-500M": "200M - 500M VND",
+      "above-500M": "Above 500M VND"
+    }
+  },
+  "about": {
+    "title": "Nguyen Duong Solutions LLC",
+    "subtitle": "Pioneering the cognitive future with indigenous AI solutions engineered for Vietnam.",
+    "philosophy_title": "The OMNISYNC Philosophy",
+    "philosophy_body": "We believe AI delivers ROI only when seamlessly integrated into production workflows and mapped to enterprise legacy data pools.",
+    "team_title": "Our Architects",
+    "team_subtitle": "A team of researchers and software engineers dedicated to high-performance local AI."
+  },
+  "technology": {
+    "title": "OMNISYNC 4-Layer Architecture",
+    "subtitle": "Full stack optimizations from bare metal hardware to user interface portals.",
+    "layer4": "Layer 4: Governance & Security",
+    "layer3": "Layer 3: Workflow Automation",
+    "layer2": "Layer 2: Core AI Models",
+    "layer1": "Layer 1: Unified Data Fabrics"
+  },
+  "cases": {
+    "title": "Case Studies",
+    "subtitle": "Real-world demonstrations of OMNISYNC AI driving enterprise efficiency.",
+    "client": "Client",
+    "industry": "Sector",
+    "solution": "Solution Deployed",
+    "challenge": "Challenge",
+    "approach": "Approach Deployed",
+    "results": "Business Value Generated"
+  },
+  "pricing": {
+    "title": "Engagement & Pricing Models",
+    "subtitle": "Flexible plans structured to fit your balance sheet and tech maturity.",
+    "track1_title": "Track 01: Packaged Licensing",
+    "track1_desc": "Monthly/annual subscription fees. Best suited for clinic automation or mid-market e-commerce.",
+    "track2_title": "Track 02: Custom R&D Projects",
+    "track2_desc": "Milestone-based project fees. Full IP and source code transfer with 12 months operations SLA.",
+    "cta": "Contact Sales for Quote"
+  }
+}

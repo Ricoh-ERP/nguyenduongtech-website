@@ -37,8 +37,8 @@ module.exports = {
       max_memory_restart: "1G",
     },
     {
-      name: "dental-frontend",
-      cwd: "/home/ec2-user/dental-app/dental-frontend",
+      name: "frontend",
+      cwd: "/home/ec2-user/dental-app/frontend",
       script: "./node_modules/.bin/next",
       args: "start -p 3003",
       env: {

@@ -53,9 +53,13 @@ async function run() {
   const client = new Client(DB_CONFIG);
 
   console.log("=".repeat(70));
-  console.log("MIGRATION 089: Remove Legacy Service Pages from Page Collection");
+  console.log(
+    "MIGRATION 089: Remove Legacy Service Pages from Page Collection",
+  );
   console.log("=".repeat(70));
-  console.log(`\nDatabase: ${DB_CONFIG.host}:${DB_CONFIG.port}/${DB_CONFIG.database}\n`);
+  console.log(
+    `\nDatabase: ${DB_CONFIG.host}:${DB_CONFIG.port}/${DB_CONFIG.database}\n`,
+  );
 
   try {
     await client.connect();
@@ -69,15 +73,19 @@ async function run() {
        FROM pages
        WHERE slug = ANY($1)
        ORDER BY slug, id`,
-      [LEGACY_SLUGS]
+      [LEGACY_SLUGS],
     );
     console.log(`  Found ${preview.rows.length} rows to delete:`);
     preview.rows.forEach((r) => {
-      console.log(`    [${r.state.toUpperCase()}] ID=${r.id} slug="${r.slug}" doc_id="${r.document_id}"`);
+      console.log(
+        `    [${r.state.toUpperCase()}] ID=${r.id} slug="${r.slug}" doc_id="${r.document_id}"`,
+      );
     });
 
     if (preview.rows.length === 0) {
-      console.log("  Nothing to delete. Migration may have already been run.\n");
+      console.log(
+        "  Nothing to delete. Migration may have already been run.\n",
+      );
       return;
     }
 
@@ -85,12 +93,14 @@ async function run() {
     console.log(`\n  Page IDs to delete: [${pageIds.join(", ")}]\n`);
 
     // ── STEP 2: Delete media references ──────────────────────────────────
-    console.log("STEP 2: Removing media file references (files_related_mph)...");
+    console.log(
+      "STEP 2: Removing media file references (files_related_mph)...",
+    );
     const mediaResult = await client.query(
       `DELETE FROM files_related_mph
        WHERE related_type = 'api::page.page'
        AND related_id = ANY($1)`,
-      [pageIds]
+      [pageIds],
     );
     console.log(`  [OK] Deleted ${mediaResult.rowCount} media reference(s)\n`);
 
@@ -98,7 +108,7 @@ async function run() {
     console.log("STEP 3: Deleting legacy rows from `pages` table...");
     const deleteResult = await client.query(
       `DELETE FROM pages WHERE id = ANY($1)`,
-      [pageIds]
+      [pageIds],
     );
     console.log(`  [OK] Deleted ${deleteResult.rowCount} page row(s)\n`);
 
@@ -107,31 +117,37 @@ async function run() {
 
     const remaining = await client.query(
       `SELECT COUNT(*) as total FROM pages WHERE slug = ANY($1)`,
-      [LEGACY_SLUGS]
+      [LEGACY_SLUGS],
     );
     const remainingCount = parseInt(remaining.rows[0].total);
 
     if (remainingCount === 0) {
       console.log("  [OK] No legacy service pages remain in the pages table\n");
     } else {
-      console.warn(`  [WARN] ${remainingCount} rows still found — check manually\n`);
+      console.warn(
+        `  [WARN] ${remainingCount} rows still found — check manually\n`,
+      );
     }
 
     const allPages = await client.query(
       `SELECT id, title, slug, CASE WHEN published_at IS NOT NULL THEN 'published' ELSE 'draft' END as state
-       FROM pages ORDER BY id`
+       FROM pages ORDER BY id`,
     );
-    console.log(`  Remaining pages in collection (${allPages.rows.length} rows):`);
+    console.log(
+      `  Remaining pages in collection (${allPages.rows.length} rows):`,
+    );
     allPages.rows.forEach((r) => {
-      console.log(`    [${r.state.toUpperCase()}] ID=${r.id} slug="${r.slug}" — ${r.title}`);
+      console.log(
+        `    [${r.state.toUpperCase()}] ID=${r.id} slug="${r.slug}" — ${r.title}`,
+      );
     });
 
     console.log("\n" + "=".repeat(70));
     console.log("MIGRATION 089 COMPLETED SUCCESSFULLY");
     console.log("=".repeat(70));
     console.log("\nNext steps:");
-    console.log("  1. Delete dental-frontend/src/app/services/[slug]/ directory");
-    console.log("  2. Run: cd dental-frontend && npm run build");
+    console.log("  1. Delete frontend/src/app/services/[slug]/ directory");
+    console.log("  2. Run: cd frontend && npm run build");
     console.log("  3. Verify /dental-implants still works in browser\n");
   } catch (err) {
     console.error("\n[ERROR]", err.message);

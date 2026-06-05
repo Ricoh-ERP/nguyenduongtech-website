@@ -12,7 +12,7 @@
  * Pattern: Component-based (like customers single type)
  * Purpose: For /services listing page
  *
- * Based on: dental-frontend/src/app/services/ServicesPageClient.tsx
+ * Based on: frontend/src/app/services/ServicesPageClient.tsx
  * Connection: Direct PostgreSQL connection to Strapi database
  */
 

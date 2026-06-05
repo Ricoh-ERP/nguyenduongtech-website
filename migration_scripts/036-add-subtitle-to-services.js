@@ -114,8 +114,8 @@ async function run() {
     console.log("=".repeat(70));
     console.log("\nNext steps:");
     console.log("  1. Update strapi-cms/types/generated/components.d.ts");
-    console.log("  2. Update dental-frontend/src/types/strapi.ts");
-    console.log("  3. Update dental-frontend/src/lib/api/queries.ts");
+    console.log("  2. Update frontend/src/types/strapi.ts");
+    console.log("  3. Update frontend/src/lib/api/queries.ts");
     console.log("  4. Update ServicesBlock.tsx to render subtitle");
     console.log(
       "  5. Edit subtitle in Strapi Admin → Homepage → Services block\n",

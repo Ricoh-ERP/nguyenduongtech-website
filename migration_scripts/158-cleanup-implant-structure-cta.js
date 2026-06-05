@@ -19,8 +19,10 @@ function loadEnv(filePath) {
       if (match) {
         const key = match[1];
         let value = match[2] || "";
-        if (value.startsWith('"') && value.endsWith('"')) value = value.slice(1, -1);
-        else if (value.startsWith("'") && value.endsWith("'")) value = value.slice(1, -1);
+        if (value.startsWith('"') && value.endsWith('"'))
+          value = value.slice(1, -1);
+        else if (value.startsWith("'") && value.endsWith("'"))
+          value = value.slice(1, -1);
         if (!process.env[key]) process.env[key] = value.trim();
       }
     });
@@ -28,7 +30,7 @@ function loadEnv(filePath) {
 }
 
 loadEnv(path.join(__dirname, "../strapi-cms/.env"));
-loadEnv(path.join(__dirname, "../dental-frontend/.env"));
+loadEnv(path.join(__dirname, "../frontend/.env"));
 
 const STRAPI_URL = process.env.STRAPI_URL || "http://localhost:1337";
 const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN || "";
@@ -75,7 +77,9 @@ async function strapiPost(urlPath, data) {
 
 async function run() {
   console.log("=".repeat(70));
-  console.log("MIGRATION 158: Clean up unused CTA component and structure parts num field");
+  console.log(
+    "MIGRATION 158: Clean up unused CTA component and structure parts num field",
+  );
   console.log("=".repeat(70));
   console.log(`Strapi URL: ${STRAPI_URL}`);
 
@@ -83,9 +87,9 @@ async function run() {
     // 1. Fetch current layout
     console.log("\n[Step 1] Fetching current Dental Implants layout...");
     const current = await strapiGet(
-      "/api/dental-implants?populate[layout][populate][parts]=*"
+      "/api/dental-implants?populate[layout][populate][parts]=*",
     );
-    
+
     if (!current?.data) {
       console.log("   ❌ Error: Dental Implants page not found in CMS.");
       return;
@@ -121,7 +125,9 @@ async function run() {
 
     // 3. Send PUT request to save cleaned layout
     console.log("\n[Step 3] Updating layout in CMS...");
-    const putData = await strapiPut("/api/dental-implants", { layout: cleanedLayout });
+    const putData = await strapiPut("/api/dental-implants", {
+      layout: cleanedLayout,
+    });
     const docId = putData?.data?.documentId;
     console.log(`   ✅ Layout updated successfully. Document ID: ${docId}`);
 

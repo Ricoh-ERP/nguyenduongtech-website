@@ -1,9 +1,0 @@
-{
-  "collectionName": "components_dental_crowns_faq_items",
-  "info": { "displayName": "FAQ Item" },
-  "options": {},
-  "attributes": {
-    "q": { "type": "string", "required": true },
-    "a": { "type": "text", "required": true }
-  }
-}

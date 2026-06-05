@@ -316,7 +316,7 @@ Project Root
 │   ├── ARCHITECTURE.md
 │   └── AI_RULES.md
 │
-└── dental-frontend/              ← Application Code
+└── frontend/              ← Application Code
     └── src/
         ├── components/
         │   ├── blocks/           ← Generated Components Go Here
@@ -364,28 +364,28 @@ Project Root
 ### Component Types
 
 | Component Type | Template Available | Complexity | Time to Generate |
-|---------------|-------------------|------------|------------------|
-| Hero Section | ✅ Yes | Low | 5-10 min |
-| Feature Grid | ✅ Yes | Low | 5-10 min |
-| CTA Banner | ✅ Yes | Low | 5 min |
-| Testimonials | ✅ Yes | Medium | 10-15 min |
-| Stats Section | ✅ Yes | Low | 5 min |
-| FAQ Accordion | ✅ Yes | Medium | 10-15 min |
-| Pricing Table | ✅ Yes | Medium | 15-20 min |
-| Team Grid | ✅ Yes | Low | 10 min |
-| Custom Block | ❌ No | High | 20-30 min |
+| -------------- | ------------------ | ---------- | ---------------- |
+| Hero Section   | ✅ Yes             | Low        | 5-10 min         |
+| Feature Grid   | ✅ Yes             | Low        | 5-10 min         |
+| CTA Banner     | ✅ Yes             | Low        | 5 min            |
+| Testimonials   | ✅ Yes             | Medium     | 10-15 min        |
+| Stats Section  | ✅ Yes             | Low        | 5 min            |
+| FAQ Accordion  | ✅ Yes             | Medium     | 10-15 min        |
+| Pricing Table  | ✅ Yes             | Medium     | 15-20 min        |
+| Team Grid      | ✅ Yes             | Low        | 10 min           |
+| Custom Block   | ❌ No              | High       | 20-30 min        |
 
 ### Feature Support
 
-| Feature | Supported | Documentation |
-|---------|-----------|---------------|
-| TypeScript | ✅ Yes | SKILL.md, QUICK_REFERENCE.md |
-| Responsive Design | ✅ Yes | SKILL.md, TEMPLATES.md |
-| Accessibility | ✅ Yes | SKILL.md, QUICK_REFERENCE.md |
-| Dark Mode | ✅ Yes | QUICK_REFERENCE.md |
-| Animations | ✅ Yes | QUICK_REFERENCE.md |
-| Forms | ⚠️ Partial | TEMPLATES.md |
-| i18n | ❌ No | - |
+| Feature           | Supported  | Documentation                |
+| ----------------- | ---------- | ---------------------------- |
+| TypeScript        | ✅ Yes     | SKILL.md, QUICK_REFERENCE.md |
+| Responsive Design | ✅ Yes     | SKILL.md, TEMPLATES.md       |
+| Accessibility     | ✅ Yes     | SKILL.md, QUICK_REFERENCE.md |
+| Dark Mode         | ✅ Yes     | QUICK_REFERENCE.md           |
+| Animations        | ✅ Yes     | QUICK_REFERENCE.md           |
+| Forms             | ⚠️ Partial | TEMPLATES.md                 |
+| i18n              | ❌ No      | -                            |
 
 ---
 
@@ -507,12 +507,14 @@ Maintains consistency with project
 ### Skill Effectiveness
 
 **Measured by:**
+
 - Time to generate component (target: < 15 min)
 - Code quality (target: production-ready)
 - Consistency with project (target: 100%)
 - Developer satisfaction (target: high)
 
 **Success Indicators:**
+
 - ✅ Components compile without errors
 - ✅ Pass accessibility checks
 - ✅ Work on all screen sizes

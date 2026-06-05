@@ -43,7 +43,9 @@ async function run() {
   console.log("=".repeat(70));
   console.log("MIGRATION 088: Fix Papers Section Images");
   console.log("=".repeat(70));
-  console.log(`\nDatabase: ${DB_CONFIG.host}:${DB_CONFIG.port}/${DB_CONFIG.database}\n`);
+  console.log(
+    `\nDatabase: ${DB_CONFIG.host}:${DB_CONFIG.port}/${DB_CONFIG.database}\n`,
+  );
 
   try {
     await client.connect();
@@ -58,26 +60,34 @@ async function run() {
       `DELETE FROM files_related_mph
        WHERE related_type = 'homepage.paper-item'
          AND related_id = ANY($1)`,
-      [DUPLICATE_IDS]
+      [DUPLICATE_IDS],
     );
-    console.log(`  [OK] Deleted ${delRelations.rowCount} stale media relations for duplicates`);
+    console.log(
+      `  [OK] Deleted ${delRelations.rowCount} stale media relations for duplicates`,
+    );
 
     // Also remove from homepage_cmps links if any reference duplicates
     const delCmps = await client.query(
       `DELETE FROM components_homepage_papers_sections_cmps
        WHERE cmp_id = ANY($1)`,
-      [DUPLICATE_IDS]
+      [DUPLICATE_IDS],
     );
-    console.log(`  [OK] Deleted ${delCmps.rowCount} papers_sections_cmps links for duplicates`);
+    console.log(
+      `  [OK] Deleted ${delCmps.rowCount} papers_sections_cmps links for duplicates`,
+    );
 
     const delItems = await client.query(
       `DELETE FROM components_homepage_paper_items WHERE id = ANY($1)`,
-      [DUPLICATE_IDS]
+      [DUPLICATE_IDS],
     );
-    console.log(`  [OK] Deleted ${delItems.rowCount} duplicate paper item rows\n`);
+    console.log(
+      `  [OK] Deleted ${delItems.rowCount} duplicate paper item rows\n`,
+    );
 
     // ── STEP 2: Fix media relations for items 1-5 ───────────────────────────
-    console.log("STEP 2: Setting proper newspaper logo images for items 1-5...");
+    console.log(
+      "STEP 2: Setting proper newspaper logo images for items 1-5...",
+    );
 
     for (const { paperId, fileId, name } of PAPER_LOGO_MAP) {
       // Delete any existing relation for this paper item
@@ -86,14 +96,14 @@ async function run() {
          WHERE related_type = 'homepage.paper-item'
            AND related_id = $1
            AND field = 'image'`,
-        [paperId]
+        [paperId],
       );
 
       // Insert correct relation
       await client.query(
         `INSERT INTO files_related_mph (file_id, related_id, related_type, field, "order")
          VALUES ($1, $2, 'homepage.paper-item', 'image', 1)`,
-        [fileId, paperId]
+        [fileId, paperId],
       );
 
       console.log(`  [OK] Paper ${paperId} (${name}) → file ${fileId}`);
@@ -106,18 +116,23 @@ async function run() {
       `SELECT c.cmp_id, p.name
        FROM components_homepage_papers_sections_cmps c
        JOIN components_homepage_paper_items p ON p.id = c.cmp_id
-       ORDER BY c."order"`
+       ORDER BY c."order"`,
     );
     if (linkedItems.rowCount === 0) {
-      console.log("  [WARN] No paper items linked to papers section — checking alt table name...");
+      console.log(
+        "  [WARN] No paper items linked to papers section — checking alt table name...",
+      );
       const altCheck = await client.query(
         `SELECT tablename FROM pg_tables
-         WHERE tablename ILIKE '%papers_section%papers%'`
+         WHERE tablename ILIKE '%papers_section%papers%'`,
       );
-      console.log("  Alt tables:", altCheck.rows.map((r) => r.tablename).join(", ") || "none found");
+      console.log(
+        "  Alt tables:",
+        altCheck.rows.map((r) => r.tablename).join(", ") || "none found",
+      );
     } else {
       linkedItems.rows.forEach((r) =>
-        console.log(`  - Paper cmp_id=${r.cmp_id}: ${r.name}`)
+        console.log(`  - Paper cmp_id=${r.cmp_id}: ${r.name}`),
       );
     }
     console.log();
@@ -132,11 +147,11 @@ async function run() {
         AND rel.related_type = 'homepage.paper-item'
         AND rel.field = 'image'
        LEFT JOIN files f ON f.id = rel.file_id
-       ORDER BY p.id`
+       ORDER BY p.id`,
     );
     console.log("  Remaining paper items:");
     finalPapers.rows.forEach((r) =>
-      console.log(`  [${r.id}] ${r.name} → ${r.image_url || "NO IMAGE"}`)
+      console.log(`  [${r.id}] ${r.name} → ${r.image_url || "NO IMAGE"}`),
     );
 
     await client.query("COMMIT");
@@ -146,8 +161,12 @@ async function run() {
     console.log("=".repeat(70));
     console.log("\nNext steps:");
     console.log("  1. Restart Strapi CMS (if running) to clear any caches.");
-    console.log("  2. Start dental-frontend and verify the Papers slider renders newspaper logos.");
-    console.log("  3. Ensure clicking each logo opens the correct article URL.\n");
+    console.log(
+      "  2. Start frontend and verify the Papers slider renders newspaper logos.",
+    );
+    console.log(
+      "  3. Ensure clicking each logo opens the correct article URL.\n",
+    );
   } catch (err) {
     await client.query("ROLLBACK");
     console.error("\n[ERROR]", err.message);

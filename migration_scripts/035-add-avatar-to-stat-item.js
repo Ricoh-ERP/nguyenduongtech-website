@@ -200,7 +200,7 @@ async function addAvatarToStatItem() {
     console.log("  2. Restart Strapi to sync schema changes");
     console.log("  3. Update TypeScript types:");
     console.log("     - strapi-cms/types/generated/components.d.ts");
-    console.log("     - dental-frontend/src/types/strapi.ts");
+    console.log("     - frontend/src/types/strapi.ts");
     console.log("  4. Upload patient avatar images in Strapi admin");
     console.log("  5. Update TrustSection component to display avatars");
     console.log("  6. Test on development before applying to production");

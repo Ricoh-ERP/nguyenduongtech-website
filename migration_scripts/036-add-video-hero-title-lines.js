@@ -172,7 +172,7 @@ async function migrate() {
     );
     console.log("  2. Restart Strapi to load new schema");
     console.log(
-      "  3. Update frontend component: dental-frontend/src/components/blocks/VideoHero.tsx",
+      "  3. Update frontend component: frontend/src/components/blocks/VideoHero.tsx",
     );
     console.log("  4. Test on frontend: http://localhost:3000");
     console.log();

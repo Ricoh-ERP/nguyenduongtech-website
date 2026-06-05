@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_inquiries",
+  "info": {
+    "singularName": "contact-inquiry",
+    "pluralName": "contact-inquiries",
+    "displayName": "Contact Inquiry",
+    "description": "OMNISYNC AI Contact Inquiries"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "company_name": {
+      "type": "string",
+      "required": true
+    },
+    "contact_person": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "inquiry_type": {
+      "type": "enumeration",
+      "enum": [
+        "ready-made",
+        "custom-build",
+        "partnership",
+        "other"
+      ],
+      "required": true
+    },
+    "project_description": {
+      "type": "text"
+    },
+    "budget_range": {
+      "type": "enumeration",
+      "enum": [
+        "under-50M",
+        "50M-200M",
+        "200M-500M",
+        "above-500M"
+      ]
+    }
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "collectionName": "components_dental_veneers_candidate_items",
-  "info": { "displayName": "Candidate Item" },
-  "options": {},
-  "attributes": {
-    "title": { "type": "string", "required": true },
-    "desc": { "type": "text" }
-  }
-}

@@ -6,10 +6,10 @@ echo "======================================================================"
 echo ""
 
 # Check if .next directory exists
-if [ -d "dental-frontend/.next" ]; then
+if [ -d "frontend/.next" ]; then
     echo "📁 Found .next cache directory"
     echo "🗑️  Removing .next cache..."
-    rm -rf dental-frontend/.next
+    rm -rf frontend/.next
     echo "✅ Cache cleared successfully"
 else
     echo "ℹ️  No .next cache directory found"
@@ -22,7 +22,7 @@ echo "======================================================================"
 echo ""
 echo "Next steps:"
 echo "  1. Restart the Next.js dev server:"
-echo "     cd dental-frontend && npm run dev"
+echo "     cd frontend && npm run dev"
 echo ""
 echo "  2. Hard refresh your browser:"
 echo "     - Mac: Cmd + Shift + R"

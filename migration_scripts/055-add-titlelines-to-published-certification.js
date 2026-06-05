@@ -161,8 +161,8 @@ async function run() {
     console.log("MIGRATION 055 COMPLETED SUCCESSFULLY");
     console.log("=".repeat(70));
     console.log("\nNext steps:");
-    console.log("  1. Clear Next.js cache: rm -rf dental-frontend/.next");
-    console.log("  2. Rebuild frontend: cd dental-frontend && npm run build");
+    console.log("  1. Clear Next.js cache: rm -rf frontend/.next");
+    console.log("  2. Rebuild frontend: cd frontend && npm run build");
     console.log("  3. Test homepage - titleLines should display correctly\n");
   } catch (err) {
     console.error("\n[ERROR]", err.message);

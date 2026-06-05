@@ -234,10 +234,8 @@ async function run() {
     );
     console.log("  3. Restart Strapi: cd strapi-cms && npm run develop");
     console.log("  4. Update frontend to fetch from API instead of constants");
-    console.log("  5. Remove dental-frontend/src/lib/constants/contact.ts");
-    console.log(
-      "  6. Remove dental-frontend/src/lib/constants/floating-contact.ts\n",
-    );
+    console.log("  5. Remove frontend/src/lib/constants/contact.ts");
+    console.log("  6. Remove frontend/src/lib/constants/floating-contact.ts\n");
   } catch (err) {
     console.error("\n[ERROR]", err.message);
     if (err.stack) console.error(err.stack);

@@ -2,20 +2,20 @@
 
 /**
  * Migration Script: Add Google Maps Environment Variables
- * 
+ *
  * This script helps set up Google Maps integration by:
  * 1. Checking if .env file exists
  * 2. Adding Google Maps configuration if missing
  * 3. Providing instructions for obtaining API key
- * 
+ *
  * Run: node migration_scripts/026-add-google-maps-env.js
  */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
-const ENV_FILE_PATH = path.join(__dirname, '../dental-frontend/.env');
-const ENV_EXAMPLE_PATH = path.join(__dirname, '../dental-frontend/.env.example');
+const ENV_FILE_PATH = path.join(__dirname, "../frontend/.env");
+const ENV_EXAMPLE_PATH = path.join(__dirname, "../frontend/.env.example");
 
 const GOOGLE_MAPS_CONFIG = `
 # ============================================
@@ -41,37 +41,42 @@ function checkAndAddGoogleMapsConfig() {
 
   // Check if .env file exists
   const envExists = fs.existsSync(ENV_FILE_PATH);
-  
+
   if (!envExists) {
-    console.log("[INFO] No .env file found in dental-frontend/");
+    console.log("[INFO] No .env file found in frontend/");
     console.log("[INFO] Creating .env file from .env.example...");
-    
+
     // Try to copy from .env.example
     if (fs.existsSync(ENV_EXAMPLE_PATH)) {
-      const exampleContent = fs.readFileSync(ENV_EXAMPLE_PATH, 'utf8');
+      const exampleContent = fs.readFileSync(ENV_EXAMPLE_PATH, "utf8");
       fs.writeFileSync(ENV_FILE_PATH, exampleContent);
       console.log("[OK] Created .env file from .env.example");
     } else {
       // Create a minimal .env file
-      fs.writeFileSync(ENV_FILE_PATH, GOOGLE_MAPS_CONFIG.trim() + '\n');
+      fs.writeFileSync(ENV_FILE_PATH, GOOGLE_MAPS_CONFIG.trim() + "\n");
       console.log("[OK] Created new .env file with Google Maps config");
     }
   } else {
     // Read existing .env file
-    const envContent = fs.readFileSync(ENV_FILE_PATH, 'utf8');
-    
+    const envContent = fs.readFileSync(ENV_FILE_PATH, "utf8");
+
     // Check if Google Maps config already exists
-    if (envContent.includes('NEXT_PUBLIC_GOOGLE_MAPS_API_KEY')) {
+    if (envContent.includes("NEXT_PUBLIC_GOOGLE_MAPS_API_KEY")) {
       console.log("[OK] Google Maps configuration already exists in .env");
       console.log("");
-      
+
       // Extract current value
       const match = envContent.match(/NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=(.+)/);
       if (match) {
         const currentValue = match[1].trim();
-        if (currentValue === 'your-google-maps-api-key-here' || currentValue === '') {
+        if (
+          currentValue === "your-google-maps-api-key-here" ||
+          currentValue === ""
+        ) {
           console.log("[WARN] Google Maps API key is not set!");
-          console.log("       Please update NEXT_PUBLIC_GOOGLE_MAPS_API_KEY in .env");
+          console.log(
+            "       Please update NEXT_PUBLIC_GOOGLE_MAPS_API_KEY in .env",
+          );
         } else {
           console.log("[OK] Google Maps API key is configured");
         }
@@ -79,7 +84,7 @@ function checkAndAddGoogleMapsConfig() {
     } else {
       // Add Google Maps config to existing .env
       console.log("[INFO] Adding Google Maps configuration to .env...");
-      fs.appendFileSync(ENV_FILE_PATH, '\n' + GOOGLE_MAPS_CONFIG);
+      fs.appendFileSync(ENV_FILE_PATH, "\n" + GOOGLE_MAPS_CONFIG);
       console.log("[OK] Added Google Maps configuration to .env");
     }
   }
@@ -117,23 +122,24 @@ function checkAndAddGoogleMapsConfig() {
   // Verify environment variables
   console.log("ENVIRONMENT CHECK:");
   console.log("");
-  
+
   const requiredVars = [
-    'NEXT_PUBLIC_GOOGLE_MAPS_API_KEY',
-    'NEXT_PUBLIC_DEFAULT_MAP_LAT',
-    'NEXT_PUBLIC_DEFAULT_MAP_LNG'
+    "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY",
+    "NEXT_PUBLIC_DEFAULT_MAP_LAT",
+    "NEXT_PUBLIC_DEFAULT_MAP_LNG",
   ];
 
-  const envContent = fs.existsSync(ENV_FILE_PATH) 
-    ? fs.readFileSync(ENV_FILE_PATH, 'utf8') 
-    : '';
+  const envContent = fs.existsSync(ENV_FILE_PATH)
+    ? fs.readFileSync(ENV_FILE_PATH, "utf8")
+    : "";
 
-  requiredVars.forEach(varName => {
+  requiredVars.forEach((varName) => {
     const hasVar = envContent.includes(varName);
     const match = envContent.match(new RegExp(`${varName}=(.+)`));
-    const value = match ? match[1].trim() : 'not set';
-    const isPlaceholder = value === 'your-google-maps-api-key-here' || value === '';
-    
+    const value = match ? match[1].trim() : "not set";
+    const isPlaceholder =
+      value === "your-google-maps-api-key-here" || value === "";
+
     if (!hasVar) {
       console.log(`  [--] ${varName}: not found`);
     } else if (isPlaceholder) {

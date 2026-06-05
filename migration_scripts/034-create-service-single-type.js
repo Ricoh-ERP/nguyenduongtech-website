@@ -12,7 +12,7 @@
  * - Doctor section (name, image, credentials)
  * - FAQs array (question, answer)
  *
- * Based on: dental-frontend/src/app/services/[slug]/ServicePageClient.tsx
+ * Based on: frontend/src/app/services/[slug]/ServicePageClient.tsx
  * Connection: Direct PostgreSQL connection to Strapi database
  */
 

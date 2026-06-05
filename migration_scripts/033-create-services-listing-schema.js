@@ -9,7 +9,7 @@
  * - CTA section (title, description, primary/secondary buttons)
  * - Features array (icon, title, description)
  *
- * Based on: dental-frontend/src/app/services/ServicesPageClient.tsx
+ * Based on: frontend/src/app/services/ServicesPageClient.tsx
  * Connection: Direct PostgreSQL connection to Strapi database
  */
 

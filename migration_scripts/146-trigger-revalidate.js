@@ -35,23 +35,26 @@ function loadEnv(filePath) {
 }
 
 // Load env from frontend
-const envPath = path.join(__dirname, "../dental-frontend/.env");
+const envPath = path.join(__dirname, "../frontend/.env");
 loadEnv(envPath);
 
 const NEXTJS_URL = process.env.NEXTJS_URL || "http://localhost:3000";
-const REVALIDATE_SECRET = process.env.STRAPI_WEBHOOK_SECRET || "dev-secret-change-in-production";
+const REVALIDATE_SECRET =
+  process.env.STRAPI_WEBHOOK_SECRET || "dev-secret-change-in-production";
 
 async function triggerRevalidate(modelName, slug) {
   const url = `${NEXTJS_URL}/api/revalidate`;
-  console.log(`Sending revalidate request for model: "${modelName}" to ${url}...`);
+  console.log(
+    `Sending revalidate request for model: "${modelName}" to ${url}...`,
+  );
 
   const payload = {
     event: "entry.update",
     model: `api::${modelName}.${modelName}`,
     entry: {
       id: 1,
-      slug: slug
-    }
+      slug: slug,
+    },
   };
 
   try {
@@ -59,9 +62,9 @@ async function triggerRevalidate(modelName, slug) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-strapi-secret": REVALIDATE_SECRET
+        "x-strapi-secret": REVALIDATE_SECRET,
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
     });
 
     const status = response.status;
@@ -71,10 +74,16 @@ async function triggerRevalidate(modelName, slug) {
     if (status === 200) {
       console.log(`[OK] Successfully revalidated cache for ${modelName}!\n`);
     } else {
-      console.log(`[FAILED] Revalidation returned status ${status} for ${modelName}\n`);
+      console.log(
+        `[FAILED] Revalidation returned status ${status} for ${modelName}\n`,
+      );
     }
   } catch (error) {
-    console.error(`[ERROR] Failed to trigger revalidation for ${modelName}:`, error.message, "\n");
+    console.error(
+      `[ERROR] Failed to trigger revalidation for ${modelName}:`,
+      error.message,
+      "\n",
+    );
   }
 }
 

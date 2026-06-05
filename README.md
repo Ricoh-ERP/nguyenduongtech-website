@@ -4,7 +4,7 @@ A modern, production-ready dental landing page system with headless CMS architec
 
 ## 🚀 Tech Stack
 
-- **Frontend:** Next.js 15.4.11 (App Router) - [dental-frontend/](./dental-frontend)
+- **Frontend:** Next.js 15.4.11 (App Router) - [frontend/](./frontend)
 - **Backend:** Strapi 5.40.0 (Headless CMS) - [strapi-cms/](./strapi-cms)
 - **Database:** PostgreSQL 16
 - **Styling:** Tailwind CSS 4
@@ -99,7 +99,7 @@ npm run develop
 4. **Start Next.js:**
 
 ```bash
-cd dental-frontend
+cd frontend
 npm install
 npm run dev
 ```
@@ -119,13 +119,13 @@ npm run dev
 
 ### Architecture & Setup
 
-- **dental-frontend/ARCHITECTURE.md** - System architecture overview
+- **frontend/ARCHITECTURE.md** - System architecture overview
 - **strapi-cms/STRAPI_SETUP_GUIDE.md** - Complete Strapi reference
 - **strapi-cms/SETUP_CHECKLIST.md** - Interactive setup checklist
 
 ### Service Documentation
 
-- **dental-frontend/README.md** - Next.js frontend documentation
+- **frontend/README.md** - Next.js frontend documentation
 - **strapi-cms/README.md** - Strapi CMS documentation
 
 ### Deployment
@@ -137,7 +137,7 @@ npm run dev
 
 ```
 dental-cms/
-├── dental-frontend/          # Next.js frontend service
+├── frontend/          # Next.js frontend service
 │   ├── src/
 │   │   ├── app/              # Next.js App Router
 │   │   ├── components/       # React components

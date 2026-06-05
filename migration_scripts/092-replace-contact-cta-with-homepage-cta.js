@@ -207,7 +207,7 @@ async function run() {
     console.log(
       "  4. Update frontend ContactPageClient.tsx to use CTABlock component",
     );
-    console.log("  5. Update dental-frontend/src/types/strapi.ts types\n");
+    console.log("  5. Update frontend/src/types/strapi.ts types\n");
   } catch (err) {
     console.error("\n[ERROR]", err.message);
     if (err.stack) console.error(err.stack);

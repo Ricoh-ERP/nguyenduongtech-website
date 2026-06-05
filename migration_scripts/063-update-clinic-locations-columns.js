@@ -43,31 +43,41 @@ async function run() {
       FROM information_schema.columns 
       WHERE table_name = 'clinic_locations'
     `);
-    const columnNames = cols.rows.map(r => r.column_name);
+    const columnNames = cols.rows.map((r) => r.column_name);
     console.log(`  Current columns: ${columnNames.join(", ")}\n`);
 
     // STEP 2: Rename latitude to lat
     if (columnNames.includes("latitude") && !columnNames.includes("lat")) {
       console.log("STEP 2: Renaming latitude to lat...");
-      await client.query("ALTER TABLE clinic_locations RENAME COLUMN latitude TO lat");
+      await client.query(
+        "ALTER TABLE clinic_locations RENAME COLUMN latitude TO lat",
+      );
       console.log("  [OK] Renamed latitude to lat\n");
     } else {
-      console.log("STEP 2: [SKIP] latitude column not found or lat already exists\n");
+      console.log(
+        "STEP 2: [SKIP] latitude column not found or lat already exists\n",
+      );
     }
 
     // STEP 3: Rename longitude to lng
     if (columnNames.includes("longitude") && !columnNames.includes("lng")) {
       console.log("STEP 3: Renaming longitude to lng...");
-      await client.query("ALTER TABLE clinic_locations RENAME COLUMN longitude TO lng");
+      await client.query(
+        "ALTER TABLE clinic_locations RENAME COLUMN longitude TO lng",
+      );
       console.log("  [OK] Renamed longitude to lng\n");
     } else {
-      console.log("STEP 3: [SKIP] longitude column not found or lng already exists\n");
+      console.log(
+        "STEP 3: [SKIP] longitude column not found or lng already exists\n",
+      );
     }
 
     // STEP 4: Drop google_maps_url
     if (columnNames.includes("google_maps_url")) {
       console.log("STEP 4: Dropping google_maps_url...");
-      await client.query("ALTER TABLE clinic_locations DROP COLUMN google_maps_url");
+      await client.query(
+        "ALTER TABLE clinic_locations DROP COLUMN google_maps_url",
+      );
       console.log("  [OK] Dropped google_maps_url\n");
     } else {
       console.log("STEP 4: [SKIP] google_maps_url column not found\n");
@@ -80,10 +90,14 @@ async function run() {
       FROM information_schema.columns 
       WHERE table_name = 'clinic_locations'
     `);
-    const finalColumnNames = finalCols.rows.map(r => r.column_name);
+    const finalColumnNames = finalCols.rows.map((r) => r.column_name);
     console.log(`  Final columns: ${finalColumnNames.join(", ")}\n`);
 
-    if (finalColumnNames.includes("lat") && finalColumnNames.includes("lng") && !finalColumnNames.includes("google_maps_url")) {
+    if (
+      finalColumnNames.includes("lat") &&
+      finalColumnNames.includes("lng") &&
+      !finalColumnNames.includes("google_maps_url")
+    ) {
       console.log("\n" + "=".repeat(70));
       console.log("MIGRATION 063 COMPLETED SUCCESSFULLY");
       console.log("=".repeat(70));
@@ -94,11 +108,12 @@ async function run() {
     }
 
     console.log("\nNext steps:");
-    console.log("  1. Update dental-frontend/src/lib/api/queries.ts to use lat/lng");
-    console.log("  2. Update dental-frontend/src/app/contact/page.tsx mapping");
-    console.log("  3. Update dental-frontend/src/components/maps/GoogleMapSection.tsx");
+    console.log("  1. Update frontend/src/lib/api/queries.ts to use lat/lng");
+    console.log("  2. Update frontend/src/app/contact/page.tsx mapping");
+    console.log(
+      "  3. Update frontend/src/components/maps/GoogleMapSection.tsx",
+    );
     console.log("  4. Restart Strapi to pick up the schema changes\n");
-
   } catch (err) {
     console.error("\n[ERROR]", err.message);
     if (err.stack) console.error(err.stack);

@@ -65,14 +65,14 @@ lcov.info
 /.next/
 /out/
 /build
-/dental-frontend/.next/
-/dental-frontend/.next
-/dental-frontend/out/
-/dental-frontend/build/
+/frontend/.next/
+/frontend/.next
+/frontend/out/
+/frontend/build/
 
 # Testing
 /coverage
-dental-frontend/coverage/
+frontend/coverage/
 
 # TypeScript
 *.tsbuildinfo
@@ -115,16 +115,16 @@ strapi-cms/public/uploads/*
 .env.production
 .env.docker
 .env*
-dental-frontend/.env
-dental-frontend/.env.local
-dental-frontend/.env.production
-dental-frontend/.env.docker
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+frontend/.env.docker
 strapi-cms/.env
 strapi-cms/.env.local
 
 # Keep example files
 !.env.example
-!dental-frontend/.env.example
+!frontend/.env.example
 !strapi-cms/.env.example
 
 # ============================================
@@ -138,7 +138,7 @@ strapi-cms/.env.local
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-dental-frontend/.vscode/*
+frontend/.vscode/*
 strapi-cms/.vscode/*
 
 # IntelliJ IDEA
@@ -230,7 +230,7 @@ ssl/
 *.sql
 
 # Temporary folders
-dental-frontend/env-prod/
+frontend/env-prod/
 tmp/
 temp/
 uploads_prod/

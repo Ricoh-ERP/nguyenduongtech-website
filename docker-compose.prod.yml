@@ -73,7 +73,7 @@ services:
   frontend:
     platform: linux/amd64
     image: vanhoadotbui2628/dental_frontend:2.0.0
-    container_name: dental-frontend-prod
+    container_name: frontend-prod
     restart: unless-stopped
     environment:
       NODE_ENV: production

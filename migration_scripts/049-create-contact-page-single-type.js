@@ -224,12 +224,16 @@ async function run() {
       console.log(`  [OK] Contact page created (ID: ${contactPageId})`);
 
       // Insert hero
-      const heroId = await insertComponent(client, "components_contact_heroes", {
-        icon: "Sparkles",
-        title: "Contact Us",
-        subtitle:
-          "We are here to help you achieve a healthy and confident smile.",
-      });
+      const heroId = await insertComponent(
+        client,
+        "components_contact_heroes",
+        {
+          icon: "Sparkles",
+          title: "Contact Us",
+          subtitle:
+            "We are here to help you achieve a healthy and confident smile.",
+        },
+      );
 
       await client.query(
         `
@@ -467,7 +471,7 @@ async function run() {
     );
     console.log("     - strapi-cms/src/components/contact/*.json");
     console.log("  2. Restart Strapi to register the new single type");
-    console.log("  3. Update Contact page query in dental-frontend");
+    console.log("  3. Update Contact page query in frontend");
     console.log("  4. Update ContactPageClient.tsx to use Strapi data");
     console.log("  5. Test the contact page\n");
   } catch (err) {

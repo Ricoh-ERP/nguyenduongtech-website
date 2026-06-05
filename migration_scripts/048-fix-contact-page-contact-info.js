@@ -172,8 +172,8 @@ async function run() {
     console.log("\nNext steps:");
     console.log("  1. Upload icon images in Strapi CMS (if not already done)");
     console.log("  2. Publish the contact page");
-    console.log("  3. Clear Next.js cache: rm -rf dental-frontend/.next");
-    console.log("  4. Rebuild frontend: cd dental-frontend && npm run build");
+    console.log("  3. Clear Next.js cache: rm -rf frontend/.next");
+    console.log("  4. Rebuild frontend: cd frontend && npm run build");
     console.log("  5. Test in browser: http://localhost:3000/contact\n");
   } catch (err) {
     console.error("\n[ERROR]", err.message);
