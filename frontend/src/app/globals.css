@@ -93,10 +93,8 @@
   body {
     background-color: #0d0d0d;
     color: #f7f5f2;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-feature-settings:
-      "rlig" 1,
-      "calt" 1;
+    font-family: "Inter", system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     min-height: 100dvh;
     position: relative;
   }
@@ -106,8 +104,8 @@
   h4,
   h5,
   h6 {
-    font-family: "Syne", sans-serif;
-    letter-spacing: -0.03em;
+    font-family: "Inter", system-ui, sans-serif;
+    letter-spacing: -0.02em;
     font-weight: 800;
   }
 }

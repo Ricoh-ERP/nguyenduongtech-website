@@ -2,7 +2,6 @@
 
 import React from "react";
 import { Check, X, Smile, AlertTriangle, CheckCircle2 } from "lucide-react";
-import { cn } from "@/src/lib/utils";
 import { AnimatedSectionHeader } from "@/src/components/ui/AnimatedSectionHeader";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 

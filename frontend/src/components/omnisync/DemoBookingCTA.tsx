@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Calendar } from "lucide-react";
 
@@ -21,6 +22,20 @@ export default function DemoBookingCTA({
   return (
     <div className="w-full max-w-5xl mx-auto py-16 px-4">
       <div className="bg-gradient-to-b from-[#1A1A2E] to-[#0D0D0D] border border-white/10 rounded-sm p-8 lg:p-12 relative overflow-hidden text-center shadow-2xl group hover:border-[#E8351A]/40 transition-colors duration-300">
+        {/* Cover Background Image */}
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.25] transition-transform duration-700 group-hover:scale-105">
+          <Image
+            src="/cta_bg.png"
+            alt="CTA Background Texture"
+            fill
+            className="object-cover"
+          />
+        </div>
+
+        {/* Dark Vignette Overlays for supreme text legibility */}
+        <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#0D0D0D] via-[#0D0D0D]/75 to-[#0D0D0D] opacity-90 pointer-events-none" />
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,transparent_20%,#0D0D0D_95%)] opacity-95 pointer-events-none" />
+
         {/* Subtle grid background texture */}
         <div
           className="absolute inset-0 opacity-[0.03] pointer-events-none"

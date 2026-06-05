@@ -1,4 +1,3 @@
-import { apiClient } from "./client";
 import {
   MOCK_SOLUTIONS,
   MOCK_CASE_STUDIES,

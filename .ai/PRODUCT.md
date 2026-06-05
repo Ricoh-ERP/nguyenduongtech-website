@@ -73,10 +73,14 @@ To maintain the professional enterprise appearance:
 * **Primary Branding Accent**: `#E8351A` (OMNISYNC signature red-orange).
 * **Corporate Accents**: `#1A1A2E` (navy-black) on `#F7F5F2` (warm off-white) surfaces, with `#0D0D0D` (deep black) for high-contrast cards.
 * **Typography Standards**:
-  * *Headings*: Strong geometric shapes (`Outfit` or `Plus Jakarta Sans`).
+  * *Headings & Body*: Professional readability (`Inter` font-family).
   * *Technical labels & numbers*: Monospace (`JetBrains Mono`).
   * *Default browser system fonts*: Strictly forbidden.
 * **Animations**: Entrance transitions must be clean, minimal, and bound to the compositor thread using the `PerformanceAnimation` CSS wrapper to ensure stable 60fps rendering.
+* **Code Cleanliness & Localization**:
+  * *Mock Databases & Static Matrices*: Always isolate detailed product pages' data structures in `@/src/lib/constants/` or `@/src/lib/api/mockDb.ts` rather than hardcoding lists directly in component render code.
+  * *Architecture Constants*: Leverage `ARCHITECTURE_LAYERS` in `@/src/lib/constants/architecture.ts` and `getArchitectureIcon` helper for rendering standard AI layers.
+  * *Translations*: Always use localized labels in `locales/vi.json` and `locales/en.json` (e.g. `solutions_page` namespace) using next-intl.
 
 ---
 

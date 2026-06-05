@@ -30,18 +30,18 @@ export async function generateMetadata({
     icons: {
       icon: [
         {
-          url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=32&h=32&q=80",
+          url: "/icon.png",
           type: "image/png",
         },
         {
-          url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=192&h=192&q=80",
+          url: "/icon.png",
           sizes: "192x192",
           type: "image/png",
         },
       ],
       apple: [
         {
-          url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=180&h=180&q=80",
+          url: "/icon.png",
           sizes: "180x180",
           type: "image/png",
         },
@@ -77,7 +77,7 @@ export default async function LocaleLayout({
   const messages = await getMessages({ locale });
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -86,11 +86,14 @@ export default async function LocaleLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Syne:wght@700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased flex flex-col min-h-screen bg-[#0D0D0D] text-[#F7F5F2] selection:bg-[#E8351A] selection:text-white">
+      <body
+        className="antialiased flex flex-col min-h-screen bg-[#0D0D0D] text-[#F7F5F2] selection:bg-[#E8351A] selection:text-white"
+        suppressHydrationWarning
+      >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <TopProgressBar />
           <Header locale={locale} />

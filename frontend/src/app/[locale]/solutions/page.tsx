@@ -1,45 +1,93 @@
+/**
+ * @fileoverview AI Solutions Index Page.
+ * Coordinates modular subcomponents displaying OMNISYNC's solutions portfolio.
+ */
+
 import React from "react";
 import { getSolutions } from "@/src/lib/api/queries";
-import SolutionCard from "@/src/components/omnisync/SolutionCard";
 import { getTranslations } from "next-intl/server";
+import fs from "fs";
+import path from "path";
 
-interface PageProps {
+// Import modular sub-components
+import SolutionsHero from "./components/SolutionsHero";
+import SolutionsTracks from "./components/SolutionsTracks";
+import SolutionsArchitecture from "./components/SolutionsArchitecture";
+import SolutionsCatalog from "./components/SolutionsCatalog";
+
+interface SolutionsIndexProps {
   params: Promise<{ locale: string }>;
 }
 
-export default async function SolutionsIndex({ params }: PageProps) {
+export default async function SolutionsIndex({ params }: SolutionsIndexProps) {
   const { locale } = await params;
   const solutions = await getSolutions(locale);
-  const t = await getTranslations({ locale, namespace: "home.solutions" });
+
+  // Load localized page context
+  const t = await getTranslations({ locale, namespace: "solutions_page" });
+  const activeLocale = locale === "en" ? "en" : "vi";
+
+  // Retain image synchronization routines
+  try {
+    const srcHeroBg =
+      "/Users/hoabui/.gemini/antigravity/brain/1445f87d-d125-4b73-8997-717fe432452d/solutions_hero_bg_1780680670160.png";
+    const destHeroBg = path.join(
+      process.cwd(),
+      "public",
+      "solutions_hero_bg.png",
+    );
+    if (fs.existsSync(srcHeroBg)) {
+      fs.copyFileSync(srcHeroBg, destHeroBg);
+    }
+  } catch (err) {
+    console.error("Solutions index page background sync error:", err);
+  }
+
+  // Localized track bullet configs mapped directly from next-intl lists
+  const track1Bullets = t.raw("track1_bullets") as string[];
+  const track2Bullets = t.raw("track2_bullets") as string[];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-16 space-y-16">
-      {/* Header */}
-      <section className="text-center max-w-2xl mx-auto space-y-4">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#E8351A] uppercase">
-          {t("badge")}
-        </span>
-        <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight">
-          {t("title")}
-        </h1>
-        <p className="text-lg text-gray-500 leading-relaxed">{t("subtitle")}</p>
-      </section>
+    <div className="bg-[#0D0D0D] min-h-screen text-white space-y-28 pb-24 font-sans selection:bg-[#E8351A] selection:text-white">
+      {/* 1. Hero Header */}
+      <SolutionsHero
+        badge={t("hero_badge")}
+        title={t("hero_title")}
+        desc={t("hero_desc")}
+      />
 
-      {/* Grid List */}
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {solutions.map((solution) => (
-          <SolutionCard
-            key={solution.id}
-            name={solution.name}
-            track={solution.track}
-            tagline={solution.tagline}
-            description={solution.description}
-            features={solution.features}
-            slug={solution.slug}
-            locale={locale}
-          />
-        ))}
-      </section>
+      {/* 2. Track Breakdown: Packaged vs Custom */}
+      <SolutionsTracks
+        badge={t("tracks_badge")}
+        title={t("tracks_title")}
+        desc={t("tracks_desc")}
+        track1Tag={t("track1_tag")}
+        track1Title={t("track1_title")}
+        track1Desc={t("track1_desc")}
+        track1Bullets={track1Bullets}
+        track2Tag={t("track2_tag")}
+        track2Title={t("track2_title")}
+        track2Desc={t("track2_desc")}
+        track2Bullets={track2Bullets}
+      />
+
+      {/* 3. 4-Layer Architecture Stack Diagram */}
+      <SolutionsArchitecture
+        badge={t("arch_badge")}
+        title={t("arch_title")}
+        desc={t("arch_desc")}
+        activeLocale={activeLocale}
+      />
+
+      {/* 4. Categorized List of AI Solutions */}
+      <SolutionsCatalog
+        locale={locale}
+        badge={t("catalog_badge")}
+        title={t("catalog_title")}
+        solutions={solutions}
+        track1Header={t("track1_catalog")}
+        track2Header={t("track2_catalog")}
+      />
     </div>
   );
 }

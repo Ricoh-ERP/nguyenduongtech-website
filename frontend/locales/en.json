@@ -197,6 +197,37 @@
     "track1_badge": "Packaged License (Track 01)",
     "track2_badge": "Custom R&D (Track 02)"
   },
+  "solutions_page": {
+    "hero_badge": "SOLUTION ECOSYSTEM",
+    "hero_title": "AI Solutions Ecosystem",
+    "hero_desc": "A multi-layered AI operating system seamlessly bridging data infrastructure, core intelligence, operational workflows, and security guardrails.",
+    "tracks_badge": "DEPLOYMENT TRACKS",
+    "tracks_title": "Two Deployment Tracks for Optimization",
+    "tracks_desc": "We deliver flexible packaged SaaS modules for speed and efficiency, alongside customized integrations for complex operations.",
+    "track1_tag": "TRACK 01",
+    "track1_title": "Packaged Solutions",
+    "track1_desc": "Rapid setup, predictable pricing, and immediate outcomes. Tailored for industrial HSE, live e-commerce checkouts, and patient screening.",
+    "track1_bullets": [
+      "Deployment within 48 business hours",
+      "Predictable monthly SaaS subscriptions",
+      "Continuous automated algorithm updates"
+    ],
+    "track2_tag": "TRACK 02",
+    "track2_title": "Custom Enterprise Development",
+    "track2_desc": "Designed exclusively for custom operations, sensitive database models, and direct ERP/CRM legacy systems synchronization.",
+    "track2_bullets": [
+      "Native integration with legacy systems",
+      "Model training on client-owned datasets",
+      "Permanent source code & license transfer"
+    ],
+    "arch_badge": "TECHNICAL ARCHITECTURE",
+    "arch_title": "Multi-Layer Unified AI Architecture",
+    "arch_desc": "The foundation of OMNISYNC lies in a unified 4-layer framework that translates raw inputs into quantitative business growth.",
+    "catalog_badge": "PRODUCT CATALOG",
+    "catalog_title": "Explore OMNISYNC AI Solutions",
+    "track1_catalog": "Packaged Solutions Catalog (Track 01)",
+    "track2_catalog": "System Development & Integrations (Track 02)"
+  },
   "footer": {
     "desc": "Nguyen Duong solutions provides next-generation enterprise AI operating systems and customized cognitive process automations.",
     "resources": "Resources",

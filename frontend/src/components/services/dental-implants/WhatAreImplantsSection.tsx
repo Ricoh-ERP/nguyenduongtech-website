@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import { MapPin, Clock } from "lucide-react";
-import { cn } from "@/src/lib/utils";
 import { DecorativeBadge } from "@/src/components/ui/DecorativeBadge";
 import { BookingButton } from "@/src/components/ui/BookingButton";
 import CallNowButton from "@/src/components/ui/CallNowButton";

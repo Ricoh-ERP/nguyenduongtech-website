@@ -197,6 +197,37 @@
     "track1_badge": "Sản phẩm Đóng gói (Track 01)",
     "track2_badge": "R&D May đo (Track 02)"
   },
+  "solutions_page": {
+    "hero_badge": "DANH MỤC GIẢI PHÁP",
+    "hero_title": "Hệ Sinh Thái Giải Pháp AI",
+    "hero_desc": "Hệ điều hành AI đa lớp kết nối toàn diện dữ liệu hạ tầng, lõi phân tích trí tuệ nhân tạo, tự động hóa quy trình và thiết lập hành lang quản trị an toàn cho doanh nghiệp.",
+    "tracks_badge": "MÔ HÌNH TRIỂN KHAI",
+    "tracks_title": "Hai Lộ Trình Tối Ưu Hóa Vận Hành",
+    "tracks_desc": "Chúng tôi cung cấp giải pháp đóng gói linh hoạt để tối ưu chi phí, bên cạnh quy trình phát triển may đo cho các hạ tầng đặc thù.",
+    "track1_tag": "TRACK 01",
+    "track1_title": "Giải Pháp Có Sẵn (SaaS)",
+    "track1_desc": "Thiết lập nhanh chóng, chi phí tối ưu và dễ dàng vận hành. Phù hợp cho giám sát hiện trường HSE, quản lý chốt đơn livestream và trợ lý y tế số.",
+    "track1_bullets": [
+      "Triển khai trong vòng 48h làm việc",
+      "Phí bản quyền thuê bao hàng tháng tối ưu",
+      "Tự động cập nhật thuật toán liên tục"
+    ],
+    "track2_tag": "TRACK 02",
+    "track2_title": "Giải Pháp May Đo (Custom)",
+    "track2_desc": "Thiết kế riêng cho các yêu cầu bảo mật nghiêm ngặt hoặc bài toán nghiệp vụ phức tạp. Huấn luyện trực tiếp trên tập dữ liệu nội bộ của khách hàng.",
+    "track2_bullets": [
+      "Tương thích hệ thống ERP/CRM/MES di sản",
+      "Huấn luyện thuật toán trên dữ liệu độc quyền",
+      "Chuyển giao mã nguồn và bản quyền vĩnh viễn"
+    ],
+    "arch_badge": "CƠ CẤU HẠ TẦNG",
+    "arch_title": "Hệ Kiến Trúc AI Đa Lớp Hội Tụ",
+    "arch_desc": "Sức mạnh của OMNISYNC nằm ở cấu trúc 4 lớp vững chắc, giúp biến dữ liệu thô thành kết quả kinh doanh định lượng.",
+    "catalog_badge": "DANH MỤC SẢN PHẨM",
+    "catalog_title": "Khám Phá Các Giải Pháp OMNISYNC AI",
+    "track1_catalog": "Danh mục giải pháp đóng gói (Track 01)",
+    "track2_catalog": "Phát triển và tích hợp hệ thống (Track 02)"
+  },
   "footer": {
     "desc": "Nguyễn Dương solutions tự hào cung cấp hệ điều hành AI và giải pháp tự động hóa tích hợp sâu cho doanh nghiệp Việt.",
     "resources": "Liên kết nhanh",
