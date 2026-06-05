@@ -73,7 +73,7 @@ export const WhyChooseSection = ({ data }: WhyChooseSectionProps) => {
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary-600 group-hover:bg-primary group-hover:text-white transition-colors duration-300 border border-primary/5 shrink-0">
                       {renderServiceIcon(
-                        pillar.icon as (string | null | undefined),
+                        pillar.icon as string | null | undefined,
                         "w-6 h-6",
                         pillar.title || "",
                         pillar.description || "",

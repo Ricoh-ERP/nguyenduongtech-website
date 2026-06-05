@@ -67,7 +67,10 @@ export function HeroSection({ data }: HeroSectionProps) {
                 className="hidden sm:flex sm:flex-row items-center justify-center lg:justify-start gap-5 mb-6 sm:mb-8 mt-6 sm:mt-8 w-full"
               >
                 <div className="hidden sm:block w-full sm:w-auto">
-                  <BookingButton label={d.cta1 || "Book a Consultation"} className="w-full" />
+                  <BookingButton
+                    label={d.cta1 || "Book a Consultation"}
+                    className="w-full"
+                  />
                 </div>
                 <div className="hidden sm:block">
                   <CallNowButton />

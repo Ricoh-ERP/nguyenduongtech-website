@@ -110,7 +110,10 @@ export function Header({ navigation }: HeaderProps) {
       if (sy === 0 && headerRef.current) {
         const height = headerRef.current.offsetHeight;
         if (height > 0) {
-          document.documentElement.style.setProperty("--header-height", `${height}px`);
+          document.documentElement.style.setProperty(
+            "--header-height",
+            `${height}px`,
+          );
         }
       }
     };
@@ -132,7 +135,10 @@ export function Header({ navigation }: HeaderProps) {
       if (window.scrollY === 0) {
         const height = headerEl.offsetHeight;
         if (height > 0) {
-          document.documentElement.style.setProperty("--header-height", `${height}px`);
+          document.documentElement.style.setProperty(
+            "--header-height",
+            `${height}px`,
+          );
         }
       }
     };

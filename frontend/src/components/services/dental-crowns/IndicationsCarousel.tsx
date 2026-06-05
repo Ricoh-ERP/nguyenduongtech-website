@@ -29,7 +29,7 @@ const IndicationCard = ({ item }: { item: IndicationItem }) => {
       <div className="flex items-center gap-4">
         <div className="w-16 h-16 flex-shrink-0 flex items-center justify-center transition-all duration-300 group-hover/card:scale-110 text-primary-600 bg-sky-50 rounded-xl p-1.5">
           {renderServiceIcon(
-            item.icon as (string | null | undefined),
+            item.icon as string | null | undefined,
             "w-full h-full",
             item.title || "",
             item.desc || "",

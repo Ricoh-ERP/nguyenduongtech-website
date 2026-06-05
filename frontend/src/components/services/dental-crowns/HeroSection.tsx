@@ -84,7 +84,10 @@ export function HeroSection({ data }: HeroSectionProps) {
             className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]"
           >
             <Image
-              src={data?.image || "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&q=80&w=1200"}
+              src={
+                data?.image ||
+                "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&q=80&w=1200"
+              }
               alt="Professional dental crown treatment"
               fill
               priority

@@ -9,7 +9,6 @@ interface AboutBlockProps {
 }
 
 export function AboutBlock({ data }: AboutBlockProps) {
-
   return (
     <section
       className="about-block w-full py-16 md:py-24"

@@ -40,7 +40,7 @@ const DB_CONFIG = {
   port: parseInt(envConfig.DATABASE_PORT || "5432"),
   database: envConfig.DATABASE_NAME || "dental_cms_strapi",
   user: envConfig.DATABASE_USERNAME || "postgres",
-  password: envConfig.DATABASE_PASSWORD || "killallwogs123132",
+  password: envConfig.DATABASE_PASSWORD || "postgres",
 };
 
 async function run() {

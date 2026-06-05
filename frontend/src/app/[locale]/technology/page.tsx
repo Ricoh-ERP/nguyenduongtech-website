@@ -12,41 +12,37 @@ export default async function TechnologyPage({ params }: PageProps) {
   const t = await getTranslations({ locale, namespace: "technology" });
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-16 space-y-16">
-      
+    <div className="max-w-6xl mx-auto px-4 py-20 space-y-20 bg-[#0D0D0D]">
       {/* Header */}
       <section className="text-center max-w-2xl mx-auto space-y-4">
-        <div className="w-12 h-12 rounded bg-[#E8351A]/10 text-[#E8351A] flex items-center justify-center mx-auto">
+        <div className="w-12 h-12 rounded-sm bg-[#E8351A]/10 text-[#E8351A] flex items-center justify-center mx-auto border border-[#E8351A]/20">
           <Cpu className="w-6 h-6" />
         </div>
-        <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight font-sans">
           {t("title")}
         </h1>
-        <p className="text-lg text-gray-500 leading-relaxed">
+        <p className="text-base sm:text-lg text-gray-400 leading-relaxed font-light">
           {t("subtitle")}
         </p>
       </section>
 
       {/* Interactive Stack Diagram */}
-      <section className="bg-white border border-gray-200 rounded-lg p-6 lg:p-12 shadow-sm">
+      <section className="bg-[#121212]/30 border border-white/5 rounded-sm p-6 lg:p-12 shadow-xl">
         <LayerArchitectureDiagram locale={locale} />
       </section>
 
       {/* R&D Architecture Integrity Disclaimer */}
-      <section className="max-w-3xl mx-auto bg-[#0D0D0D] border border-gray-800 rounded-lg p-8 text-white space-y-4 text-center">
+      <section className="max-w-3xl mx-auto bg-gradient-to-b from-[#1A1A2E] to-[#0D0D0D] border border-white/10 rounded-sm p-8 text-white space-y-4 text-center shadow-2xl">
         <span className="text-[10px] font-mono font-bold tracking-widest text-[#E8351A] uppercase block">
           ARCHITECTURE INTEGRITY
         </span>
-        <h2 className="text-xl font-bold">
-          {locale === "vi" ? "Kiểm Soát Tách Biệt Toàn Diện" : "Complete Isolation Control"}
+        <h2 className="text-xl font-black font-sans tracking-tight">
+          {t("isolation_title")}
         </h2>
-        <p className="text-xs text-gray-400 leading-relaxed max-w-xl mx-auto">
-          {locale === "vi"
-            ? "Mọi luồng dữ liệu khách hàng đều được xử lý và phân tách tuyệt đối tại tầng lưu trữ Vector DB độc lập, tích hợp các bộ lọc an toàn Guardrails AI để đáp ứng tiêu chuẩn quản trị khắt khe nhất của các tổ chức tài chính và tập đoàn xây dựng."
-            : "All client data flows are parsed and stored in isolated Vector DB workspaces, monitored by safety filters and Guardrails AI to guarantee the highest security standards for financial organizations and construction conglomerates."}
+        <p className="text-xs text-gray-400 leading-relaxed max-w-xl mx-auto font-light">
+          {t("isolation_subtitle")}
         </p>
       </section>
-
     </div>
   );
 }

@@ -55,7 +55,7 @@ export const WhyUsSection = ({ data }: WhyUsSectionProps) => {
                   <div className="flex items-center gap-4 mb-4 sm:mb-5">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center shrink-0 p-2.5">
                       {renderServiceIcon(
-                        p?.icon as (string | null | undefined),
+                        p?.icon as string | null | undefined,
                         "w-full h-full text-sky-400",
                         p?.title || "",
                         p?.body || "",

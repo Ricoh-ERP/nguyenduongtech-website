@@ -137,7 +137,9 @@ function transformBlock(block: BlockComponent): Block {
  * @param media - CMS media object
  * @returns Transformed media object or undefined
  */
-function transformMedia(media: StrapiMedia | null | undefined): Media | undefined {
+function transformMedia(
+  media: StrapiMedia | null | undefined,
+): Media | undefined {
   if (!media) return undefined;
 
   // Handle different media structures
@@ -149,7 +151,8 @@ function transformMedia(media: StrapiMedia | null | undefined): Media | undefine
   }
   // If media is an array, take first item
   else if (Array.isArray(media) && media[0]) {
-    attributes = (media[0].data?.attributes || media[0]) as unknown as StrapiMedia;
+    attributes = (media[0].data?.attributes ||
+      media[0]) as unknown as StrapiMedia;
   }
 
   if (!attributes.url) return undefined;

@@ -99,7 +99,8 @@ export function ProcessSection({ data }: ProcessSectionProps) {
                 className="h-full bg-gradient-to-r from-primary-400 to-primary-600 rounded-full transition-all duration-500 ease-in-out"
                 style={{
                   width: `${
-                    (activeStep / (steps.length > 1 ? steps.length - 1 : 1)) * 100
+                    (activeStep / (steps.length > 1 ? steps.length - 1 : 1)) *
+                    100
                   }%`,
                 }}
               />
@@ -246,7 +247,9 @@ export function ProcessSection({ data }: ProcessSectionProps) {
                 onClick={() => setActiveStep(idx)}
                 className={cn(
                   "h-2.5 rounded-full transition-all duration-300",
-                  idx === activeStep ? "w-8 bg-[#165197]" : "w-2.5 bg-slate-200",
+                  idx === activeStep
+                    ? "w-8 bg-[#165197]"
+                    : "w-2.5 bg-slate-200",
                 )}
                 aria-label={`Go to slide ${idx + 1}`}
               />

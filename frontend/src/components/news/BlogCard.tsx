@@ -28,11 +28,7 @@ interface BlogCardProps {
  * BlogCard component displays individual articles in a clean visual layout.
  * Optimized for grid presentation.
  */
-export function BlogCard({
-  blog,
-  strapiUrl,
-  readMoreText,
-}: BlogCardProps) {
+export function BlogCard({ blog, strapiUrl, readMoreText }: BlogCardProps) {
   const { shouldSimplify } = useMobileAnimation();
   const imageUrl = blog.imageUrl
     ? blog.imageUrl.startsWith("http")

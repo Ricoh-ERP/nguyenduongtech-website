@@ -33,7 +33,10 @@ export const FaqSection = ({ data }: { data?: FaqItem[] }) => {
 
         <div className="space-y-4">
           {(d || []).map((item, i) => {
-            const Icon = getIcon(item.icon as (string | null | undefined), HelpCircle);
+            const Icon = getIcon(
+              item.icon as string | null | undefined,
+              HelpCircle,
+            );
             return (
               <SafetyAccordionItem
                 key={i}

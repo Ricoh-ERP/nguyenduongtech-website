@@ -137,7 +137,8 @@ export function RecognizedExcellence({
         {excellence.stats && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
             {excellence.stats.map((stat: StatItem, index: number) => {
-              const Icon = (stat.icon ? iconMap[stat.icon] : undefined) || Award;
+              const Icon =
+                (stat.icon ? iconMap[stat.icon] : undefined) || Award;
               return (
                 <PerformanceAnimation
                   key={index}
@@ -174,7 +175,7 @@ export function RecognizedExcellence({
                         <div className="flex flex-col">
                           <p className="text-xl min-[375px]:text-2xl sm:text-3xl lg:text-[38px] font-bold text-[#165197] leading-none mb-2">
                             {shouldSimplify ? (
-                              stat.value ?? stat.number
+                              (stat.value ?? stat.number)
                             ) : (
                               <CountUp
                                 value={

@@ -156,8 +156,6 @@ export function ChatPanel({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-
-
   // Reset drag state on close
   useEffect(() => {
     if (!isOpen) {

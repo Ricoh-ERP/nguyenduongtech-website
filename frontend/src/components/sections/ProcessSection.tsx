@@ -65,7 +65,11 @@ interface ProcessSectionProps {
  * @param props - ProcessSectionProps configuration
  * @returns React Component element
  */
-export const ProcessSection = ({ data, steps: stepsProp, journeyHeader }: ProcessSectionProps) => {
+export const ProcessSection = ({
+  data,
+  steps: stepsProp,
+  journeyHeader,
+}: ProcessSectionProps) => {
   // Normalize variables to support both unified CMS structures (e.g. dental-braces) and discrete properties (e.g. dental-crowns)
   const steps = data?.steps || stepsProp || [];
   const title = data?.h2 || data?.title || journeyHeader?.title || "";

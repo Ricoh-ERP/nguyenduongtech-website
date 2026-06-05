@@ -294,16 +294,22 @@ export function BlockRenderer({ layout }: BlockRendererProps) {
               return <HeroBlock key={reactKey} data={block as CmsBlockData} />;
 
             case "services":
-              return <ServicesBlock key={reactKey} data={block as CmsBlockData} />;
+              return (
+                <ServicesBlock key={reactKey} data={block as CmsBlockData} />
+              );
 
             case "cta":
               return <CTABlock key={reactKey} data={block as CmsBlockData} />;
 
             case "trust":
-              return <TrustSection key={reactKey} data={block as CmsBlockData} />;
+              return (
+                <TrustSection key={reactKey} data={block as CmsBlockData} />
+              );
 
             case "process":
-              return <ProcessSection key={reactKey} data={block as CmsBlockData} />;
+              return (
+                <ProcessSection key={reactKey} data={block as CmsBlockData} />
+              );
 
             case "about":
               return <AboutBlock key={reactKey} data={block as CmsBlockData} />;
@@ -381,7 +387,8 @@ export function BlockRenderer({ layout }: BlockRendererProps) {
                 <div key={reactKey} className="py-8 bg-yellow-50">
                   <div className="container mx-auto px-4 text-center">
                     <p className="text-yellow-800">
-                      Unknown block type: {(block as CmsBlockData).blockType as string}
+                      Unknown block type:{" "}
+                      {(block as CmsBlockData).blockType as string}
                     </p>
                   </div>
                 </div>

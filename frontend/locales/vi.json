@@ -1,5 +1,7 @@
 {
   "nav": {
+    "logo_title": "Nguyễn Dương",
+    "logo_subtitle": "solutions",
     "home": "Trang chủ",
     "about": "Giới thiệu",
     "solutions": "Giải pháp AI",
@@ -8,6 +10,7 @@
     "pricing": "Báo giá",
     "contact": "Liên hệ",
     "blog": "Tin tức",
+    "more": "Xem thêm",
     "solutions_list": {
       "visionguard": "VisionGuard AI",
       "omniflow": "OmniFlow AI",
@@ -17,7 +20,7 @@
   },
   "home": {
     "hero": {
-      "tagline": "Nguyễn Dương Solutions LLC",
+      "tagline": "Nguyễn Dương solutions",
       "title": "Hệ Điều Hành AI Doanh Nghiệp Thế Hệ Mới",
       "subtitle": "OMNISYNC AI đồng hành cùng doanh nghiệp Việt tối ưu hóa vận hành, quản trị thông minh và tăng trưởng vượt trội thông qua 4 lớp giải pháp AI tích hợp sâu.",
       "cta_primary": "Khám phá giải pháp",
@@ -39,11 +42,15 @@
       "title": "Sẵn sàng tối ưu hóa doanh nghiệp với AI?",
       "subtitle": "Đăng ký tư vấn giải pháp AI phù hợp với mô hình kinh doanh và hạ tầng công nghệ hiện tại của bạn.",
       "button": "Đăng ký ngay"
+    },
+    "technical": {
+      "badge": "Tính năng kỹ thuật",
+      "title": "Khả Năng Vận Hành Toàn Diện"
     }
   },
   "contact": {
     "title": "Yêu Cầu Giải Pháp AI",
-    "subtitle": "Điền thông tin dự án, chuyên gia của Nguyễn Dương Solutions sẽ phản hồi trong vòng 24 giờ.",
+    "subtitle": "Điền thông tin dự án, chuyên gia của Nguyễn Dương solutions sẽ phản hồi trong vòng 24 giờ.",
     "company": "Tên công ty",
     "person": "Người liên hệ",
     "email": "Email liên hệ",
@@ -62,19 +69,77 @@
       "other": "Yêu cầu khác"
     },
     "budgets": {
-      "under-50M": "Dưới 50 Triệu VND",
-      "50M-200M": "Từ 50M - 200 Triệu VND",
-      "200M-500M": "Từ 200M - 500 Triệu VND",
-      "above-500M": "Trên 500 Triệu VND"
+      "under_50M": "Dưới 50 Triệu VND",
+      "between_50M_200M": "Từ 50M - 200 Triệu VND",
+      "between_200M_500M": "Từ 200M - 500 Triệu VND",
+      "above_500M": "Trên 500 Triệu VND"
     }
   },
   "about": {
-    "title": "Nguyễn Dương Solutions LLC",
+    "title": "Nguyễn Dương solutions",
     "subtitle": "Tiên phong kiến tạo tương lai số bằng giải pháp Trí Tuệ Nhân Tạo thuần Việt.",
-    "philosophy_title": "Triết lý OMNISYNC AI",
-    "philosophy_body": "Chúng tôi tin rằng AI chỉ thực sự mang lại giá trị khi được tích hợp sâu vào quy trình vận hành thực tế và kết nối mượt mà với dữ liệu di sản của doanh nghiệp.",
+    "identity_badge": "Danh tính & Sứ mệnh",
+    "identity_title": "Về chúng tôi & Nguyễn Dương solutions",
+    "identity_body": "OMNISYNC AI là hệ điều hành trí tuệ nhân tạo thế hệ mới được nghiên cứu và phát triển bởi Nguyễn Dương solutions (Nguyễn Dương Solutions LLC). Chúng tôi ra đời để giải quyết bài toán tối quan trọng của doanh nghiệp Việt: Tự chủ hạ tầng công nghệ và tự động hóa vận hành ở quy mô lớn. Không dừng lại ở các mô hình AI riêng lẻ, kiến trúc 4 lớp của OMNISYNC AI tích hợp sâu từ dữ liệu cơ sở (L1) đến quản trị an toàn (L4), giúp doanh nghiệp phát triển bền vững và an toàn tuyệt đối.",
+    "philosophy_badge": "Triết lý phát triển",
+    "philosophy_title": "AI Là Hệ Điều Hành, Không Phải Tính Năng Phụ Trợ",
+    "philosophy_sub": "Chúng tôi tin tưởng sâu sắc rằng AI chỉ thực sự mang lại ROI khi nó kết nối chặt chẽ dữ liệu di sản và vận hành thực tế.",
+    "philosophy_value_title": "Giá trị thực tế đo lường",
+    "philosophy_value_desc": "Mọi thuật toán và dòng mã được phát triển đều hướng tới việc nâng cao năng suất, cắt giảm hao hụt và bảo vệ an toàn lao động.",
+    "philosophy_os_title": "Kiến trúc tích hợp sâu",
+    "philosophy_os_desc": "Liên kết mượt mà từ Vector DB riêng biệt đến hệ thống tự động hóa luồng và phần mềm lõi CRM, ERP có sẵn.",
+    "philosophy_gov_title": "Quản trị & Giám sát an toàn",
+    "philosophy_gov_desc": "Hệ thống an toàn thông tin nghiêm ngặt kết hợp giữa giám sát tự động của máy và sự kiểm duyệt tối cao của con người (Human-in-the-loop).",
+    "timeline_badge": "Hành trình phát triển",
+    "timeline_title": "Lịch trình & Các cột mốc đáng nhớ",
+    "timeline_2024_title": "2024: Thành lập Nguyễn Dương solutions",
+    "timeline_2024_desc": "Tập trung nghiên cứu máy học và phát triển các mô hình Computer Vision may đo phục vụ giám sát HSE tại công trường xây dựng Hà Nội.",
+    "timeline_2025_title": "2025: Chuẩn hóa Kiến trúc 4 Lớp",
+    "timeline_2025_desc": "Thương mại hóa thành công Track 01 với VisionGuard AI & OmniFlow AI, triển khai tại các doanh nghiệp thương mại điện tử lớn.",
+    "timeline_2026_title": "2026: Ra mắt DentaMind AI & Vector DB tự chủ",
+    "timeline_2026_desc": "Mở rộng sang ngành y tế/nha khoa, nâng cấp hạ tầng Vector DB cô lập dữ liệu chuẩn doanh nghiệp giúp đảm bảo bảo mật tuyệt đối.",
+    "timeline_2027_title": "2027 & Tương lai: Edge AI & Regional Scale",
+    "timeline_2027_desc": "Tích hợp AI trên các thiết bị phần cứng biên IoT, đồng thời đưa giải pháp AI thuần Việt tiếp cận thị trường khu vực Đông Nam Á.",
+    "founder_badge": "Người sáng lập",
+    "founder_title": "Ban điều hành & Kỹ sư trưởng",
+    "founder_desc": "Đội ngũ phát triển lõi của OMNISYNC AI được dẫn dắt bởi nhà sáng lập Nguyễn Dương cùng ban cố vấn R&D có nền tảng học thuật vững chắc.",
+    "founder_name": "Nguyễn Dương",
+    "founder_role": "Founder & Lead Architect",
+    "founder_bio": "Hơn 10 năm kinh nghiệm nghiên cứu thiết kế kiến trúc phần mềm và phát triển hệ thống điều hành thông minh. Anh định hình triết lý công nghệ của OMNISYNC AI: kết hợp sự tối giản của người Á Đông với chuẩn bảo mật và vận hành khắt khe của doanh nghiệp lớn.",
+    "governance_badge": "Tin cậy & An toàn",
+    "governance_title": "Bảo mật tài sản số doanh nghiệp",
+    "governance_desc": "Đối với các khách hàng doanh nghiệp lớn và tổ chức tài chính, tính an toàn và minh bạch của AI là điều kiện tiên quyết.",
+    "gov_isolation_title": "Vector DB tách biệt 100%",
+    "gov_isolation_desc": "Dữ liệu của mỗi khách hàng được mã hóa và lưu trữ tại hạ tầng độc lập, loại bỏ rủi ro rò rỉ hoặc chia sẻ dữ liệu trái phép.",
+    "gov_guardrails_title": "Bộ lọc an toàn Guardrails AI",
+    "gov_guardrails_desc": "Hệ thống lọc tự động ngăn chặn đầu ra sai lệch, thông tin lỗi hoặc các lỗ hổng bảo mật đe dọa dữ liệu nội bộ.",
+    "gov_iso_title": "Tương thích ISO/IEC 42001",
+    "gov_iso_desc": "Quy trình thiết kế, đào tạo mô hình và kiểm soát rủi ro tuân thủ nghiêm ngặt chuẩn mực quản trị vòng đời AI hiện đại.",
+    "workflow_badge": "Mô hình hợp tác",
+    "workflow_title": "Phương thức đồng hành tin cậy",
+    "workflow_step1_title": "01. Khảo sát hạ tầng",
+    "workflow_step1_desc": "Đánh giá chi tiết luồng dữ liệu hiện tại, phân tích các thắt nút cổ chai vận hành và lập bài toán tính toán ROI thực tế.",
+    "workflow_step2_title": "02. May đo & Huấn luyện",
+    "workflow_step2_desc": "Huấn luyện các mô hình tùy chỉnh trên tập dữ liệu nội bộ của khách hàng hoặc thiết lập nhanh các gói Track 01 có sẵn.",
+    "workflow_step3_title": "03. Tích hợp trực tiếp",
+    "workflow_step3_desc": "Kết nối trực tiếp API của OMNISYNC AI vào các hệ thống ERP (SAP/Oracle), CRM (Salesforce) hay phần mềm di sản của bạn.",
+    "workflow_step4_title": "04. Vận hành & SLA",
+    "workflow_step4_desc": "Thiết lập hệ thống kiểm định Governance L4 và cung cấp dịch vụ hỗ trợ kỹ thuật trực tiếp 24/7 để liên tục nâng cấp trọng số.",
+    "why_badge": "Thế mạnh cốt lõi",
+    "why_title": "Tại sao các doanh nghiệp chọn chúng tôi",
+    "why_point1_title": "Tối ưu hóa sâu tiếng Việt",
+    "why_point1_desc": "Lõi xử lý ngôn ngữ NLP hiểu sâu sắc văn hóa giao tiếp, thuật ngữ chuyên ngành và cách diễn đạt đặc thù của người Việt.",
+    "why_point2_title": "Khả năng triển khai Full-Stack",
+    "why_point2_desc": "Nguyễn Dương solutions chịu trách nhiệm toàn diện từ phần cứng Edge IoT, thuật toán lõi đến giao diện người dùng Web/Mobile.",
+    "why_point3_title": "Cam kết Uptime SLA 99.9%",
+    "why_point3_desc": "Đội ngũ kỹ sư túc trực vận hành hỗ trợ 24/7 nhằm bảo đảm tính liên tục cho các hệ thống giám sát an toàn và giao vận.",
+    "why_point4_title": "Sở hữu trí tuệ trọn vẹn",
+    "why_point4_desc": "Đối với các sản phẩm Track 02, chúng tôi bàn giao toàn bộ mã nguồn và trọng số mô hình đã huấn luyện cho doanh nghiệp.",
     "team_title": "Đội ngũ chuyên gia",
-    "team_subtitle": "Quy tụ những kỹ sư và kiến trúc sư AI tâm huyết hàng đầu."
+    "team_subtitle": "Quy tụ những kỹ sư và kiến trúc sư AI tâm huyết hàng đầu.",
+    "cta_title": "Đồng hành chuyển đổi số cùng Nguyễn Dương solutions",
+    "cta_subtitle": "Đăng ký tư vấn trực tiếp với các chuyên gia AI của chúng tôi để bắt đầu khảo sát hạ tầng và thiết kế giải pháp cho doanh nghiệp của bạn.",
+    "cta_btn": "Đăng ký tư vấn ngay"
   },
   "technology": {
     "title": "Kiến Trúc OMNISYNC 4-Layer Stack",
@@ -82,7 +147,9 @@
     "layer4": "Lớp 4: Governance (Quản trị & Giám sát)",
     "layer3": "Lớp 3: Workflow (Tự động hóa luồng)",
     "layer2": "Lớp 2: AI Capabilities (Thuật toán lõi)",
-    "layer1": "Lớp 1: Data Infrastructure (Hạ tầng dữ liệu)"
+    "layer1": "Lớp 1: Data Infrastructure (Hạ tầng dữ liệu)",
+    "isolation_title": "Kiểm Soát Tách Biệt Toàn Diện",
+    "isolation_subtitle": "Mọi luồng dữ liệu khách hàng đều được xử lý và phân tách tuyệt đối tại tầng lưu trữ Vector DB độc lập, tích hợp các bộ lọc an toàn Guardrails AI để đáp ứng tiêu chuẩn quản trị khắt khe nhất của các tổ chức tài chính và tập đoàn xây dựng."
   },
   "cases": {
     "title": "Dự Án Tiêu Biểu",
@@ -101,6 +168,42 @@
     "track1_desc": "Trả phí thuê bao theo tháng/năm. Thích hợp cho phòng khám nha khoa, doanh nghiệp thương mại điện tử nhỏ.",
     "track2_title": "Track 02: May Đo Dự Án",
     "track2_desc": "Chi phí theo cột mốc bàn giao dự án. Bàn giao mã nguồn hoàn toàn và hỗ trợ vận hành 12 tháng.",
-    "cta": "Liên hệ nhận báo giá chi tiết"
+    "cta": "Liên hệ nhận báo giá chi tiết",
+    "advisory_title": "Hỗ trợ đặc biệt cho Startup & R&D",
+    "advisory_desc": "Nguyễn Dương solutions có các chính sách tài trợ hạ tầng máy học và dùng thử (pilot program) 30 ngày cho các doanh nghiệp xây dựng hoặc thương mại điện tử đủ điều kiện. Hãy liên hệ với chuyên gia của chúng tôi để được hướng dẫn chi tiết.",
+    "features_track1": [
+      "Sử dụng các giải pháp sẵn có (VisionGuard, OmniFlow, DentaMind)",
+      "Thời gian triển khai nhanh trong vòng 3 - 5 ngày làm việc",
+      "Hỗ trợ kỹ thuật 8/5 qua email và cổng ticket hỗ trợ",
+      "Cập nhật tính năng và bản sửa lỗi tự động miễn phí"
+    ],
+    "features_track2": [
+      "Phát triển và huấn luyện thuật toán độc quyền riêng biệt",
+      "Tích hợp sâu hệ thống di sản cốt lõi (ERP, CRM, MES)",
+      "Bàn giao 100% mã nguồn và quyền sở hữu trí tuệ hoàn toàn",
+      "Hỗ trợ vận hành kỹ thuật 24/7 với cam kết SLA nghiêm ngặt"
+    ]
+  },
+  "blog": {
+    "title": "Tin tức & Tri thức AI",
+    "subtitle": "Chia sẻ các xu hướng, báo cáo nghiên cứu và giải pháp thực tế về an toàn lao động và tự động hóa chuỗi cung ứng bằng Trí tuệ Nhân tạo.",
+    "back_to_index": "QUAY LẠI TIN TỨC",
+    "read_more": "Đọc tiếp"
+  },
+  "solutions_detail": {
+    "back_to_portfolio": "QUAY LẠI DANH SÁCH",
+    "core_capabilities": "Tính năng cốt lõi",
+    "applications_roi": "Ứng dụng & Hiệu quả",
+    "track1_badge": "Sản phẩm Đóng gói (Track 01)",
+    "track2_badge": "R&D May đo (Track 02)"
+  },
+  "footer": {
+    "desc": "Nguyễn Dương solutions tự hào cung cấp hệ điều hành AI và giải pháp tự động hóa tích hợp sâu cho doanh nghiệp Việt.",
+    "resources": "Liên kết nhanh",
+    "ai_stack": "Hệ sinh thái AI",
+    "partnerships": "Chương trình",
+    "partnership_desc": "Trở thành đối tác tích hợp hoặc R&D để phát triển các giải pháp AI tiên phong.",
+    "apply_rd": "Đăng ký R&D",
+    "copyright": "Nguyễn Dương solutions. All rights reserved."
   }
 }

@@ -150,7 +150,9 @@ export function PhilosophySection({
                   initial={
                     shouldSimplify ? { opacity: 0 } : { opacity: 0, y: 20 }
                   }
-                  animate={shouldSimplify ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                  animate={
+                    shouldSimplify ? { opacity: 1 } : { opacity: 1, y: 0 }
+                  }
                   transition={
                     shouldSimplify ? { duration: 0.2 } : { duration: 0.4 }
                   }

@@ -29,7 +29,6 @@ export function VideoHeroContent({
   subtitle,
   ctaText = "Book Appointment",
 }: VideoHeroContentProps) {
-
   return (
     <div className="w-full">
       <div className="max-w-3xl lg:max-w-4xl">

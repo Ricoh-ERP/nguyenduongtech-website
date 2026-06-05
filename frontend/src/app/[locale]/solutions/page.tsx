@@ -14,7 +14,6 @@ export default async function SolutionsIndex({ params }: PageProps) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-16 space-y-16">
-      
       {/* Header */}
       <section className="text-center max-w-2xl mx-auto space-y-4">
         <span className="text-xs font-mono font-bold tracking-widest text-[#E8351A] uppercase">
@@ -23,9 +22,7 @@ export default async function SolutionsIndex({ params }: PageProps) {
         <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight">
           {t("title")}
         </h1>
-        <p className="text-lg text-gray-500 leading-relaxed">
-          {t("subtitle")}
-        </p>
+        <p className="text-lg text-gray-500 leading-relaxed">{t("subtitle")}</p>
       </section>
 
       {/* Grid List */}
@@ -43,7 +40,6 @@ export default async function SolutionsIndex({ params }: PageProps) {
           />
         ))}
       </section>
-
     </div>
   );
 }

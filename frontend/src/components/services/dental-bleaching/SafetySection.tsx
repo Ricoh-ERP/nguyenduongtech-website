@@ -46,7 +46,7 @@ export const SafetySection = ({ data }: SafetySectionProps) => {
               title={item.title || ""}
               content={item.content || ""}
               icon={renderServiceIcon(
-                item.icon as (string | null | undefined),
+                item.icon as string | null | undefined,
                 "w-5 h-5",
                 item.title || "",
                 item.content || "",

@@ -42,7 +42,7 @@ const DB_CONFIG = {
   port: parseInt(process.env.DATABASE_PORT || "5432"),
   database: process.env.DATABASE_NAME || "dental_cms_strapi",
   user: process.env.DATABASE_USERNAME || "postgres",
-  password: process.env.DATABASE_PASSWORD || "killallwogs123132",
+  password: process.env.DATABASE_PASSWORD || "postgres",
   ssl: false
 };
 

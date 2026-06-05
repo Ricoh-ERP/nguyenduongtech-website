@@ -21,7 +21,7 @@ Before executing **any** modification, the AI agent must read the entry point an
 +-------------------------------------------------------------------------+
 |                       LAYER 1: PROJECT BRAIN                            |
 |             Read once per session. Global rules and setups.             |
-|  [CLAUDE.md]       [ARCHITECTURE.md]      [DECISIONS.md]   [ENV_MAP.md]  |
+|  [CLAUDE.md]  [ARCHITECTURE.md]  [PRODUCT.md]  [DECISIONS.md]  [ENV_MAP.md] |
 +-------------------------------------------------------------------------+
                                      │
                                      ▼
@@ -46,6 +46,7 @@ Before executing **any** modification, the AI agent must read the entry point an
 ### Layer 1: Project Brain (Global)
 * **[CLAUDE.md](file:///Users/hoabui/Desktop/ai-enterprise/.ai/CLAUDE.md)**: Coding styles, naming conventions, import ordering, and performance budgets.
 * **[ARCHITECTURE.md](file:///Users/hoabui/Desktop/ai-enterprise/.ai/ARCHITECTURE.md)**: Network data flows, API parameters (`status=draft`/`published`), and auth layers.
+* **[PRODUCT.md](file:///Users/hoabui/Desktop/ai-enterprise/.ai/PRODUCT.md)**: Business positioning, 4-layer stack, track specifications, and copy rules.
 * **[DECISIONS.md](file:///Users/hoabui/Desktop/ai-enterprise/.ai/DECISIONS.md)**: Key ADR (Architecture Decision Record) choices and migrations logs.
 * **[ENV_MAP.md](file:///Users/hoabui/Desktop/ai-enterprise/.ai/ENV_MAP.md)**: Environmental variable registry and scope bounds.
 

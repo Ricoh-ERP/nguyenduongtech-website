@@ -120,7 +120,10 @@ export function ChatMessage({
                   />
                 </svg>
               </button>
-              <div className="relative w-full h-full max-w-4xl max-h-[85vh]" onClick={(e) => e.stopPropagation()}>
+              <div
+                className="relative w-full h-full max-w-4xl max-h-[85vh]"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <Image
                   src={selectedFullImage}
                   alt="Expanded view"
@@ -230,7 +233,10 @@ export function ChatMessage({
                 />
               </svg>
             </button>
-            <div className="relative w-full h-full max-w-4xl max-h-[85vh]" onClick={(e) => e.stopPropagation()}>
+            <div
+              className="relative w-full h-full max-w-4xl max-h-[85vh]"
+              onClick={(e) => e.stopPropagation()}
+            >
               <Image
                 src={selectedFullImage}
                 alt="Expanded view"

@@ -93,7 +93,7 @@ export const ServicesSection = ({ data }: ServicesSectionProps) => {
                       className={`w-12 h-12 rounded-2xl flex items-center justify-center border shrink-0 ${serviceColorMap[item?.color || ""] || ""} p-3.5`}
                     >
                       {renderServiceIcon(
-                        item?.icon as (string | null | undefined),
+                        item?.icon as string | null | undefined,
                         "w-full h-full",
                         item?.name || "",
                         item?.desc || "",
@@ -182,7 +182,7 @@ export const ServicesSection = ({ data }: ServicesSectionProps) => {
                     className={`w-12 h-12 rounded-2xl flex items-center justify-center border shrink-0 ${serviceColorMap[activeItem?.color || ""] || ""} p-3`}
                   >
                     {renderServiceIcon(
-                      activeItem?.icon as (string | null | undefined),
+                      activeItem?.icon as string | null | undefined,
                       "w-full h-full",
                       activeItem?.name || "",
                       activeItem?.desc || "",

@@ -14,7 +14,10 @@ import {
   type CarouselApi,
 } from "@/src/components/ui/carousel";
 import { NEXT_PUBLIC_STRAPI_URL } from "@/src/lib/env";
-import type { CustomerWhyChooseUsFeature, CustomerImage } from "@/src/types/customer";
+import type {
+  CustomerWhyChooseUsFeature,
+  CustomerImage,
+} from "@/src/types/customer";
 
 interface WhyChooseUsProps {
   /**
@@ -53,7 +56,9 @@ export function WhyChooseUs({ whyChooseUs, shouldSimplify }: WhyChooseUsProps) {
     });
   }, [whyChooseUsApi]);
 
-  const getImageUrl = (image?: CustomerImage | string | null): string | null => {
+  const getImageUrl = (
+    image?: CustomerImage | string | null,
+  ): string | null => {
     if (!image) return null;
     if (typeof image === "string")
       return image.startsWith("http")
@@ -76,7 +81,11 @@ export function WhyChooseUs({ whyChooseUs, shouldSimplify }: WhyChooseUsProps) {
     return null;
   };
 
-  if (!whyChooseUs || !whyChooseUs.features || whyChooseUs.features.length === 0) {
+  if (
+    !whyChooseUs ||
+    !whyChooseUs.features ||
+    whyChooseUs.features.length === 0
+  ) {
     return null;
   }
 
@@ -130,87 +139,90 @@ export function WhyChooseUs({ whyChooseUs, shouldSimplify }: WhyChooseUsProps) {
 
         {/* ── Cards Grid (Desktop & Tablet) ── */}
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {whyChooseUs.features.map((feature: CustomerWhyChooseUsFeature, index: number) => {
-            const iconUrl = getImageUrl(feature.icon);
-            const iconAlt =
-              feature.icon?.alternativeText ||
-              feature.icon?.alt ||
-              feature.title ||
-              "Why Choose Us Feature";
-            return (
-              <PerformanceAnimation
-                key={index}
-                preset="slide-up-subtle"
-                delay={index * 0.1}
-                whileInView={true}
-                className="h-full"
-              >
-                <MotionDiv
-                  className="bg-white rounded-2xl border border-slate-100 h-full flex flex-col transition-all duration-300 group"
-                  style={{
-                    padding: "32px",
-                    boxShadow: "0 8px 30px rgb(0,0,0,0.04)",
-                  }}
-                  whileHover={
-                    shouldSimplify
-                      ? undefined
-                      : {
-                          y: -8,
-                          boxShadow: "0 20px 40px rgb(0,0,0,0.08)",
-                          borderColor: "rgb(226, 232, 240)",
-                          transition: { duration: 0.3 },
-                        }
-                  }
+          {whyChooseUs.features.map(
+            (feature: CustomerWhyChooseUsFeature, index: number) => {
+              const iconUrl = getImageUrl(feature.icon);
+              const iconAlt =
+                feature.icon?.alternativeText ||
+                feature.icon?.alt ||
+                feature.title ||
+                "Why Choose Us Feature";
+              return (
+                <PerformanceAnimation
+                  key={index}
+                  preset="slide-up-subtle"
+                  delay={index * 0.1}
+                  whileInView={true}
+                  className="h-full"
                 >
-                  <div className="flex items-center gap-4 mb-5">
-                    {iconUrl ? (
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 relative">
-                        <Image
-                          src={iconUrl}
-                          alt={iconAlt}
-                          fill
-                          className="object-contain"
-                        />
-                      </div>
-                    ) : (
-                      <MotionDiv
-                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center relative shrink-0"
-                        style={{
-                          backgroundColor: "#E0F2FE",
-                          boxShadow: "0 0 0 0 rgba(14, 165, 233, 0.3)",
-                        }}
-                        whileHover={
-                          shouldSimplify
-                            ? undefined
-                            : {
-                                scale: 1.1,
-                                boxShadow: "0 0 20px 8px rgba(14, 165, 233, 0.15)",
-                                transition: { duration: 0.3 },
-                              }
-                        }
-                      >
-                        <Globe className="w-7 h-7 sm:w-8 sm:h-8 text-primary-600 group-hover:scale-110 transition-transform duration-300" />
-                      </MotionDiv>
-                    )}
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-[#165197] transition-colors duration-300">
-                      {feature.title}
-                    </h3>
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-sm sm:text-base md:text-lg text-foreground-secondary leading-relaxed font-normal">
-                      {feature.description}
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-sm sm:text-base md:text-lg flex items-center justify-center gap-2 text-primary-600 font-bold cursor-pointer">
-                      <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+                  <MotionDiv
+                    className="bg-white rounded-2xl border border-slate-100 h-full flex flex-col transition-all duration-300 group"
+                    style={{
+                      padding: "32px",
+                      boxShadow: "0 8px 30px rgb(0,0,0,0.04)",
+                    }}
+                    whileHover={
+                      shouldSimplify
+                        ? undefined
+                        : {
+                            y: -8,
+                            boxShadow: "0 20px 40px rgb(0,0,0,0.08)",
+                            borderColor: "rgb(226, 232, 240)",
+                            transition: { duration: 0.3 },
+                          }
+                    }
+                  >
+                    <div className="flex items-center gap-4 mb-5">
+                      {iconUrl ? (
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 relative">
+                          <Image
+                            src={iconUrl}
+                            alt={iconAlt}
+                            fill
+                            className="object-contain"
+                          />
+                        </div>
+                      ) : (
+                        <MotionDiv
+                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center relative shrink-0"
+                          style={{
+                            backgroundColor: "#E0F2FE",
+                            boxShadow: "0 0 0 0 rgba(14, 165, 233, 0.3)",
+                          }}
+                          whileHover={
+                            shouldSimplify
+                              ? undefined
+                              : {
+                                  scale: 1.1,
+                                  boxShadow:
+                                    "0 0 20px 8px rgba(14, 165, 233, 0.15)",
+                                  transition: { duration: 0.3 },
+                                }
+                          }
+                        >
+                          <Globe className="w-7 h-7 sm:w-8 sm:h-8 text-primary-600 group-hover:scale-110 transition-transform duration-300" />
+                        </MotionDiv>
+                      )}
+                      <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-[#165197] transition-colors duration-300">
+                        {feature.title}
+                      </h3>
                     </div>
-                  </div>
-                </MotionDiv>
-              </PerformanceAnimation>
-            );
-          })}
+                    <div className="flex-1">
+                      <p className="text-sm sm:text-base md:text-lg text-foreground-secondary leading-relaxed font-normal">
+                        {feature.description}
+                      </p>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-100 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="text-sm sm:text-base md:text-lg flex items-center justify-center gap-2 text-primary-600 font-bold cursor-pointer">
+                        <span>Learn more</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+                      </div>
+                    </div>
+                  </MotionDiv>
+                </PerformanceAnimation>
+              );
+            },
+          )}
         </div>
 
         {/* ── Cards Carousel (Mobile Only — below 768px) ── */}
@@ -224,66 +236,68 @@ export function WhyChooseUs({ whyChooseUs, shouldSimplify }: WhyChooseUsProps) {
             className="w-full"
           >
             <CarouselContent className="-ml-2 py-3 px-2">
-              {whyChooseUs.features.map((feature: CustomerWhyChooseUsFeature, index: number) => {
-                const iconUrl = getImageUrl(feature.icon);
-                const iconAlt =
-                  feature.icon?.alternativeText ||
-                  feature.icon?.alt ||
-                  feature.title ||
-                  "Why Choose Us Feature";
-                return (
-                  <CarouselItem
-                    key={`carousel-${index}`}
-                    className="pl-2 basis-full"
-                  >
-                    <div className="h-full py-2">
-                      <MotionDiv
-                        className="bg-white rounded-2xl border border-slate-100 h-full flex flex-col transition-all duration-300 group"
-                        style={{
-                          padding: "32px",
-                          boxShadow: "0 8px 30px rgb(0,0,0,0.04)",
-                        }}
-                      >
-                        <div className="flex items-center gap-4 mb-5">
-                          {iconUrl ? (
-                            <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 relative">
-                              <Image
-                                src={iconUrl}
-                                alt={iconAlt}
-                                fill
-                                className="object-contain"
-                              />
-                            </div>
-                          ) : (
-                            <div
-                              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center relative shrink-0"
-                              style={{
-                                backgroundColor: "#E0F2FE",
-                              }}
-                            >
-                              <Globe className="w-7 h-7 sm:w-8 sm:h-8 text-primary-600" />
-                            </div>
-                          )}
-                          <h3 className="text-lg sm:text-xl font-bold text-foreground transition-colors duration-300">
-                            {feature.title}
-                          </h3>
-                        </div>
-                        <div className="flex-1">
-                          <p className="text-sm sm:text-base md:text-lg text-foreground-secondary leading-relaxed font-normal">
-                            {feature.description}
-                          </p>
-                        </div>
-                        <div className="mt-6 pt-4 border-t border-slate-100">
-                          <div className="text-sm sm:text-base md:text-lg flex items-center justify-center gap-2 text-primary-600 font-bold cursor-pointer">
-                            <span>Learn more</span>
-                            <ArrowRight className="w-4 h-4" />
+              {whyChooseUs.features.map(
+                (feature: CustomerWhyChooseUsFeature, index: number) => {
+                  const iconUrl = getImageUrl(feature.icon);
+                  const iconAlt =
+                    feature.icon?.alternativeText ||
+                    feature.icon?.alt ||
+                    feature.title ||
+                    "Why Choose Us Feature";
+                  return (
+                    <CarouselItem
+                      key={`carousel-${index}`}
+                      className="pl-2 basis-full"
+                    >
+                      <div className="h-full py-2">
+                        <MotionDiv
+                          className="bg-white rounded-2xl border border-slate-100 h-full flex flex-col transition-all duration-300 group"
+                          style={{
+                            padding: "32px",
+                            boxShadow: "0 8px 30px rgb(0,0,0,0.04)",
+                          }}
+                        >
+                          <div className="flex items-center gap-4 mb-5">
+                            {iconUrl ? (
+                              <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 relative">
+                                <Image
+                                  src={iconUrl}
+                                  alt={iconAlt}
+                                  fill
+                                  className="object-contain"
+                                />
+                              </div>
+                            ) : (
+                              <div
+                                className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center relative shrink-0"
+                                style={{
+                                  backgroundColor: "#E0F2FE",
+                                }}
+                              >
+                                <Globe className="w-7 h-7 sm:w-8 sm:h-8 text-primary-600" />
+                              </div>
+                            )}
+                            <h3 className="text-lg sm:text-xl font-bold text-foreground transition-colors duration-300">
+                              {feature.title}
+                            </h3>
                           </div>
-                        </div>
-                      </MotionDiv>
-                    </div>
-                  </CarouselItem>
-                );
-              })}
+                          <div className="flex-1">
+                            <p className="text-sm sm:text-base md:text-lg text-foreground-secondary leading-relaxed font-normal">
+                              {feature.description}
+                            </p>
+                          </div>
+                          <div className="mt-6 pt-4 border-t border-slate-100">
+                            <div className="text-sm sm:text-base md:text-lg flex items-center justify-center gap-2 text-primary-600 font-bold cursor-pointer">
+                              <span>Learn more</span>
+                              <ArrowRight className="w-4 h-4" />
+                            </div>
+                          </div>
+                        </MotionDiv>
+                      </div>
+                    </CarouselItem>
+                  );
+                },
+              )}
             </CarouselContent>
           </Carousel>
 

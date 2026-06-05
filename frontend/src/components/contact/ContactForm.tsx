@@ -10,7 +10,10 @@ import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 import { MotionDiv } from "@/src/components/ui/MotionDiv";
 import { useBookingModal } from "@/src/components/booking-modal/BookingModalContext";
 import { useMobileAnimation } from "@/src/hooks/useMobileAnimation";
-import { contactFormSchema, type ContactFormData } from "@/src/lib/validations/contact-form";
+import {
+  contactFormSchema,
+  type ContactFormData,
+} from "@/src/lib/validations/contact-form";
 import { ServiceDropdown } from "./ServiceDropdown";
 
 export interface ContactFormProps {

@@ -50,9 +50,7 @@ export function CategoryFilter({
                 }
               `}
             >
-              <span className="relative z-10">
-                {translate(category.label)}
-              </span>
+              <span className="relative z-10">{translate(category.label)}</span>
               {activeCategory === category.id && !shouldSimplify && (
                 <motion.div
                   layoutId="activeCategory"

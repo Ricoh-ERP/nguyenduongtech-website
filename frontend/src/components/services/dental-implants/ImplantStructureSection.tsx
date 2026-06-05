@@ -33,7 +33,9 @@ interface ImplantStructureSectionProps {
   };
 }
 
-export const ImplantStructureSection = ({ data }: ImplantStructureSectionProps) => {
+export const ImplantStructureSection = ({
+  data,
+}: ImplantStructureSectionProps) => {
   const d = data || {};
   const parts = useMemo(() => d?.parts || [], [d?.parts]);
 
@@ -42,7 +44,9 @@ export const ImplantStructureSection = ({ data }: ImplantStructureSectionProps) 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [lines, setLines] = useState<ConnectorLine[]>([]);
   const [isLg, setIsLg] = useState(false);
-  const [imgSrc, setImgSrc] = useState(d.implantImage || IMPLANTS_STRUCTURE_FALLBACKS.implantImage);
+  const [imgSrc, setImgSrc] = useState(
+    d.implantImage || IMPLANTS_STRUCTURE_FALLBACKS.implantImage,
+  );
   const [iconSrcs, setIconSrcs] = useState<string[]>([]);
 
   useEffect(() => {
@@ -50,7 +54,12 @@ export const ImplantStructureSection = ({ data }: ImplantStructureSectionProps) 
   }, [d.implantImage]);
 
   useEffect(() => {
-    setIconSrcs(parts.map((part, idx: number) => part.icon || IMPLANTS_STRUCTURE_FALLBACKS.icons[idx] || ""));
+    setIconSrcs(
+      parts.map(
+        (part, idx: number) =>
+          part.icon || IMPLANTS_STRUCTURE_FALLBACKS.icons[idx] || "",
+      ),
+    );
   }, [parts]);
 
   const recalc = () => {
@@ -110,7 +119,6 @@ export const ImplantStructureSection = ({ data }: ImplantStructureSectionProps) 
       clearTimeout(t1);
       clearTimeout(t2);
     };
-     
   }, [parts.length]);
 
   return (
@@ -216,7 +224,7 @@ export const ImplantStructureSection = ({ data }: ImplantStructureSectionProps) 
                             className="w-12 h-12 object-contain flex-shrink-0"
                             onLoad={recalc}
                             onError={() => {
-                              setIconSrcs(prev => {
+                              setIconSrcs((prev) => {
                                 const copy = [...prev];
                                 copy[idx] = "";
                                 return copy;

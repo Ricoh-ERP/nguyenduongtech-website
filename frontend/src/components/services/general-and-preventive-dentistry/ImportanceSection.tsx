@@ -59,7 +59,7 @@ export const ImportanceSection = ({ data }: ImportanceSectionProps) => {
                   <div className="flex items-start gap-4 bg-sky-50 rounded-2xl p-4 border border-sky-100 h-full">
                     <div className="w-10 h-10 rounded-xl bg-[#165197]/10 flex items-center justify-center shrink-0 p-2">
                       {renderServiceIcon(
-                      l?.icon as (string | null | undefined),
+                        l?.icon as string | null | undefined,
                         "w-full h-full text-primary-600",
                         l?.label || "",
                         l?.desc || "",

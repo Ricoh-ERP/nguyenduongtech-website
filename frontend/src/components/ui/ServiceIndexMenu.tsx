@@ -83,7 +83,10 @@ export const ServiceIndexMenu = ({
   return (
     <>
       {/* ── DESKTOP: Fixed left sidebar (xl+) ─────────────────────────────── */}
-      <div ref={desktopMenuRef} className="fixed left-6 top-[20%] z-[100] hidden xl:block">
+      <div
+        ref={desktopMenuRef}
+        className="fixed left-6 top-[20%] z-[100] hidden xl:block"
+      >
         <div
           className={`bg-white/95 backdrop-blur-2xl border border-[#165197]/15 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col w-max ${
             isExpanded

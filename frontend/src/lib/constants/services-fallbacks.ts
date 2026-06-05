@@ -26,46 +26,47 @@ export const CROWNS_COMPARISON_FALLBACK = {
       feature: "Aesthetics",
       zirconia: "Very good",
       emax: "Excellent",
-      pfm: "Good"
+      pfm: "Good",
     },
     {
       feature: "Strength (MPa)",
       zirconia: "900 – 1,200",
       emax: "360 – 400",
-      pfm: "400 – 600"
+      pfm: "400 – 600",
     },
     {
       feature: "Best position",
       zirconia: "Posterior",
       emax: "Anterior / premolar",
-      pfm: "Any"
+      pfm: "Any",
     },
     {
       feature: "Metal-free",
       zirconia: "✓",
       emax: "✓",
-      pfm: "✗"
+      pfm: "✗",
     },
     {
       feature: "Lifespan",
       zirconia: "15 – 20+ yrs",
       emax: "10 – 15 yrs",
-      pfm: "10 – 15 yrs"
+      pfm: "10 – 15 yrs",
     },
     {
       feature: "Bruxism suitability",
       zirconia: "✓✓",
       emax: "✗",
-      pfm: "✓"
+      pfm: "✓",
     },
     {
       feature: "Estimated cost",
       zirconia: "●●●●",
       emax: "●●●●",
-      pfm: "●●●"
-    }
+      pfm: "●●●",
+    },
   ] as Record<string, unknown>[],
-  footnote: "Prices and outcomes vary based on individual cases. Consult our dental specialists for advice.",
+  footnote:
+    "Prices and outcomes vary based on individual cases. Consult our dental specialists for advice.",
 };
 
 export const CROWNS_DAILY_HABITS_FALLBACK: Record<string, unknown>[] = [];

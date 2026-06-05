@@ -116,7 +116,8 @@ export function CommitmentSection({
 
             <div className="flex items-center justify-center lg:justify-start gap-3 sm:gap-6 pt-4 mb-auto lg:mb-0">
               <div className="flex -space-x-3">
-                {(commitment.patientAvatars && commitment.patientAvatars.length > 0
+                {(commitment.patientAvatars &&
+                commitment.patientAvatars.length > 0
                   ? commitment.patientAvatars.slice(0, 4)
                   : [1, 2, 3, 4]
                 ).map((avatar: string | PatientAvatar, i: number) => (
@@ -183,7 +184,9 @@ export function CommitmentSection({
                               (commitmentItems[0].icon
                                 ? iconMap[commitmentItems[0].icon]
                                 : undefined) || Star;
-                            return <Icon className="w-7 h-7 text-primary-600" />;
+                            return (
+                              <Icon className="w-7 h-7 text-primary-600" />
+                            );
                           })()}
                         </div>
                         <h3 className="text-2xl md:text-3xl font-bold text-white">
@@ -206,7 +209,8 @@ export function CommitmentSection({
                   {commitmentItems
                     .slice(1, 3)
                     .map((item: CommitmentItem, idx: number) => {
-                      const Icon = (item.icon ? iconMap[item.icon] : undefined) || Star;
+                      const Icon =
+                        (item.icon ? iconMap[item.icon] : undefined) || Star;
                       return (
                         <PerformanceAnimation
                           key={idx}

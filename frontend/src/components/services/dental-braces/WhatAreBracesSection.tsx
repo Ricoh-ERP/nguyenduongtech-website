@@ -125,7 +125,8 @@ export function WhatAreBracesSection({ data }: WhatAreBracesSectionProps) {
               delay={0.4}
               className="text-xs text-[#165197]/60"
             >
-              Source: American Dental Association (MouthHealthy), Cleveland Clinic
+              Source: American Dental Association (MouthHealthy), Cleveland
+              Clinic
             </PerformanceAnimation>
           </div>
 

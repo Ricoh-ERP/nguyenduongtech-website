@@ -61,7 +61,9 @@ export function DurationSection({ data }: DurationSectionProps) {
                   </p>
                   <p className="text-white/80 text-sm sm:text-base md:text-lg leading-relaxed font-medium">
                     {data?.snippet && data.snippet.includes(".")
-                      ? data.snippet.substring(data.snippet.indexOf(".") + 1).trim()
+                      ? data.snippet
+                          .substring(data.snippet.indexOf(".") + 1)
+                          .trim()
                       : ""}
                   </p>
                 </div>

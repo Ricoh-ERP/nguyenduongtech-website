@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { SafetyAccordionItem, QuestionIcon } from "@/src/components/ui/safety-accordion";
+import {
+  SafetyAccordionItem,
+  QuestionIcon,
+} from "@/src/components/ui/safety-accordion";
 import { AnimatedSectionHeader } from "@/src/components/ui/AnimatedSectionHeader";
 
 interface FaqItem {

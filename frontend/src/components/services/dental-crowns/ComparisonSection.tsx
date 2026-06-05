@@ -26,13 +26,8 @@ interface ComparisonSectionProps {
 
 export function ComparisonSection({ data, fallback }: ComparisonSectionProps) {
   const headers =
-    data?.headers && data.headers.length > 0
-      ? data.headers
-      : fallback.headers;
-  const rows =
-    data?.rows && data.rows.length > 0
-      ? data.rows
-      : fallback.rows;
+    data?.headers && data.headers.length > 0 ? data.headers : fallback.headers;
+  const rows = data?.rows && data.rows.length > 0 ? data.rows : fallback.rows;
   const footnote = data?.footnote || fallback.footnote;
 
   return (

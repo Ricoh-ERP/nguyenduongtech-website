@@ -92,11 +92,14 @@ export const ResultsSection = ({ data }: ResultsSectionProps) => {
                 >
                   <div
                     className="absolute inset-0"
-                    style={{ width: `${100 / Math.max(sliderPos / 100, 0.01)}%` }}
+                    style={{
+                      width: `${100 / Math.max(sliderPos / 100, 0.01)}%`,
+                    }}
                   >
                     <Image
                       src={
-                        currentCase.before || BLEACHING_RESULTS_FALLBACK[0].before
+                        currentCase.before ||
+                        BLEACHING_RESULTS_FALLBACK[0].before
                       }
                       alt="Before bleaching"
                       fill

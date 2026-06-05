@@ -296,8 +296,6 @@ export function CombinedTestimonialResult({
     handleDragEnd();
   }, [handleDragEnd]);
 
-
-
   if (total === 0) return null;
 
   const activeItem = items[active];

@@ -53,7 +53,7 @@ export const CareSection = ({ data }: CareSectionProps) => {
               <div className="flex items-center gap-3">
                 <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center shrink-0 group-hover:rotate-3 transition-transform duration-300">
                   {renderServiceIcon(
-                    featureItem.icon as (string | null | undefined),
+                    featureItem.icon as string | null | undefined,
                     "w-7 h-7 text-primary-600",
                     featureItem.title || "",
                     featureItem.desc || "",
@@ -88,7 +88,7 @@ export const CareSection = ({ data }: CareSectionProps) => {
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center shrink-0 group-hover:rotate-3 transition-transform duration-300">
                         {renderServiceIcon(
-                          item.icon as (string | null | undefined),
+                          item.icon as string | null | undefined,
                           "w-6 h-6 text-primary-600",
                           item.title || "",
                           item.desc || "",

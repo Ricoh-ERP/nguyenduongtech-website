@@ -42,11 +42,7 @@ const FlagIcon = ({ code }: { code: string }) => {
 
 const getCountryCode = (countryName: string) => {
   const c = (countryName || "").toLowerCase();
-  if (
-    c.includes("usa") ||
-    c.includes("united states") ||
-    c.includes("america")
-  )
+  if (c.includes("usa") || c.includes("united states") || c.includes("america"))
     return "US";
   if (c.includes("canada")) return "CA";
   if (c.includes("singapore")) return "SG";
@@ -99,7 +95,9 @@ export function TestimonialsSection({ data }: TestimonialsSectionProps) {
                   <div>
                     <p className="font-bold text-foreground">{r.name}</p>
                     <p className="text-xs sm:text-sm md:text-base font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-                      <FlagIcon code={r.flag || getCountryCode(r.country || "")} />
+                      <FlagIcon
+                        code={r.flag || getCountryCode(r.country || "")}
+                      />
                       {r.country}
                     </p>
                   </div>

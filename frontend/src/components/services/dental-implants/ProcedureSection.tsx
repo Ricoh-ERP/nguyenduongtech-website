@@ -2,7 +2,13 @@
 
 import React, { useState, useRef } from "react";
 import Image from "next/image";
-import { useScroll, useMotionValueEvent, useTransform, motion, AnimatePresence } from "framer-motion";
+import {
+  useScroll,
+  useMotionValueEvent,
+  useTransform,
+  motion,
+  AnimatePresence,
+} from "framer-motion";
 import { AnimatedSectionHeader } from "@/src/components/ui/AnimatedSectionHeader";
 import { MotionDiv } from "@/src/components/ui/MotionDiv";
 import { IMPLANTS_STEP_FALLBACKS } from "@/src/lib/constants/services-fallbacks";

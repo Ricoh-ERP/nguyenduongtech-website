@@ -1,5 +1,7 @@
 {
   "nav": {
+    "logo_title": "Nguyen Duong",
+    "logo_subtitle": "solutions",
     "home": "Home",
     "about": "About",
     "solutions": "AI Solutions",
@@ -8,6 +10,7 @@
     "pricing": "Pricing",
     "contact": "Contact",
     "blog": "Blog",
+    "more": "More",
     "solutions_list": {
       "visionguard": "VisionGuard AI",
       "omniflow": "OmniFlow AI",
@@ -17,7 +20,7 @@
   },
   "home": {
     "hero": {
-      "tagline": "Nguyen Duong Solutions LLC",
+      "tagline": "Nguyen Duong solutions",
       "title": "Next-Gen Enterprise AI Operating System",
       "subtitle": "OMNISYNC AI empowers Vietnamese enterprises to optimize operations, govern intelligently, and scale exponentially via 4 integrated AI solution layers.",
       "cta_primary": "Explore Solutions",
@@ -39,11 +42,15 @@
       "title": "Ready to Optimize Your Business with AI?",
       "subtitle": "Book a strategic consultation aligned to your business model and current digital stack.",
       "button": "Book Demo"
+    },
+    "technical": {
+      "badge": "Engineering stack",
+      "title": "Comprehensive Technical Operations"
     }
   },
   "contact": {
     "title": "AI Project Inquiry",
-    "subtitle": "Provide your project scope. Nguyen Duong Solutions' architects will respond within 24 hours.",
+    "subtitle": "Provide your project scope. Nguyen Duong solutions' architects will respond within 24 hours.",
     "company": "Company Name",
     "person": "Contact Person",
     "email": "Work Email",
@@ -62,19 +69,77 @@
       "other": "Other Request"
     },
     "budgets": {
-      "under-50M": "Under 50M VND",
-      "50M-200M": "50M - 200M VND",
-      "200M-500M": "200M - 500M VND",
-      "above-500M": "Above 500M VND"
+      "under_50M": "Under 50M VND",
+      "between_50M_200M": "50M - 200M VND",
+      "between_200M_500M": "200M - 500M VND",
+      "above_500M": "Above 500M VND"
     }
   },
   "about": {
-    "title": "Nguyen Duong Solutions LLC",
+    "title": "Nguyen Duong solutions",
     "subtitle": "Pioneering the cognitive future with indigenous AI solutions engineered for Vietnam.",
-    "philosophy_title": "The OMNISYNC Philosophy",
-    "philosophy_body": "We believe AI delivers ROI only when seamlessly integrated into production workflows and mapped to enterprise legacy data pools.",
+    "identity_badge": "Identity & Mission",
+    "identity_title": "About Us & Nguyen Duong solutions",
+    "identity_body": "OMNISYNC AI is a next-generation artificial intelligence operating system researched and developed by Nguyen Duong solutions (Nguyen Duong Solutions LLC). We were founded to address the most critical issue facing Vietnamese enterprises: technology sovereignty and operational automation at scale. Moving beyond isolated AI tools, the OMNISYNC AI 4-layer architecture integrates deep data pipelines (L1) with secure governance (L4), helping companies achieve resilient growth and ironclad information security.",
+    "philosophy_badge": "Core Philosophy",
+    "philosophy_title": "AI is an Operating System, Not an Add-on Feature",
+    "philosophy_sub": "We believe AI delivers real business value only when mapped directly to enterprise legacy data pools and production workflows.",
+    "philosophy_value_title": "Quantifiable Value",
+    "philosophy_value_desc": "Every algorithm we train aims to drive measurable ROI, boost workplace safety compliance, and reduce product losses.",
+    "philosophy_os_title": "Full-Stack Integration",
+    "philosophy_os_desc": "Seamless connections spanning secure Vector DB storage, machine learning inference nodes, and direct ERP/CRM APIs.",
+    "philosophy_gov_title": "Responsible Governance",
+    "philosophy_gov_desc": "Strict oversight frameworks combining automated monitoring triggers with ultimate human authorization (Human-in-the-loop).",
+    "timeline_badge": "Developmental Timeline",
+    "timeline_title": "Key Milestones & Future Roadmap",
+    "timeline_2024_title": "2024: Foundation of Nguyen Duong solutions",
+    "timeline_2024_desc": "Focused on machine learning research and custom Computer Vision modeling for industrial safety (HSE) on Hanoi construction sites.",
+    "timeline_2025_title": "2025: Standardizing the 4-Layer Stack",
+    "timeline_2025_desc": "Commercialized Track 01 packaged models (VisionGuard AI, OmniFlow AI) with successful production deployments in e-commerce hubs.",
+    "timeline_2026_title": "2026: DentaMind AI & Sovereign Vector DB",
+    "timeline_2026_desc": "Expanded into private healthcare/dental triage, implementing isolated vector database environments to ensure high data privacy.",
+    "timeline_2027_title": "2027 & Beyond: Edge AI & Regional Scaling",
+    "timeline_2027_desc": "Integrating deep learning models directly onto Edge IoT hardware and bringing indigenous Vietnamese AI systems to Southeast Asia.",
+    "founder_badge": "Founder",
+    "founder_title": "Leadership & Lead Architect",
+    "founder_desc": "The engineering core of OMNISYNC AI is led by founder Nguyen Duong alongside a research advisory board with academic backgrounds.",
+    "founder_name": "Nguyen Duong",
+    "founder_role": "Founder & Lead Architect",
+    "founder_bio": "Over 10 years of software engineering and custom industrial automation experience. Under his guidance, Nguyen Duong solutions has partnered with large enterprises to optimize safety compliance, supply chain logistics, and live commerce operations.",
+    "governance_badge": "Trust & Security",
+    "governance_title": "Enterprise Data Sovereignty & Safety",
+    "governance_desc": "For large organizations and regulated sectors, security and reliable alignment are non-negotiable requirements.",
+    "gov_isolation_title": "Sovereign Vector DBs",
+    "gov_isolation_desc": "Each client receives fully isolated vector storage nodes, preventing information leaks or multi-tenant database cross-contamination.",
+    "gov_guardrails_title": "Guardrails AI Policy Layer",
+    "gov_guardrails_desc": "Enforces strict input-output validation filters to prevent hallucinated generation, corporate policy breaches, or safety risks.",
+    "gov_iso_title": "ISO/IEC 42001 Blueprint",
+    "gov_iso_desc": "Model lifecycle management, testing protocols, and hazard mitigation comply with international standards for AI management.",
+    "workflow_badge": "Engagement Model",
+    "workflow_title": "How We Build with Partners",
+    "workflow_step1_title": "01. Architecture Audit",
+    "workflow_step1_desc": "We examine your legacy software components, data flows, and bottleneck areas to construct a clear implementation outline.",
+    "workflow_step2_title": "02. Custom Model Training",
+    "workflow_step2_desc": "Deploy standard Track 01 modules immediately or train custom algorithms (Track 02) utilizing your proprietary data pools.",
+    "workflow_step3_title": "03. Downstream Integration",
+    "workflow_step3_desc": "We bridge OMNISYNC AI directly into legacy ERP databases (SAP/Oracle), CRM applications, or local warehouse management systems.",
+    "workflow_step4_title": "04. Continuous Optimization",
+    "workflow_step4_desc": "Instantiate L4 Governance monitoring tools, refine system weights periodically, and provide SLA-backed engineering support.",
+    "why_badge": "Key Differentiators",
+    "why_title": "Why Enterprise Clients Choose OMNISYNC AI",
+    "why_point1_title": "Indigenous NLP Tuning",
+    "why_point1_desc": "LLM nodes optimized for Vietnamese grammar, colloquial business phrasing, and local corporate vocabulary.",
+    "why_point2_title": "Full-Stack System Delivery",
+    "why_point2_desc": "We handle everything from custom Edge IoT camera sensors to system backends and user-friendly mobile/web interfaces.",
+    "why_point3_title": "99.9% Uptime SLAs",
+    "why_point3_desc": "Dedicated support engineers monitoring alert lines 24/7 to maintain uptime for production monitoring systems.",
+    "why_point4_title": "Source Code Handover",
+    "why_point4_desc": "Under Track 02 contracts, we hand over 100% of the codebase and trained weights to enable complete client independence.",
     "team_title": "Our Architects",
-    "team_subtitle": "A team of researchers and software engineers dedicated to high-performance local AI."
+    "team_subtitle": "A team of researchers and software engineers dedicated to high-performance local AI.",
+    "cta_title": "Accelerate Your AI Transition with Nguyen Duong solutions",
+    "cta_subtitle": "Book an advisory session with our lead architects to diagnose your operational pipelines and design custom B2B AI structures.",
+    "cta_btn": "Book Strategic Consultation"
   },
   "technology": {
     "title": "OMNISYNC 4-Layer Architecture",
@@ -82,7 +147,9 @@
     "layer4": "Layer 4: Governance & Security",
     "layer3": "Layer 3: Workflow Automation",
     "layer2": "Layer 2: Core AI Models",
-    "layer1": "Layer 1: Unified Data Fabrics"
+    "layer1": "Layer 1: Unified Data Fabrics",
+    "isolation_title": "Complete Isolation Control",
+    "isolation_subtitle": "All client data flows are parsed and stored in isolated Vector DB workspaces, monitored by safety filters and Guardrails AI to guarantee the highest security standards for financial organizations and construction conglomerates."
   },
   "cases": {
     "title": "Case Studies",
@@ -101,6 +168,42 @@
     "track1_desc": "Monthly/annual subscription fees. Best suited for clinic automation or mid-market e-commerce.",
     "track2_title": "Track 02: Custom R&D Projects",
     "track2_desc": "Milestone-based project fees. Full IP and source code transfer with 12 months operations SLA.",
-    "cta": "Contact Sales for Quote"
+    "cta": "Contact Sales for Quote",
+    "advisory_title": "Advisory & Pilot Program Support",
+    "advisory_desc": "Nguyen Duong solutions provides machine learning infrastructure credits and 30-day pilot programs for eligible construction and ecommerce firms. Reach out to our advisory team for criteria and applications.",
+    "features_track1": [
+      "Ready-made deployments (VisionGuard, OmniFlow, DentaMind)",
+      "Rapid setup within 3 to 5 business days",
+      "8/5 standard support ticket helpdesk",
+      "Free automated security patches & minor updates"
+    ],
+    "features_track2": [
+      "Train custom proprietary algorithms on your data",
+      "Full legacy integrations (ERP, CRM, MES, WMS)",
+      "100% source code & intellectual property transfer",
+      "24/7 dedicated support & strict operation SLA agreements"
+    ]
+  },
+  "blog": {
+    "title": "AI Insights & Blog",
+    "subtitle": "Explore enterprise AI trends, safety compliance blueprints, and proprietary R&D breakthroughs from our engineering team.",
+    "back_to_index": "BACK TO BLOG INDEX",
+    "read_more": "Read More"
+  },
+  "solutions_detail": {
+    "back_to_portfolio": "BACK TO PORTFOLIO",
+    "core_capabilities": "Core capabilities",
+    "applications_roi": "Applications & ROI",
+    "track1_badge": "Packaged License (Track 01)",
+    "track2_badge": "Custom R&D (Track 02)"
+  },
+  "footer": {
+    "desc": "Nguyen Duong solutions provides next-generation enterprise AI operating systems and customized cognitive process automations.",
+    "resources": "Resources",
+    "ai_stack": "AI Stack",
+    "partnerships": "Partnerships",
+    "partnership_desc": "Become an R&D integration partner to co-develop custom cognitive algorithms.",
+    "apply_rd": "Apply for R&D",
+    "copyright": "Nguyen Duong solutions. All rights reserved."
   }
 }

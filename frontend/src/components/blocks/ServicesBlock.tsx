@@ -253,8 +253,7 @@ export function ServicesBlock({ data }: ServicesBlockProps) {
     });
   }, [api]);
 
-  const handleCardHover = useCallback((_h: boolean) => {
-  }, []);
+  const handleCardHover = useCallback((_h: boolean) => {}, []);
 
   if (!data.items || data.items.length === 0) return null;
 

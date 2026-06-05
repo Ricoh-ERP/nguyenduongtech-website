@@ -3,7 +3,13 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/src/lib/utils";
-import { Clock, Target, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Clock,
+  Target,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { AnimatedSectionHeader } from "@/src/components/ui/AnimatedSectionHeader";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 import { renderServiceIcon } from "@/src/lib/utils/service-icons";

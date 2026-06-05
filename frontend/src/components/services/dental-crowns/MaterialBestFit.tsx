@@ -75,7 +75,11 @@ export const MaterialTable = ({ materials }: { materials: MaterialItem[] }) => {
   );
 };
 
-export const MaterialBestFit = ({ materials }: { materials: MaterialItem[] }) => {
+export const MaterialBestFit = ({
+  materials,
+}: {
+  materials: MaterialItem[];
+}) => {
   return (
     <div className="mt-12 lg:mt-16">
       <div className="flex items-center gap-4 mb-8">

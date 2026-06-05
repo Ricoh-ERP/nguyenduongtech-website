@@ -55,7 +55,9 @@ export function SuccessStories({
     });
   }, [successStoriesApi]);
 
-  const getImageUrl = (image?: CustomerImage | string | null): string | null => {
+  const getImageUrl = (
+    image?: CustomerImage | string | null,
+  ): string | null => {
     if (!image) return null;
     if (typeof image === "string")
       return image.startsWith("http")
@@ -182,60 +184,62 @@ export function SuccessStories({
             className="w-full"
           >
             <CarouselContent className="-ml-2 py-3 px-2">
-              {successStories.stories.map((story: CustomerStory, index: number) => {
-                const avatarUrl = getImageUrl(story.avatar);
-                return (
-                  <CarouselItem
-                    key={`carousel-${index}`}
-                    className="pl-2 basis-full"
-                  >
-                    <div className="h-full py-2">
-                      <MotionDiv
-                        className="bg-white rounded-[2.5rem] border border-slate-100 h-full flex flex-col justify-between transition-all duration-300 relative group overflow-hidden"
-                        style={{
-                          padding: "40px",
-                          boxShadow: "0 10px 40px rgb(0,0,0,0.03)",
-                        }}
-                      >
-                        <div className="flex-1 flex flex-col justify-between gap-6">
-                          <p className="text-base sm:text-lg text-foreground-secondary leading-relaxed italic font-light flex-grow">
-                            &ldquo;{story.quote}&rdquo;
-                          </p>
-                          <div className="flex items-center justify-between border-t border-slate-50 pt-6">
-                            <div>
-                              <h4 className="font-extrabold text-foreground text-lg leading-tight transition-colors">
-                                {story.name}
-                              </h4>
-                              {story.treatment && (
-                                <p className="text-sm sm:text-base md:text-lg font-normal text-primary-600 mt-1">
-                                  {story.treatment}
-                                </p>
+              {successStories.stories.map(
+                (story: CustomerStory, index: number) => {
+                  const avatarUrl = getImageUrl(story.avatar);
+                  return (
+                    <CarouselItem
+                      key={`carousel-${index}`}
+                      className="pl-2 basis-full"
+                    >
+                      <div className="h-full py-2">
+                        <MotionDiv
+                          className="bg-white rounded-[2.5rem] border border-slate-100 h-full flex flex-col justify-between transition-all duration-300 relative group overflow-hidden"
+                          style={{
+                            padding: "40px",
+                            boxShadow: "0 10px 40px rgb(0,0,0,0.03)",
+                          }}
+                        >
+                          <div className="flex-1 flex flex-col justify-between gap-6">
+                            <p className="text-base sm:text-lg text-foreground-secondary leading-relaxed italic font-light flex-grow">
+                              &ldquo;{story.quote}&rdquo;
+                            </p>
+                            <div className="flex items-center justify-between border-t border-slate-50 pt-6">
+                              <div>
+                                <h4 className="font-extrabold text-foreground text-lg leading-tight transition-colors">
+                                  {story.name}
+                                </h4>
+                                {story.treatment && (
+                                  <p className="text-sm sm:text-base md:text-lg font-normal text-primary-600 mt-1">
+                                    {story.treatment}
+                                  </p>
+                                )}
+                              </div>
+                              {avatarUrl ? (
+                                <div className="w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden shadow-sm flex-shrink-0 border-2 border-white ring-2 ring-primary-100 ml-2">
+                                  <Image
+                                    src={avatarUrl}
+                                    alt={story.name || "Customer Story"}
+                                    width={56}
+                                    height={56}
+                                    className="object-cover w-full h-full"
+                                  />
+                                </div>
+                              ) : (
+                                <div className="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center shadow-sm flex-shrink-0 border-2 border-white ring-2 ring-primary-100 ml-2">
+                                  <span className="text-white font-bold text-lg">
+                                    {story.name?.charAt(0) || "C"}
+                                  </span>
+                                </div>
                               )}
                             </div>
-                            {avatarUrl ? (
-                              <div className="w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden shadow-sm flex-shrink-0 border-2 border-white ring-2 ring-primary-100 ml-2">
-                                <Image
-                                  src={avatarUrl}
-                                  alt={story.name || "Customer Story"}
-                                  width={56}
-                                  height={56}
-                                  className="object-cover w-full h-full"
-                                />
-                              </div>
-                            ) : (
-                              <div className="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center shadow-sm flex-shrink-0 border-2 border-white ring-2 ring-primary-100 ml-2">
-                                <span className="text-white font-bold text-lg">
-                                  {story.name?.charAt(0) || "C"}
-                                </span>
-                              </div>
-                            )}
                           </div>
-                        </div>
-                      </MotionDiv>
-                    </div>
-                  </CarouselItem>
-                );
-              })}
+                        </MotionDiv>
+                      </div>
+                    </CarouselItem>
+                  );
+                },
+              )}
             </CarouselContent>
           </Carousel>
 

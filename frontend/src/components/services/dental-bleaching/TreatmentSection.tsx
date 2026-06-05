@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { Clock, Activity, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Clock,
+  Activity,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { cn } from "@/src/lib/utils";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 import { AnimatedSectionHeader } from "@/src/components/ui/AnimatedSectionHeader";
@@ -176,7 +182,8 @@ export function TreatmentSection({ data }: TreatmentSectionProps) {
                           "w-9 h-9",
                           isActive
                             ? "bg-white/20 text-white"
-                            : treatmentAccents[o.accentColor] || "text-[#165197] bg-blue-50 border-blue-200",
+                            : treatmentAccents[o.accentColor] ||
+                                "text-[#165197] bg-blue-50 border-blue-200",
                         )}
                       >
                         {renderServiceIcon(
@@ -262,7 +269,8 @@ export function TreatmentSection({ data }: TreatmentSectionProps) {
                     <div
                       className={cn(
                         "w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 border overflow-hidden",
-                        treatmentAccents[activeProtocol.accentColor] || "text-[#165197] bg-blue-50 border-blue-200",
+                        treatmentAccents[activeProtocol.accentColor] ||
+                          "text-[#165197] bg-blue-50 border-blue-200",
                       )}
                     >
                       {renderServiceIcon(
@@ -281,7 +289,8 @@ export function TreatmentSection({ data }: TreatmentSectionProps) {
                   <div
                     className={cn(
                       "hidden sm:flex w-14 h-14 rounded-2xl items-center justify-center flex-shrink-0 border overflow-hidden animate-in zoom-in duration-500",
-                      treatmentAccents[activeProtocol.accentColor] || "text-[#165197] bg-blue-50 border-blue-200",
+                      treatmentAccents[activeProtocol.accentColor] ||
+                        "text-[#165197] bg-blue-50 border-blue-200",
                     )}
                   >
                     {renderServiceIcon(

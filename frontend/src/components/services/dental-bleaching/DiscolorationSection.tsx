@@ -36,8 +36,18 @@ export function DiscolorationSection({ data }: DiscolorationSectionProps) {
   const [extrinsicExpanded, setExtrinsicExpanded] = useState(false);
   const [intrinsicExpanded, setIntrinsicExpanded] = useState(false);
 
-  const extrinsic = d.extrinsic || { title: "", causes: [], treatment: "", icon: null };
-  const intrinsic = d.intrinsic || { title: "", causes: [], treatment: "", icon: null };
+  const extrinsic = d.extrinsic || {
+    title: "",
+    causes: [],
+    treatment: "",
+    icon: null,
+  };
+  const intrinsic = d.intrinsic || {
+    title: "",
+    causes: [],
+    treatment: "",
+    icon: null,
+  };
 
   return (
     <section

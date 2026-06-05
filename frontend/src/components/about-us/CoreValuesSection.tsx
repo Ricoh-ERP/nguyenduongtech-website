@@ -138,7 +138,8 @@ export function CoreValuesSection({
               {/* Orbit Rings & Planets */}
               {coreValues.values &&
                 coreValues.values.map((value: CoreValue, index: number) => {
-                  const Icon = (value.icon ? iconMap[value.icon] : undefined) || Star;
+                  const Icon =
+                    (value.icon ? iconMap[value.icon] : undefined) || Star;
                   const sizeMap = ["50%", "75%", "100%"];
                   const size = sizeMap[index % 3];
                   const isEven = index % 2 === 0;
@@ -202,7 +203,8 @@ export function CoreValuesSection({
           {coreValues.values && (
             <div className="flex flex-col gap-4">
               {coreValues.values.map((value: CoreValue, index: number) => {
-                const Icon = (value.icon ? iconMap[value.icon] : undefined) || Star;
+                const Icon =
+                  (value.icon ? iconMap[value.icon] : undefined) || Star;
                 const isHovered = hoveredValueIndex === index;
                 return (
                   <PerformanceAnimation

@@ -430,595 +430,181 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
-  collectionName: 'about_pages';
+export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
+  collectionName: 'blog_posts';
   info: {
-    description: 'About Us page with hero, excellence stats, why choose us, philosophy tabs, core values, commitment, and CTA sections';
-    displayName: 'About Page';
-    pluralName: 'about-pages';
-    singularName: 'about-page';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    commitment: Schema.Attribute.Component<'about.commitment', false>;
-    core_values: Schema.Attribute.Component<'about.core-values', false>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    cta: Schema.Attribute.Component<'about.cta', false>;
-    excellence: Schema.Attribute.Component<'about.excellence', false>;
-    hero: Schema.Attribute.Component<'about.hero', false>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::about-page.about-page'
-    > &
-      Schema.Attribute.Private;
-    philosophy: Schema.Attribute.Component<'about.philosophy', false>;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    why_choose_us: Schema.Attribute.Component<'about.why-choose-us', false>;
-  };
-}
-
-export interface ApiAiChatConfigAiChatConfig extends Struct.SingleTypeSchema {
-  collectionName: 'ai_chat_configs';
-  info: {
-    description: 'Configuration settings for the AI Chat Widget';
-    displayName: 'AI Chat Config';
-    pluralName: 'ai-chat-configs';
-    singularName: 'ai-chat-config';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    ai_avatar: Schema.Attribute.Media<'images'>;
-    ai_name: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'AI Dental Assistant'>;
-    common_questions: Schema.Attribute.Component<'chat.common-question', true>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::ai-chat-config.ai-chat-config'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    welcome_message: Schema.Attribute.Text &
-      Schema.Attribute.DefaultTo<'Xin ch\u00E0o! T\u00F4i l\u00E0 Tr\u1EE3 l\u00FD Nha khoa AI. T\u00F4i c\u00F3 th\u1EC3 gi\u00FAp g\u00EC cho b\u1EA1n h\u00F4m nay?'>;
-  };
-}
-
-export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
-  collectionName: 'blogs';
-  info: {
-    description: 'Blog posts collection';
-    displayName: 'Blog';
-    pluralName: 'blogs';
-    singularName: 'blog';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    category: Schema.Attribute.String;
-    content: Schema.Attribute.RichText;
-    coverImage: Schema.Attribute.Media<'images'>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    excerpt: Schema.Attribute.Text;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::blog.blog'> &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiBookingSubmissionBookingSubmission
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'booking_submissions';
-  info: {
-    description: 'Contact and booking form submissions from website';
-    displayName: 'Booking Submission';
-    pluralName: 'booking-submissions';
-    singularName: 'booking-submission';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    booking_status: Schema.Attribute.Enumeration<
-      ['new', 'contacted', 'scheduled', 'completed', 'cancelled']
-    > &
-      Schema.Attribute.DefaultTo<'new'>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    full_name: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
-        minLength: 2;
-      }>;
-    ip_address: Schema.Attribute.String;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::booking-submission.booking-submission'
-    > &
-      Schema.Attribute.Private;
-    message: Schema.Attribute.Text &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 1000;
-      }>;
-    other_service: Schema.Attribute.String;
-    phone_number: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 20;
-        minLength: 8;
-      }>;
-    publishedAt: Schema.Attribute.DateTime;
-    service: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    user_agent: Schema.Attribute.Text;
-  };
-}
-
-export interface ApiContactMethodContactMethod
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'contact_methods';
-  info: {
-    description: 'Contact methods for floating contact widget and contact page';
-    displayName: 'Contact Method';
-    pluralName: 'contact-methods';
-    singularName: 'contact-method';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    color: Schema.Attribute.String;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    href: Schema.Attribute.Text & Schema.Attribute.Required;
-    icon: Schema.Attribute.Media<'images'>;
-    is_active: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
-    label: Schema.Attribute.String & Schema.Attribute.Required;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::contact-method.contact-method'
-    > &
-      Schema.Attribute.Private;
-    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
-    publishedAt: Schema.Attribute.DateTime;
-    type: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiContactPageContactPage extends Struct.SingleTypeSchema {
-  collectionName: 'contact_pages';
-  info: {
-    description: 'Contact page with hero (includes form), elite stack, map, FAQ, and final CTA';
-    displayName: 'Contact Page';
-    pluralName: 'contact-pages';
-    singularName: 'contact-page';
+    description: 'OMNISYNC AI Blog Posts';
+    displayName: 'Blog Post';
+    pluralName: 'blog-posts';
+    singularName: 'blog-post';
   };
   options: {
     draftAndPublish: true;
   };
   pluginOptions: {
     i18n: {
-      localized: false;
+      localized: true;
     };
   };
   attributes: {
+    author: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    body: Schema.Attribute.RichText &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    category: Schema.Attribute.Enumeration<
+      [
+        'computer-vision',
+        'nlp-llm',
+        'workflow',
+        'governance',
+        'industry-insight',
+      ]
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    cover_image: Schema.Attribute.Media<'images'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
-    layout: Schema.Attribute.DynamicZone<
-      ['contact.hero', 'contact.map-section', 'contact.faq']
-    >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
-      'api::contact-page.contact-page'
-    > &
-      Schema.Attribute.Private;
+      'api::blog-post.blog-post'
+    >;
     publishedAt: Schema.Attribute.DateTime;
+    seo_description: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     title: Schema.Attribute.String &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Contact Us - Saigon International Dental Clinic'>;
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
   };
 }
 
-export interface ApiCustomerCustomer extends Struct.SingleTypeSchema {
-  collectionName: 'customers';
+export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
+  collectionName: 'case_studies';
   info: {
-    description: 'Customer page content';
-    displayName: 'Customer';
-    pluralName: 'customers';
-    singularName: 'customer';
+    description: 'OMNISYNC AI Case Studies';
+    displayName: 'Case Study';
+    pluralName: 'case-studies';
+    singularName: 'case-study';
   };
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    description: Schema.Attribute.Text &
-      Schema.Attribute.DefaultTo<'Discover why thousands of patients trust Saigon International Dental Clinic for their dental care needs.'>;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'customer.hero',
-        'customer.combined-testimonial-result',
-        'customer.success-stories',
-        'customer.why-choose-us',
-        'customer.reviews',
-      ]
-    >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::customer.customer'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String &
+    approach: Schema.Attribute.RichText &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    challenge: Schema.Attribute.RichText &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    client_name: Schema.Attribute.String &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Our Customers - Saigon International Dental Clinic'>;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiDentalBleachingDentalBleaching
-  extends Struct.SingleTypeSchema {
-  collectionName: 'dental_bleachings';
-  info: {
-    description: 'Dental bleaching service page \u2014 dynamic zone layout with 11 independently controlled sections';
-    displayName: 'Dental Bleaching';
-    pluralName: 'dental-bleachings';
-    singularName: 'dental-bleaching';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'dental-bleaching.hero',
-        'dental-bleaching.what-is-bleaching',
-        'dental-bleaching.discoloration-types',
-        'dental-bleaching.treatment-options',
-        'dental-bleaching.safety',
-        'dental-bleaching.pre-treatment',
-        'dental-bleaching.results',
-        'dental-bleaching.comparison',
-        'dental-bleaching.faq',
-        'dental-bleaching.clinic',
-        'dental-bleaching.cta',
-      ]
+    industry: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::case-study.case-study'
     >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dental-bleaching.dental-bleaching'
-    > &
-      Schema.Attribute.Private;
-    metadata_description: Schema.Attribute.Text;
-    metadata_image: Schema.Attribute.Media<'images'>;
-    metadata_title: Schema.Attribute.String;
-    overview_description: Schema.Attribute.Text;
-    overview_title: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiDentalBracesDentalBraces extends Struct.SingleTypeSchema {
-  collectionName: 'dental_braces_pages';
-  info: {
-    description: 'Dental braces service page \u2014 dynamic zone layout with 11 independently controlled sections';
-    displayName: 'Dental Braces';
-    pluralName: 'dental-braces-pages';
-    singularName: 'dental-braces';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'dental-braces.hero',
-        'dental-braces.what-are-braces',
-        'dental-braces.braces-types',
-        'dental-braces.conditions',
-        'dental-braces.process',
-        'dental-braces.duration',
-        'dental-braces.why-us',
-        'dental-braces.care',
-        'dental-braces.faq',
-        'dental-braces.cta',
-      ]
+    results: Schema.Attribute.Component<'solutions.metric', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    solution_used: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::solution.solution'
     >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dental-braces.dental-braces'
-    > &
-      Schema.Attribute.Private;
-    metadata_description: Schema.Attribute.Text;
-    metadata_image: Schema.Attribute.Media<'images'>;
-    metadata_title: Schema.Attribute.String;
-    overview_description: Schema.Attribute.Text;
-    overview_title: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
   };
 }
 
-export interface ApiDentalCrownsDentalCrowns extends Struct.SingleTypeSchema {
-  collectionName: 'dental_crowns_pages';
+export interface ApiContactInquiryContactInquiry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'contact_inquiries';
   info: {
-    description: 'Dental crowns service page \u2014 dynamic zone layout with 9 independently controlled sections';
-    displayName: 'Dental Crowns';
-    pluralName: 'dental-crowns-pages';
-    singularName: 'dental-crowns';
+    description: 'OMNISYNC AI Contact Inquiries';
+    displayName: 'Contact Inquiry';
+    pluralName: 'contact-inquiries';
+    singularName: 'contact-inquiry';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'dental-crowns.hero',
-        'dental-crowns.when-need-crown',
-        'dental-crowns.journey',
-        'dental-crowns.crown-types',
-        'dental-crowns.lifespan',
-        'dental-crowns.care',
-        'dental-crowns.decision-guide',
-        'dental-crowns.why-choose',
-        'dental-crowns.faq',
-        'dental-crowns.cta',
-        'dental-crowns.pricing',
-      ]
+    budget_range: Schema.Attribute.Enumeration<
+      ['under_50M', 'between_50M_200M', 'between_200M_500M', 'above_500M']
     >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dental-crowns.dental-crowns'
-    > &
-      Schema.Attribute.Private;
-    metadata_description: Schema.Attribute.Text;
-    metadata_image: Schema.Attribute.Media<'images'>;
-    metadata_title: Schema.Attribute.String;
-    overview_description: Schema.Attribute.Text;
-    overview_title: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiDentalImplantsDentalImplants
-  extends Struct.SingleTypeSchema {
-  collectionName: 'dental_implants_pages';
-  info: {
-    description: 'Dental implants service page \u2014 dynamic zone layout with 13 independently controlled sections';
-    displayName: 'Dental Implants';
-    pluralName: 'dental-implants-pages';
-    singularName: 'dental-implants';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
+    company_name: Schema.Attribute.String & Schema.Attribute.Required;
+    contact_person: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'dental-implants.hero',
-        'dental-implants.what-are-implants',
-        'dental-implants.structure',
-        'dental-implants.procedure',
-        'dental-implants.why-choose-us',
-        'dental-implants.doctors',
-        'dental-implants.brands',
-        'dental-implants.testimonials',
-        'dental-implants.pricing',
-        'dental-implants.indications',
-        'dental-implants.types',
-        'dental-implants.benefits',
-        'dental-implants.faq',
-        'customer.combined-testimonial-result',
-      ]
-    >;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    industry: Schema.Attribute.String;
+    inquiry_type: Schema.Attribute.Enumeration<
+      ['ready-made', 'custom-build', 'partnership', 'other']
+    > &
+      Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
-      'api::dental-implants.dental-implants'
+      'api::contact-inquiry.contact-inquiry'
     > &
       Schema.Attribute.Private;
-    metadata_description: Schema.Attribute.Text;
-    metadata_image: Schema.Attribute.Media<'images'>;
-    metadata_title: Schema.Attribute.String;
-    overview_description: Schema.Attribute.Text;
-    overview_title: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiDentalVeneersDentalVeneers extends Struct.SingleTypeSchema {
-  collectionName: 'dental_veneers_pages';
-  info: {
-    description: 'Dental veneers service page \u2014 dynamic zone layout with 13 independently controlled sections';
-    displayName: 'Dental Veneers';
-    pluralName: 'dental-veneers-pages';
-    singularName: 'dental-veneers';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'dental-veneers.hero',
-        'dental-veneers.what-are-veneers',
-        'dental-veneers.pros-cons',
-        'dental-veneers.comparison',
-        'dental-veneers.candidates',
-        'dental-veneers.process',
-        'dental-veneers.care',
-        'dental-veneers.pricing',
-        'dental-veneers.cost-factors',
-        'dental-veneers.why-vietnam',
-        'dental-veneers.testimonials',
-        'dental-veneers.faq',
-        'dental-veneers.cta',
-      ]
-    >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dental-veneers.dental-veneers'
-    > &
-      Schema.Attribute.Private;
-    metadata_description: Schema.Attribute.Text;
-    metadata_image: Schema.Attribute.Media<'images'>;
-    metadata_title: Schema.Attribute.String;
-    overview_description: Schema.Attribute.Text;
-    overview_title: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiFooterFooter extends Struct.SingleTypeSchema {
-  collectionName: 'footers';
-  info: {
-    description: 'Footer configuration for the website';
-    displayName: 'Footer';
-    pluralName: 'footers';
-    singularName: 'footer';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    contact_info: Schema.Attribute.Component<'footer.contact-info', false>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
-    footer_links: Schema.Attribute.Component<'footer.link', true>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::footer.footer'
-    > &
-      Schema.Attribute.Private;
-    logo: Schema.Attribute.Media<'images'>;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiGeneralDentistryGeneralDentistry
-  extends Struct.SingleTypeSchema {
-  collectionName: 'general_dentistry_pages';
-  info: {
-    description: 'General and preventive dentistry service page \u2014 dynamic zone layout';
-    displayName: 'General Dentistry';
-    pluralName: 'general-dentistry-pages';
-    singularName: 'general-dentistry';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'general-dentistry.hero',
-        'general-dentistry.importance',
-        'general-dentistry.services',
-        'general-dentistry.process',
-        'general-dentistry.pricing',
-        'general-dentistry.why-us',
-        'general-dentistry.faq',
-        'general-dentistry.cta',
-      ]
-    >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::general-dentistry.general-dentistry'
-    > &
-      Schema.Attribute.Private;
-    metadata_description: Schema.Attribute.Text;
-    metadata_image: Schema.Attribute.Media<'images'>;
-    metadata_title: Schema.Attribute.String;
-    overview_description: Schema.Attribute.Text;
-    overview_title: Schema.Attribute.String;
+    phone: Schema.Attribute.String;
+    project_description: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1029,223 +615,259 @@ export interface ApiGeneralDentistryGeneralDentistry
 export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
   collectionName: 'homepages';
   info: {
-    description: 'Dynamic homepage with flexible layout blocks - 2026 Enhanced';
+    description: 'Manages localizable content for the OMNISYNC AI homepage.';
     displayName: 'Homepage';
     pluralName: 'homepages';
     singularName: 'homepage';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
   };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'homepage.video-hero',
-        'homepage.hero',
-        'homepage.blog-collection-section',
-        'homepage.trust',
-        'homepage.services',
-        'homepage.combined-testimonial-result',
-        'homepage.process',
-        'homepage.doctor',
-        'homepage.about',
-        'homepage.certification',
-        'homepage.papers-section',
-        'homepage.faq',
-        'homepage.cta',
-      ]
-    >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    cta_button_text: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    cta_subtitle: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    cta_title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    hero_cta_primary: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    hero_cta_secondary: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    hero_subtitle: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    hero_tagline: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    hero_title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::homepage.homepage'
-    > &
-      Schema.Attribute.Private;
-    metadata_description: Schema.Attribute.Text;
-    metadata_image: Schema.Attribute.Media<'images'>;
-    metadata_title: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Homepage'>;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiNavigationNavigation extends Struct.SingleTypeSchema {
-  collectionName: 'navigations';
-  info: {
-    displayName: 'Global Navigation';
-    pluralName: 'navigations';
-    singularName: 'navigation';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    ctaLink: Schema.Attribute.String & Schema.Attribute.DefaultTo<'/booking'>;
-    ctaText: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'\u0110\u1EB7t l\u1ECBch'>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::navigation.navigation'
-    > &
-      Schema.Attribute.Private;
-    logo: Schema.Attribute.Media<'images'>;
-    navigation: Schema.Attribute.Component<'menu.nav-item', true>;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiPagePage extends Struct.CollectionTypeSchema {
-  collectionName: 'pages';
-  info: {
-    description: 'Landing pages for preview testing';
-    displayName: 'Page';
-    pluralName: 'pages';
-    singularName: 'page';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    content: Schema.Attribute.RichText;
-    cover: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::page.page'> &
-      Schema.Attribute.Private;
-    publishDate: Schema.Attribute.DateTime;
-    publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiPromotionSubmissionPromotionSubmission
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'promotion_submissions';
-  info: {
-    description: 'Tracking promotion modal claims';
-    displayName: 'Promotion Submission';
-    pluralName: 'promotion-submissions';
-    singularName: 'promotion-submission';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    ip_address: Schema.Attribute.String;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::promotion-submission.promotion-submission'
-    > &
-      Schema.Attribute.Private;
-    phone_number: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 20;
-        minLength: 7;
-      }>;
-    promotion_status: Schema.Attribute.Enumeration<
-      ['new', 'contacted', 'completed', 'cancelled']
-    > &
-      Schema.Attribute.DefaultTo<'new'>;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    user_agent: Schema.Attribute.Text;
-  };
-}
-
-export interface ApiServicesCtaServicesCta extends Struct.SingleTypeSchema {
-  collectionName: 'services_ctas';
-  info: {
-    description: 'Shared CTA section for all service detail pages';
-    displayName: 'Services CTA';
-    pluralName: 'services-ctas';
-    singularName: 'services-cta';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    cta: Schema.Attribute.Component<'homepage.cta', false> &
-      Schema.Attribute.Required;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::services-cta.services-cta'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiServicesOverviewServicesOverview
-  extends Struct.SingleTypeSchema {
-  collectionName: 'services_overview';
-  info: {
-    description: 'Services listing page content';
-    displayName: 'Services Overview';
-    pluralName: 'services-overviews';
-    singularName: 'services-overview';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    description: Schema.Attribute.Text &
-      Schema.Attribute.DefaultTo<'Dental services listing'>;
-    layout: Schema.Attribute.DynamicZone<
-      [
-        'services-overview.hero',
-        'services-overview.features',
-        'services-overview.cta',
-      ]
     >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    philosophy_badge: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    philosophy_description: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    philosophy_title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    solutions_badge: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    solutions_subtitle: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    solutions_title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSolutionSolution extends Struct.CollectionTypeSchema {
+  collectionName: 'solutions';
+  info: {
+    description: 'B2B AI Solutions';
+    displayName: 'Solution';
+    pluralName: 'solutions';
+    singularName: 'solution';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    demo_video_url: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    description: Schema.Attribute.RichText &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    features: Schema.Attribute.Component<'solutions.feature', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    hero_image: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
-      'api::services-overview.services-overview'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String &
+      'api::solution.solution'
+    >;
+    name: Schema.Attribute.String &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Services Overview'>;
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
+    tagline: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    track: Schema.Attribute.Enumeration<['ready-made', 'custom']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    use_cases: Schema.Attribute.Component<'solutions.use-case', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+  };
+}
+
+export interface ApiTeamMemberTeamMember extends Struct.CollectionTypeSchema {
+  collectionName: 'team_members';
+  info: {
+    description: 'OMNISYNC AI Team Members';
+    displayName: 'Team Member';
+    pluralName: 'team-members';
+    singularName: 'team-member';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    avatar: Schema.Attribute.Media<'images'>;
+    bio: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    linkedin_url: Schema.Attribute.String;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::team-member.team-member'
+    >;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    order: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    role: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1763,26 +1385,12 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
-      'api::about-page.about-page': ApiAboutPageAboutPage;
-      'api::ai-chat-config.ai-chat-config': ApiAiChatConfigAiChatConfig;
-      'api::blog.blog': ApiBlogBlog;
-      'api::booking-submission.booking-submission': ApiBookingSubmissionBookingSubmission;
-      'api::contact-method.contact-method': ApiContactMethodContactMethod;
-      'api::contact-page.contact-page': ApiContactPageContactPage;
-      'api::customer.customer': ApiCustomerCustomer;
-      'api::dental-bleaching.dental-bleaching': ApiDentalBleachingDentalBleaching;
-      'api::dental-braces.dental-braces': ApiDentalBracesDentalBraces;
-      'api::dental-crowns.dental-crowns': ApiDentalCrownsDentalCrowns;
-      'api::dental-implants.dental-implants': ApiDentalImplantsDentalImplants;
-      'api::dental-veneers.dental-veneers': ApiDentalVeneersDentalVeneers;
-      'api::footer.footer': ApiFooterFooter;
-      'api::general-dentistry.general-dentistry': ApiGeneralDentistryGeneralDentistry;
+      'api::blog-post.blog-post': ApiBlogPostBlogPost;
+      'api::case-study.case-study': ApiCaseStudyCaseStudy;
+      'api::contact-inquiry.contact-inquiry': ApiContactInquiryContactInquiry;
       'api::homepage.homepage': ApiHomepageHomepage;
-      'api::navigation.navigation': ApiNavigationNavigation;
-      'api::page.page': ApiPagePage;
-      'api::promotion-submission.promotion-submission': ApiPromotionSubmissionPromotionSubmission;
-      'api::services-cta.services-cta': ApiServicesCtaServicesCta;
-      'api::services-overview.services-overview': ApiServicesOverviewServicesOverview;
+      'api::solution.solution': ApiSolutionSolution;
+      'api::team-member.team-member': ApiTeamMemberTeamMember;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

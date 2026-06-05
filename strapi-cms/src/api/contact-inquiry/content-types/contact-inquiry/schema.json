@@ -46,10 +46,10 @@
     "budget_range": {
       "type": "enumeration",
       "enum": [
-        "under-50M",
-        "50M-200M",
-        "200M-500M",
-        "above-500M"
+        "under_50M",
+        "between_50M_200M",
+        "between_200M_500M",
+        "above_500M"
       ]
     }
   }

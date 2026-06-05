@@ -1,4 +1,11 @@
 import { apiClient } from "./client";
+import {
+  MOCK_SOLUTIONS,
+  MOCK_CASE_STUDIES,
+  MOCK_BLOG_POSTS,
+  MOCK_TEAM_MEMBERS,
+  MOCK_HOMEPAGE,
+} from "./mockDb";
 
 export interface SolutionFeature {
   id: number;
@@ -43,6 +50,8 @@ export interface CaseStudy {
   approach: string;
   results: CaseStudyMetric[];
   solution_used?: Solution;
+  coverImage?: string;
+  descriptionImages?: string[];
 }
 
 export interface BlogPost {
@@ -51,8 +60,14 @@ export interface BlogPost {
   title: string;
   slug: string;
   author: string;
-  category: "computer-vision" | "nlp-llm" | "workflow" | "governance" | "industry-insight";
+  category:
+    | "computer-vision"
+    | "nlp-llm"
+    | "workflow"
+    | "governance"
+    | "industry-insight";
   body: string;
+  coverImage?: string;
   seo_description?: string;
   publishedAt: string;
 }
@@ -71,6 +86,8 @@ export interface TeamMember {
  * Fetch all solutions
  */
 export async function getSolutions(locale: string = "vi"): Promise<Solution[]> {
+  /*
+  // NOTE: Temporarily disabled Strapi CMS fetch. Un-comment and open this when connecting to CMS database.
   try {
     const response = await apiClient<{ data: any[] }>("/api/solutions", {
       params: {
@@ -84,6 +101,9 @@ export async function getSolutions(locale: string = "vi"): Promise<Solution[]> {
     console.error("Error fetching solutions:", err);
     return [];
   }
+  */
+  // Mockup Database fallback:
+  return MOCK_SOLUTIONS[locale] || MOCK_SOLUTIONS["vi"];
 }
 
 /**
@@ -91,8 +111,10 @@ export async function getSolutions(locale: string = "vi"): Promise<Solution[]> {
  */
 export async function getSolutionBySlug(
   slug: string,
-  locale: string = "vi"
+  locale: string = "vi",
 ): Promise<Solution | null> {
+  /*
+  // NOTE: Temporarily disabled Strapi CMS fetch. Un-comment and open this when connecting to CMS database.
   try {
     const response = await apiClient<{ data: any[] }>("/api/solutions", {
       params: {
@@ -107,12 +129,19 @@ export async function getSolutionBySlug(
     console.error(`Error fetching solution ${slug}:`, err);
     return null;
   }
+  */
+  const list = MOCK_SOLUTIONS[locale] || MOCK_SOLUTIONS["vi"];
+  return list.find((s) => s.slug === slug) || null;
 }
 
 /**
  * Fetch all case studies
  */
-export async function getCaseStudies(locale: string = "vi"): Promise<CaseStudy[]> {
+export async function getCaseStudies(
+  locale: string = "vi",
+): Promise<CaseStudy[]> {
+  /*
+  // NOTE: Temporarily disabled Strapi CMS fetch. Un-comment and open this when connecting to CMS database.
   try {
     const response = await apiClient<{ data: any[] }>("/api/case-studies", {
       params: {
@@ -126,12 +155,16 @@ export async function getCaseStudies(locale: string = "vi"): Promise<CaseStudy[]
     console.error("Error fetching case studies:", err);
     return [];
   }
+  */
+  return MOCK_CASE_STUDIES[locale] || MOCK_CASE_STUDIES["vi"];
 }
 
 /**
  * Fetch all blog posts
  */
 export async function getBlogPosts(locale: string = "vi"): Promise<BlogPost[]> {
+  /*
+  // NOTE: Temporarily disabled Strapi CMS fetch. Un-comment and open this when connecting to CMS database.
   try {
     const response = await apiClient<{ data: any[] }>("/api/blog-posts", {
       params: {
@@ -145,6 +178,8 @@ export async function getBlogPosts(locale: string = "vi"): Promise<BlogPost[]> {
     console.error("Error fetching blog posts:", err);
     return [];
   }
+  */
+  return MOCK_BLOG_POSTS[locale] || MOCK_BLOG_POSTS["vi"];
 }
 
 /**
@@ -152,8 +187,10 @@ export async function getBlogPosts(locale: string = "vi"): Promise<BlogPost[]> {
  */
 export async function getBlogPostBySlug(
   slug: string,
-  locale: string = "vi"
+  locale: string = "vi",
 ): Promise<BlogPost | null> {
+  /*
+  // NOTE: Temporarily disabled Strapi CMS fetch. Un-comment and open this when connecting to CMS database.
   try {
     const response = await apiClient<{ data: any[] }>("/api/blog-posts", {
       params: {
@@ -168,12 +205,19 @@ export async function getBlogPostBySlug(
     console.error(`Error fetching blog post ${slug}:`, err);
     return null;
   }
+  */
+  const list = MOCK_BLOG_POSTS[locale] || MOCK_BLOG_POSTS["vi"];
+  return list.find((b) => b.slug === slug) || null;
 }
 
 /**
  * Fetch all team members
  */
-export async function getTeamMembers(locale: string = "vi"): Promise<TeamMember[]> {
+export async function getTeamMembers(
+  locale: string = "vi",
+): Promise<TeamMember[]> {
+  /*
+  // NOTE: Temporarily disabled Strapi CMS fetch. Un-comment and open this when connecting to CMS database.
   try {
     const response = await apiClient<{ data: any[] }>("/api/team-members", {
       params: {
@@ -187,4 +231,49 @@ export async function getTeamMembers(locale: string = "vi"): Promise<TeamMember[
     console.error("Error fetching team members:", err);
     return [];
   }
+  */
+  return MOCK_TEAM_MEMBERS[locale] || MOCK_TEAM_MEMBERS["vi"];
+}
+
+export interface HomepageContent {
+  id?: number;
+  documentId?: string;
+  hero_tagline: string;
+  hero_title: string;
+  hero_subtitle: string;
+  hero_cta_primary: string;
+  hero_cta_secondary: string;
+  philosophy_badge: string;
+  philosophy_title: string;
+  philosophy_description: string;
+  solutions_badge: string;
+  solutions_title: string;
+  solutions_subtitle: string;
+  cta_title: string;
+  cta_subtitle: string;
+  cta_button_text: string;
+}
+
+/**
+ * Fetch homepage content single type
+ */
+export async function getHomepage(
+  locale: string = "vi",
+): Promise<HomepageContent | null> {
+  /*
+  // NOTE: Temporarily disabled Strapi CMS fetch. Un-comment and open this when connecting to CMS database.
+  try {
+    const response = await apiClient<{ data: any }>("/api/homepage", {
+      params: {
+        locale,
+      },
+      tags: ["homepage"],
+    });
+    return response.data || null;
+  } catch (err) {
+    console.error("Error fetching homepage content:", err);
+    return null;
+  }
+  */
+  return MOCK_HOMEPAGE[locale] || MOCK_HOMEPAGE["vi"];
 }

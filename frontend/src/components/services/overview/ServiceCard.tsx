@@ -53,8 +53,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
     },
   };
 
-  const theme =
-    categoryStyles[service.category] || categoryStyles.Default;
+  const theme = categoryStyles[service.category] || categoryStyles.Default;
 
   return (
     <NavigationLink

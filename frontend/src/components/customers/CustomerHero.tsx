@@ -34,7 +34,9 @@ interface CustomerHeroProps {
 export function CustomerHero({ hero, shouldSimplify }: CustomerHeroProps) {
   const baseUrl = NEXT_PUBLIC_STRAPI_URL;
 
-  const getImageUrl = (image?: CustomerImage | string | null): string | null => {
+  const getImageUrl = (
+    image?: CustomerImage | string | null,
+  ): string | null => {
     if (!image) return null;
     if (typeof image === "string")
       return image.startsWith("http")

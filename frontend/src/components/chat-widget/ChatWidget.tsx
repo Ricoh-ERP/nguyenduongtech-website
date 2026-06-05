@@ -116,7 +116,10 @@ export function ChatWidget({ aiChatConfig }: ChatWidgetProps) {
     if (!isOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (widgetRef.current && !widgetRef.current.contains(event.target as Node)) {
+      if (
+        widgetRef.current &&
+        !widgetRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };

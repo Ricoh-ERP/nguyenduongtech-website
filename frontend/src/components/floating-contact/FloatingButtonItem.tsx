@@ -253,7 +253,13 @@ export function FloatingButtonItem({ item, index }: FloatingButtonItemProps) {
             {/* Flying Stars on Hover */}
             <FlyingStars
               isVisible={showStars}
-              color={(item.color || "blue") as "blue" | "green" | "gradient" | "yellow"}
+              color={
+                (item.color || "blue") as
+                  | "blue"
+                  | "green"
+                  | "gradient"
+                  | "yellow"
+              }
             />
           </motion.button>
         </div>

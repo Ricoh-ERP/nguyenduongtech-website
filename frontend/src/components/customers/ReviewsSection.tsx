@@ -8,7 +8,10 @@ import { AnimatedSectionHeader } from "@/src/components/ui/AnimatedSectionHeader
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 import { MotionDiv } from "@/src/components/ui/MotionDiv";
 import { NEXT_PUBLIC_STRAPI_URL } from "@/src/lib/env";
-import type { CustomerReviewChecklistItem, CustomerImage } from "@/src/types/customer";
+import type {
+  CustomerReviewChecklistItem,
+  CustomerImage,
+} from "@/src/types/customer";
 
 interface ReviewsSectionProps {
   /**
@@ -31,10 +34,15 @@ interface ReviewsSectionProps {
  * ReviewsSection component displays rating stars, score summaries,
  * and list checklists showing clinical features or feedback reviews.
  */
-export function ReviewsSection({ reviews, shouldSimplify }: ReviewsSectionProps) {
+export function ReviewsSection({
+  reviews,
+  shouldSimplify,
+}: ReviewsSectionProps) {
   const baseUrl = NEXT_PUBLIC_STRAPI_URL;
 
-  const getImageUrl = (image?: CustomerImage | string | null): string | null => {
+  const getImageUrl = (
+    image?: CustomerImage | string | null,
+  ): string | null => {
     if (!image) return null;
     if (typeof image === "string")
       return image.startsWith("http")

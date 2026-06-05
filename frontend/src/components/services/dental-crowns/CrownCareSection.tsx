@@ -30,12 +30,12 @@ interface CrownCareSectionProps {
 
 export const CrownCareSection = ({ data }: CrownCareSectionProps) => {
   const d = data || {};
-  const dailyHabits = (d.dailyHabits?.length
-    ? d.dailyHabits
-    : CROWNS_DAILY_HABITS_FALLBACK) as CrownCareItem[];
-  const avoidList = (d.avoidList?.length
-    ? d.avoidList
-    : CROWNS_AVOID_LIST_FALLBACK) as CrownCareItem[];
+  const dailyHabits = (
+    d.dailyHabits?.length ? d.dailyHabits : CROWNS_DAILY_HABITS_FALLBACK
+  ) as CrownCareItem[];
+  const avoidList = (
+    d.avoidList?.length ? d.avoidList : CROWNS_AVOID_LIST_FALLBACK
+  ) as CrownCareItem[];
 
   return (
     <section

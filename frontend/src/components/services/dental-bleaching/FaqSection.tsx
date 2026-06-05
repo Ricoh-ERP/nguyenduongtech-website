@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { AnimatedSectionHeader } from "@/src/components/ui/AnimatedSectionHeader";
-import { SafetyAccordionItem, QuestionIcon } from "@/src/components/ui/safety-accordion";
+import {
+  SafetyAccordionItem,
+  QuestionIcon,
+} from "@/src/components/ui/safety-accordion";
 
 interface FaqSectionProps {
   faqItems?: any[];
