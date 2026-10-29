@@ -25,7 +25,7 @@ export default async function SolutionsIndex({ params }: SolutionsIndexProps) {
 
   // Load localized page context
   const t = await getTranslations({ locale, namespace: "solutions_page" });
-  const activeLocale = locale === "en" ? "en" : "vi";
+  const activeLocale = locale?.startsWith("en") ? "en" : "vi";
 
   // Retain image synchronization routines
   try {

@@ -149,7 +149,29 @@
     "layer2": "Lớp 2: AI Capabilities (Thuật toán lõi)",
     "layer1": "Lớp 1: Data Infrastructure (Hạ tầng dữ liệu)",
     "isolation_title": "Kiểm Soát Tách Biệt Toàn Diện",
-    "isolation_subtitle": "Mọi luồng dữ liệu khách hàng đều được xử lý và phân tách tuyệt đối tại tầng lưu trữ Vector DB độc lập, tích hợp các bộ lọc an toàn Guardrails AI để đáp ứng tiêu chuẩn quản trị khắt khe nhất của các tổ chức tài chính và tập đoàn xây dựng."
+    "isolation_subtitle": "Mọi luồng dữ liệu khách hàng đều được xử lý và phân tách tuyệt đối tại tầng lưu trữ Vector DB độc lập, tích hợp các bộ lọc an toàn Guardrails AI để đáp ứng tiêu chuẩn quản trị khắt khe nhất của các tổ chức tài chính và tập đoàn xây dựng.",
+    "intro_title": "Nền Tảng AI Tự Chủ Đạt Chuẩn Doanh Nghiệp",
+    "intro_desc": "OMNISYNC AI không chỉ cung cấp các mô hình ngôn ngữ lớn (LLM) hay nhận diện hình ảnh riêng lẻ. Chúng tôi kiến tạo một hệ sinh thái công nghệ toàn diện và tự chủ, được thiết kế chuyên biệt để đáp ứng các tiêu chuẩn khắt khe nhất về bảo mật dữ liệu, tốc độ phản hồi và khả năng tích hợp hệ thống di sản của doanh nghiệp Việt.",
+    "pillars_title": "4 Trụ Cột Công Nghệ Lõi",
+    "pillars_subtitle": "Hạ tầng công nghệ mạnh mẽ bảo đảm hiệu năng vận hành và an toàn dữ liệu tuyệt đối.",
+    "pillar_1_title": "Hạ Tầng Vector DB Tách Biệt",
+    "pillar_1_desc": "Sử dụng PGVector và Qdrant được cấu hình cô lập dữ liệu 100% cho mỗi doanh nghiệp. Dữ liệu ngữ cảnh nhạy cảm được bảo vệ tuyệt đối khỏi nguy cơ rò rỉ chéo hoặc sử dụng để huấn luyện mô hình công cộng.",
+    "pillar_2_title": "Định Tuyến Intent Bằng LLM / NLP",
+    "pillar_2_desc": "Các bộ phân loại ý định (Intent routers) may đo cho tiếng Việt giúp tự động phân luồng chính xác yêu cầu của khách hàng đến đúng tác nhân (agent) hoặc luồng API nghiệp vụ tương ứng.",
+    "pillar_3_title": "Hành Lang An Toàn Guardrails AI",
+    "pillar_3_desc": "Kiểm duyệt đầu vào và đầu ra tự động bằng hai lớp lọc: ngăn chặn rò rỉ mã số thuế, số CCCD, thông tin bảo mật và lọc bỏ các phản hồi ảo giác (hallucination) từ mô hình AI.",
+    "pillar_4_title": "Hệ Thống Phối Hợp Human-in-the-loop",
+    "pillar_4_desc": "Tích hợp trơn tru với các nền tảng chat hoặc phần mềm nghiệp vụ hiện có, cho phép nhân viên vận hành duyệt hoặc hiệu chỉnh quyết định của AI trước khi gửi phản hồi.",
+    "metrics_title": "Các Chỉ Số Vận Hành Vượt Trội",
+    "metrics_subtitle": "Minh chứng thực tế về tính ổn định và tốc độ xử lý ở quy mô lớn.",
+    "metric_1_val": "< 50ms",
+    "metric_1_label": "Tốc độ truy vấn Vector DB",
+    "metric_2_val": "99.9%",
+    "metric_2_label": "Độ chính xác nhận diện tiếng Việt",
+    "metric_3_val": "< 200ms",
+    "metric_3_label": "Độ trễ lọc an toàn Guardrail",
+    "metric_4_val": "99.99%",
+    "metric_4_label": "Cam kết Uptime SLA"
   },
   "cases": {
     "title": "Dự Án Tiêu Biểu",
@@ -236,5 +258,19 @@
     "partnership_desc": "Trở thành đối tác tích hợp hoặc R&D để phát triển các giải pháp AI tiên phong.",
     "apply_rd": "Đăng ký R&D",
     "copyright": "Nguyễn Dương solutions. All rights reserved."
+  },
+  "chat": {
+    "title": "Trợ lý OMNISYNC AI",
+    "welcome_title": "Xin chào! 👋",
+    "welcome_subtitle": "Tôi là Trợ lý OMNISYNC Enterprise AI.",
+    "welcome_body": "Tôi có thể giải đáp các câu hỏi về kiến trúc hệ thống AI 4 lớp, các mô hình triển khai, bộ giải pháp đóng gói (VisionGuard, OmniFlow, DentaMind) hoặc lộ trình R&D may đo.",
+    "common_questions_label": "Câu hỏi thường gặp:",
+    "placeholder": "Nhập tin nhắn hoặc kéo thả hình ảnh vào đây...",
+    "status_connected": "Đang kết nối",
+    "status_connecting": "Đang kết nối lại...",
+    "status_disconnected": "Mất kết nối (Nhấn để thử lại)",
+    "send": "Gửi",
+    "thinking": "Đang xử lý",
+    "error_failed": "Gửi tin nhắn thất bại. Vui lòng thử lại."
   }
 }

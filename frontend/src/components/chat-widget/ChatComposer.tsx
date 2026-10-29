@@ -13,6 +13,7 @@
 
 import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { cn } from "@/src/lib/utils";
 
 const MAX_CHARS = 500;
@@ -39,9 +40,10 @@ export function ChatComposer({
   attachedImages,
   setAttachedImages,
   disabled = false,
-  placeholder = "Type your question...",
+  placeholder,
   isMaximized = false,
 }: ChatComposerProps) {
+  const t = useTranslations("chat");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = useState(false);
@@ -139,12 +141,13 @@ export function ChatComposer({
   };
 
   const overLimit = value.length > MAX_CHARS * 0.85;
+  const inputPlaceholder = placeholder || t("placeholder");
 
   return (
     <div
       className={cn(
         "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-b-[inherit]",
-        isMaximized ? "bg-gray-50/50 px-8 py-5" : "bg-white px-4 pb-4 pt-2",
+        isMaximized ? "bg-[#0D0D0D] px-8 py-5" : "bg-[#0D0D0D] px-4 pb-4 pt-2",
       )}
     >
       <div className="max-w-4xl mx-auto w-full flex flex-col gap-2">
@@ -154,7 +157,7 @@ export function ChatComposer({
             {attachedImages.map((img) => (
               <div
                 key={img.id}
-                className="relative w-14 h-14 rounded-xl overflow-hidden border border-gray-100 group shadow-sm bg-gray-50 shrink-0"
+                className="relative w-14 h-14 rounded-xl overflow-hidden border border-white/10 group shadow-sm bg-gray-900 shrink-0"
               >
                 <Image
                   src={img.url}
@@ -191,12 +194,12 @@ export function ChatComposer({
         {/* Input Pill */}
         <div
           className={cn(
-            "bg-white border transition-all duration-200 flex items-end",
+            "bg-[#121212] border transition-all duration-200 flex items-end",
             isMaximized
-              ? "border-gray-200 hover:border-gray-300 rounded-2xl px-4 py-3 gap-3 shadow-[0_2px_12px_rgba(0,0,0,0.03)] focus-within:border-primary-400 focus-within:ring-4 focus-within:ring-primary-500/10"
+              ? "border-white/10 hover:border-white/20 rounded-2xl px-4 py-3 gap-3 shadow-inner focus-within:border-[#E8351A] focus-within:ring-2 focus-within:ring-[#E8351A]/20"
               : isFocused
-                ? "border-primary-400 ring-2 ring-primary-500/10 rounded-xl px-3 py-2 gap-2"
-                : "border-gray-200 hover:border-gray-300 rounded-xl px-3 py-2 gap-2",
+                ? "border-[#E8351A] ring-2 ring-[#E8351A]/20 rounded-xl px-3 py-2 gap-2"
+                : "border-white/10 hover:border-white/20 rounded-xl px-3 py-2 gap-2",
           )}
         >
           {/* File Input and Trigger Button */}
@@ -213,7 +216,7 @@ export function ChatComposer({
             onClick={handleFileSelect}
             disabled={disabled}
             aria-label="Attach image"
-            className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 active:scale-95 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <svg
               className="w-5 h-5"
@@ -238,14 +241,14 @@ export function ChatComposer({
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder={placeholder}
+            placeholder={inputPlaceholder}
             disabled={disabled}
             rows={1}
             aria-label="Nhập tin nhắn"
             aria-multiline="true"
             className={cn(
-              "flex-1 resize-none bg-transparent text-sm text-gray-800",
-              "placeholder:text-gray-400 leading-relaxed outline-none",
+              "flex-1 resize-none bg-transparent text-sm text-white",
+              "placeholder:text-gray-500 leading-relaxed outline-none",
               "min-h-[24px] max-h-32 py-0.5",
               "disabled:opacity-50 disabled:cursor-not-allowed",
               "transition-colors duration-150",
@@ -261,8 +264,8 @@ export function ChatComposer({
               "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center",
               "transition-all duration-200",
               canSend
-                ? "bg-primary-500 text-white hover:bg-primary-600 active:scale-90 shadow-sm hover:shadow-md cursor-pointer"
-                : "bg-gray-100 text-gray-300 cursor-not-allowed",
+                ? "bg-[#E8351A] text-white hover:bg-[#c92d14] active:scale-90 shadow-[0_2px_8px_rgba(232,53,26,0.3)] hover:shadow-[0_4px_12px_rgba(232,53,26,0.5)] cursor-pointer"
+                : "bg-[#222] text-gray-600 cursor-not-allowed",
             )}
           >
             <svg
@@ -283,7 +286,7 @@ export function ChatComposer({
         </div>
 
         {/* Footer info (hints / character limit) */}
-        <div className="flex items-center justify-between px-1 text-[11px] text-gray-400">
+        <div className="flex items-center justify-between px-1 text-[11px] text-gray-500">
           {/* Character counter (only when approaching limit) */}
           {overLimit && (
             <p className="text-amber-500 leading-none font-medium">

@@ -4,6 +4,8 @@ import { getMessages } from "next-intl/server";
 import Header from "@/src/components/omnisync/Header";
 import Footer from "@/src/components/omnisync/Footer";
 import { TopProgressBar } from "@/src/components/layout/TopProgressBar";
+import { FloatingContactWrapper } from "@/src/components/floating-contact";
+import { getContactMethods, getAIChatConfig } from "@/src/lib/api/queries";
 import "../globals.css";
 
 export async function generateMetadata({
@@ -75,6 +77,8 @@ export default async function LocaleLayout({
 }: LocaleLayoutProps) {
   const { locale } = await params;
   const messages = await getMessages({ locale });
+  const contactMethods = await getContactMethods(locale);
+  const aiChatConfig = await getAIChatConfig(locale);
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -99,6 +103,10 @@ export default async function LocaleLayout({
           <Header locale={locale} />
           <main className="flex-grow pt-20">{children}</main>
           <Footer locale={locale} />
+          <FloatingContactWrapper
+            contactMethods={contactMethods}
+            aiChatConfig={aiChatConfig}
+          />
         </NextIntlClientProvider>
       </body>
     </html>

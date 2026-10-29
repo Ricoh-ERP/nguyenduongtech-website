@@ -4,18 +4,14 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 
-interface Feature {
-  icon?: string;
-  title: string;
-  body?: string;
-}
+import { SolutionFeature } from "@/src/lib/api/types";
 
 interface SolutionCardProps {
   name: string;
   track: "ready-made" | "custom";
   tagline: string;
   description: string;
-  features: Feature[];
+  features: SolutionFeature[];
   slug: string;
   locale?: string;
 }

@@ -21,10 +21,10 @@ const ADMIN_PASSWORD = "809696Hoa@";
 const ABOUT_PAGE_DATA = {
   hero: {
     badge: "About Us",
-    title: "About Saigon International Dental Clinic: Dental Care in VN",
+    title: "About Duong Nguyen Solutions: Dental Care in VN",
     subtitle: "Dental Care in Vietnam",
     description:
-      "Welcome to Saigon International Dental Clinic, where top-tier dentistry meets absolute transparency. For over 15 years, we have been the trusted partner for international patients seeking high-quality, reliable dental care in Vietnam.",
+      "Welcome to Duong Nguyen Solutions, where top-tier dentistry meets absolute transparency. For over 15 years, we have been the trusted partner for international patients seeking high-quality, reliable dental care in Vietnam.",
   },
   excellence: {
     badge: "Recognized Excellence",
@@ -116,7 +116,7 @@ const ABOUT_PAGE_DATA = {
     badge: "Core Values",
     title: "Our Core Values",
     description:
-      "The foundational principles that guide every interaction at Saigon International Dental Clinic.",
+      "The foundational principles that guide every interaction at Duong Nguyen Solutions.",
     values: [
       {
         icon: "Lightbulb",

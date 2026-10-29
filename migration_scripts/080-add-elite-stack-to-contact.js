@@ -59,7 +59,7 @@ async function run() {
       INSERT INTO components_contact_elite_stacks (title, description)
       VALUES (
         'Professional Dental Clinic for International Patients',
-        'At Saigon International Dental Clinic, our goal is to deliver world-class dental care combining advanced technology with the warmest hospitality. We provide seamless, premium journeys tailored exclusively for our global community visiting Ho Chi Minh City.'
+        'At Duong Nguyen Solutions, our goal is to deliver world-class dental care combining advanced technology with the warmest hospitality. We provide seamless, premium journeys tailored exclusively for our global community visiting Ho Chi Minh City.'
       ) RETURNING id
     `);
     const stackId = resStack.rows[0].id;

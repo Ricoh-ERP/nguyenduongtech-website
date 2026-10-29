@@ -646,8 +646,8 @@ async function run() {
     console.log("[INFO] Seeding Why Choose Us section...");
     const wcId = await safeIns(c, "components_dental_crowns_why_chooses", {
       badge: "Why Choose Us",
-      h2: "Why Choose Saigon International Dental Clinic?",
-      h_2: "Why Choose Saigon International Dental Clinic?",
+      h2: "Why Choose Duong Nguyen Solutions?",
+      h_2: "Why Choose Duong Nguyen Solutions?",
       subtitle: "Delivering international-standard dental care with transparency, precision, and patient-first service.",
       trust_info: "Trusted by local and international patients seeking high-quality dental care.",
     });

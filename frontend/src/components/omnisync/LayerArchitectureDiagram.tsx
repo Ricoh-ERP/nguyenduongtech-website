@@ -51,7 +51,7 @@ export default function LayerArchitectureDiagram({
   locale?: string;
 }) {
   const [activeLayer, setActiveLayer] = useState<number>(4); // Default to L4 Governance layer
-  const activeLocale = locale === "en" ? "en" : "vi";
+  const activeLocale = locale?.startsWith("en") ? "en" : "vi";
   const uiLabels = LABELS[activeLocale];
 
   /**

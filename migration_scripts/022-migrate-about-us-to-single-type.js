@@ -145,10 +145,10 @@ async function migrateAboutUsToSingleType() {
 
     const aboutUsData = {
       data: {
-        title: page.title || "About Us - Saigon International Dental Clinic",
+        title: page.title || "About Us - Duong Nguyen Solutions",
         description:
           page.description ||
-          "Learn about our mission, values, and the team behind Saigon International Dental Clinic",
+          "Learn about our mission, values, and the team behind Duong Nguyen Solutions",
         layout: layout,
         publishedAt: new Date().toISOString(),
       },

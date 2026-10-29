@@ -26,7 +26,7 @@ const DB_CONFIG = {
 const CLINIC_DATA = {
   title: "Find Us",
   description: "Visit our conveniently located clinic in Ho Chi Minh City",
-  name: "Saigon International Dental Clinic",
+  name: "Duong Nguyen Solutions",
   address: "123 Nguyen Hue Street, District 1, Ho Chi Minh City, Vietnam",
   phone: "+84 28 1900 8059",
   email: "contact@saigondental.com",

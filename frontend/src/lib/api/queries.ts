@@ -4,82 +4,33 @@ import {
   MOCK_BLOG_POSTS,
   MOCK_TEAM_MEMBERS,
   MOCK_HOMEPAGE,
+  MOCK_CONTACT_METHODS,
+  MOCK_AI_CHAT_CONFIG,
 } from "./mockDb";
+import type { ContactMethod, AIChatConfig } from "@/src/types/strapi";
 
-export interface SolutionFeature {
-  id: number;
-  icon?: string;
-  title: string;
-  body?: string;
-}
+import {
+  SolutionFeature,
+  SolutionUseCase,
+  Solution,
+  CaseStudyMetric,
+  CaseStudy,
+  BlogPost,
+  TeamMember,
+  HomepageContent,
+} from "./types";
 
-export interface SolutionUseCase {
-  id: number;
-  industry: string;
-  problem: string;
-  outcome: string;
-}
+export type {
+  SolutionFeature,
+  SolutionUseCase,
+  Solution,
+  CaseStudyMetric,
+  CaseStudy,
+  BlogPost,
+  TeamMember,
+  HomepageContent,
+};
 
-export interface Solution {
-  id: number;
-  documentId: string;
-  name: string;
-  slug: string;
-  track: "ready-made" | "custom";
-  tagline: string;
-  description: string;
-  demo_video_url?: string;
-  features: SolutionFeature[];
-  use_cases: SolutionUseCase[];
-}
-
-export interface CaseStudyMetric {
-  id: number;
-  metric: string;
-  value: string;
-  unit?: string;
-}
-
-export interface CaseStudy {
-  id: number;
-  documentId: string;
-  client_name: string;
-  industry: string;
-  challenge: string;
-  approach: string;
-  results: CaseStudyMetric[];
-  solution_used?: Solution;
-  coverImage?: string;
-  descriptionImages?: string[];
-}
-
-export interface BlogPost {
-  id: number;
-  documentId: string;
-  title: string;
-  slug: string;
-  author: string;
-  category:
-    | "computer-vision"
-    | "nlp-llm"
-    | "workflow"
-    | "governance"
-    | "industry-insight";
-  body: string;
-  coverImage?: string;
-  seo_description?: string;
-  publishedAt: string;
-}
-
-export interface TeamMember {
-  id: number;
-  documentId: string;
-  name: string;
-  role: string;
-  bio: string;
-  linkedin_url?: string;
-  order: number;
-}
 
 /**
  * Fetch all solutions
@@ -234,24 +185,7 @@ export async function getTeamMembers(
   return MOCK_TEAM_MEMBERS[locale] || MOCK_TEAM_MEMBERS["vi"];
 }
 
-export interface HomepageContent {
-  id?: number;
-  documentId?: string;
-  hero_tagline: string;
-  hero_title: string;
-  hero_subtitle: string;
-  hero_cta_primary: string;
-  hero_cta_secondary: string;
-  philosophy_badge: string;
-  philosophy_title: string;
-  philosophy_description: string;
-  solutions_badge: string;
-  solutions_title: string;
-  solutions_subtitle: string;
-  cta_title: string;
-  cta_subtitle: string;
-  cta_button_text: string;
-}
+// HomepageContent is now imported from ./types and re-exported above.
 
 /**
  * Fetch homepage content single type
@@ -275,4 +209,18 @@ export async function getHomepage(
   }
   */
   return MOCK_HOMEPAGE[locale] || MOCK_HOMEPAGE["vi"];
+}
+
+import { DENTAL_BLEACHING_PAGE_FALLBACK } from "@/src/lib/constants/services-fallbacks";
+
+export async function getDentalBleachingPage() {
+  return DENTAL_BLEACHING_PAGE_FALLBACK;
+}
+
+export async function getContactMethods(locale: string = "vi"): Promise<ContactMethod[]> {
+  return MOCK_CONTACT_METHODS[locale] || MOCK_CONTACT_METHODS["vi"];
+}
+
+export async function getAIChatConfig(locale: string = "vi"): Promise<AIChatConfig | null> {
+  return MOCK_AI_CHAT_CONFIG[locale] || MOCK_AI_CHAT_CONFIG["vi"];
 }

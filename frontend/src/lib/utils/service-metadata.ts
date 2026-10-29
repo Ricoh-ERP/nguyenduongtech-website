@@ -38,7 +38,7 @@ const SERVICE_METADATA: Record<string, { title: string; description: string }> =
     [SERVICE_SLUGS.DENTAL_IMPLANTS]: {
       title: "Trusted dental implant clinic in Ho Chi Minh City",
       description:
-        "Restore your smile and chewing function with advanced dental implants at Saigon International Dental Clinic. High-quality care for lasting results.",
+        "Restore your smile and chewing function with advanced dental implants at Duong Nguyen Solutions. High-quality care for lasting results.",
     },
   };
 

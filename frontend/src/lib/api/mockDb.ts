@@ -4,7 +4,8 @@ import {
   BlogPost,
   TeamMember,
   HomepageContent,
-} from "./queries";
+} from "./types";
+import type { ContactMethod, AIChatConfig } from "@/src/types/strapi";
 
 export const MOCK_SOLUTIONS: Record<string, Solution[]> = {
   vi: [
@@ -895,3 +896,116 @@ export const MOCK_HOMEPAGE: Record<string, HomepageContent> = {
     cta_button_text: "Book Demo",
   },
 };
+
+export const MOCK_CONTACT_METHODS: Record<string, ContactMethod[]> = {
+  vi: [
+    {
+      id: 1,
+      type: "phone",
+      label: "Gọi điện tư vấn",
+      href: "tel:+84901234567",
+      color: "blue",
+      order: 1,
+      isActive: true,
+    },
+    {
+      id: 2,
+      type: "zalo",
+      label: "Chat Zalo",
+      href: "https://zalo.me",
+      color: "green",
+      order: 2,
+      isActive: true,
+    },
+    {
+      id: 3,
+      type: "email",
+      label: "Gửi Email",
+      href: "mailto:contact@nguyenduong.ai",
+      color: "gradient",
+      order: 3,
+      isActive: true,
+    },
+  ],
+  en: [
+    {
+      id: 1,
+      type: "phone",
+      label: "Call Support",
+      href: "tel:+84901234567",
+      color: "blue",
+      order: 1,
+      isActive: true,
+    },
+    {
+      id: 2,
+      type: "zalo",
+      label: "Zalo Chat",
+      href: "https://zalo.me",
+      color: "green",
+      order: 2,
+      isActive: true,
+    },
+    {
+      id: 3,
+      type: "email",
+      label: "Email Us",
+      href: "mailto:contact@nguyenduong.ai",
+      color: "gradient",
+      order: 3,
+      isActive: true,
+    },
+  ],
+};
+
+export const MOCK_AI_CHAT_CONFIG: Record<string, AIChatConfig> = {
+  vi: {
+    aiName: "Trợ lý OMNISYNC AI",
+    welcomeMessage: "Xin chào! 👋\nTôi là Trợ lý OMNISYNC Enterprise AI.\nTôi có thể giúp gì cho bạn hôm nay?",
+    commonQuestions: [
+      {
+        id: 1,
+        emoji: "🛡️",
+        label: "Hệ thống VisionGuard hoạt động thế nào?",
+        prompt: "Hệ thống VisionGuard HSE hoạt động thế nào?",
+      },
+      {
+        id: 2,
+        emoji: "📦",
+        label: "OmniFlow AI tối ưu hóa livestream ra sao?",
+        prompt: "OmniFlow AI tối ưu hóa livestream ra sao?",
+      },
+      {
+        id: 3,
+        emoji: "⚙️",
+        label: "Lộ trình Track 02 May đo R&D?",
+        prompt: "Lộ trình Track 02 May đo R&D gồm những bước nào?",
+      },
+    ],
+  },
+  en: {
+    aiName: "OMNISYNC AI Assistant",
+    welcomeMessage: "Hello! 👋\nI'm the OMNISYNC Enterprise AI Assistant.\nHow can I help you today?",
+    commonQuestions: [
+      {
+        id: 1,
+        emoji: "🛡️",
+        label: "How does VisionGuard work?",
+        prompt: "How does VisionGuard HSE check work?",
+      },
+      {
+        id: 2,
+        emoji: "📦",
+        label: "Tell me about OmniFlow AI livestream optimization.",
+        prompt: "How does OmniFlow AI automate livestream checkout?",
+      },
+      {
+        id: 3,
+        emoji: "⚙️",
+        label: "Custom R&D Track 02 details?",
+        prompt: "What is the custom R&D Track 02 pricing and delivery model?",
+      },
+    ],
+  },
+};
+

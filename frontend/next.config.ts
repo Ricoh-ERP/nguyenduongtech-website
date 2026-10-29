@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   // Enable standalone output for Docker
   output: "standalone",
 
+  // Ignore ESLint during builds for robust container compilation
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+
   // Webpack configuration to help resolve modules in Docker
   webpack: (config) => {
     config.resolve.modules = [

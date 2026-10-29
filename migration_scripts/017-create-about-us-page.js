@@ -21,13 +21,13 @@ const client = new Client({
 });
 
 const aboutUsPageData = {
-  title: "About Us - Saigon International Dental Clinic",
+  title: "About Us - Duong Nguyen Solutions",
   slug: "about-us",
   description:
-    "Learn about our mission, values, and the team behind Saigon International Dental Clinic",
+    "Learn about our mission, values, and the team behind Duong Nguyen Solutions",
   content: JSON.stringify({
     hero: {
-      title: "About Saigon International Dental Clinic",
+      title: "About Duong Nguyen Solutions",
       subtitle:
         "Delivering world-class dental care with advanced technology and a dedicated team of specialists",
       description:

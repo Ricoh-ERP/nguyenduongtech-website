@@ -230,9 +230,9 @@ async function createAboutUsSingleType() {
     `,
       [
         "about-us-singleton",
-        page.title || "About Us - Saigon International Dental Clinic",
+        page.title || "About Us - Duong Nguyen Solutions",
         page.description ||
-          "Learn about our mission, values, and the team behind Saigon International Dental Clinic",
+          "Learn about our mission, values, and the team behind Duong Nguyen Solutions",
         new Date().toISOString(),
       ],
     );

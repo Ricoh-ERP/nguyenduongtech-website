@@ -2,7 +2,7 @@
  * Migration: Update Hero Location Data with Real Coordinates
  *
  * Updates the hero component with accurate location data for
- * Saigon International Dental Clinic in Ho Chi Minh City
+ * Duong Nguyen Solutions in Ho Chi Minh City
  */
 
 const { Client } = require("pg");
@@ -37,7 +37,7 @@ async function up() {
       RETURNING id, location_name, location_lat, location_lng;
     `,
       [
-        "Saigon International Dental Clinic",
+        "Duong Nguyen Solutions",
         "123 Nguyen Hue Street, District 1, Ho Chi Minh City, Vietnam",
         10.7769, // Latitude for District 1, HCMC
         106.7009, // Longitude for District 1, HCMC

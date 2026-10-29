@@ -80,6 +80,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
   const currentData =
     SOLUTIONS_DETAILS[slug] || SOLUTIONS_DETAILS["visionguard"];
   const isCustom = solution.track === "custom";
+  const isVi = locale?.startsWith("vi");
 
   return (
     <div className="space-y-24 pb-24 bg-[#0D0D0D] text-gray-300 font-sans selection:bg-[#E8351A] selection:text-white overflow-x-hidden">
@@ -92,7 +93,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
         heroBg={currentData.hero_bg}
         roiValue={currentData.roi_value}
         roiLabel={
-          locale === "vi" ? currentData.roi_label_vi : currentData.roi_label_en
+          isVi ? currentData.roi_label_vi : currentData.roi_label_en
         }
         isCustom={isCustom}
         locale={locale}
@@ -105,20 +106,20 @@ export default async function SolutionDetailPage({ params }: PageProps) {
       <SolutionOverview
         locale={locale}
         overviewTitle={
-          locale === "vi"
+          isVi
             ? currentData.overview_title_vi
             : currentData.overview_title_en
         }
         problems={
-          locale === "vi" ? currentData.problems_vi : currentData.problems_en
+          isVi ? currentData.problems_vi : currentData.problems_en
         }
         traditionalFailures={
-          locale === "vi"
+          isVi
             ? currentData.traditional_failures_vi
             : currentData.traditional_failures_en
         }
         economicImpact={
-          locale === "vi"
+          isVi
             ? currentData.economic_impact_vi
             : currentData.economic_impact_en
         }
@@ -128,7 +129,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
       <SolutionHowItWorks
         locale={locale}
         steps={
-          locale === "vi"
+          isVi
             ? currentData.how_it_works_vi
             : currentData.how_it_works_en
         }
@@ -138,7 +139,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
       <SolutionCapabilities
         locale={locale}
         features={
-          locale === "vi"
+          isVi
             ? currentData.expanded_features_vi
             : currentData.expanded_features_en
         }
@@ -148,7 +149,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
       <SolutionUseCases
         locale={locale}
         useCases={
-          locale === "vi"
+          isVi
             ? currentData.detailed_use_cases_vi
             : currentData.detailed_use_cases_en
         }
@@ -158,7 +159,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
       <SolutionArchitecture
         locale={locale}
         architecture={
-          locale === "vi"
+          isVi
             ? currentData.architecture_vi
             : currentData.architecture_en
         }
@@ -168,7 +169,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
       <SolutionCaseStudy
         locale={locale}
         caseStudy={
-          locale === "vi"
+          isVi
             ? currentData.case_study_vi
             : currentData.case_study_en
         }
@@ -178,14 +179,14 @@ export default async function SolutionDetailPage({ params }: PageProps) {
       <SolutionSecurity
         locale={locale}
         security={
-          locale === "vi" ? currentData.security_vi : currentData.security_en
+          isVi ? currentData.security_vi : currentData.security_en
         }
       />
 
       {/* 9. Technical FAQs Accordions */}
       <SolutionFAQs
         locale={locale}
-        faqs={locale === "vi" ? currentData.faqs_vi : currentData.faqs_en}
+        faqs={isVi ? currentData.faqs_vi : currentData.faqs_en}
       />
 
       {/* 10. Booking Workshop CTA */}

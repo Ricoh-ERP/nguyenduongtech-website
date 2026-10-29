@@ -26,7 +26,7 @@ const PAGE_DATA = {
   hero: {
     title: "Professional Dental Clinic for International Patients",
     subtitle:
-      "At Saigon International Dental Clinic, our goal is to make it easy for you to access the high-quality, specialized dental care you need.",
+      "At Duong Nguyen Solutions, our goal is to make it easy for you to access the high-quality, specialized dental care you need.",
     locationBadge: "Hoa Hung Ward, Ho Chi Minh City",
     locationDetail:
       "Our clinic is located in Hoa Hung Ward, right in the heart of Ho Chi Minh City, serving both local and international patients. We also offer multiple payment options for your convenience.",

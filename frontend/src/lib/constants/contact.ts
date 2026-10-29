@@ -10,29 +10,29 @@
 // ==========================================
 
 export const CLINIC_INFO = {
-  name: "Saigon International Dental Clinic",
-  vietNamName: "Nha Khoa Quốc Tế Sài Gòn",
+  name: "Nguyen Duong Solutions",
+  vietNamName: "Nguyễn Dương Solutions LLC",
 
   // Dialable phone values (raw)
-  phone1: "+84396877518",
-  phone2: "+84902759406",
+  phone1: "+84901234567",
+  phone2: "+84907654321",
 
-  email: "sgnhakhoaquocte@gmail.com",
+  email: "contact@nguyenduong.ai",
 
   // Addresses
-  address: "132 3/2 Street, Hoa Hung Ward, Ho Chi Minh City, Vietnam",
-  vietNamAddress: "132 3 Tháng 2, Hòa Hưng, Hồ Chí Minh 700000, Việt Nam",
+  address: "Hanoi, Vietnam",
+  vietNamAddress: "Hà Nội, Việt Nam",
 
   // Wait time & hours
-  days: "Mon – Sun",
-  hours: "8:00 AM – 7:00 PM",
-  website: "https://nhakhoaquoctesg.vn",
+  days: "Mon – Fri",
+  hours: "9:00 AM – 6:00 PM",
+  website: "https://nguyenduong.solutions",
   coordinates: {
-    lat: 10.775413839246676,
-    lng: 106.67969229159051,
+    lat: 21.028511,
+    lng: 105.804817,
   },
-  youtube: "https://www.youtube.com/@sgdental.official",
-  facebook: "https://www.facebook.com/saigonimplant",
-  zalo: "https://zalo.me/866118687837492387",
-  instagram: "https://www.instagram.com/sgdental.official/",
+  youtube: "https://www.youtube.com",
+  facebook: "https://facebook.com/nguyenduong.ai",
+  zalo: "https://zalo.me",
+  instagram: "https://www.instagram.com",
 };

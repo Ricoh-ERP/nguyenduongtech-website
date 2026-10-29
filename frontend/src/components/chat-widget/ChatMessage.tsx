@@ -85,7 +85,7 @@ export function ChatMessage({
           <div
             className={cn(
               "relative rounded-2xl px-4 py-2.5 text-sm leading-relaxed break-words shadow-sm font-normal text-white",
-              "bg-[#2f2f2f] rounded-tr-md",
+              "bg-gradient-to-br from-[#E8351A] to-[#a8220f] rounded-tr-sm",
             )}
           >
             <p>{message.content}</p>
@@ -147,7 +147,7 @@ export function ChatMessage({
           "flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center overflow-hidden shadow-sm relative",
           aiChatConfig?.aiAvatar?.url
             ? "bg-transparent shadow-none"
-            : "bg-gradient-to-br from-primary-500 to-primary-700",
+            : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
         )}
       >
         {aiChatConfig?.aiAvatar?.url ? (
@@ -159,14 +159,23 @@ export function ChatMessage({
             className="object-cover"
           />
         ) : (
-          /* Tooth icon SVG */
+          /* Robot icon SVG */
           <svg
-            className="w-3.5 h-3.5 text-white"
+            className="w-4 h-4 text-white"
             viewBox="0 0 24 24"
-            fill="currentColor"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 2C9.24 2 7 4.24 7 7c0 1.38.56 2.63 1.46 3.54C7.56 11.45 7 12.7 7 14c0 .92.24 1.78.65 2.54L8.5 22h1l1-4h3l1 4h1l.85-5.46C17.76 15.78 18 14.92 18 14c0-1.3-.56-2.55-1.46-3.46C17.44 9.63 18 8.38 18 7c0-2.76-2.24-5-6-5z" />
+            <path d="M12 8V4H8" />
+            <rect width="16" height="12" x="4" y="8" rx="2" />
+            <path d="M2 14h2" />
+            <path d="M20 14h2" />
+            <path d="M15 13v2" />
+            <path d="M9 13v2" />
           </svg>
         )}
       </div>
@@ -174,7 +183,7 @@ export function ChatMessage({
       {/* Message bubble */}
       <div
         className={cn(
-          "relative max-w-[82%] rounded-2xl px-3.5 py-2.5 bg-white border border-gray-100 text-gray-800 rounded-bl-sm shadow-[0_1px_4px_rgba(0,0,0,0.06)]",
+          "relative max-w-[82%] rounded-2xl px-3.5 py-2.5 bg-[#121212] border border-white/5 text-[#F7F5F2] rounded-bl-sm shadow-[0_1px_4px_rgba(0,0,0,0.3)]",
         )}
       >
         {message.images && message.images.length > 0 && (
@@ -183,7 +192,7 @@ export function ChatMessage({
               <div
                 key={idx}
                 onClick={() => setSelectedFullImage(imgUrl)}
-                className="relative rounded-lg overflow-hidden border border-white/20 shadow-sm cursor-pointer hover:opacity-90 transition-opacity w-20 h-20 bg-gray-50 shrink-0"
+                className="relative rounded-lg overflow-hidden border border-white/20 shadow-sm cursor-pointer hover:opacity-90 transition-opacity w-20 h-20 bg-gray-900 shrink-0"
               >
                 <Image
                   src={imgUrl}
@@ -201,7 +210,7 @@ export function ChatMessage({
 
         {/* Streaming cursor */}
         {isStreaming && (
-          <span className="inline-block w-0.5 h-3.5 bg-primary-500 ml-0.5 animate-pulse rounded-full align-middle" />
+          <span className="inline-block w-0.5 h-3.5 bg-[#E8351A] ml-0.5 animate-pulse rounded-full align-middle" />
         )}
       </div>
 
@@ -210,7 +219,7 @@ export function ChatMessage({
         typeof window !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4 animate-in fade-in duration-200 cursor-zoom-out"
+            className="fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4 animate-in fade-in duration-200 cursor-zoom-out"
             onClick={() => setSelectedFullImage(null)}
           >
             <button
@@ -269,7 +278,7 @@ export function ThinkingBubble({ aiChatConfig }: ThinkingBubbleProps) {
           "flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center overflow-hidden shadow-sm relative",
           aiChatConfig?.aiAvatar?.url
             ? "bg-transparent shadow-none"
-            : "bg-gradient-to-br from-primary-500 to-primary-700",
+            : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
         )}
       >
         {aiChatConfig?.aiAvatar?.url ? (
@@ -282,24 +291,33 @@ export function ThinkingBubble({ aiChatConfig }: ThinkingBubbleProps) {
           />
         ) : (
           <svg
-            className="w-3.5 h-3.5 text-white"
+            className="w-4 h-4 text-white"
             viewBox="0 0 24 24"
-            fill="currentColor"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 2C9.24 2 7 4.24 7 7c0 1.38.56 2.63 1.46 3.54C7.56 11.45 7 12.7 7 14c0 .92.24 1.78.65 2.54L8.5 22h1l1-4h3l1 4h1l.85-5.46C17.76 15.78 18 14.92 18 14c0-1.3-.56-2.55-1.46-3.46C17.44 9.63 18 8.38 18 7c0-2.76-2.24-5-6-5z" />
+            <path d="M12 8V4H8" />
+            <rect width="16" height="12" x="4" y="8" rx="2" />
+            <path d="M2 14h2" />
+            <path d="M20 14h2" />
+            <path d="M15 13v2" />
+            <path d="M9 13v2" />
           </svg>
         )}
       </div>
 
-      <div className="bg-white border border-gray-100 rounded-2xl rounded-bl-sm px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.04)] relative overflow-hidden">
+      <div className="bg-[#121212] border border-white/5 rounded-2xl rounded-bl-sm px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.3)] relative overflow-hidden">
         {/* Subtle pulsing background glow indicating active processing */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/5 to-transparent animate-pulse pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#E8351A]/5 to-transparent animate-pulse pointer-events-none" />
 
         <div className="flex items-center gap-1.5 h-4 relative z-10">
-          <span className="w-1.5 h-1.5 bg-primary-500 rounded-full animate-bounce [animation-delay:-0.3s]" />
-          <span className="w-1.5 h-1.5 bg-primary-500 rounded-full animate-bounce [animation-delay:-0.15s]" />
-          <span className="w-1.5 h-1.5 bg-primary-500 rounded-full animate-bounce" />
+          <span className="w-1.5 h-1.5 bg-[#E8351A] rounded-full animate-bounce [animation-delay:-0.3s]" />
+          <span className="w-1.5 h-1.5 bg-[#E8351A] rounded-full animate-bounce [animation-delay:-0.15s]" />
+          <span className="w-1.5 h-1.5 bg-[#E8351A] rounded-full animate-bounce" />
         </div>
       </div>
     </div>

@@ -227,9 +227,9 @@ async function createCustomerSingleType() {
 
     // First try from Strapi API
     let existingContent = {};
-    let pageTitle = "Our Customers - Saigon International Dental Clinic";
+    let pageTitle = "Our Customers - Duong Nguyen Solutions";
     let pageDescription =
-      "Discover why thousands of patients trust Saigon International Dental Clinic for their dental care needs.";
+      "Discover why thousands of patients trust Duong Nguyen Solutions for their dental care needs.";
 
     try {
       const pagesResponse = await axiosInstance.get(

@@ -196,7 +196,7 @@ export function ChatPanel({
       <MotionDiv
         role="dialog"
         aria-modal="true"
-        aria-label="AI Dental Assistant Chat"
+        aria-label="OMNISYNC AI Assistant Chat"
         layout={!shouldSimplify}
         initial={
           !shouldSimplify ? { opacity: 0, y: 20, scale: 0.95 } : undefined
@@ -224,9 +224,9 @@ export function ChatPanel({
         className={cn(
           // Base
           "fixed z-[50] flex flex-col",
-          "bg-white/95 backdrop-blur-sm",
-          "border border-gray-200/80",
-          "shadow-[0_24px_64px_rgba(22,81,151,0.15),0_8px_24px_rgba(0,0,0,0.08)]",
+          "bg-[#0D0D0D]/95 backdrop-blur-md",
+          "border border-white/10",
+          "shadow-[0_24px_64px_rgba(232,53,26,0.15),0_8px_24px_rgba(0,0,0,0.5)]",
           "overflow-hidden",
 
           // Desktop layout
@@ -252,16 +252,16 @@ export function ChatPanel({
       >
         {/* Full Panel Drop Zone Overlay - border styling only */}
         {isDragging && (
-          <div className="absolute inset-0 bg-primary-500/[0.04] border-4 border-dashed border-primary-500 rounded-[inherit] z-30 pointer-events-none animate-in fade-in duration-200" />
+          <div className="absolute inset-0 bg-[#E8351A]/[0.04] border-4 border-dashed border-[#E8351A] rounded-[inherit] z-30 pointer-events-none animate-in fade-in duration-200" />
         )}
 
         {/* ─── Header ─────────────────────────────────────────── */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 bg-gradient-to-r from-primary-600 to-primary-700 rounded-t-[inherit]">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10 bg-[#0D0D0D] rounded-t-[inherit]">
           {/* Clinic avatar */}
           <div
             className={cn(
               "flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden relative",
-              aiChatConfig?.aiAvatar?.url ? "bg-transparent" : "bg-white/20",
+              aiChatConfig?.aiAvatar?.url ? "bg-transparent" : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
             )}
           >
             {aiChatConfig?.aiAvatar?.url ? (
@@ -280,10 +280,19 @@ export function ChatPanel({
               <svg
                 className="w-5 h-5 text-white"
                 viewBox="0 0 24 24"
-                fill="currentColor"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M12 2C9.24 2 7 4.24 7 7c0 1.38.56 2.63 1.46 3.54C7.56 11.45 7 12.7 7 14c0 .92.24 1.78.65 2.54L8.5 22h1l1-4h3l1 4h1l.85-5.46C17.76 15.78 18 14.92 18 14c0-1.3-.56-2.55-1.46-3.46C17.44 9.63 18 8.38 18 7c0-2.76-2.24-5-6-5z" />
+                <path d="M12 8V4H8" />
+                <rect width="16" height="12" x="4" y="8" rx="2" />
+                <path d="M2 14h2" />
+                <path d="M20 14h2" />
+                <path d="M15 13v2" />
+                <path d="M9 13v2" />
               </svg>
             )}
           </div>
@@ -291,7 +300,7 @@ export function ChatPanel({
           {/* Name + status */}
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-white leading-tight truncate">
-              {aiChatConfig?.aiName || "AI Dental Assistant"}
+              {aiChatConfig?.aiName || "OMNISYNC AI Assistant"}
             </p>
             <ConnectionStatusBadge
               status={connectionStatus}

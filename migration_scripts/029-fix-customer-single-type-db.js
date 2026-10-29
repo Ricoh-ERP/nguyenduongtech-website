@@ -144,8 +144,8 @@ async function fixCustomerSingleType() {
     `,
       [
         "customers-singleton",
-        "Our Customers - Saigon International Dental Clinic",
-        "Discover why thousands of patients trust Saigon International Dental Clinic for their dental care needs.",
+        "Our Customers - Duong Nguyen Solutions",
+        "Discover why thousands of patients trust Duong Nguyen Solutions for their dental care needs.",
         new Date().toISOString(),
       ]
     );

@@ -66,7 +66,7 @@ const METADATA_SEED = [
   {
     table: "dental_implants_pages",
     title: "Trusted dental implant clinic in Ho Chi Minh City",
-    description: "Restore your smile and chewing function with advanced dental implants at Saigon International Dental Clinic. High-quality care for lasting results."
+    description: "Restore your smile and chewing function with advanced dental implants at Duong Nguyen Solutions. High-quality care for lasting results."
   },
   {
     table: "dental_braces_pages",

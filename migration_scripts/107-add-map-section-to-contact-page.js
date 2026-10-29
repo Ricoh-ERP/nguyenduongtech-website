@@ -30,7 +30,7 @@ async function migrate() {
         id SERIAL PRIMARY KEY,
         title VARCHAR(255) DEFAULT 'Find Us',
         description TEXT DEFAULT 'Visit our conveniently located clinic',
-        location_name VARCHAR(255) NOT NULL DEFAULT 'Saigon International Dental Clinic',
+        location_name VARCHAR(255) NOT NULL DEFAULT 'Duong Nguyen Solutions',
         address TEXT NOT NULL DEFAULT '132 3/2 Street, Ward 12, District 10, Ho Chi Minh City, Vietnam',
         latitude DECIMAL(10, 6) NOT NULL DEFAULT 10.776145,
         longitude DECIMAL(10, 6) NOT NULL DEFAULT 106.676643
@@ -53,7 +53,7 @@ async function migrate() {
       [
         "Find Us",
         "Visit our conveniently located clinic in the heart of Ho Chi Minh City",
-        "Saigon International Dental Clinic",
+        "Duong Nguyen Solutions",
         "132 3/2 Street, Ward 12, District 10, Ho Chi Minh City, Vietnam",
         10.776145,
         106.676643,
@@ -77,7 +77,7 @@ async function migrate() {
       [
         "Find Us",
         "Visit our conveniently located clinic in the heart of Ho Chi Minh City",
-        "Saigon International Dental Clinic",
+        "Duong Nguyen Solutions",
         "132 3/2 Street, Ward 12, District 10, Ho Chi Minh City, Vietnam",
         10.776145,
         106.676643,

@@ -220,10 +220,10 @@ Our experts are ready to help you achieve your perfect smile. Don't wait—take 
 
   const contactData = {
     data: {
-      title: "Contact Us - Saigon International Dental Clinic",
+      title: "Contact Us - Duong Nguyen Solutions",
       slug: "contact",
       description:
-        "Get in touch with Saigon International Dental Clinic. Visit our locations, call us, or send us a message.",
+        "Get in touch with Duong Nguyen Solutions. Visit our locations, call us, or send us a message.",
       content: markdownContent, // Rich text markdown content - editable in Strapi
       publishedAt: new Date().toISOString(),
     },

@@ -25,7 +25,7 @@ const GOOGLE_MAPS_CONFIG = `
 # Required APIs: Maps JavaScript API, Places API
 NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your-google-maps-api-key-here
 
-# Default map center (Saigon International Dental Clinic)
+# Default map center (Duong Nguyen Solutions)
 NEXT_PUBLIC_DEFAULT_MAP_LAT=10.7769
 NEXT_PUBLIC_DEFAULT_MAP_LNG=106.7009
 

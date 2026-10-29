@@ -1,55 +1,35 @@
 # ============================================
 # Multi-Stage Dockerfile for Next.js Frontend
-# ============================================
-# Optimized for production with minimal size and fast builds.
-#
-# Build-time vs Runtime split:
-#   - NEXT_PUBLIC_* vars MUST be passed as ARGs here — Next.js inlines them
-#     into the JS bundle at build time.
-#   - All server-side vars (STRAPI_URL, SMTP_*, EMAIL_*, etc.) are NOT passed
-#     as ARGs. They are injected by docker-compose at container start (runtime).
+# Optimized for minimum size and ultra-fast builds using BuildKit cache mounts.
 # ============================================
 
 # ============================================
-# Stage 1: Dependencies
+# Stage 1: Dependencies installer
 # ============================================
 FROM node:22-alpine AS deps
-
+# Install libc6-compat for native dependencies if needed
+RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
-# Install dependencies only when needed
+# Copy dependency definition files
 COPY package.json package-lock.json* ./
-RUN npm ci --only=production && \
-    npm cache clean --force
+
+# Clean installation utilizing build cache for npm directory to avoid re-downloads
+RUN --mount=type=cache,target=/root/.npm npm ci
 
 # ============================================
 # Stage 2: Builder
 # ============================================
 FROM node:22-alpine AS builder
-
 WORKDIR /app
 
-# Copy dependencies from deps stage
+# Leverage the node_modules from deps stage
 COPY --from=deps /app/node_modules ./node_modules
 
-# Copy package files and install all deps (including dev for build)
-COPY package.json package-lock.json* ./
-RUN npm ci && npm cache clean --force
+# Copy source files
+COPY . .
 
-# Copy source code
-COPY next.config.ts ./
-COPY tsconfig.json ./
-COPY tailwind.config.ts ./
-COPY postcss.config.js ./
-COPY src ./src
-COPY public ./public
-COPY locales ./locales
-
-# ── Build-time environment variables ────────────────────────────────────────
-# Only NEXT_PUBLIC_* vars belong here — they are baked into the JS bundle.
-# Server-side vars (STRAPI_URL, SMTP_*, etc.) do NOT belong here; they are
-# provided at runtime via docker-compose environment section.
-# ────────────────────────────────────────────────────────────────────────────
+# Build-time environment variables (Next.js inlines NEXT_PUBLIC_ variables)
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
@@ -79,7 +59,7 @@ RUN if [ -z "$NEXT_PUBLIC_STRAPI_URL" ]; then \
       echo "❌ NEXT_PUBLIC_RECAPTCHA_SITE_KEY build arg is required" && exit 1; \
     fi
 
-# Build Next.js application
+# Build application
 RUN npm run build
 
 # ============================================
@@ -89,25 +69,24 @@ FROM node:22-alpine AS runner
 
 WORKDIR /app
 
-# Static environment — everything else comes from docker-compose at runtime
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3000
+ENV PORT=4444
 ENV HOSTNAME="0.0.0.0"
 
-# Create non-root user
+# Create nextjs system user and group for security
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Copy only necessary files from builder
+# Copy public directory
 COPY --from=builder /app/public ./public
+
+# Copy built standalone folder (built specifically for Docker deployment) and static assets
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-EXPOSE 3000
+EXPOSE 4444
 
-# Switch to non-root user
 USER nextjs
 
-# Start application
 CMD ["node", "server.js"]

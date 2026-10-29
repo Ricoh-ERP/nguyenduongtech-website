@@ -257,10 +257,10 @@ async function createContactPage(imageIds) {
 
   const contactData = {
     data: {
-      title: "Contact Us - Saigon International Dental Clinic",
+      title: "Contact Us - Duong Nguyen Solutions",
       slug: "contact",
       description:
-        "Get in touch with Saigon International Dental Clinic. Visit our locations, call us, or send us a message.",
+        "Get in touch with Duong Nguyen Solutions. Visit our locations, call us, or send us a message.",
       content: JSON.stringify(contactContent),
       publishedAt: new Date().toISOString(),
     },

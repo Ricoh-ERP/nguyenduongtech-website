@@ -1,21 +1,13 @@
 import React from "react";
 import SolutionCard from "@/src/components/omnisync/SolutionCard";
 
-interface SolutionItem {
-  id: string;
-  name: string;
-  track: string;
-  tagline: string;
-  description: string;
-  features: string[];
-  slug: string;
-}
+import { Solution } from "@/src/lib/api/queries";
 
 interface SolutionsCatalogProps {
   locale: string;
   badge: string;
   title: string;
-  solutions: SolutionItem[];
+  solutions: Solution[];
   track1Header: string;
   track2Header: string;
 }

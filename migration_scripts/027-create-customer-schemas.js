@@ -46,11 +46,11 @@ const customerSchema = {
     title: {
       type: "string",
       required: true,
-      default: "Our Customers - Saigon International Dental Clinic"
+      default: "Our Customers - Duong Nguyen Solutions"
     },
     description: {
       type: "text",
-      default: "Discover why thousands of patients trust Saigon International Dental Clinic for their dental care needs."
+      default: "Discover why thousands of patients trust Duong Nguyen Solutions for their dental care needs."
     },
     layout: {
       type: "dynamiczone",

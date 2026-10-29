@@ -37,14 +37,14 @@ export function ChatLauncherButton({
       {/* Pulse ring — only when closed and not having a custom avatar */}
       {!isOpen && !hasAvatar && (
         <>
-          <span className="absolute inset-0 rounded-full bg-primary-400 animate-ping opacity-25 pointer-events-none" />
-          <span className="absolute inset-[-4px] rounded-full bg-primary-200 animate-ping opacity-10 pointer-events-none [animation-delay:0.4s]" />
+          <span className="absolute inset-0 rounded-full bg-[#E8351A] animate-ping opacity-25 pointer-events-none" />
+          <span className="absolute inset-[-4px] rounded-full bg-[#E8351A] animate-ping opacity-10 pointer-events-none [animation-delay:0.4s]" />
         </>
       )}
 
       <button
         onClick={onClick}
-        aria-label={isOpen ? "Close chat" : "Open AI Dental Assistant"}
+        aria-label={isOpen ? "Close chat" : "Open OMNISYNC AI Assistant"}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         className={cn(
@@ -53,13 +53,13 @@ export function ChatLauncherButton({
           "hover:scale-110 active:scale-95",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
           isOpen
-            ? "bg-gradient-to-br from-gray-600 to-gray-800 shadow-[0_8px_20px_rgba(0,0,0,0.25)]"
+            ? "bg-[#121212] border border-white/10 shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
             : hasAvatar
               ? "bg-transparent border-0 shadow-none"
-              : "bg-gradient-to-br from-primary-500 to-primary-700 shadow-[0_8px_24px_rgba(22,81,151,0.35)] hover:shadow-[0_12px_32px_rgba(22,81,151,0.45)]",
+              : "bg-gradient-to-br from-[#E8351A] to-[#a8220f] shadow-[0_8px_24px_rgba(232,53,26,0.35)] hover:shadow-[0_12px_32px_rgba(232,53,26,0.55)]",
         )}
       >
-        {/* Icon — morphs between tooth/avatar and X */}
+        {/* Icon — morphs between robot/avatar and X */}
         <span
           className={cn(
             "absolute inset-0 flex items-center justify-center transition-all duration-200",
@@ -103,14 +103,23 @@ export function ChatLauncherButton({
               className="object-cover rounded-full"
             />
           ) : (
-            /* Chat / tooth icon */
+            /* Chat / robot icon */
             <span className="flex items-center justify-center w-full h-full">
               <svg
                 className="w-7 h-7 text-white"
                 viewBox="0 0 24 24"
-                fill="currentColor"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                <path d="M12 2C9.24 2 7 4.24 7 7c0 1.38.56 2.63 1.46 3.54C7.56 11.45 7 12.7 7 14c0 .92.24 1.78.65 2.54L8.5 22h1l1-4h3l1 4h1l.85-5.46C17.76 15.78 18 14.92 18 14c0-1.3-.56-2.55-1.46-3.46C17.44 9.63 18 8.38 18 7c0-2.76-2.24-5-6-5z" />
+                <path d="M12 8V4H8" />
+                <rect width="16" height="12" x="4" y="8" rx="2" />
+                <path d="M2 14h2" />
+                <path d="M20 14h2" />
+                <path d="M15 13v2" />
+                <path d="M9 13v2" />
               </svg>
             </span>
           )}

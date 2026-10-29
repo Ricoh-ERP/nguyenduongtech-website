@@ -5,9 +5,9 @@ services:
     build:
       context: ./strapi-cms
       dockerfile: Dockerfile
-    image: vanhoadotbui2628/dental_cms:1.1.0
+    image: vanhoadotbui2628/ai_enterprise_cms:1.0.0
     platform: linux/amd64
-    container_name: dental-strapi
+    container_name: ai_enterprise_cms
     restart: unless-stopped
     environment:
       HOST: 0.0.0.0
@@ -37,21 +37,13 @@ services:
       STRAPI_WEBHOOK_SECRET: ${STRAPI_WEBHOOK_SECRET}
       # Cloudflare tunnel — hostname only (no https://), used by allowedHosts + CORS
       CLOUDFLARE_TUNNEL_HOST: ${CLOUDFLARE_TUNNEL_HOST}
-
     volumes:
       - strapi_uploads:/app/public/uploads
       - strapi_cache:/app/.cache
-
     ports:
       - "${STRAPI_PORT}:1337"
-
     networks:
       - dental-network
-
-    depends_on:
-      postgres:
-        condition: service_healthy
-
     healthcheck:
       test:
         [
@@ -67,7 +59,7 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: dental-postgres
+    container_name: ai_enterprise_postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -95,14 +87,14 @@ services:
       # Server-side vars (STRAPI_URL, SMTP_*, etc.) go in environment below.
       # ────────────────────────────────────────────────────────────────────────
       args:
-        NEXT_PUBLIC_STRAPI_URL: ${NEXT_PUBLIC_STRAPI_URL}
-        NEXT_PUBLIC_STRAPI_API_TOKEN: ${NEXT_PUBLIC_STRAPI_API_TOKEN}
-        NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL}
-        NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
-        NEXT_PUBLIC_CHAT_WS_URL: ${NEXT_PUBLIC_CHAT_WS_URL}
+        NEXT_PUBLIC_STRAPI_URL: https://guild-biblical-expectations-easily.trycloudflare.com
+        NEXT_PUBLIC_STRAPI_API_TOKEN: 17d23dee39bfcd47d333c413e295deee0995354746a0043cd32eed8cadbcf796739ca2627a7f966ad4d6d01a4f3b741efcffab944ee56d9a4961c61c48c4b4746406092c04ccadd7267242d253d8e53597d4433bb481f858ebb651d239f86e5d58bc43eb20b4abbe85170494c046b353a922b65dac0b939485a5f56871edafa1
+        NEXT_PUBLIC_SERVER_URL: https://ai-enterprise.trycloudflare.com
+        NEXT_PUBLIC_RECAPTCHA_SITE_KEY: 6Le2L-ssAAAAAMyCwPzijbszuvYcGm65rB_dugQp
+        NEXT_PUBLIC_CHAT_WS_URL: wss://temporary-jelsoft-memorial-resolve.trycloudflare.com/api/ws
     platform: linux/amd64
-    image: vanhoadotbui2628/dental_frontend:3.0.1
-    container_name: frontend
+    image: vanhoadotbui2628/ai_enterprise_frontend:1.0.0
+    container_name: ai_enterprise_frontend
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -128,9 +120,6 @@ services:
       - "3000:3000"
     networks:
       - dental-network
-    depends_on:
-      strapi:
-        condition: service_healthy
     healthcheck:
       test:
         [

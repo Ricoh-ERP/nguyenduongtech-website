@@ -42,7 +42,7 @@ async function main() {
     const updateRes = await client.query(`
       UPDATE components_contact_heroes
       SET 
-        title = 'Contact Saigon International Dental Clinic.',
+        title = 'Contact Duong Nguyen Solutions.',
         subtitle = 'Experience the next level of dental care. Reach out instantly and let our experts guide you to your perfect smile.',
         cta_label = 'Instant Consultation'
     `);

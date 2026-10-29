@@ -42,7 +42,7 @@ function loadEnv(filePath) {
 const envPath = path.join(__dirname, "../frontend/.env");
 loadEnv(envPath);
 
-// const NEXTJS_URL = "https://nhakhoaquoctesaigon.com";
+// const NEXTJS_URL = "https://duongnguyensolution.ddns.net";
 const NEXTJS_URL = "http://localhost:3000";
 const REVALIDATE_SECRET =
   process.env.STRAPI_WEBHOOK_SECRET ||

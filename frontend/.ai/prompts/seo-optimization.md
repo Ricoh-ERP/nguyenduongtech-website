@@ -38,20 +38,20 @@ export async function generateMetadata(): Promise<Metadata> {
             }
         }
 
-        const title = page.seo?.metaTitle || page.title || '[Default Title] - Saigon International Dental Clinic'
+        const title = page.seo?.metaTitle || page.title || '[Default Title] - Duong Nguyen Solutions'
         const description = page.seo?.metaDescription || page.description || '[Default description]'
 
         return {
             title: isDraftMode ? `[PREVIEW] ${title}` : title,
             description,
             keywords: ['dental clinic', 'dentist', 'dental care', 'Vietnam'],
-            authors: [{ name: 'Saigon International Dental Clinic' }],
+            authors: [{ name: 'Duong Nguyen Solutions' }],
             openGraph: {
                 title,
                 description,
                 type: 'website',
                 url: `${process.env.NEXT_PUBLIC_SERVER_URL}/[PAGE_SLUG]`,
-                siteName: 'Saigon International Dental Clinic',
+                siteName: 'Duong Nguyen Solutions',
                 images: [
                     {
                         url: `${process.env.NEXT_PUBLIC_STRAPI_URL}/uploads/og-image.jpg`,
@@ -74,7 +74,7 @@ export async function generateMetadata(): Promise<Metadata> {
     } catch (error) {
         console.error('Error generating metadata:', error)
         return {
-            title: '[PAGE_NAME] - Saigon International Dental Clinic',
+            title: '[PAGE_NAME] - Duong Nguyen Solutions',
             description: '[Fallback description]'
         }
     }
@@ -100,7 +100,7 @@ For a dental clinic, use these schema types:
 const clinicSchema = {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
-    name: 'Saigon International Dental Clinic',
+    name: 'Duong Nguyen Solutions',
     image: 'https://example.com/logo.jpg',
     url: 'https://example.com',
     telephone: '+84-28-xxxx-xxxx',
@@ -149,7 +149,7 @@ const serviceSchema = {
     name: 'Dental Implants',
     provider: {
         '@type': 'Dentist',
-        name: 'Saigon International Dental Clinic'
+        name: 'Duong Nguyen Solutions'
     },
     description: 'High-quality dental implant services'
 }
@@ -186,7 +186,7 @@ Implementation:
 // Always include meaningful alt text
 <Image
     src={imageUrl}
-    alt="Professional dental implant procedure at Saigon International Dental Clinic"
+    alt="Professional dental implant procedure at Duong Nguyen Solutions"
     fill
     className="object-cover"
     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

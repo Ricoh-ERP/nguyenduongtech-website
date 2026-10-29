@@ -20,7 +20,7 @@ const LAYOUT = [
   {
     __component: "dental-implants.hero",
     h1: "What're Dental Implants?",
-    subtitle: "Restore your smile and chewing function with advanced dental implants at Saigon International Dental Clinic. High-quality care for lasting results.",
+    subtitle: "Restore your smile and chewing function with advanced dental implants at Duong Nguyen Solutions. High-quality care for lasting results.",
     image: null
   },
 
@@ -435,7 +435,7 @@ async function run() {
     body: JSON.stringify({
       data: {
         title: "Trusted Dental Implant Clinic in Ho Chi Minh City",
-        description: "Restore your smile and chewing function with advanced dental implants at Saigon International Dental Clinic. High-quality care for lasting results.",
+        description: "Restore your smile and chewing function with advanced dental implants at Duong Nguyen Solutions. High-quality care for lasting results.",
         layout: LAYOUT
       }
     })

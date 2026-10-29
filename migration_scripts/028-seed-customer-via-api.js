@@ -218,9 +218,9 @@ async function seedCustomerType() {
 
   const payload = {
     data: {
-      title: "Our Customers - Saigon International Dental Clinic",
+      title: "Our Customers - Duong Nguyen Solutions",
       description:
-        "Discover why thousands of patients trust Saigon International Dental Clinic for their dental care needs.",
+        "Discover why thousands of patients trust Duong Nguyen Solutions for their dental care needs.",
       layout: [
         customerPageData.hero,
         customerPageData.successStories,

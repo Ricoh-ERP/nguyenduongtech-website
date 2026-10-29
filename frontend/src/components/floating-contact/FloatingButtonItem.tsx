@@ -15,6 +15,8 @@ import { useState } from "react";
 import type { ContactMethod } from "@/src/types/strapi";
 import { Tooltip } from "@/src/components/ui/Tooltip";
 import { DynamicContactIcon } from "@/src/components/icons/ContactIcons";
+import { Phone, Mail, MessageCircle, MessageSquare } from "lucide-react";
+import { cn } from "@/src/lib/utils";
 import {
   useInteractionStates,
   getStaggeredDelay,
@@ -244,8 +246,20 @@ export function FloatingButtonItem({ item, index }: FloatingButtonItemProps) {
               {item.iconUrl ? (
                 <DynamicContactIcon src={item.iconUrl} alt={item.label} />
               ) : (
-                <div className="w-14 h-14 bg-gray-200 rounded-full flex items-center justify-center text-gray-500">
-                  {item.type.charAt(0).toUpperCase()}
+                <div className={cn(
+                  "w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg border border-white/10",
+                  item.type === "phone"
+                    ? "bg-gradient-to-br from-[#E8351A] to-[#a8220f]"
+                    : item.type === "zalo"
+                      ? "bg-gradient-to-br from-sky-400 to-sky-600"
+                      : "bg-gradient-to-br from-amber-400 to-amber-600"
+                )}>
+                  {item.type === "phone" && <Phone className="w-5.5 h-5.5" />}
+                  {item.type === "zalo" && <MessageCircle className="w-6 h-6" />}
+                  {item.type === "email" && <Mail className="w-5.5 h-5.5" />}
+                  {item.type !== "phone" && item.type !== "zalo" && item.type !== "email" && (
+                    <MessageSquare className="w-5.5 h-5.5" />
+                  )}
                 </div>
               )}
             </div>

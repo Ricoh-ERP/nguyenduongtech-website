@@ -149,7 +149,29 @@
     "layer2": "Layer 2: Core AI Models",
     "layer1": "Layer 1: Unified Data Fabrics",
     "isolation_title": "Complete Isolation Control",
-    "isolation_subtitle": "All client data flows are parsed and stored in isolated Vector DB workspaces, monitored by safety filters and Guardrails AI to guarantee the highest security standards for financial organizations and construction conglomerates."
+    "isolation_subtitle": "All client data flows are parsed and stored in isolated Vector DB workspaces, monitored by safety filters and Guardrails AI to guarantee the highest security standards for financial organizations and construction conglomerates.",
+    "intro_title": "Enterprise-Grade Sovereign AI Platform",
+    "intro_desc": "OMNISYNC AI is not merely a collection of isolated language models or computer vision endpoints. We engineer a cohesive, sovereign technology stack tailored specifically for the rigorous security requirements, sub-second latency, and legacy integration challenges of enterprise operations.",
+    "pillars_title": "4 Core Technology Pillars",
+    "pillars_subtitle": "A robust architectural foundation ensuring high-throughput operations and absolute data sovereignty.",
+    "pillar_1_title": "Isolated Vector Database Fabric",
+    "pillar_1_desc": "Employs isolated PGVector and Qdrant clusters configured with 100% data separation. Customer context remains strictly within the organization security boundary, mitigating cross-leakage risk.",
+    "pillar_2_title": "LLM Intent Classification & Routing",
+    "pillar_2_desc": "Proprietary intent routers fine-tuned for Vietnamese nuances route incoming inputs dynamically to dedicated agentic workflows or transactional business APIs.",
+    "pillar_3_title": "Guardrails AI Compliance Layer",
+    "pillar_3_desc": "Enforces real-time safety guardrails at both input and output stages, filtering PII leaks (such as national IDs, tax codes) and actively mitigating generative hallucinations.",
+    "pillar_4_title": "Human-in-the-loop Orchestration",
+    "pillar_4_desc": "Integrates seamlessly into existing enterprise collaboration tools, allowing human operators to review, override, and approve agent actions before delivery.",
+    "metrics_title": "Enterprise Performance & SLA Metrics",
+    "metrics_subtitle": "Empirical proof of high availability, security, and sub-second execution speed at scale.",
+    "metric_1_val": "< 50ms",
+    "metric_1_label": "Vector DB query latency",
+    "metric_2_val": "99.9%",
+    "metric_2_label": "Vietnamese OCR & Intent accuracy",
+    "metric_3_val": "< 200ms",
+    "metric_3_label": "Guardrails safety filtering latency",
+    "metric_4_val": "99.99%",
+    "metric_4_label": "Production availability SLA"
   },
   "cases": {
     "title": "Case Studies",
@@ -236,5 +258,19 @@
     "partnership_desc": "Become an R&D integration partner to co-develop custom cognitive algorithms.",
     "apply_rd": "Apply for R&D",
     "copyright": "Nguyen Duong solutions. All rights reserved."
+  },
+  "chat": {
+    "title": "OMNISYNC AI Assistant",
+    "welcome_title": "Hello! 👋",
+    "welcome_subtitle": "I'm the OMNISYNC Enterprise AI Assistant.",
+    "welcome_body": "I can answer questions about our 4-layer AI architecture, deployment tracks, packaged modules (VisionGuard, OmniFlow, DentaMind), or custom R&D support.",
+    "common_questions_label": "Common questions:",
+    "placeholder": "Type your message or drag images here...",
+    "status_connected": "Connected",
+    "status_connecting": "Connecting...",
+    "status_disconnected": "Disconnected (Click to reconnect)",
+    "send": "Send",
+    "thinking": "Thinking",
+    "error_failed": "Failed to send message. Please try again."
   }
 }

@@ -327,9 +327,9 @@ async function run() {
       ["badge", "title", "subtitle", "description"],
       [
         "About Us",
-        "About Saigon International Dental Clinic",
+        "About Duong Nguyen Solutions",
         "Dental Care in Vietnam",
-        "Welcome to Saigon International Dental Clinic, where top-tier dentistry meets absolute transparency. For over 15 years, we have been the trusted partner for international patients seeking high-quality, reliable dental care in Vietnam.",
+        "Welcome to Duong Nguyen Solutions, where top-tier dentistry meets absolute transparency. For over 15 years, we have been the trusted partner for international patients seeking high-quality, reliable dental care in Vietnam.",
       ],
     );
     await linkToAboutPage(client, aboutPageId, heroId, "about.hero", "hero", 0);
@@ -498,7 +498,7 @@ async function run() {
       [
         "Core Values",
         "Our Core Values",
-        "The foundational principles that guide every interaction at Saigon International Dental Clinic.",
+        "The foundational principles that guide every interaction at Duong Nguyen Solutions.",
       ],
     );
     await linkToAboutPage(

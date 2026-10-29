@@ -1,0 +1,50 @@
+# Local development overrides for docker-compose.yml.
+# Start with: docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+services:
+  strapi:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      PUBLIC_URL: http://localhost:1337
+      FRONTEND_URL: http://localhost:3000
+      NEXTJS_URL: http://localhost:3000
+      CLOUDFLARE_TUNNEL_HOST: ""
+
+  frontend:
+    build:
+      args:
+        NEXT_PUBLIC_STRAPI_URL: http://localhost:1337
+        NEXT_PUBLIC_STRAPI_API_TOKEN: ${STRAPI_API_TOKEN:-dev-token}
+        NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+        NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY:-}
+        NEXT_PUBLIC_CHAT_WS_URL: ws://localhost:3000/api/ws
+    environment:
+      STRAPI_URL: http://strapi:1337
+      NEXT_PUBLIC_STRAPI_URL: http://localhost:1337
+      NEXT_PUBLIC_STRAPI_API_TOKEN: ${NEXT_PUBLIC_STRAPI_API_TOKEN:-${STRAPI_API_TOKEN:-dev-token}}
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY:-local-dev}
+    ports: !override
+      - "3000:4444"
+    healthcheck: !override
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:4444"]
+      interval: 30s
+      timeout: 10s
+      start_period: 40s
+      retries: 3
+
+  postgres:
+    ports: !override
+      - "5434:5432"
+
+volumes:
+  postgres_data:
+    name: ai-enterprise-local-postgres-data
+  strapi_uploads:
+    name: ai-enterprise-local-strapi-uploads
+  strapi_cache:
+    name: ai-enterprise-local-strapi-cache
+

@@ -136,10 +136,10 @@ async function updateAboutUsPage(imageIds) {
   const aboutUsContent = {
     hero: {
       badge: "About Us",
-      title: "About Saigon International Dental Clinic",
+      title: "About Duong Nguyen Solutions",
       subtitle: "Your lifelong partner in oral health and confident smiles.",
       description:
-        "Saigon International Dental Clinic is a leading provider of advanced dental care in Vietnam. We combine modern technology, international standards, and a highly experienced team to deliver safe, effective, and aesthetic dental solutions.",
+        "Duong Nguyen Solutions is a leading provider of advanced dental care in Vietnam. We combine modern technology, international standards, and a highly experienced team to deliver safe, effective, and aesthetic dental solutions.",
       images: [
         { id: imageIds["dental_team.jpg"] },
         { id: imageIds["patient_consultation.jpg"] },
@@ -318,10 +318,10 @@ async function updateAboutUsPage(imageIds) {
 
   const aboutUsData = {
     data: {
-      title: "About Us - Saigon International Dental Clinic",
+      title: "About Us - Duong Nguyen Solutions",
       slug: "about-us",
       description:
-        "Learn about our mission, values, and the team behind Saigon International Dental Clinic",
+        "Learn about our mission, values, and the team behind Duong Nguyen Solutions",
       content: JSON.stringify(aboutUsContent),
       publishedAt: new Date().toISOString(),
     },

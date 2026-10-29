@@ -238,7 +238,7 @@ async function run() {
       ) VALUES (
         'contact-page',
         'Contact Us',
-        'Get in touch with Saigon International Dental Clinic',
+        'Get in touch with Duong Nguyen Solutions',
         CURRENT_TIMESTAMP
       ) RETURNING id
     `);

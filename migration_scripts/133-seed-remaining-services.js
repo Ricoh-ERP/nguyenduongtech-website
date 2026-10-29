@@ -256,15 +256,15 @@ const SERVICES = {
 
   // 2. DENTAL IMPLANTS
   "dental-implants": {
-    title: "Dental Implants Vietnam | Saigon International Dental Clinic",
+    title: "Dental Implants Vietnam | Duong Nguyen Solutions",
     description:
-      "Restore your smile and chewing function with advanced dental implants at Saigon International Dental Clinic. High-quality care for lasting results.",
+      "Restore your smile and chewing function with advanced dental implants at Duong Nguyen Solutions. High-quality care for lasting results.",
     layout: [
       {
         __component: "dental-implants.hero",
         h1: "What're Dental Implants?",
         subtitle:
-          "Restore your smile and chewing function with advanced dental implants at Saigon International Dental Clinic. High-quality care for lasting results.",
+          "Restore your smile and chewing function with advanced dental implants at Duong Nguyen Solutions. High-quality care for lasting results.",
       },
       {
         __component: "dental-implants.what-are-implants",
@@ -525,7 +525,7 @@ const SERVICES = {
 
   // 3. DENTAL CROWNS
   "dental-crowns": {
-    title: "Dental Crowns in Vietnam | Saigon International Dental Clinic",
+    title: "Dental Crowns in Vietnam | Duong Nguyen Solutions",
     description:
       "A dental crown is a tooth-shaped cap placed over a damaged, decayed, or weakened tooth to restore its shape, size, strength, and appearance.",
     layout: [
@@ -540,7 +540,7 @@ const SERVICES = {
         badge: "Journey",
         h2: "Your Dental Crown Treatment Journey",
         subtitle:
-          "Getting a dental crown at Saigon International Dental Clinic typically requires two short appointments over 24-48 hours.",
+          "Getting a dental crown at Duong Nguyen Solutions typically requires two short appointments over 24-48 hours.",
         steps: [
           {
             num: "01",

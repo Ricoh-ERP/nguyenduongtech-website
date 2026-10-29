@@ -24,10 +24,10 @@ const client = new Client({
 });
 
 const customerPageData = {
-  title: "Our Customers - Saigon International Dental Clinic",
+  title: "Our Customers - Duong Nguyen Solutions",
   slug: "customers",
   description:
-    "Discover why thousands of patients trust Saigon International Dental Clinic for their dental care needs.",
+    "Discover why thousands of patients trust Duong Nguyen Solutions for their dental care needs.",
   content: JSON.stringify({
     hero: {
       badge: "Our Customers",

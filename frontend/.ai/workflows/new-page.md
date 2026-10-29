@@ -73,7 +73,7 @@ const client = new Client({
 });
 
 const pageData = {
-  title: "Page Title - Saigon International Dental Clinic",
+  title: "Page Title - Duong Nguyen Solutions",
   slug: "page-slug",
   description: "Page meta description for SEO",
   content: JSON.stringify({

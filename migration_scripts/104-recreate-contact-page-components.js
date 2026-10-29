@@ -69,7 +69,7 @@ async function migrate() {
       RETURNING id
     `,
       [
-        "Contact Saigon International Dental Clinic.",
+        "Contact Duong Nguyen Solutions.",
         "Experience the next level of dental care. Reach out instantly and let our experts guide you to your perfect smile.",
         null,
       ],

@@ -2,42 +2,38 @@ version: "1.0"
 
 services:
   strapi:
-    image: vanhoadotbui2628/dental_cms:1.0.0
+    image: vanhoadotbui2628/ai_enterprise_cms:1.1.0
     platform: linux/amd64
-    container_name: dental-strapi-prod
+    container_name: ai_enterprise_cms
     restart: unless-stopped
     environment:
       HOST: 0.0.0.0
       PORT: 1337
-      NODE_ENV: production
-      DANGEROUSLY_DISABLE_HOST_CHECK: "true"
+      DANGEROUSLY_DISABLE_HOST_CHECK: true
       VITE_ALLOWED_HOSTS: all
-      APP_KEYS: ${STRAPI_APP_KEYS}
-      API_TOKEN_SALT: ${STRAPI_API_TOKEN_SALT}
-      ADMIN_JWT_SECRET: ${STRAPI_ADMIN_JWT_SECRET}
-      TRANSFER_TOKEN_SALT: ${STRAPI_TRANSFER_TOKEN_SALT}
-      JWT_SECRET: ${STRAPI_JWT_SECRET}
+      APP_KEYS: 1r05bMPHwD42mUYeOWRNTw==,0OklUtllewJlZhzHPcEs1A==,HYPHeVFKy21fbmYRkNXsng==,U6MGvCrIvYzwFc5BX+jC3g==
+      API_TOKEN_SALT: HFBTyl5TbQh4LRyq68kY3A==
+      ADMIN_JWT_SECRET: Ow3nHJBVT5378ti+xvpQQg==
+      TRANSFER_TOKEN_SALT: x8Voe+7fNjUrTNinjMqfTg==
+      JWT_SECRET: Ow3nHJBVT5378ti+xvpQQg==
       DATABASE_CLIENT: postgres
-      DATABASE_HOST: ${POSTGRES_HOST}
-      DATABASE_PORT: ${POSTGRES_PORT}
-      DATABASE_NAME: ${POSTGRES_DB}
-      DATABASE_USERNAME: ${POSTGRES_USER}
-      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
-      DATABASE_SSL: "false"
-
-      # URLs
-      PUBLIC_URL: ${STRAPI_PUBLIC_URL}
-      FRONTEND_URL: ${FRONTEND_URL}
-      NEXTJS_URL: ${NEXTJS_URL}
-      PREVIEW_SECRET: ${NEXT_PREVIEW_SECRET}
-      STRAPI_WEBHOOK_SECRET: ${STRAPI_WEBHOOK_SECRET}
-      # Cloudflare tunnel — hostname only (no https://), used by allowedHosts + CORS
-      CLOUDFLARE_TUNNEL_HOST: ${CLOUDFLARE_TUNNEL_HOST}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ai_enterprise_postgres
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: killallwogs123132
+      DATABASE_SSL: false
+      PUBLIC_URL: https://guild-biblical-expectations-easily.trycloudflare.com
+      FRONTEND_URL: https://duongnguyensolution.ddns.net
+      PREVIEW_SECRET: your-secure-preview-secret-change-in-production
+      CLOUDFLARE_TUNNEL_HOST: nhakhoaquoctesaigon.com
+      STRAPI_WEBHOOK_SECRET: dental-webhook-secret-2026-change-in-production
+      NEXTJS_URL: https://duongnguyensolution.ddns.net
     volumes:
-      - strapi_uploads:/app/public/uploads
-      - strapi_cache:/app/.cache
+      - strapi_uploads:/opt/app/public/uploads
+      - strapi_cache:/opt/app/.cache
     ports:
-      - "1337:1337"
+      - "127.0.0.1:1337:1337"
     networks:
       - dental-network-prod
     healthcheck:
@@ -46,7 +42,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "require('http').get('http://localhost:1337/_health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
+          "require('http').get('http://127.0.0.1:1337/_health', (r) => {process.exit(r.statusCode === 200 || r.statusCode === 204 ? 0 : 1)})",
         ]
       interval: 30s
       timeout: 10s
@@ -55,10 +51,12 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: dental-postgres-prod
+    container_name: ai_enterprise_postgres
     restart: unless-stopped
+    ports:
+      - "5432:5432"
     environment:
-      POSTGRES_DB: dental_cms_strapi
+      POSTGRES_DB: ai_enterprise_postgres
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     volumes:
@@ -72,30 +70,35 @@ services:
       retries: 5
   frontend:
     platform: linux/amd64
-    image: vanhoadotbui2628/dental_frontend:2.0.0
-    container_name: frontend-prod
+    image: vanhoadotbui2628/ai-enterprise_frontend:1.0.0
+    container_name: ai-enterprise_frontend
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      STRAPI_URL: ${STRAPI_URL}
-      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
-      NEXT_PREVIEW_SECRET: ${NEXT_PREVIEW_SECRET}
-      RECAPTCHA_SECRET_KEY: ${RECAPTCHA_SECRET_KEY}
-      SMTP_HOST: ${SMTP_HOST}
-      SMTP_PORT: ${SMTP_PORT}
-      SMTP_SECURE: ${SMTP_SECURE}
-      SMTP_USER: ${SMTP_USER}
-      SMTP_PASSWORD: ${SMTP_PASSWORD}
-      EMAIL_FROM: ${EMAIL_FROM}
-      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME}
-      EMAIL_TO_ADMIN: ${EMAIL_TO_ADMIN}
-      EMAIL_TO_STAFF: ${EMAIL_TO_STAFF}
-      EMAIL_ENABLED: ${EMAIL_ENABLED}
-      EMAIL_RETRY_ATTEMPTS: ${EMAIL_RETRY_ATTEMPTS}
-      EMAIL_RETRY_DELAY: ${EMAIL_RETRY_DELAY}
-      STRAPI_WEBHOOK_SECRET: ${STRAPI_WEBHOOK_SECRET}
+      NEXT_PUBLIC_SERVER_URL: https://duongnguyensolution.ddns.net
+      NEXT_PUBLIC_RECAPTCHA_SITE_KEY: 6Le2L-ssAAAAAMyCwPzijbszuvYcGm65rB_dugQp
+      RECAPTCHA_SECRET_KEY: 6Le2L-ssAAAAACl3AJaOKD0aJSxtaYnC-hVV5ytY
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: 587
+      SMTP_SECURE: false
+      SMTP_USER: vanhoa.bui2628@gmail.com
+      SMTP_PASSWORD: ljoxbahedlrxnkzn
+      EMAIL_FROM: noreply@duongnguyensolution.ddns.net
+      EMAIL_FROM_NAME: Duong Nguyen Solutions
+      EMAIL_TO_ADMIN: vanhoa.bui2628@gmail.com
+      EMAIL_TO_STAFF: vanhoa.bui2628@gmail.com
+      EMAIL_ENABLED: true
+      EMAIL_RETRY_ATTEMPTS: 3
+      NEXT_PUBLIC_STRAPI_API_TOKEN: 4e6d88a2b97d896e67cca05d99de96d408654b857c2b03afbead33db6b9056012e691075b6c1348a458a6e227cd432001873c9283b71ad24927a30dfbba2d92c28e25f4ce050dbf4875e556cd9b4cdf63e5ffdf1066b819948401e716069a9a4cb60b71e2586a7989abba0e5ec0bd45bfd94abe6516e6837d391908700cc1488
+      EMAIL_RETRY_DELAY: 5000
+      STRAPI_URL: http://dental-strapi-prod:1337
+      NEXT_PUBLIC_STRAPI_URL: https://guild-biblical-expectations-easily.trycloudflare.com
+      STRAPI_API_TOKEN: 4e6d88a2b97d896e67cca05d99de96d408654b857c2b03afbead33db6b9056012e691075b6c1348a458a6e227cd432001873c9283b71ad24927a30dfbba2d92c28e25f4ce050dbf4875e556cd9b4cdf63e5ffdf1066b819948401e716069a9a4cb60b71e2586a7989abba0e5ec0bd45bfd94abe6516e6837d391908700cc1488
+      STRAPI_WEBHOOK_SECRET: dental-webhook-secret-2026-change-in-production
+      NEXT_PREVIEW_SECRET: your-secure-preview-secret-change-in-production
+      NEXT_PUBLIC_CHAT_WS_URL: ws://temporary-jelsoft-memorial-resolve.trycloudflare.com/api/ws
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     networks:
       - dental-network-prod
     healthcheck:
@@ -106,7 +109,7 @@ services:
           "--no-verbose",
           "--tries=1",
           "--spider",
-          "http://localhost:3000",
+          "http://127.0.0.1:3000",
         ]
       interval: 30s
       timeout: 10s
