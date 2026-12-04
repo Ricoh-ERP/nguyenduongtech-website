@@ -1,5 +1,7 @@
 # OMNISYNC AI Platform Architecture (ARCHITECTURE.md)
 
+> **Current homepage note:** The homepage is an exception to the CMS-driven content flow described below. Its solution sections are currently implemented in localized Next.js components; `getHomepage()` returns mock data and its Strapi request is commented out. See [the homepage agent map](../.agent/homepage/README.md) before making homepage assumptions.
+
 This document maps out the system components, data pipelines, network protocols, and security models of the decoupled OMNISYNC AI enterprise platform.
 
 ---

@@ -1,64 +1,23 @@
-# Agent Skill: Adding Homepage Sections (Strapi v5 + Next.js 15)
+# Homepage Section Work Guide
 
-This document outlines the standard process for adding a new content block (section) to the homepage. Use this as a checklist for all end-to-end integration tasks.
+Use this workflow when adding, updating, or reviewing a homepage section. The current homepage is assembled in Next.js components; it is not currently rendered from a Strapi dynamic zone.
 
-## 📋 End-to-End Checklist
+## Before changing a section
 
-### Phase 1: Strapi Schema (Filesystem)
+1. Read [the homepage index](.agent/homepage/README.md), the matching section brief, and [shared conventions](.agent/homepage/TECH_STACK.md) as needed.
+2. Confirm current content/data ownership in code. Most section copy is in `frontend/src/app/[locale]/components/HomeIndustrialSections.tsx`; hero copy is passed by `page.tsx`; CTA fields currently come from mock `getHomepage()` data. Strapi fetching is commented out.
+3. Check the section anchor, shared navigation links, media paths, responsive behavior, and animation hooks before changing structure.
 
-1. [ ] **Define Component**: Create `strapi-cms/src/components/homepage/[name].json`.
-2. [ ] **Update Dynamic Zone**: Add the component to `layout` in `strapi-cms/src/api/homepage/content-types/homepage/schema.json`.
-3. [ ] **Sync Database**: Run `npm run build` and `npm run develop` to ensure tables are created correctly.
+## Implementation workflow
 
-### Phase 2: Strapi Controller (API Population)
+1. Keep section content localized for Vietnamese and English. Follow the existing `{ vi, en }` data pattern unless the owning component already uses `next-intl` messages.
+2. Make the smallest change in the current owner component. Keep shared header, modal, floating contact, and chat behavior in their shared components.
+3. Preserve keyboard access, meaningful image alt text, focus styles, and reduced-motion behavior.
+4. For mobile-responsive changes, isolate adjustments to responsive styles and preserve the approved desktop layout and typography.
+5. Maintain the light industrial visual language and restrained corner treatment of the target section.
+6. Keep diagrams and photos clearly illustrative. Never imply live telemetry, a real production connection, or a deployment at a pictured partner without verified evidence.
+7. Update the relevant section brief and homepage index if section order, anchor, content source, assets, interaction, or ownership changes.
 
-**CRITICAL**: Strapi v5 does not populate nested media or repeatable components by default.
+## CMS changes
 
-1. [ ] **Modify Controller**: Edit `strapi-cms/src/api/homepage/controllers/homepage.ts`.
-2. [ ] **Update Populate Map**: Add an `on` fragment for your new component inside the `populate` object.
-   ```typescript
-   'homepage.your-component': {
-     populate: {
-       items: { populate: { image: '*' } } // Populate nested media/components
-     }
-   }
-   ```
-
-### Phase 3: Database Seeding (Optional)
-
-1. [ ] **Create Seed Script**: Write a Node.js script using `axios` to `PUT` data to `/api/homepage`.
-2. [ ] **Verify Blocks**: Use `curl` to check that the API returns the correct number of blocks.
-
-### Phase 4: Frontend Implementation
-
-1. [ ] **Create React Component**: Define the visual layout in `frontend/src/components/blocks/[Name]Block.tsx`.
-2. [ ] **Map in BlockRenderer**: Add a case to the switch statement in `frontend/src/components/BlockRenderer.tsx`.
-3. [ ] **Map in Queries**: Add a case in `frontend/src/lib/api/queries.ts` to transform the API data (especially media URLs).
-
----
-
-## 🔍 Diagnostic Patterns
-
-### Checking API Response
-
-Use this command to see the active blocks on the homepage:
-
-```bash
-curl -s -H "Authorization: Bearer <TOKEN>" "<URL>/api/homepage" | jq -r '.data.layout[].__component'
-```
-
-### Database Cleanup (Emergency Only)
-
-If Strapi fails to start due to "Cannot drop table because other objects depend on it", use a custom script to drop legacy tables with `CASCADE`:
-
-```javascript
-// fix_db_drop.js
-const { Client } = require("pg");
-// Connect and run:
-// DROP TABLE IF EXISTS "public"."components_homepage_legacy" CASCADE;
-```
-
-### Strapi v5 API Caveats
-
-- **Single Types**: Use `findFirst` in the Document Service instead of `findMany`.
-- **Media**: Access media via `item.image.url` (transformed) or `item.image.data.attributes.url` (raw Strapi).
+Do not add a Strapi component/dynamic-zone block based on the old workflow below. First confirm that the homepage query and renderer have been migrated to CMS-driven content and that the user asked for that migration. The current `getHomepage()` returns `MOCK_HOMEPAGE` and has its Strapi request commented out.

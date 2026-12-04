@@ -4,7 +4,15 @@ import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, ArrowLeft, Send, CheckCircle } from "lucide-react";
 
-export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
+type InquiryType = "ready-made" | "custom-build" | "partnership" | "other";
+
+export default function InquiryForm({
+  locale = "vi",
+  initialInquiryType = "ready-made",
+}: {
+  locale?: string;
+  initialInquiryType?: InquiryType;
+}) {
   const t = useTranslations("contact");
   const [step, setStep] = useState<number>(1);
   const [formData, setFormData] = useState({
@@ -13,7 +21,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
     email: "",
     phone: "",
     industry: "",
-    inquiry_type: "ready-made",
+    inquiry_type: initialInquiryType,
     project_description: "",
     budget_range: "under_50M",
   });
@@ -21,6 +29,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validateStep = (currentStep: number) => {
     const stepErrors: Record<string, string> = {};
@@ -65,66 +74,32 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
     if (!validateStep(3)) return;
 
     setSubmitting(true);
+    setSubmitError("");
     try {
-      const strapiUrl =
-        process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
+      const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL?.replace(/\/$/, "");
+      if (!strapiUrl) throw new Error("Strapi URL is not configured");
       const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 
-      let success = false;
-      try {
-        const response = await fetch(`${strapiUrl}/api/contact-inquiries`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-          body: JSON.stringify({ data: formData }),
-        });
-        if (response.ok) {
-          success = true;
-        } else {
-          console.warn(`Primary endpoint returned status ${response.status}`);
-        }
-      } catch (tunnelErr) {
-        console.warn(
-          "Tunnel submission failed, trying local fallback:",
-          tunnelErr,
-        );
-      }
+      const response = await fetch(`${strapiUrl}/api/contact-inquiries`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ data: formData }),
+      });
 
-      // Fallback to local Strapi if tunnel failed
-      if (!success && strapiUrl !== "http://localhost:1337") {
-        try {
-          const response = await fetch(
-            "http://localhost:1337/api/contact-inquiries",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ data: formData }),
-            },
-          );
-          if (response.ok) {
-            success = true;
-          }
-        } catch (localErr) {
-          console.error("Local fallback also failed:", localErr);
-        }
+      if (!response.ok) {
+        throw new Error(`Contact request failed (${response.status})`);
       }
-
-      if (!success) {
-        console.warn(
-          "[DEV MODE] Strapi backend is currently offline/unavailable. Simulating successful form submission for demo purposes.",
-        );
-        success = true;
-      }
-
       setSubmitted(true);
     } catch (err) {
       console.error("Submission error:", err);
-      // Fallback is simulated, so this catch block is only for unexpected runtime exceptions.
-      setSubmitted(true);
+      setSubmitError(
+        locale === "vi"
+          ? "Chưa gửi được yêu cầu. Vui lòng thử lại hoặc liên hệ trực tiếp với chúng tôi."
+          : "We couldn't send your request. Please try again or contact us directly.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -132,12 +107,12 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
 
   if (submitted) {
     return (
-      <div className="bg-gradient-to-b from-[#121212] to-[#0D0D0D] border border-white/5 rounded-sm p-8 text-center max-w-lg mx-auto shadow-2xl animate-kf-scale-in">
-        <CheckCircle className="w-16 h-16 text-[#00C896] mx-auto mb-4" />
-        <h3 className="text-2xl font-black text-white mb-2 font-sans tracking-tight">
+      <div className="mx-auto max-w-lg rounded-md border border-[#d6e3eb] bg-white p-7 text-center shadow-sm animate-kf-scale-in sm:p-9">
+        <CheckCircle className="mx-auto mb-4 h-14 w-14 text-[#087e89]" />
+        <h3 className="mb-2 font-header text-2xl font-extrabold tracking-tight text-[#102a43]">
           {t("success")}
         </h3>
-        <p className="text-gray-400 text-sm font-light">
+        <p className="text-sm leading-relaxed text-[#536b7d]">
           {locale === "vi"
             ? "Đội ngũ chuyên gia Nguyễn Dương solutions sẽ phản hồi yêu cầu của bạn qua email trong thời gian sớm nhất."
             : "Nguyen Duong solutions' architects will contact you via email shortly."}
@@ -147,12 +122,12 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
   }
 
   return (
-    <div className="w-full max-w-xl mx-auto bg-gradient-to-b from-[#121212] to-[#0D0D0D] border border-white/5 rounded-sm p-6 lg:p-8 shadow-2xl">
+    <div className="mx-auto w-full max-w-xl rounded-md border border-[#d6e3eb] bg-white p-4 shadow-sm sm:p-6">
       {/* Progress Stepper */}
       <div className="flex items-center justify-between mb-8 relative">
-        <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-white/5 -translate-y-1/2 z-0" />
+        <div className="absolute left-0 right-0 top-1/2 z-0 h-0.5 -translate-y-1/2 bg-[#e3edf2]" />
         <div
-          className="absolute left-0 top-1/2 h-0.5 bg-[#E8351A] -translate-y-1/2 z-0 transition-all duration-300"
+          className="absolute left-0 top-1/2 z-0 h-0.5 -translate-y-1/2 bg-[#168eae] transition-all duration-300"
           style={{ width: `${((step - 1) / 2) * 100}%` }}
         />
 
@@ -161,8 +136,8 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
             key={s}
             className={`w-8 h-8 rounded-full flex items-center justify-center font-mono text-sm font-bold border z-10 transition-all duration-300 ${
               step >= s
-                ? "bg-[#E8351A] border-[#E8351A] text-white"
-                : "bg-[#0D0D0D] border-white/10 text-gray-500"
+                ? "border-[#087e89] bg-[#087e89] text-white"
+                : "border-[#d6e3eb] bg-white text-[#718899]"
             }`}
           >
             {s}
@@ -174,14 +149,14 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
         {/* Step 1: Corporate Details */}
         {step === 1 && (
           <div className="space-y-4 animate-kf-fade-in">
-            <h3 className="text-lg font-black text-white border-b border-white/5 pb-2 font-sans tracking-tight">
+            <h3 className="border-b border-[#dce7ed] pb-2 font-header text-lg font-extrabold tracking-tight text-[#163a54]">
               {locale === "vi"
                 ? "Bước 1: Thông tin doanh nghiệp"
                 : "Step 1: Corporate Details"}
             </h3>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold mb-1.5">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#536b7d]">
                 {t("company")} *
               </label>
               <input
@@ -189,8 +164,8 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
                 name="company_name"
                 value={formData.company_name}
                 onChange={handleChange}
-                className={`w-full px-3 py-2 bg-[#0D0D0D] border rounded-sm focus:border-[#E8351A] focus:outline-none transition-colors text-white placeholder:text-gray-600 ${
-                  errors.company_name ? "border-red-500" : "border-white/10"
+                className={`w-full rounded-md border bg-white px-3 py-2.5 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0ae] focus:border-[#168eae] focus:ring-2 focus:ring-[#168eae]/15 ${
+                  errors.company_name ? "border-red-500" : "border-[#d6e3eb]"
                 }`}
                 placeholder={
                   locale === "vi"
@@ -201,7 +176,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold mb-1.5">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#536b7d]">
                 {t("person")} *
               </label>
               <input
@@ -209,8 +184,8 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
                 name="contact_person"
                 value={formData.contact_person}
                 onChange={handleChange}
-                className={`w-full px-3 py-2 bg-[#0D0D0D] border rounded-sm focus:border-[#E8351A] focus:outline-none transition-colors text-white placeholder:text-gray-600 ${
-                  errors.contact_person ? "border-red-500" : "border-white/10"
+                className={`w-full rounded-md border bg-white px-3 py-2.5 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0ae] focus:border-[#168eae] focus:ring-2 focus:ring-[#168eae]/15 ${
+                  errors.contact_person ? "border-red-500" : "border-[#d6e3eb]"
                 }`}
                 placeholder="Nguyễn Văn A"
               />
@@ -218,7 +193,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold mb-1.5">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#536b7d]">
                   {t("email")} *
                 </label>
                 <input
@@ -226,15 +201,15 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`w-full px-3 py-2 bg-[#0D0D0D] border rounded-sm focus:border-[#E8351A] focus:outline-none transition-colors text-white placeholder:text-gray-600 ${
-                    errors.email ? "border-red-500" : "border-white/10"
+                  className={`w-full rounded-md border bg-white px-3 py-2.5 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0ae] focus:border-[#168eae] focus:ring-2 focus:ring-[#168eae]/15 ${
+                    errors.email ? "border-red-500" : "border-[#d6e3eb]"
                   }`}
-                  placeholder="contact@nguyenduong.ai"
+                  placeholder="solution@nguyenduongtech.com"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold mb-1.5">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#536b7d]">
                   {t("phone")}
                 </label>
                 <input
@@ -242,14 +217,14 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-[#0D0D0D] border border-white/10 rounded-sm focus:border-[#E8351A] focus:outline-none transition-colors text-white placeholder:text-gray-600"
-                  placeholder="0901234567"
+                  className="w-full rounded-md border border-[#d6e3eb] bg-white px-3 py-2.5 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0ae] focus:border-[#168eae] focus:ring-2 focus:ring-[#168eae]/15"
+                  placeholder="0903710018"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold mb-1.5">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#536b7d]">
                 {t("industry")}
               </label>
               <input
@@ -257,7 +232,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
                 name="industry"
                 value={formData.industry}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#0D0D0D] border border-white/10 rounded-sm focus:border-[#E8351A] focus:outline-none transition-colors text-white placeholder:text-gray-600"
+                className="w-full rounded-md border border-[#d6e3eb] bg-white px-3 py-2.5 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0ae] focus:border-[#168eae] focus:ring-2 focus:ring-[#168eae]/15"
                 placeholder="Xây dựng / Thương mại điện tử / Y tế"
               />
             </div>
@@ -267,21 +242,21 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
         {/* Step 2: Project Scope & Collaboration Model */}
         {step === 2 && (
           <div className="space-y-4 animate-kf-fade-in">
-            <h3 className="text-lg font-black text-white border-b border-white/5 pb-2 font-sans tracking-tight">
+            <h3 className="border-b border-[#dce7ed] pb-2 font-header text-lg font-extrabold tracking-tight text-[#163a54]">
               {locale === "vi"
                 ? "Bước 2: Yêu cầu giải pháp"
                 : "Step 2: Project Scope"}
             </h3>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold mb-1.5">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#536b7d]">
                 {t("type")} *
               </label>
               <select
                 name="inquiry_type"
                 value={formData.inquiry_type}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#0D0D0D] border border-white/10 rounded-sm focus:border-[#E8351A] focus:outline-none transition-colors text-white"
+                className="w-full rounded-md border border-[#d6e3eb] bg-white px-3 py-2.5 text-sm text-[#102a43] outline-none transition-colors focus:border-[#168eae] focus:ring-2 focus:ring-[#168eae]/15"
               >
                 <option value="ready-made">{t("types.ready-made")}</option>
                 <option value="custom-build">{t("types.custom-build")}</option>
@@ -291,7 +266,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold mb-1.5">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#536b7d]">
                 {t("desc")}
               </label>
               <textarea
@@ -299,7 +274,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
                 value={formData.project_description}
                 onChange={handleChange}
                 rows={5}
-                className="w-full px-3 py-2 bg-[#0D0D0D] border border-white/10 rounded-sm focus:border-[#E8351A] focus:outline-none transition-colors text-white text-sm placeholder:text-gray-600"
+                className="w-full rounded-md border border-[#d6e3eb] bg-white px-3 py-2.5 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0ae] focus:border-[#168eae] focus:ring-2 focus:ring-[#168eae]/15"
                 placeholder={
                   locale === "vi"
                     ? "Mô tả chi tiết bài toán kinh doanh, quy trình hiện tại và kết quả kỳ vọng..."
@@ -313,21 +288,21 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
         {/* Step 3: Financial Framework & Confirmation */}
         {step === 3 && (
           <div className="space-y-4 animate-kf-fade-in">
-            <h3 className="text-lg font-black text-white border-b border-white/5 pb-2 font-sans tracking-tight">
+            <h3 className="border-b border-[#dce7ed] pb-2 font-header text-lg font-extrabold tracking-tight text-[#163a54]">
               {locale === "vi"
                 ? "Bước 3: Ngân sách & Xác nhận"
                 : "Step 3: Financial Framework"}
             </h3>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold mb-1.5">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#536b7d]">
                 {t("budget")}
               </label>
               <select
                 name="budget_range"
                 value={formData.budget_range}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#0D0D0D] border border-white/10 rounded-sm focus:border-[#E8351A] focus:outline-none transition-colors text-white"
+                className="w-full rounded-md border border-[#d6e3eb] bg-white px-3 py-2.5 text-sm text-[#102a43] outline-none transition-colors focus:border-[#168eae] focus:ring-2 focus:ring-[#168eae]/15"
               >
                 <option value="under_50M">{t("budgets.under_50M")}</option>
                 <option value="between_50M_200M">
@@ -340,7 +315,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
               </select>
             </div>
 
-            <div className="bg-[#1A1A2E]/30 p-4 rounded-sm border border-white/5 space-y-2 text-sm text-gray-300 font-light">
+            <div className="space-y-2 rounded-md border border-[#dce7ed] bg-[#f1f6fa] p-4 text-sm text-[#536b7d]">
               <p>
                 <strong>{t("company")}:</strong> {formData.company_name}
               </p>
@@ -359,12 +334,18 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
         )}
 
         {/* Navigation Buttons */}
-        <div className="flex items-center justify-between pt-4 border-t border-white/5">
+        {submitError && (
+          <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+            {submitError}
+          </p>
+        )}
+
+        <div className="flex items-center justify-between border-t border-[#dce7ed] pt-4">
           {step > 1 ? (
             <button
               type="button"
               onClick={handlePrev}
-              className="flex items-center gap-1.5 px-4 py-2 border border-white/10 rounded-sm font-extrabold text-sm text-gray-300 hover:bg-white/5 transition-colors"
+              className="flex items-center gap-1.5 rounded-md border border-[#d6e3eb] px-4 py-2 font-bold text-sm text-[#536b7d] transition-colors hover:bg-[#f1f6fa]"
             >
               <ArrowLeft className="w-4 h-4" />
               {locale === "vi" ? "Quay lại" : "Back"}
@@ -377,7 +358,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
             <button
               type="button"
               onClick={handleNext}
-              className="flex items-center gap-1.5 px-6 py-2.5 bg-[#E8351A] hover:bg-[#C12711] text-white border border-[#E8351A] rounded-sm font-extrabold text-sm transition-colors shadow-lg shadow-red-500/10"
+              className="flex items-center gap-1.5 rounded-md border border-[#087e89] bg-[#087e89] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#086c78]"
             >
               {locale === "vi" ? "Tiếp tục" : "Next"}
               <ArrowRight className="w-4 h-4" />
@@ -386,7 +367,7 @@ export default function InquiryForm({ locale = "vi" }: { locale?: string }) {
             <button
               type="submit"
               disabled={submitting}
-              className="flex items-center gap-1.5 px-6 py-2.5 bg-[#E8351A] hover:bg-[#C12711] text-white border border-[#E8351A] rounded-sm font-extrabold text-sm transition-colors disabled:opacity-50 shadow-lg shadow-red-500/10"
+              className="flex items-center gap-1.5 rounded-md border border-[#087e89] bg-[#087e89] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#086c78] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? t("submitting") : t("submit")}
               <Send className="w-4 h-4" />

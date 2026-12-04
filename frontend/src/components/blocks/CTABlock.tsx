@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useLocale } from "next-intl";
 import { NavigationLink } from "@/src/components/ui/NavigationLink";
 import type { HomepageCTABlock } from "@/src/types/strapi";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
@@ -21,11 +22,15 @@ interface CTABlockProps {
 
 export function CTABlock({ data }: CTABlockProps) {
   const { shouldSimplify } = useMobileAnimation();
+  const locale = useLocale();
+  const buttonLink = /^\/(?:[a-z]{2}\/)?contact(?:[/?#]|$)/i.test(data.buttonLink)
+    ? `/${locale}#contact`
+    : data.buttonLink;
 
   const isExternal =
-    data.buttonLink.startsWith("http") ||
-    data.buttonLink.startsWith("mailto:") ||
-    data.buttonLink.startsWith("tel:");
+    buttonLink.startsWith("http") ||
+    buttonLink.startsWith("mailto:") ||
+    buttonLink.startsWith("tel:");
 
   // Split heading to highlight specific text
   const renderHeading = () => {
@@ -128,7 +133,7 @@ export function CTABlock({ data }: CTABlockProps) {
               >
                 {isExternal ? (
                   <a
-                    href={data.buttonLink}
+                    href={buttonLink}
                     className="group relative inline-flex items-center justify-center px-10 py-5 rounded-2xl text-white font-bold text-sm sm:text-base md:text-xl overflow-hidden shadow-xl hover:shadow-primary-500/30 transition-all duration-300 whitespace-nowrap"
                   >
                     <span className="absolute inset-0 bg-gradient-to-r from-[#1E3A5F] to-[#2B5A8E] group-hover:scale-105 transition-transform duration-500" />
@@ -151,7 +156,7 @@ export function CTABlock({ data }: CTABlockProps) {
                   </a>
                 ) : (
                   <NavigationLink
-                    href={data.buttonLink}
+                    href={buttonLink}
                     className="group relative inline-flex items-center justify-center px-10 py-5 rounded-2xl text-white font-bold text-sm sm:text-base md:text-xl overflow-hidden shadow-xl hover:shadow-primary-500/30 transition-all duration-300 whitespace-nowrap"
                   >
                     <span className="absolute inset-0 bg-gradient-to-r from-[#1E3A5F] to-[#2B5A8E] group-hover:scale-105 transition-transform duration-500" />

@@ -4,9 +4,7 @@ import { getDentalBleachingPage } from "@/src/lib/api/queries";
 /**
  * API Route: /api/dental-bleaching
  *
- * Fetches dental bleaching page data from Strapi CMS.
- * This route acts as a proxy between the client and Strapi,
- * allowing client-side components to fetch data without CORS issues.
+ * Serves the local dental bleaching page data while the CMS content type is not connected.
  */
 export async function GET() {
   try {

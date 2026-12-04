@@ -31,6 +31,7 @@ interface ChatComposerProps {
   disabled?: boolean;
   placeholder?: string;
   isMaximized?: boolean;
+  lightTheme?: boolean;
 }
 
 export function ChatComposer({
@@ -42,6 +43,7 @@ export function ChatComposer({
   disabled = false,
   placeholder,
   isMaximized = false,
+  lightTheme = false,
 }: ChatComposerProps) {
   const t = useTranslations("chat");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -147,7 +149,9 @@ export function ChatComposer({
     <div
       className={cn(
         "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-b-[inherit]",
-        isMaximized ? "bg-[#0D0D0D] px-8 py-5" : "bg-[#0D0D0D] px-4 pb-4 pt-2",
+        lightTheme
+          ? isMaximized ? "bg-white px-8 py-5" : "bg-white px-4 pb-4 pt-2"
+          : isMaximized ? "bg-[#0D0D0D] px-8 py-5" : "bg-[#0D0D0D] px-4 pb-4 pt-2",
       )}
     >
       <div className="max-w-4xl mx-auto w-full flex flex-col gap-2">
@@ -157,7 +161,7 @@ export function ChatComposer({
             {attachedImages.map((img) => (
               <div
                 key={img.id}
-                className="relative w-14 h-14 rounded-xl overflow-hidden border border-white/10 group shadow-sm bg-gray-900 shrink-0"
+                className={`relative w-14 h-14 rounded-xl overflow-hidden border group shadow-sm shrink-0 ${lightTheme ? "border-[#dce7ed] bg-[#f1f6fa]" : "border-white/10 bg-gray-900"}`}
               >
                 <Image
                   src={img.url}
@@ -194,12 +198,19 @@ export function ChatComposer({
         {/* Input Pill */}
         <div
           className={cn(
-            "bg-[#121212] border transition-all duration-200 flex items-end",
+            "border transition-all duration-200 flex items-end",
+            lightTheme ? "bg-white" : "bg-[#121212]",
             isMaximized
-              ? "border-white/10 hover:border-white/20 rounded-2xl px-4 py-3 gap-3 shadow-inner focus-within:border-[#E8351A] focus-within:ring-2 focus-within:ring-[#E8351A]/20"
+              ? lightTheme
+                ? "border-[#dce7ed] hover:border-[#9fcbd0] rounded-2xl px-4 py-3 gap-3 shadow-inner focus-within:border-[#087e89] focus-within:ring-2 focus-within:ring-[#087e89]/20"
+                : "border-white/10 hover:border-white/20 rounded-2xl px-4 py-3 gap-3 shadow-inner focus-within:border-[#E8351A] focus-within:ring-2 focus-within:ring-[#E8351A]/20"
               : isFocused
-                ? "border-[#E8351A] ring-2 ring-[#E8351A]/20 rounded-xl px-3 py-2 gap-2"
-                : "border-white/10 hover:border-white/20 rounded-xl px-3 py-2 gap-2",
+                ? lightTheme
+                  ? "border-[#087e89] ring-2 ring-[#087e89]/20 rounded-xl px-3 py-2 gap-2"
+                  : "border-[#E8351A] ring-2 ring-[#E8351A]/20 rounded-xl px-3 py-2 gap-2"
+                : lightTheme
+                  ? "border-[#dce7ed] hover:border-[#9fcbd0] rounded-xl px-3 py-2 gap-2"
+                  : "border-white/10 hover:border-white/20 rounded-xl px-3 py-2 gap-2",
           )}
         >
           {/* File Input and Trigger Button */}
@@ -216,7 +227,7 @@ export function ChatComposer({
             onClick={handleFileSelect}
             disabled={disabled}
             aria-label="Attach image"
-            className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 ${lightTheme ? "text-[#718899] hover:text-[#087e89] hover:bg-[#eaf5f6]" : "text-gray-400 hover:text-white hover:bg-white/10"}`}
           >
             <svg
               className="w-5 h-5"
@@ -247,8 +258,8 @@ export function ChatComposer({
             aria-label="Nhập tin nhắn"
             aria-multiline="true"
             className={cn(
-              "flex-1 resize-none bg-transparent text-sm text-white",
-              "placeholder:text-gray-500 leading-relaxed outline-none",
+              "flex-1 resize-none bg-transparent text-sm leading-relaxed outline-none",
+              lightTheme ? "text-[#27465e] placeholder:text-[#91a4b1]" : "text-white placeholder:text-gray-500",
               "min-h-[24px] max-h-32 py-0.5",
               "disabled:opacity-50 disabled:cursor-not-allowed",
               "transition-colors duration-150",
@@ -264,8 +275,12 @@ export function ChatComposer({
               "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center",
               "transition-all duration-200",
               canSend
-                ? "bg-[#E8351A] text-white hover:bg-[#c92d14] active:scale-90 shadow-[0_2px_8px_rgba(232,53,26,0.3)] hover:shadow-[0_4px_12px_rgba(232,53,26,0.5)] cursor-pointer"
-                : "bg-[#222] text-gray-600 cursor-not-allowed",
+                ? lightTheme
+                  ? "bg-[#087e89] text-white hover:bg-[#0a5c5c] active:scale-90 shadow-[0_2px_8px_rgba(8,126,137,0.2)] hover:shadow-[0_4px_12px_rgba(8,126,137,0.3)] cursor-pointer"
+                  : "bg-[#E8351A] text-white hover:bg-[#c92d14] active:scale-90 shadow-[0_2px_8px_rgba(232,53,26,0.3)] hover:shadow-[0_4px_12px_rgba(232,53,26,0.5)] cursor-pointer"
+                : lightTheme
+                  ? "bg-[#e5eff5] text-[#9aabb6] cursor-not-allowed"
+                  : "bg-[#222] text-gray-600 cursor-not-allowed",
             )}
           >
             <svg

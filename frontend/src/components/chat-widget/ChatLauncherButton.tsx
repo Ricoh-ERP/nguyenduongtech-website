@@ -22,6 +22,7 @@ interface ChatLauncherButtonProps {
   onClick: () => void;
   unreadCount?: number;
   aiChatConfig?: AIChatConfig | null;
+  lightTheme?: boolean;
 }
 
 export function ChatLauncherButton({
@@ -29,6 +30,7 @@ export function ChatLauncherButton({
   onClick,
   unreadCount = 0,
   aiChatConfig,
+  lightTheme = false,
 }: ChatLauncherButtonProps) {
   const hasAvatar = !!aiChatConfig?.aiAvatar?.url;
 
@@ -37,8 +39,8 @@ export function ChatLauncherButton({
       {/* Pulse ring — only when closed and not having a custom avatar */}
       {!isOpen && !hasAvatar && (
         <>
-          <span className="absolute inset-0 rounded-full bg-[#E8351A] animate-ping opacity-25 pointer-events-none" />
-          <span className="absolute inset-[-4px] rounded-full bg-[#E8351A] animate-ping opacity-10 pointer-events-none [animation-delay:0.4s]" />
+          <span className={`absolute inset-0 rounded-full ${lightTheme ? "bg-[#168eae]" : "bg-[#E8351A]"} animate-ping opacity-25 pointer-events-none`} />
+          <span className={`absolute inset-[-4px] rounded-full ${lightTheme ? "bg-[#168eae]" : "bg-[#E8351A]"} animate-ping opacity-10 pointer-events-none [animation-delay:0.4s]`} />
         </>
       )}
 
@@ -48,15 +50,19 @@ export function ChatLauncherButton({
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         className={cn(
-          "relative w-14 h-14 rounded-full flex items-center justify-center overflow-hidden",
+          "relative h-11 w-11 rounded-full flex items-center justify-center overflow-hidden sm:h-14 sm:w-14",
           "transition-all duration-300 ease-out",
           "hover:scale-110 active:scale-95",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
           isOpen
-            ? "bg-[#121212] border border-white/10 shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
+            ? lightTheme
+              ? "bg-[#087e89] border border-white/30 shadow-[0_8px_20px_rgba(8,126,137,0.3)]"
+              : "bg-[#121212] border border-white/10 shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
             : hasAvatar
               ? "bg-transparent border-0 shadow-none"
-              : "bg-gradient-to-br from-[#E8351A] to-[#a8220f] shadow-[0_8px_24px_rgba(232,53,26,0.35)] hover:shadow-[0_12px_32px_rgba(232,53,26,0.55)]",
+              : lightTheme
+                ? "bg-gradient-to-br from-[#168eae] to-[#087e89] shadow-[0_8px_24px_rgba(22,142,174,0.25)] hover:shadow-[0_12px_32px_rgba(22,142,174,0.38)]"
+                : "bg-gradient-to-br from-[#E8351A] to-[#a8220f] shadow-[0_8px_24px_rgba(232,53,26,0.35)] hover:shadow-[0_12px_32px_rgba(232,53,26,0.55)]",
         )}
       >
         {/* Icon — morphs between robot/avatar and X */}
@@ -99,7 +105,7 @@ export function ChatLauncherButton({
                 "AI Assistant"
               }
               fill
-              sizes="56px"
+              sizes="(max-width: 639px) 44px, 56px"
               className="object-cover rounded-full"
             />
           ) : (

@@ -4,44 +4,40 @@
  */
 
 import React from "react";
-import { getTranslations } from "next-intl/server";
-import { getSolutions, getHomepage } from "@/src/lib/api/queries";
+import type { Metadata } from "next";
+import { getHomepage } from "@/src/lib/api/queries";
 import DemoBookingCTA from "@/src/components/omnisync/DemoBookingCTA";
+import HomepageInquiryModal from "@/src/components/omnisync/HomepageInquiryModal";
 import fs from "fs";
 import path from "path";
 
 // Import modular homepage subcomponents
 import HomeHero from "./components/HomeHero";
-import HomePhilosophy from "./components/HomePhilosophy";
-import HomeSolutions from "./components/HomeSolutions";
-import HomeCapabilities from "./components/HomeCapabilities";
+import HomeIndustrialSections from "./components/HomeIndustrialSections";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title:
+      locale.startsWith("en")
+        ? "ND System | Practical Digitalization for Manufacturers"
+        : "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+    description: locale.startsWith("en")
+      ? "Practical digital transformation for manufacturers, connecting real-time shop-floor data with IoT, business applications, data warehouses, and AI transformation."
+      : "Triển khai số hóa thực chiến cho doanh nghiệp sản xuất: kết nối dữ liệu hiện trường thời gian thực với IoT, hệ sinh thái ứng dụng, Data Warehouse và AI Transformation.",
+  };
+}
+
 export default async function Homepage({ params }: PageProps) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "home" });
-  const solutions = await getSolutions(locale);
   const hpData = await getHomepage(locale);
+  const isVi = !locale.startsWith("en");
 
   // Copy generated assets from brain storage to local public directory at compilation time
-  try {
-    const srcDashboard =
-      "/Users/hoabui/.gemini/antigravity/brain/1445f87d-d125-4b73-8997-717fe432452d/omnisync_dashboard_mockup_1780677959252.png";
-    const destDashboard = path.join(
-      process.cwd(),
-      "public",
-      "omnisync_dashboard_mockup.png",
-    );
-    if (fs.existsSync(srcDashboard)) {
-      fs.copyFileSync(srcDashboard, destDashboard);
-    }
-  } catch (err) {
-    console.error("Homepage dashboard mockup copy failed:", err);
-  }
-
   try {
     const srcHeroBg =
       "/Users/hoabui/.gemini/antigravity/brain/1445f87d-d125-4b73-8997-717fe432452d/homepage_hero_bg_1780678227052.png";
@@ -94,70 +90,31 @@ export default async function Homepage({ params }: PageProps) {
     console.error("Technical capabilities background copy failed:", err);
   }
 
-  // Dynamic content mapping with fallback to local translation JSON files
-  const heroTagline = hpData?.hero_tagline || t("hero.tagline");
-  const heroTitle = hpData?.hero_title || t("hero.title");
-  const heroSubtitle = hpData?.hero_subtitle || t("hero.subtitle");
-  const heroCtaPrimary = hpData?.hero_cta_primary || t("hero.cta_primary");
-  const heroCtaSecondary =
-    hpData?.hero_cta_secondary || t("hero.cta_secondary");
-
-  const philosophyBadge = hpData?.philosophy_badge || t("philosophy.badge");
-  const philosophyTitle = hpData?.philosophy_title || t("philosophy.title");
-  const philosophyDescription =
-    hpData?.philosophy_description || t("philosophy.description");
-
-  const solutionsBadge = hpData?.solutions_badge || t("solutions.badge");
-  const solutionsTitle = hpData?.solutions_title || t("solutions.title");
-  const solutionsSubtitle =
-    hpData?.solutions_subtitle || t("solutions.subtitle");
-
   const ctaTitle = hpData?.cta_title || undefined;
   const ctaSubtitle = hpData?.cta_subtitle || undefined;
   const ctaButtonText = hpData?.cta_button_text || undefined;
 
   return (
-    <div className="space-y-24 pb-24 bg-[#0D0D0D]">
+    <div className="bg-[#f1f6fa] pb-24 text-[#102a43]">
+      <HomepageInquiryModal locale={locale} />
       {/* 1. Hero Block */}
       <HomeHero
         locale={locale}
-        tagline={heroTagline}
-        title={heroTitle}
-        subtitle={heroSubtitle}
-        ctaPrimary={heroCtaPrimary}
-        ctaSecondary={heroCtaSecondary}
+        tagline="Industrial System Integrator"
+        title={isVi ? "Nhà Tích Hợp Hệ Thống Hạ Tầng Điện Toán & IoT Nhà Máy" : "System Integrator Computing Infra & Factory IoT"}
+        subtitle={isVi ? "Chúng tôi kết nối hoàn hảo lớp thiết bị ngoại vi vật lý (OT) như RFID, máy in tem, trạm in Edge, camera vision, PLC băng chuyền, IoT Gateway, Robot truyền suốt về trục API của các phần mềm quản trị lõi (IT)." : "We seamlessly connect physical operational technology (OT) layers like RFID, Label Printers, Edge Print Stations, Vision Cameras, Conveyor PLCs, IoT Gateways, and Robots directly to the API axis of core IT management software."}
+        ctaPrimary={isVi ? "Giải pháp Sfactory" : "Sfactory Solutions"}
+        ctaSecondary="TracePrint & Edge Printing"
       />
 
-      {/* 2. Philosophy & Layer Stack Block */}
-      <HomePhilosophy
-        locale={locale}
-        badge={philosophyBadge}
-        title={philosophyTitle}
-        description={philosophyDescription}
-      />
-
-      {/* 3. Solutions Cards Catalog Block */}
-      <HomeSolutions
-        locale={locale}
-        badge={solutionsBadge}
-        title={solutionsTitle}
-        subtitle={solutionsSubtitle}
-        solutions={solutions}
-        track1Header={t("solutions.track1")}
-        track2Header={t("solutions.track2")}
-      />
-
-      {/* 4. Technical Capabilities Overlay Block */}
-      <HomeCapabilities
-        locale={locale}
-        badge={t("technical.badge")}
-        title={t("technical.title")}
-      />
+      {/* SYSTEM MAP is temporarily hidden while its next iteration is prepared. */}
+      <HomeIndustrialSections locale={locale} />
 
       {/* 5. Booking CTA Block */}
       <section>
         <DemoBookingCTA
           locale={locale}
+          lightTheme
           title={ctaTitle}
           subtitle={ctaSubtitle}
           buttonText={ctaButtonText}

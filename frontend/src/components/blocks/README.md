@@ -138,13 +138,14 @@ Render appropriate component
   blockType: 'cta',
   text: 'Ready to transform your smile?',
   buttonLabel: 'Book Consultation',
-  link: '/contact' // or 'tel:+1234567890' or 'https://...'
+  link: '/vi#contact' // Opens the homepage inquiry modal (locale-aware)
 }
 ```
 
 **Link Types**:
 
-- Internal: `/contact`, `/about`
+- Contact inquiries: `/{locale}#contact` opens the homepage modal
+- Other internal pages: `/{locale}/about`
 - External: `https://example.com`
 - Phone: `tel:+1234567890`
 - Email: `mailto:info@example.com`

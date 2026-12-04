@@ -1,5 +1,3 @@
-version: "1.0"
-
 services:
   strapi:
     image: vanhoadotbui2628/ai_enterprise_cms:1.1.0
@@ -33,7 +31,7 @@ services:
       - strapi_uploads:/opt/app/public/uploads
       - strapi_cache:/opt/app/.cache
     ports:
-      - "127.0.0.1:1337:1337"
+      - "${STRAPI_PORT}:1337"
     networks:
       - dental-network-prod
     healthcheck:
@@ -53,8 +51,6 @@ services:
     image: postgres:16-alpine
     container_name: ai_enterprise_postgres
     restart: unless-stopped
-    ports:
-      - "5432:5432"
     environment:
       POSTGRES_DB: ai_enterprise_postgres
       POSTGRES_USER: postgres
@@ -63,6 +59,8 @@ services:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - dental-network-prod
+    ports:
+      - "${POSTGRES_PUBLISHED_PORT}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
@@ -96,9 +94,9 @@ services:
       STRAPI_API_TOKEN: 4e6d88a2b97d896e67cca05d99de96d408654b857c2b03afbead33db6b9056012e691075b6c1348a458a6e227cd432001873c9283b71ad24927a30dfbba2d92c28e25f4ce050dbf4875e556cd9b4cdf63e5ffdf1066b819948401e716069a9a4cb60b71e2586a7989abba0e5ec0bd45bfd94abe6516e6837d391908700cc1488
       STRAPI_WEBHOOK_SECRET: dental-webhook-secret-2026-change-in-production
       NEXT_PREVIEW_SECRET: your-secure-preview-secret-change-in-production
-      NEXT_PUBLIC_CHAT_WS_URL: ws://temporary-jelsoft-memorial-resolve.trycloudflare.com/api/ws
+      NEXT_PUBLIC_CHAT_WS_URL: wss://neurosus.com/api/ws
     ports:
-      - "127.0.0.1:3000:3000"
+      - "${FRONTEND_PORT}:3000"
     networks:
       - dental-network-prod
     healthcheck:
@@ -119,14 +117,14 @@ services:
 volumes:
   postgres_data:
     driver: local
-    name: dental-postgres-data-prod
+    name: nd-system-website-postgres-data-prod
   strapi_uploads:
     driver: local
-    name: dental-strapi-uploads-prod
+    name: nd-system-website-strapi-uploads-prod
   strapi_cache:
     driver: local
-    name: dental-strapi-cache-prod
+    name: nd-system-website-strapi-cache-prod
 networks:
   dental-network-prod:
     driver: bridge
-    name: dental-network-prod
+    name: nd-system-website-network-prod

@@ -1,43 +1,9 @@
 # PerformanceAnimation Pattern
 
-This pattern defines how to implement smooth, compositor-thread entrance transitions instead of using heavy main-thread JavaScript animation libraries (like Framer Motion).
+`frontend/src/components/ui/PerformanceAnimation.tsx` is a client component for a small set of CSS-keyframe effects defined in global styles. It supports fade, scale, slide, menu-open, and lightweight float/slide presets, optional in-view triggering, and simplification on devices identified by `useMobileAnimation`.
 
----
+Use it for simple entrance effects where the existing wrapper fits. Check the current component for supported presets and reduced/simplified behavior before relying on a specific detail.
 
-## 📦 Usage Pattern
+## Homepage motion is separate
 
-Wrap above-the-fold content blocks or entrance lists with `PerformanceAnimation`:
-
-```tsx
-import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
-
-export function HeroSection() {
-  return (
-    <section className="hero-container">
-      {/* 1. Animate Hero Heading */}
-      <PerformanceAnimation preset="slide-up" delay={0.1}>
-        <h1>OMNISYNC AI Operating System</h1>
-      </PerformanceAnimation>
-
-      {/* 2. Animate Hero Tagline */}
-      <PerformanceAnimation preset="fade-in" delay={0.3}>
-        <p>Enterprise governance and workflow orchestration layers.</p>
-      </PerformanceAnimation>
-
-      {/* 3. Animate Hero Action Button */}
-      <PerformanceAnimation preset="scale-in" delay={0.5}>
-        <button className="btn-primary">Book Demo</button>
-      </PerformanceAnimation>
-    </section>
-  );
-}
-```
-
----
-
-## ⚡ Presets Available
-
-* `fade-in`: Transitions opacity from `0` to `1`.
-* `scale-in`: Opacity from `0` to `1` combined with scale from `0.95` to `1`.
-* `slide-up`: Opacity from `0` to `1` combined with translateY from `20px` to `0`.
-* `menu-open`: Opacity from `0` to `1` combined with scaleY from `0.9` to `1` (for dropdown menus).
+The homepage's process reveals and SFactory workflow use GSAP, `@gsap/react`, and ScrollTrigger in `IndustrialProcessMotion.tsx` and `SFactoryFlowMap.tsx`. Preserve their reduced-motion handling and avoid attaching competing animations to the same targets. Do not replace these orchestrated interactions with `PerformanceAnimation` without an explicit design change.

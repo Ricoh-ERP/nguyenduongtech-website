@@ -1,0 +1,589 @@
+.experience {
+  --sf-ink: #061925;
+  --sf-line: rgba(186, 222, 232, 0.17);
+  --sf-muted: #8ea7b2;
+  width: 100%;
+  margin-top: 4.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(4, 18, 29, 0.35), rgba(4, 18, 29, 0.58));
+  color: #effaff;
+  text-align: left;
+}
+
+.topline,
+.stageHeading,
+.navHeading,
+.navFooter,
+.detailPanel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topline {
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--sf-line);
+  gap: 1rem;
+}
+
+.eyebrow,
+.simulationNote,
+.navHeading,
+.stageHeading,
+.floorNumber,
+.motionButton,
+.overviewButton,
+.staticBadge,
+.sceneLegend,
+.scrollHint,
+.topicList,
+.detailReset {
+  font-family: var(--font-mono, ui-monospace), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #c8dce4;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.liveDot,
+.stageSignal,
+.legendDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.75);
+}
+
+.simulationNote {
+  color: #78939f;
+  font-size: 0.52rem;
+  text-align: right;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.navigator {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1rem 0.85rem 0.9rem 1rem;
+  border-right: 1px solid var(--sf-line);
+  background: rgba(3, 16, 26, 0.54);
+}
+
+.navHeading {
+  min-height: 31px;
+  margin: 0 0 0.55rem;
+  border-bottom: 1px solid var(--sf-line);
+  color: #718b97;
+  font-size: 0.53rem;
+  font-weight: 700;
+}
+
+.navHeading span:last-child {
+  color: #3b7583;
+}
+
+.floorButtons {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.floorButton {
+  position: relative;
+  display: flex;
+  min-height: 51px;
+  width: 100%;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #9db3bd;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.floorButton:hover,
+.floorButton:focus-visible,
+.floorButtonActive {
+  border-color: color-mix(in srgb, var(--floor-accent) 48%, transparent);
+  background: color-mix(in srgb, var(--floor-accent) 10%, rgba(5, 22, 33, 0.8));
+  color: #f4fbff;
+}
+
+.floorButton:focus-visible,
+.motionButton:focus-visible,
+.overviewButton:focus-visible,
+.detailReset:focus-visible {
+  outline: 2px solid var(--floor-accent, #2dd4bf);
+  outline-offset: 2px;
+}
+
+.floorIcon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--floor-accent) 40%, transparent);
+  color: var(--floor-accent);
+}
+
+.floorCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.floorNumber {
+  color: var(--floor-accent);
+  font-size: 0.49rem;
+  font-weight: 700;
+}
+
+.floorName {
+  overflow: hidden;
+  color: inherit;
+  font-size: 0.63rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.floorChevron {
+  flex: 0 0 auto;
+  color: var(--floor-accent);
+  opacity: 0;
+  transform: rotate(-90deg);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.floorButtonActive .floorChevron,
+.floorButton:hover .floorChevron,
+.floorButton:focus-visible .floorChevron {
+  opacity: 1;
+  transform: rotate(-90deg) translateX(2px);
+}
+
+.navFooter {
+  min-height: 39px;
+  justify-content: flex-start;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--sf-line);
+  padding-top: 0.65rem;
+}
+
+.motionButton,
+.overviewButton,
+.detailReset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  border: 0;
+  background: transparent;
+  color: #a4bac4;
+  font-size: 0.48rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.motionButton:hover,
+.overviewButton:hover,
+.detailReset:hover {
+  color: #fff;
+}
+
+.motionButton:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.visualColumn {
+  min-width: 0;
+  padding: 0 1rem 0.9rem;
+}
+
+.stageHeading {
+  min-height: 43px;
+  border-bottom: 1px solid var(--sf-line);
+  color: #b9d0d8;
+  font-size: 0.53rem;
+  font-weight: 700;
+}
+
+.stageHeading > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.stageSignal {
+  width: 6px;
+  height: 6px;
+  background: #60a5fa;
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.7);
+}
+
+.stageScale {
+  color: #607c89;
+}
+
+.svgFrame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 455px;
+  margin: 0.5rem 0 0;
+  border: 1px solid rgba(172, 213, 224, 0.11);
+  background: linear-gradient(145deg, rgba(8, 31, 45, 0.5), rgba(4, 20, 31, 0.28));
+}
+
+.svgGrid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.28;
+  background-image: linear-gradient(rgba(120, 175, 190, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 175, 190, 0.12) 1px, transparent 1px);
+  background-position: center center;
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 16%, transparent 78%);
+}
+
+.factorySvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 455px;
+  max-height: 690px;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.floorHit {
+  cursor: pointer;
+  transition: opacity 280ms ease;
+}
+
+.floorHit:hover > g,
+.floorHover > g {
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.35));
+}
+
+.actorSet {
+  pointer-events: none;
+}
+
+.conduit {
+  pointer-events: none;
+  fill: none;
+  stroke: #22d3ee;
+  stroke-width: 2;
+  stroke-dasharray: 3 9;
+  opacity: 0.42;
+  filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.55));
+}
+
+.dataFlow {
+  stroke-dasharray: 4 8;
+}
+
+.dataRing {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sceneLegend,
+.scrollHint {
+  position: absolute;
+  z-index: 2;
+  bottom: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #75919e;
+  font-size: 0.46rem;
+  pointer-events: none;
+}
+
+.sceneLegend {
+  left: 0.75rem;
+}
+
+.legendDot {
+  width: 5px;
+  height: 5px;
+}
+
+.scrollHint {
+  right: 0.75rem;
+}
+
+.detailPanel {
+  min-height: 96px;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  padding: 0.9rem 0.2rem 0.15rem;
+}
+
+.detailMarker {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--floor-accent, #2dd4bf) 60%, transparent);
+  color: var(--floor-accent, #2dd4bf);
+  font-family: var(--font-mono, ui-monospace), monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.detailText {
+  min-width: 0;
+  flex: 1;
+}
+
+.detailText h3 {
+  margin: 0;
+  color: #e9f6fa;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.detailText p {
+  max-width: 700px;
+  margin: 0.3rem 0 0;
+  color: #8ea7b2;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.topicList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-top: 0.5rem;
+}
+
+.topicList span {
+  border: 1px solid rgba(179, 216, 226, 0.16);
+  padding: 0.2rem 0.38rem;
+  color: #b3c8d0;
+  font-size: 0.45rem;
+}
+
+.staticBadge {
+  flex: 0 0 auto;
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  padding: 0.45rem 0.55rem;
+  color: #6ee7d5;
+  font-size: 0.5rem;
+}
+
+.detailReset {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+}
+
+.progressTrack {
+  height: 2px;
+  background: rgba(154, 195, 207, 0.14);
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf, #fb923c);
+  transition: width 240ms ease;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 185px minmax(0, 1fr);
+  }
+
+  .navigator {
+    padding-inline: 0.65rem;
+  }
+
+  .floorButton {
+    gap: 0.45rem;
+    padding-inline: 0.35rem;
+  }
+
+  .floorName {
+    font-size: 0.57rem;
+  }
+
+  .svgFrame,
+  .factorySvg {
+    min-height: 390px;
+  }
+}
+
+@media (max-width: 680px) {
+  .experience {
+    margin-top: 3rem;
+  }
+
+  .topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.7rem 0.75rem;
+  }
+
+  .simulationNote {
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .navigator {
+    padding: 0.7rem 0.65rem 0.35rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--sf-line);
+  }
+
+  .navHeading {
+    min-height: 25px;
+  }
+
+  .floorButtons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.3rem;
+  }
+
+  .floorButton {
+    min-height: 54px;
+    gap: 0.38rem;
+    padding: 0.38rem;
+  }
+
+  .floorIcon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .floorName {
+    font-size: 0.51rem;
+  }
+
+  .floorChevron {
+    display: none;
+  }
+
+  .navFooter {
+    min-height: 33px;
+    margin-top: 0.4rem;
+    padding-top: 0.45rem;
+  }
+
+  .visualColumn {
+    padding-inline: 0.55rem;
+  }
+
+  .stageHeading {
+    min-height: 37px;
+    font-size: 0.46rem;
+  }
+
+  .svgFrame,
+  .factorySvg {
+    min-height: 0;
+  }
+
+  .svgFrame {
+    aspect-ratio: 1 / 1.03;
+  }
+
+  .factorySvg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .sceneLegend,
+  .scrollHint {
+    bottom: 0.45rem;
+    font-size: 0.38rem;
+  }
+
+  .detailPanel {
+    min-height: 96px;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding-top: 0.75rem;
+  }
+
+  .detailMarker {
+    width: 31px;
+    height: 31px;
+  }
+
+  .detailText h3 {
+    font-size: 0.78rem;
+  }
+
+  .detailText p {
+    font-size: 0.63rem;
+  }
+
+  .staticBadge {
+    font-size: 0.42rem;
+    padding: 0.35rem;
+  }
+}
+
+@media (max-width: 410px) {
+  .floorButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .floorButton {
+    min-height: 47px;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floorButton,
+  .floorChevron,
+  .progressTrack span,
+  .floorHit {
+    transition-duration: 0.01ms !important;
+  }
+}

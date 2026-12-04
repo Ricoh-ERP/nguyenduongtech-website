@@ -2,6 +2,8 @@
 
 Use this template to define short-lived, task-specific instructions for AI agents.
 
+For homepage work, first read [`.agent/README.md`](../README.md) and the relevant [homepage section brief](../homepage/README.md).
+
 ---
 
 ## 🎯 Task Goal
@@ -35,3 +37,5 @@ Detail how the changes will be verified:
 1. **Types Verification**: Run `npx tsc --noEmit`.
 2. **Lint Checks**: Run `npm run lint`.
 3. **Manual Validation Steps**: Run dev server, visit specific route, inspect element state.
+
+For homepage tasks, also verify both locales, the section anchor/navigation link, relevant responsive behavior, and that the section brief reflects any changed content source or interaction. Run checks only when requested or required by the task instructions.

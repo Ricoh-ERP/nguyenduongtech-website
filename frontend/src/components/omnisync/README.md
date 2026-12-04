@@ -1,63 +1,12 @@
-# OMNISYNC Custom Components (`src/components/omnisync/`)
+# Shared Site Components
 
-This directory houses all shared React UI components custom-tailored for the OMNISYNC AI startup enterprise platform.
+This folder contains shared site UI despite its legacy `omnisync` directory name. For current homepage navigation and section behavior, see [`.agent/homepage/README.md`](../../../../.agent/homepage/README.md) and [shared UI notes](../../../../.agent/homepage/SHARED_UI.md).
 
-## Component Registry
+## Homepage-related components
 
-### 1. `LayerArchitectureDiagram.tsx`
+- `Header.tsx` and `HomepageNavigation.tsx`: responsive header, locale controls, section links, and accessible dropdowns.
+- `DemoBookingCTA.tsx`: consultation CTA and modal launcher.
+- `HomepageInquiryModal.tsx`: Radix Dialog containing `InquiryForm`.
+- `Footer.tsx`: global footer.
 
-- **Purpose**: Displays the interactive 4-layer AI architecture framework stack (Data, Core AI, Workflow, Governance). Supports English and Vietnamese locales via translation mapping.
-- **Usage**:
-
-  ```tsx
-  import LayerArchitectureDiagram from "@/src/components/omnisync/LayerArchitectureDiagram";
-
-  // Render in layouts with current locale
-  <LayerArchitectureDiagram locale={locale} />;
-  ```
-
-### 2. `SolutionCard.tsx`
-
-- **Purpose**: Card component for cataloging and showcasing standard and custom AI modules. Maps target routing slugs correctly based on locale.
-- **Usage**:
-
-  ```tsx
-  import SolutionCard from "@/src/components/omnisync/SolutionCard";
-
-  <SolutionCard
-    name="VisionGuard AI"
-    track="ready-made"
-    tagline="Smart HSE Monitoring"
-    description="..."
-    features={features}
-    slug="visionguard"
-    locale={locale}
-  />;
-  ```
-
-### 3. `DemoBookingCTA.tsx`
-
-- **Purpose**: Editorial-grade booking segment containing forms to request detailed workshops or target architecture consultation.
-- **Usage**:
-
-  ```tsx
-  import DemoBookingCTA from "@/src/components/omnisync/DemoBookingCTA";
-
-  <DemoBookingCTA locale={locale} />;
-  ```
-
-### 4. `TechCapabilityBlock.tsx`
-
-- **Purpose**: Segment for highlighting OMNISYNC's processing pipelines and physical system capabilities.
-
-### 5. `Header.tsx` & `Footer.tsx`
-
-- **Purpose**: Navigation headers and footers supporting dark themes and localized link targets.
-
----
-
-## Coding Standards
-
-1. **Strict Type Safety**: Always define explicit interfaces for component properties.
-2. **Localization First**: Avoid hardcoding text blocks. Retrieve translations via the `locale` parameter or next-intl namespaces.
-3. **No Direct Lucide Imports inside Templates**: Map icons dynamically using the helpers in `src/lib/utils/` to ensure uniformity.
+Other components in this folder support the wider site. Do not assume the old OMNISYNC product positioning or legacy four-layer diagram descriptions in archived notes are current homepage content.

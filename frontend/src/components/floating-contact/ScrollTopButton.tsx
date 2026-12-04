@@ -86,7 +86,7 @@ export function ScrollTopButton({ label, index }: ScrollTopButtonProps) {
       className={isVisible ? "block" : "hidden"}
     >
       <Tooltip content={label} isVisible={isHovered} position="left">
-        <div className="relative flex items-center justify-center w-14 h-14">
+        <div className="relative flex h-11 w-11 items-center justify-center sm:h-14 sm:w-14">
           {/* Main Button with Minimal Bounce (10% attention) - Icon Only */}
           <motion.button
             onClick={scrollToTop}

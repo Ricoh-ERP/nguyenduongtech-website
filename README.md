@@ -70,7 +70,7 @@ cp .env.example .env
 
 4. **Access:**
 
-- Frontend: http://localhost:3000
+- Frontend: http://localhost:18443
 - Strapi Admin: https://guild-biblical-expectations-easily.trycloudflare.com/admin
 - Strapi API: https://guild-biblical-expectations-easily.trycloudflare.com/api
 

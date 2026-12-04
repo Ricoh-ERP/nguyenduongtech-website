@@ -15,9 +15,10 @@ import { cn } from "@/src/lib/utils";
 interface ChatMarkdownProps {
   content: string;
   className?: string;
+  lightTheme?: boolean;
 }
 
-export function ChatMarkdown({ content, className }: ChatMarkdownProps) {
+export function ChatMarkdown({ content, className, lightTheme = false }: ChatMarkdownProps) {
   return (
     <div className={cn("chat-markdown text-sm leading-relaxed", className)}>
       <ReactMarkdown
@@ -61,7 +62,7 @@ export function ChatMarkdown({ content, className }: ChatMarkdownProps) {
           a: ({ href, children }) => (
             <a
               href={href}
-              className="text-primary-600 hover:text-primary-700 underline underline-offset-2 transition-colors"
+              className={`${lightTheme ? "text-[#087e89] hover:text-[#0a5c5c]" : "text-primary-600 hover:text-primary-700"} underline underline-offset-2 transition-colors`}
               target={href?.startsWith("http") ? "_blank" : undefined}
               rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
             >
@@ -79,7 +80,7 @@ export function ChatMarkdown({ content, className }: ChatMarkdownProps) {
 
           // Blockquote
           blockquote: ({ children }) => (
-            <blockquote className="border-l-2 border-primary-300 pl-3 py-0.5 my-2 italic text-gray-600 bg-primary-50/50 rounded-r">
+            <blockquote className={`border-l-2 ${lightTheme ? "border-[#9fcbd0] bg-[#eaf5f6]/70 text-[#536b7d]" : "border-primary-300 bg-primary-50/50 text-gray-600"} pl-3 py-0.5 my-2 italic rounded-r`}>
               {children}
             </blockquote>
           ),
@@ -89,7 +90,7 @@ export function ChatMarkdown({ content, className }: ChatMarkdownProps) {
             const isInline = !codeClass || !codeClass.startsWith("language-");
             if (isInline) {
               return (
-                <code className="bg-gray-100 text-primary-700 px-1 py-0.5 rounded text-xs font-mono">
+                <code className={`px-1 py-0.5 rounded text-xs font-mono ${lightTheme ? "bg-[#e5eff5] text-[#176b75]" : "bg-gray-100 text-primary-700"}`}>
                   {children}
                 </code>
               );

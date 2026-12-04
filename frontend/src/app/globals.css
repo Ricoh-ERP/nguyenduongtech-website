@@ -111,6 +111,10 @@
 }
 
 @layer components {
+  .font-header {
+    font-family: "Roboto", Arial, sans-serif;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
@@ -462,10 +466,6 @@
   }
   .backdrop-blur-subtle {
     backdrop-filter: blur(1px);
-  }
-
-  header nav a {
-    font-size: 18px !important;
   }
 
   /* Scroll-driven animation utilities for dental-implants procedure section */

@@ -6,7 +6,6 @@ import Footer from "@/src/components/omnisync/Footer";
 import { TopProgressBar } from "@/src/components/layout/TopProgressBar";
 import { FloatingContactWrapper } from "@/src/components/floating-contact";
 import { getContactMethods, getAIChatConfig } from "@/src/lib/api/queries";
-import "../globals.css";
 
 export async function generateMetadata({
   params,
@@ -17,33 +16,33 @@ export async function generateMetadata({
 
   const title =
     locale === "vi"
-      ? "Nguyễn Dương solutions - Hệ Điều Hành AI Doanh Nghiệp Thế Hệ Mới"
-      : "Nguyen Duong solutions - Next-Gen Enterprise AI Operating System";
+      ? "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất"
+      : "ND System | Practical Digitalization for Manufacturers";
 
   const description =
     locale === "vi"
-      ? "Nguyễn Dương solutions đồng hành cùng doanh nghiệp Việt tối ưu hóa vận hành, quản trị thông minh và tăng trưởng vượt trội thông qua 4 lớp giải pháp AI tích hợp sâu."
-      : "Nguyen Duong solutions empowers Vietnamese enterprises to optimize operations, govern intelligently, and scale exponentially via 4 integrated AI solution layers.";
+      ? "Triển khai số hóa thực chiến cho doanh nghiệp sản xuất: kết nối dữ liệu hiện trường thời gian thực với IoT, hệ sinh thái ứng dụng, Data Warehouse và AI Transformation."
+      : "Practical digital transformation for manufacturers, connecting real-time shop-floor data with IoT, business applications, data warehouses, and AI transformation.";
 
   return {
     title,
     description,
-    metadataBase: new URL("https://nguyenduong.solutions"),
+    metadataBase: new URL("https://nguyenduongtech.com"),
     icons: {
       icon: [
         {
-          url: "/icon.png",
+          url: "/brand/nd-system-mark.png",
           type: "image/png",
         },
         {
-          url: "/icon.png",
+          url: "/brand/nd-system-mark.png",
           sizes: "192x192",
           type: "image/png",
         },
       ],
       apple: [
         {
-          url: "/icon.png",
+          url: "/brand/nd-system-mark.png",
           sizes: "180x180",
           type: "image/png",
         },
@@ -53,13 +52,13 @@ export async function generateMetadata({
       title,
       description,
       type: "website",
-      url: `https://nguyenduong.solutions/${locale}`,
+      url: `https://nguyenduongtech.com/${locale}`,
       images: [
         {
-          url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=80",
-          width: 1200,
-          height: 630,
-          alt: title,
+          url: "/brand/nd-system-mark.png",
+          width: 1254,
+          height: 1254,
+          alt: "ND System",
         },
       ],
     },
@@ -90,12 +89,12 @@ export default async function LocaleLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap"
           rel="stylesheet"
         />
       </head>
       <body
-        className="antialiased flex flex-col min-h-screen bg-[#0D0D0D] text-[#F7F5F2] selection:bg-[#E8351A] selection:text-white"
+        className="antialiased flex flex-col min-h-screen bg-[#f1f6fa] text-[#102a43] selection:bg-[#b9e5e8] selection:text-[#102a43]"
         suppressHydrationWarning
       >
         <NextIntlClientProvider locale={locale} messages={messages}>

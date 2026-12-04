@@ -1,15 +1,16 @@
-# Known Issues & Constraints (known_issues.md)
+# Confirmed Agent Context and Homepage Caveats
 
-This log records persistent codebase bugs, structural caveats, and workflow tool constraints.
+This file contains repository facts that can otherwise mislead an agent. Recheck code before treating a caveat as current.
 
----
+## Homepage data source
 
-## 1. Tool Limitations: CLI Command Permission Block
-* **Issue**: Model environment blocks terminal command runs (`run_command` returns `unexpected user interaction type: not permission`).
-* **Workaround**: AI agents cannot run automated shell tasks (`rm`, `git`, `python`, etc.). Deletions must be performed by overwriting target documents with compact deprecation headers. Humans must run final `rm` cleanup scripts.
+- `getHomepage()` in `frontend/src/lib/api/queries.ts` currently returns `MOCK_HOMEPAGE`; its Strapi call is commented out.
+- The active homepage page passes only CTA title, subtitle, and button text from that result. The mock still contains legacy OMNISYNC/AI-oriented copy, so check what is rendered before changing CTA messaging.
 
----
+## Machine-specific asset copy
 
-## 2. Dev Environment: Cloudflare Tunnel Dynamic Mapping
-* **Issue**: Strapi public URLs configured in `.env` default to random Cloudflare Tunnel addresses.
-* **Workaround**: Next.js build-time variables (`NEXT_PUBLIC_STRAPI_URL`) must be synchronized manually whenever the tunnel reconnects to prevent browser 404/500 API errors.
+`frontend/src/app/[locale]/page.tsx` attempts to copy generated images from a hard-coded `/Users/hoabui/.gemini/...` directory into `public/` during server rendering. Those source files are not portable and may be absent in another environment. The actual runtime paths used by the hero and CTA should be checked under `frontend/public/`.
+
+## Evidence and illustration
+
+The SFactory diagram is an animated illustration, not live production telemetry. Industry photos and partner cards do not prove a specific deployment. Do not add customer, performance, compatibility, or service-level claims without confirmation.

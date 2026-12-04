@@ -6,6 +6,8 @@ export default createMiddleware({
 
   // Used when no locale matches
   defaultLocale: "vi",
+  // Ignore stale browser locale cookies when choosing the public root locale.
+  localeDetection: false,
   localePrefix: "always", // Always prefix paths (e.g. /vi/about, /en/about)
 });
 

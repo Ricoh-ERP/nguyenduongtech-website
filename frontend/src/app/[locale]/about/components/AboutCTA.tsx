@@ -32,7 +32,7 @@ export default function AboutCTA({
         </div>
         <div className="relative z-10 pt-2">
           <a
-            href={`/${locale}/contact`}
+            href={`/${locale}#contact`}
             className="inline-flex items-center gap-2 bg-[#E8351A] hover:bg-[#C12711] text-white px-8 py-3.5 rounded-sm font-extrabold text-sm transition-all duration-300 transform hover:scale-[1.02] shadow-lg shadow-red-500/20"
           >
             <span>{buttonText}</span>

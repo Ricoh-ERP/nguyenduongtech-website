@@ -25,6 +25,7 @@ interface ChatMessageListProps {
   isStreaming: boolean;
   onQuickReply: (prompt: string) => void;
   aiChatConfig?: AIChatConfig | null;
+  lightTheme?: boolean;
 }
 
 export function ChatMessageList({
@@ -35,6 +36,7 @@ export function ChatMessageList({
   isStreaming,
   onQuickReply,
   aiChatConfig,
+  lightTheme = false,
 }: ChatMessageListProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -57,6 +59,7 @@ export function ChatMessageList({
           <ChatEmptyState
             onQuickReply={onQuickReply}
             aiChatConfig={aiChatConfig}
+            lightTheme={lightTheme}
           />
         ) : (
           <>
@@ -66,13 +69,14 @@ export function ChatMessageList({
                 key={msg.id}
                 message={msg}
                 aiChatConfig={aiChatConfig}
+                lightTheme={lightTheme}
               />
             ))}
 
             {/* Thinking indicator — shown while waiting for response chunks */}
             {(isLoading || isStreaming || !!thinkingMessage) &&
               !streamingResponse.trim() && (
-                <ThinkingBubble aiChatConfig={aiChatConfig} />
+                <ThinkingBubble aiChatConfig={aiChatConfig} lightTheme={lightTheme} />
               )}
 
             {/* Live streaming message */}
@@ -85,6 +89,7 @@ export function ChatMessageList({
                 }}
                 isStreaming
                 aiChatConfig={aiChatConfig}
+                lightTheme={lightTheme}
               />
             )}
           </>

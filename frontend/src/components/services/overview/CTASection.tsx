@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { NavigationLink } from "@/src/components/ui/NavigationLink";
 import { useEnv } from "@/src/hooks/useEnv";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
@@ -12,10 +13,15 @@ interface CTASectionProps {
 }
 
 export function CTASection({ ctaData }: CTASectionProps) {
+  const pathname = usePathname();
+  const locale = pathname.split("/")[1] || "vi";
   const heading = ctaData?.heading || "Schedule Your Clinical Evaluation";
   const highlightText = ctaData?.highlight_text || "Clinical Evaluation";
   const buttonLabel = ctaData?.button_label || "Book Consultation";
-  const buttonLink = ctaData?.button_link || "/contact";
+  const requestedLink = ctaData?.button_link || `/${locale}#contact`;
+  const buttonLink = /^\/(?:[a-z]{2}\/)?contact(?:[/?#]|$)/i.test(requestedLink)
+    ? `/${locale}#contact`
+    : requestedLink;
 
   const { env } = useEnv();
   const strapiBase = env?.NEXT_PUBLIC_STRAPI_URL || env?.STRAPI_URL || "";

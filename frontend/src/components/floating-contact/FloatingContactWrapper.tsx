@@ -8,6 +8,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { FloatingButtonItem } from "./FloatingButtonItem";
 import { ScrollTopButton } from "./ScrollTopButton";
 import type { ContactMethod, AIChatConfig } from "@/src/types/strapi";
@@ -23,6 +24,12 @@ export function FloatingContactWrapper({
   contactMethods,
   aiChatConfig,
 }: FloatingContactWrapperProps) {
+  const pathname = usePathname();
+  const isHomepage = /^\/(vi|en)\/?$/.test(pathname);
+  const visibleContactMethods = contactMethods.filter(
+    (item) => item.type !== "zalo",
+  );
+
   useEffect(() => {}, [contactMethods]);
 
   return (
@@ -33,20 +40,20 @@ export function FloatingContactWrapper({
         duration: 0.5,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="fixed right-6 bottom-6 z-50 flex flex-col items-end gap-3"
+      className="fixed right-3 bottom-3 z-50 flex flex-col items-end gap-1.5 sm:right-6 sm:bottom-6 sm:gap-3"
     >
       {/* Contact Buttons */}
-      <div className="flex flex-col items-end gap-3">
-        {contactMethods.map((item, index) => (
-          <FloatingButtonItem key={item.type} item={item} index={index} />
+      <div className="flex flex-col items-end gap-1.5 sm:gap-3">
+        {visibleContactMethods.map((item, index) => (
+          <FloatingButtonItem key={item.type} item={item} index={index} lightTheme={isHomepage} />
         ))}
       </div>
 
       {/* Primary AI Dental Assistant Chat */}
-      <ChatWidget aiChatConfig={aiChatConfig} />
+      <ChatWidget aiChatConfig={aiChatConfig} initiallyOpen={!isHomepage} lightTheme={isHomepage} />
 
       {/* Scroll to Top Button */}
-      <ScrollTopButton label="Back to top" index={contactMethods.length} />
+      <ScrollTopButton label="Back to top" index={visibleContactMethods.length} />
     </MotionDiv>
   );
 }

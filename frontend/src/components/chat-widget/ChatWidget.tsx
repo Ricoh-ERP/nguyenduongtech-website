@@ -30,14 +30,16 @@ import type { AIChatConfig } from "@/src/types/strapi";
 
 interface ChatWidgetProps {
   aiChatConfig?: AIChatConfig | null;
+  initiallyOpen?: boolean;
+  lightTheme?: boolean;
 }
 
-export function ChatWidget({ aiChatConfig }: ChatWidgetProps) {
+export function ChatWidget({ aiChatConfig, initiallyOpen = true, lightTheme = false }: ChatWidgetProps) {
   // ── Hydration state ───────────────────────────────────────────────────────
   const [mounted, setMounted] = useState(false);
 
   // ── Panel state ──────────────────────────────────────────────────────────
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(initiallyOpen);
   const [isMaximized, setIsMaximized] = useState(false);
 
   useEffect(() => {
@@ -137,6 +139,7 @@ export function ChatWidget({ aiChatConfig }: ChatWidgetProps) {
         isOpen={false}
         onClick={() => setIsOpen(true)}
         aiChatConfig={aiChatConfig}
+        lightTheme={lightTheme}
       />
     );
   }
@@ -161,6 +164,7 @@ export function ChatWidget({ aiChatConfig }: ChatWidgetProps) {
         onQuickReply={handleQuickReply}
         onReconnect={reconnect}
         aiChatConfig={aiChatConfig}
+        lightTheme={lightTheme}
       />
 
       {/* The launcher button */}
@@ -168,6 +172,7 @@ export function ChatWidget({ aiChatConfig }: ChatWidgetProps) {
         isOpen={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
         aiChatConfig={aiChatConfig}
+        lightTheme={lightTheme}
       />
     </div>
   );

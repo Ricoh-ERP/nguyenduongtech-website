@@ -241,3 +241,6 @@ uploads_prod/
 
 # Keep docker-compose files but ignore local env
 docker-compose.override.yml
+
+# Third-party research repos and tools
+third_party/

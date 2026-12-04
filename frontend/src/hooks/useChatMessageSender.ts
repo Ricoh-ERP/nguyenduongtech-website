@@ -11,6 +11,19 @@ import { useRef } from "react";
 import { chatSocketService } from "@/src/services/chatSocketService";
 import type { ChatMessage } from "./useChatSocket";
 
+const DENTAL_CHAT_AVAILABLE_FILES = [
+  "file-1779272882130-p8c0tfhh2",
+  "file-1779272916328-ss4p7hkt0",
+  "file-1779272955902-tbq7xlgfk",
+  "file-1779272977185-uhytc6dr0",
+  "file-1779273001226-t8pp8j6w0",
+  "file-1779273029669-y5y01q6oy",
+  "file-1779273066143-upx3zxwuu",
+  "file-1779273079360-cimjzxb2k",
+  "file-1779273103996-iwg684qkf",
+  "file-1779273128051-dn2cjtjb2",
+];
+
 interface UseChatMessageSenderOptions {
   onMessageAdd: (message: ChatMessage) => void;
   onLoadingChange: (loading: boolean) => void;
@@ -55,8 +68,13 @@ export function useChatMessageSender({
     // 2. Send over WebSocket
     try {
       chatSocketService.execute({
+        version: "v1.0",
         query: trimmed,
         session_id: sessionId,
+        user_id: sessionId,
+        channel_id: "dental_website",
+        available_files: DENTAL_CHAT_AVAILABLE_FILES,
+        llm_model: "neura-2.0-flash",
         images: images?.map((img) => img.base64),
       });
       return true;

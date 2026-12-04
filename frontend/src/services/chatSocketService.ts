@@ -12,9 +12,8 @@
  *     { type: 'execution_complete', data: { result: { llmOutput: string } } }
  *     { type: 'execution_error',   data: { message: string } }
  *
- *   Client → Server (raw JSON over WebSocket at /api/ws):
+ *   Client → Server (`execute` Socket.IO event via the local API Gateway):
  *     {
- *       type: 'execute',
  *       version: 'v1.0',
  *       query: string,
  *       session_id: string,
@@ -37,6 +36,7 @@ export type ConnectionStatus =
   | "error";
 
 export interface ChatExecutePayload {
+  version?: string;
   query: string;
   session_id: string;
   user_id?: string;
@@ -133,10 +133,11 @@ class ChatSocketService {
         : `${url}/socket.io/?EIO=4&transport=websocket`;
     }
 
-    // Auto-upgrade ws:// to wss:// if page is loaded over HTTPS to prevent Mixed Content blocks
+    // Keep loopback gateway connections local; upgrade remote sockets on HTTPS pages.
     if (
       typeof window !== "undefined" &&
-      window.location.protocol === "https:"
+      window.location.protocol === "https:" &&
+      !["localhost", "127.0.0.1"].includes(new URL(formattedUrl).hostname)
     ) {
       if (formattedUrl.startsWith("ws://")) {
         formattedUrl = formattedUrl.replace("ws://", "wss://");
@@ -276,31 +277,16 @@ class ChatSocketService {
       return;
     }
 
-    // Hardcode parameters as requested, matching values in console image:
     const wsPayload = {
-      version: "v1.0",
-      query: `${payload.query} (Chuyển câu trả lời sang tiếng anh)`,
-      session_id: "frontend_3cf1f967-b90c-485f-a612-d61a5aafa2a9",
-      user_id: "f68076d8-2f0c-4964-b6ab-806de4a74fa5",
-      channel_id: "frontend_channel",
-      available_files: [
-        "file-1779272882130-p8c0tfhh2",
-        "file-1779272916328-ss4p7hkt0",
-        "file-1779272955902-tbq7xlgfk",
-        "file-1779272977185-uhytc6dr0",
-        "file-1779273001226-t8pp8j6w0",
-        "file-1779273029669-y5y01q6oy",
-        "file-1779273066143-upx3zxwuu",
-        "file-1779273079360-cimjzxb2k",
-        "file-1779273103996-iwg684qkf",
-        "file-1779273128051-dn2cjtjb2",
-      ],
-      images: payload.images,
-      llm_model: "neura-2.0-flash",
-      user_info: {
-        firstName: "Bùi",
-        lastName: "Văn Hoá",
-      },
+      version: payload.version ?? "v1.0",
+      query: payload.query,
+      session_id: payload.session_id,
+      user_id: payload.user_id ?? payload.session_id,
+      channel_id: payload.channel_id ?? "dental_website",
+      available_files: payload.available_files ?? [],
+      images: payload.images ?? [],
+      llm_model: payload.llm_model ?? "neura-2.0-flash",
+      ...(payload.user_info ? { user_info: payload.user_info } : {}),
     };
 
     const framedMessage = "42" + JSON.stringify(["execute", wsPayload]);

@@ -48,12 +48,14 @@ interface ChatQuickRepliesProps {
   onSelect: (prompt: string) => void;
   className?: string;
   customReplies?: CommonQuestion[];
+  lightTheme?: boolean;
 }
 
 export function ChatQuickReplies({
   onSelect,
   className,
   customReplies,
+  lightTheme = false,
 }: ChatQuickRepliesProps) {
   const replies =
     customReplies && customReplies.length > 0 ? customReplies : QUICK_REPLIES;
@@ -66,10 +68,13 @@ export function ChatQuickReplies({
           onClick={() => onSelect(item.prompt)}
           className={cn(
             "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium",
-            "bg-primary-50 text-primary-700 border border-primary-200",
-            "hover:bg-primary-100 hover:border-primary-300",
+            lightTheme
+              ? "border border-[#c9e2e5] bg-[#f1f8f9] text-[#176b75] hover:border-[#9fcbd0] hover:bg-[#e5f2f4]"
+              : "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100 hover:border-primary-300",
             "active:scale-95 transition-all duration-150",
-            "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1",
+            lightTheme
+              ? "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#087e89] focus-visible:ring-offset-1"
+              : "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1",
           )}
           aria-label={`Ask about: ${item.label}`}
         >

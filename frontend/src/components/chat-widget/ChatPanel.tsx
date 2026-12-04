@@ -48,6 +48,7 @@ interface ChatPanelProps {
   onQuickReply: (prompt: string) => void;
   onReconnect: () => void;
   aiChatConfig?: AIChatConfig | null;
+  lightTheme?: boolean;
 }
 
 export function ChatPanel({
@@ -67,6 +68,7 @@ export function ChatPanel({
   onQuickReply,
   onReconnect,
   aiChatConfig,
+  lightTheme = false,
 }: ChatPanelProps) {
   const { shouldSimplify } = useMobileAnimation();
   const [attachedImages, setAttachedImages] = useState<
@@ -224,9 +226,9 @@ export function ChatPanel({
         className={cn(
           // Base
           "fixed z-[50] flex flex-col",
-          "bg-[#0D0D0D]/95 backdrop-blur-md",
-          "border border-white/10",
-          "shadow-[0_24px_64px_rgba(232,53,26,0.15),0_8px_24px_rgba(0,0,0,0.5)]",
+          lightTheme
+            ? "border border-[#d7e4eb] bg-white/95 shadow-[0_24px_64px_rgba(8,126,137,0.14),0_8px_24px_rgba(16,42,67,0.12)] backdrop-blur-md"
+            : "border border-white/10 bg-[#0D0D0D]/95 shadow-[0_24px_64px_rgba(232,53,26,0.15),0_8px_24px_rgba(0,0,0,0.5)] backdrop-blur-md",
           "overflow-hidden",
 
           // Desktop layout
@@ -252,16 +254,16 @@ export function ChatPanel({
       >
         {/* Full Panel Drop Zone Overlay - border styling only */}
         {isDragging && (
-          <div className="absolute inset-0 bg-[#E8351A]/[0.04] border-4 border-dashed border-[#E8351A] rounded-[inherit] z-30 pointer-events-none animate-in fade-in duration-200" />
+          <div className={`absolute inset-0 ${lightTheme ? "bg-[#087e89]/[0.04] border-[#087e89]" : "bg-[#E8351A]/[0.04] border-[#E8351A]"} border-4 border-dashed rounded-[inherit] z-30 pointer-events-none animate-in fade-in duration-200`} />
         )}
 
         {/* ─── Header ─────────────────────────────────────────── */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10 bg-[#0D0D0D] rounded-t-[inherit]">
+        <div className={`flex items-center gap-3 px-4 py-3 border-b rounded-t-[inherit] ${lightTheme ? "border-[#dce7ed] bg-white" : "border-white/10 bg-[#0D0D0D]"}`}>
           {/* Clinic avatar */}
           <div
             className={cn(
               "flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden relative",
-              aiChatConfig?.aiAvatar?.url ? "bg-transparent" : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
+              aiChatConfig?.aiAvatar?.url ? "bg-transparent" : lightTheme ? "bg-gradient-to-br from-[#168eae] to-[#087e89]" : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
             )}
           >
             {aiChatConfig?.aiAvatar?.url ? (
@@ -299,13 +301,13 @@ export function ChatPanel({
 
           {/* Name + status */}
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-white leading-tight truncate">
+            <p className={`text-sm font-semibold leading-tight truncate ${lightTheme ? "text-[#163a54]" : "text-white"}`}>
               {aiChatConfig?.aiName || "OMNISYNC AI Assistant"}
             </p>
             <ConnectionStatusBadge
               status={connectionStatus}
               onReconnect={onReconnect}
-              className="[&_span.text-gray-500]:text-white/70 [&_button]:text-white/90"
+              className={lightTheme ? "[&_span.text-gray-500]:text-[#718899] [&_button]:text-[#087e89]" : "[&_span.text-gray-500]:text-white/70 [&_button]:text-white/90"}
             />
           </div>
 
@@ -313,7 +315,7 @@ export function ChatPanel({
           <button
             onClick={onToggleMaximize}
             aria-label={isMaximized ? "Minimize chat" : "Maximize chat"}
-            className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/15 active:bg-white/25 transition-all duration-150"
+            className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-150 ${lightTheme ? "text-[#718899] hover:text-[#163a54] hover:bg-[#eaf5f6] active:bg-[#dceef0]" : "text-white/70 hover:text-white hover:bg-white/15 active:bg-white/25"}`}
           >
             {isMaximized ? (
               <Minimize2 className="w-4.5 h-4.5" />
@@ -326,7 +328,7 @@ export function ChatPanel({
           <button
             onClick={onClose}
             aria-label="Close chat"
-            className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/15 active:bg-white/25 transition-all duration-150"
+            className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-150 ${lightTheme ? "text-[#718899] hover:text-[#163a54] hover:bg-[#eaf5f6] active:bg-[#dceef0]" : "text-white/70 hover:text-white hover:bg-white/15 active:bg-white/25"}`}
           >
             <svg
               className="w-4 h-4"
@@ -354,6 +356,7 @@ export function ChatPanel({
           isStreaming={isStreaming}
           onQuickReply={onQuickReply}
           aiChatConfig={aiChatConfig}
+          lightTheme={lightTheme}
         />
 
         {/* ─── Composer ────────────────────────────────────────── */}
@@ -365,6 +368,7 @@ export function ChatPanel({
           setAttachedImages={setAttachedImages}
           disabled={isSendDisabled}
           isMaximized={isMaximized}
+          lightTheme={lightTheme}
         />
       </MotionDiv>
     </>

@@ -14,8 +14,8 @@ import { motion, type Transition } from "framer-motion";
 import { useState } from "react";
 import type { ContactMethod } from "@/src/types/strapi";
 import { Tooltip } from "@/src/components/ui/Tooltip";
-import { DynamicContactIcon } from "@/src/components/icons/ContactIcons";
-import { Phone, Mail, MessageCircle, MessageSquare } from "lucide-react";
+import { DynamicContactIcon, ZaloIcon } from "@/src/components/icons/ContactIcons";
+import { Phone, Mail, MessageSquare } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 import {
   useInteractionStates,
@@ -28,6 +28,7 @@ import { MotionDiv } from "@/src/components/ui/MotionDiv";
 interface FloatingButtonItemProps {
   item: ContactMethod;
   index: number;
+  lightTheme?: boolean;
 }
 
 // Drop shadow filters matching actual icon colors from images
@@ -37,13 +38,14 @@ const dropShadowFilters: Record<string, string> = {
   gradient: "drop-shadow(0 0 30px rgba(236,72,153,0.6))", // Pink/gradient glow (instagram)
 };
 
-export function FloatingButtonItem({ item, index }: FloatingButtonItemProps) {
+export function FloatingButtonItem({ item, index, lightTheme = false }: FloatingButtonItemProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [showStars, setShowStars] = useState(false);
   const { handlers } = useInteractionStates();
 
   // Priority detection
   const isPhonePrimary = item.type === "phone";
+  const hasSemanticIcon = ["phone", "zalo", "email"].includes(item.type);
   const isSecondary =
     item.type === "facebook" ||
     item.type === "zalo" ||
@@ -173,7 +175,7 @@ export function FloatingButtonItem({ item, index }: FloatingButtonItemProps) {
       }}
     >
       <Tooltip content={item.label} isVisible={isHovered} position="left">
-        <div className="relative w-14 h-14 flex items-center justify-center">
+        <div className="relative flex h-11 w-11 items-center justify-center sm:h-14 sm:w-14">
           {/* 🔴 EXPANDING RINGS - Only for Phone (Primary) — Disable on mobile to save CPU */}
           {isPhonePrimary && !shouldSimplify && (
             <ExpandingRings
@@ -192,9 +194,9 @@ export function FloatingButtonItem({ item, index }: FloatingButtonItemProps) {
           {isSecondary && (
             <motion.div
               className="absolute inset-0 rounded-full pointer-events-none"
-              style={{
-                border: `2px solid ${
-                  item.color === "blue"
+        style={{
+          border: `2px solid ${
+            item.type === "zalo" || item.color === "blue"
                     ? "rgba(59, 130, 246, 0.2)"
                     : item.color === "green"
                       ? "rgba(34, 197, 94, 0.2)"
@@ -235,27 +237,33 @@ export function FloatingButtonItem({ item, index }: FloatingButtonItemProps) {
               scale: 0.92,
               transition: { duration: 0.1 },
             }}
-            className="relative w-14 h-14 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent"
+            className="relative h-11 w-11 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent sm:h-14 sm:w-14"
             style={{
-              filter: dropShadowFilters[item.color || "blue"],
+              filter: lightTheme && item.type !== "zalo"
+                ? "drop-shadow(0 8px 18px rgba(20, 94, 112, 0.18))"
+                : dropShadowFilters[item.type === "zalo" ? "blue" : item.color || "blue"],
             }}
             aria-label={item.label}
           >
             {/* Icon - Full Size */}
             <div className="flex items-center justify-center w-full h-full relative z-10">
-              {item.iconUrl ? (
+              {item.iconUrl && !hasSemanticIcon ? (
                 <DynamicContactIcon src={item.iconUrl} alt={item.label} />
               ) : (
                 <div className={cn(
-                  "w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg border border-white/10",
-                  item.type === "phone"
-                    ? "bg-gradient-to-br from-[#E8351A] to-[#a8220f]"
-                    : item.type === "zalo"
-                      ? "bg-gradient-to-br from-sky-400 to-sky-600"
-                      : "bg-gradient-to-br from-amber-400 to-amber-600"
+                  "flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white shadow-lg sm:h-14 sm:w-14",
+                  lightTheme
+                    ? item.type === "zalo"
+                      ? "bg-[#0068ff]"
+                      : "bg-gradient-to-br from-[#168eae] to-[#087e89]"
+                    : item.type === "phone"
+                      ? "bg-gradient-to-br from-[#E8351A] to-[#a8220f]"
+                      : item.type === "zalo"
+                        ? "bg-[#0068ff]"
+                        : "bg-gradient-to-br from-amber-400 to-amber-600"
                 )}>
                   {item.type === "phone" && <Phone className="w-5.5 h-5.5" />}
-                  {item.type === "zalo" && <MessageCircle className="w-6 h-6" />}
+                  {item.type === "zalo" && <ZaloIcon className="w-7 h-7" />}
                   {item.type === "email" && <Mail className="w-5.5 h-5.5" />}
                   {item.type !== "phone" && item.type !== "zalo" && item.type !== "email" && (
                     <MessageSquare className="w-5.5 h-5.5" />
@@ -268,7 +276,7 @@ export function FloatingButtonItem({ item, index }: FloatingButtonItemProps) {
             <FlyingStars
               isVisible={showStars}
               color={
-                (item.color || "blue") as
+              (item.type === "zalo" ? "blue" : item.color || "blue") as
                   | "blue"
                   | "green"
                   | "gradient"

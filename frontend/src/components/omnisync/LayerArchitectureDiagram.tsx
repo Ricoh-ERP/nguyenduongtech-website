@@ -1,265 +1,257 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   ARCHITECTURE_LAYERS,
   ArchitectureLayer,
 } from "@/src/lib/constants/architecture";
 import { getArchitectureIcon } from "@/src/lib/utils/architecture";
 
-/**
- * Interface representing the structure of localized general UI text keys.
- */
-interface LocalizedLabels {
-  hoverPrompt: string;
+type LocalizedLabels = {
   subHeader: string;
   componentsHeader: string;
   poweredBy: string;
   badgeLabel: string;
-}
+  imageCaption: string;
+  chooseLayer: string;
+};
 
-/**
- * Localized constant labels for the Layer Architecture Diagram.
- * Avoids inline hardcoded text in components.
- */
-const LABELS: Record<string, LocalizedLabels> = {
+const LABELS: Record<"vi" | "en", LocalizedLabels> = {
   vi: {
-    hoverPrompt: "💡 RÊ CHUỘT VÀO CÁC LỚP KIẾN TRÚC ĐỂ KHÁM PHÁ",
     subHeader: "KIẾN TRÚC NGHIỆP VỤ",
-    componentsHeader: "CÁC THÀNH PHẦN TÍCH HỢP CHÍNH:",
+    componentsHeader: "CÁC THÀNH PHẦN TÍCH HỢP CHÍNH",
     poweredBy: "Powered by Nguyễn Dương solutions",
     badgeLabel: "SECURE & SYSTEMATIC AI",
+    imageCaption: "HÌNH ẢNH MINH HỌA",
+    chooseLayer: "CHỌN MỘT LỚP ĐỂ KHÁM PHÁ",
   },
   en: {
-    hoverPrompt: "💡 HOVER OR CLICK LAYERS TO EXPLORE SPECIFICATIONS",
     subHeader: "ENTERPRISE ARCHITECTURE",
-    componentsHeader: "KEY INTEGRATED NODES:",
+    componentsHeader: "KEY INTEGRATED NODES",
     poweredBy: "Powered by Nguyen Duong solutions",
     badgeLabel: "SECURE & SYSTEMATIC AI",
+    imageCaption: "ILLUSTRATIVE IMAGE",
+    chooseLayer: "SELECT A LAYER TO EXPLORE",
   },
 };
 
-/**
- * Interactive 3D SVG isometric stack visualization representing OMNISYNC's 4-layer AI architecture.
- * Fully localized and built according to Clean Code standards.
- *
- * @param locale The active language locale ('vi' or 'en'). Default is 'vi'.
- */
+/** Illustrative image URLs selected to match each architecture layer. */
+const LAYER_IMAGES: Record<
+  number,
+  { url: string; source: string; alt: string }
+> = {
+  1: {
+    url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80",
+    source: "https://unsplash.com/s/photos/data-center",
+    alt: "Server racks representing enterprise data infrastructure",
+  },
+  2: {
+    url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80",
+    source: "https://unsplash.com/s/photos/artificial-intelligence",
+    alt: "Abstract network of glowing nodes representing AI capabilities",
+  },
+  3: {
+    url: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
+    source: "https://unsplash.com/s/photos/business-workflow",
+    alt: "Business workflow automation dashboard",
+  },
+  4: {
+    url: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1600&q=80",
+    source: "https://unsplash.com/s/photos/cyber-security",
+    alt: "Digital security concept representing AI governance and protection",
+  },
+};
+
+/** Interactive four-layer architecture selector with contextual imagery. */
 export default function LayerArchitectureDiagram({
   locale = "vi",
 }: {
   locale?: string;
 }) {
-  const [activeLayer, setActiveLayer] = useState<number>(4); // Default to L4 Governance layer
+  const [activeLayer, setActiveLayer] = useState<number>(4);
+  const [imageFailed, setImageFailed] = useState(false);
   const activeLocale = locale?.startsWith("en") ? "en" : "vi";
   const uiLabels = LABELS[activeLocale];
-
-  /**
-   * Helper function to render a single isometric slab inside the SVG container.
-   *
-   * @param layer The architecture layer specifications.
-   * @param index The vertical position index in the SVG viewport.
-   * @returns SVG Group element representing the interactive slab.
-   */
-  const renderIsometricSlab = (layer: ArchitectureLayer, index: number) => {
-    const isHoveredOrActive = activeLayer === layer.id;
-    // Y-axis offsets for vertical layout
-    const baseOffsets = [290, 205, 120, 35]; // L1 -> L4
-    const yOffset = baseOffsets[index];
-
-    // Lift slab slightly on hover to simulate interactive depth
-    const transformStyle = isHoveredOrActive
-      ? "translateY(-12px)"
-      : "translateY(0px)";
-
-    const displayName = layer.name[activeLocale].split(" (")[0];
-
-    return (
-      <g
-        key={layer.id}
-        className="transition-all duration-500 ease-out cursor-pointer"
-        style={{ transform: transformStyle }}
-        onMouseEnter={() => setActiveLayer(layer.id)}
-        onClick={() => setActiveLayer(layer.id)}
-      >
-        {/* Glow Shadow Under Active Slab */}
-        {isHoveredOrActive && (
-          <ellipse
-            cx="250"
-            cy={yOffset + 85}
-            rx="160"
-            ry="25"
-            fill={layer.accentColor}
-            opacity="0.12"
-            className="blur-[8px] transition-all duration-500"
-          />
-        )}
-
-        {/* Slab thickness bottom sides */}
-        {/* Left Side Face */}
-        <path
-          d={`M 80 ${yOffset + 40} L 250 ${yOffset + 80} L 250 ${yOffset + 95} L 80 ${yOffset + 55} Z`}
-          fill={isHoveredOrActive ? layer.accentColor : "#151515"}
-          opacity={isHoveredOrActive ? "0.75" : "1"}
-          stroke={layer.accentColor}
-          strokeWidth="0.5"
-          className="transition-all duration-500"
-        />
-        {/* Right Side Face */}
-        <path
-          d={`M 250 ${yOffset + 80} L 420 ${yOffset + 40} L 420 ${yOffset + 55} L 250 ${yOffset + 95} Z`}
-          fill={isHoveredOrActive ? layer.accentColor : "#1C1C1C"}
-          opacity={isHoveredOrActive ? "0.55" : "1"}
-          stroke={layer.accentColor}
-          strokeWidth="0.5"
-          className="transition-all duration-500"
-        />
-
-        {/* Top Face Parallelogram */}
-        <path
-          d={`M 80 ${yOffset + 40} L 250 ${yOffset} L 420 ${yOffset + 40} L 250 ${yOffset + 80} Z`}
-          fill={isHoveredOrActive ? "#1C1C1D" : "#121212"}
-          stroke={
-            isHoveredOrActive ? layer.accentColor : "rgba(255, 255, 255, 0.08)"
-          }
-          strokeWidth={isHoveredOrActive ? "1.5" : "1"}
-          className="transition-all duration-500"
-        />
-
-        {/* Monospace label text on top face */}
-        <text
-          x="250"
-          y={yOffset + 45}
-          textAnchor="middle"
-          fill={isHoveredOrActive ? "#FFFFFF" : "#888888"}
-          className="font-mono text-[10px] font-bold tracking-widest uppercase pointer-events-none transition-colors duration-300"
-        >
-          {layer.num}: {displayName}
-        </text>
-
-        {/* Dotted pointer line on active */}
-        {isHoveredOrActive && (
-          <g className="animate-kf-fade-in pointer-events-none">
-            <polyline
-              points={`420,${yOffset + 40} 460,${yOffset + 20} 490,${yOffset + 20}`}
-              fill="none"
-              stroke={layer.accentColor}
-              strokeWidth="1"
-              strokeDasharray="2 2"
-            />
-            <circle
-              cx="490"
-              cy={yOffset + 20}
-              r="2.5"
-              fill={layer.accentColor}
-            />
-          </g>
-        )}
-      </g>
-    );
-  };
-
-  const selectedLayer =
-    ARCHITECTURE_LAYERS.find((l) => l.id === activeLayer) ||
+  const selectedLayer: ArchitectureLayer =
+    ARCHITECTURE_LAYERS.find((layer) => layer.id === activeLayer) ??
     ARCHITECTURE_LAYERS[0];
+  const image = LAYER_IMAGES[selectedLayer.id];
   const layerIcon = getArchitectureIcon(selectedLayer.iconName, "w-5 h-5");
 
+  function selectLayer(layerId: number) {
+    setActiveLayer(layerId);
+    setImageFailed(false);
+  }
+
   return (
-    <div className="w-full max-w-6xl mx-auto py-6 px-4">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        {/* Interactive 3D SVG Isometric Stack Container */}
-        <div className="lg:col-span-7 flex flex-col justify-center items-center bg-[#121212]/30 border border-white/5 p-8 rounded-sm relative overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:24px_24px]" />
-
-          <div className="w-full max-w-[500px]">
-            <svg
-              viewBox="0 0 500 400"
-              className="w-full h-auto overflow-visible"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {/* Stack from bottom L1 to top L4 */}
-              {renderIsometricSlab(ARCHITECTURE_LAYERS[3], 0)} {/* L1 */}
-              {renderIsometricSlab(ARCHITECTURE_LAYERS[2], 1)} {/* L2 */}
-              {renderIsometricSlab(ARCHITECTURE_LAYERS[1], 2)} {/* L3 */}
-              {renderIsometricSlab(ARCHITECTURE_LAYERS[0], 3)} {/* L4 */}
-            </svg>
-          </div>
-
-          <div className="text-center mt-4">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-gray-500 font-bold">
-              {uiLabels.hoverPrompt}
+    <div className="mx-auto w-full max-w-6xl px-4 py-6">
+      <div className="grid min-h-[500px] grid-cols-1 gap-5 lg:grid-cols-[0.78fr_1.55fr]">
+        <nav
+          aria-label={uiLabels.chooseLayer}
+          className="flex flex-col rounded-sm border border-white/10 bg-[#101010] p-5 sm:p-6"
+        >
+          <div className="mb-5 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gray-500">
+              {uiLabels.subHeader}
+            </span>
+            <span className="text-[10px] font-mono tracking-widest text-[#E8351A]">
+              04 / LAYERS
             </span>
           </div>
-        </div>
 
-        {/* Detailed High-Density Capability Panel */}
-        <div className="lg:col-span-5 bg-gradient-to-b from-[#121212] to-[#0D0D0D] border border-white/10 rounded-sm p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+          <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+            {ARCHITECTURE_LAYERS.map((layer) => {
+              const isActive = layer.id === selectedLayer.id;
+              const icon = getArchitectureIcon(layer.iconName, "h-4 w-4");
+
+              return (
+                <button
+                  key={layer.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => selectLayer(layer.id)}
+                  onMouseEnter={() => selectLayer(layer.id)}
+                  className={`group flex min-h-[88px] w-full items-center gap-4 rounded-sm border px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8351A] ${
+                    isActive
+                      ? "border-[#E8351A]/70 bg-[#E8351A]/10 shadow-[inset_3px_0_0_#E8351A,0_0_24px_rgba(232,53,26,0.08)]"
+                      : "border-white/5 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]"
+                  }`}
+                  style={{
+                    borderLeftColor: isActive ? layer.accentColor : undefined,
+                  }}
+                >
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border transition-colors"
+                    style={{
+                      color: layer.accentColor,
+                      borderColor: `${layer.accentColor}${isActive ? "70" : "30"}`,
+                      backgroundColor: `${layer.accentColor}${isActive ? "20" : "0A"}`,
+                    }}
+                  >
+                    {icon}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="mb-1 block font-mono text-[10px] font-bold tracking-[0.16em] text-gray-500">
+                      {layer.num}
+                    </span>
+                    <span
+                      className={`block text-sm font-semibold leading-snug transition-colors ${
+                        isActive ? "text-white" : "text-gray-400 group-hover:text-gray-200"
+                      }`}
+                    >
+                      {layer.name[activeLocale].split(" (")[0]}
+                    </span>
+                  </span>
+                  <span
+                    className={`font-mono text-xs transition-all ${
+                      isActive ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0"
+                    }`}
+                    style={{ color: layer.accentColor }}
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="mt-5 border-t border-white/10 pt-4 text-[9px] font-mono uppercase tracking-[0.16em] text-gray-600">
+            {uiLabels.chooseLayer}
+          </p>
+        </nav>
+
+        <article className="relative isolate flex min-h-[500px] flex-col overflow-hidden rounded-sm border border-white/10 bg-[#090909]">
+          {!imageFailed ? (
+            <Image
+              key={image.url}
+              src={image.url}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 65vw"
+              quality={80}
+              className="object-cover transition-transform duration-700"
+              onError={() => setImageFailed(true)}
+            />
+          ) : (
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(232,53,26,0.22),transparent_45%),linear-gradient(135deg,#171717,#070707)]" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10" />
           <div
-            className="absolute top-0 right-0 w-32 h-32 rounded-full blur-[60px] pointer-events-none transition-all duration-500"
+            className="absolute inset-0 opacity-30 transition-colors duration-500"
             style={{
-              backgroundColor: selectedLayer.accentColor,
-              opacity: 0.15,
+              background: `linear-gradient(120deg, ${selectedLayer.accentColor}22, transparent 58%)`,
             }}
           />
 
-          <div className="space-y-6">
-            {/* Header info */}
-            <div className="flex items-center gap-3">
+          <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:p-9 lg:p-10">
+            <div className="flex items-start justify-between gap-4">
               <span
-                className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm flex items-center gap-1.5 transition-colors duration-300"
+                className="inline-flex items-center gap-2 border px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur-sm"
                 style={{
-                  backgroundColor: `${selectedLayer.accentColor}15`,
                   color: selectedLayer.accentColor,
+                  borderColor: `${selectedLayer.accentColor}70`,
+                  backgroundColor: "rgba(0,0,0,0.5)",
                 }}
               >
                 {layerIcon}
-                <span>{selectedLayer.num}</span>
+                {selectedLayer.num}
+                <span className="text-white/50">/</span>
+                {uiLabels.imageCaption}
               </span>
-              <span className="text-gray-500 font-mono text-xs uppercase tracking-wider font-semibold">
-                {uiLabels.subHeader}
+              <span className="hidden border border-white/15 bg-black/40 px-3 py-2 font-mono text-[9px] uppercase tracking-widest text-white/60 backdrop-blur-sm sm:inline-flex">
+                OMNISYNC AI
               </span>
             </div>
 
-            {/* Title */}
-            <h4 className="text-2xl font-black text-white tracking-tight leading-tight">
-              {selectedLayer.name[activeLocale]}
-            </h4>
+            <div className="max-w-2xl space-y-5">
+              <div className="space-y-3">
+                <p
+                  className="font-mono text-[10px] font-bold uppercase tracking-[0.22em]"
+                  style={{ color: selectedLayer.accentColor }}
+                >
+                  {uiLabels.subHeader} · {selectedLayer.num}
+                </p>
+                <h3 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+                  {selectedLayer.name[activeLocale]}
+                </h3>
+                <p className="max-w-xl text-sm leading-relaxed text-gray-200 sm:text-base">
+                  {selectedLayer.description[activeLocale]}
+                </p>
+              </div>
 
-            {/* Description */}
-            <p className="text-gray-400 text-sm leading-relaxed font-light">
-              {selectedLayer.description[activeLocale]}
-            </p>
+              <div className="space-y-3 border-t border-white/20 pt-4">
+                <h4 className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-white/55">
+                  {uiLabels.componentsHeader}
+                </h4>
+                <ul className="flex flex-wrap gap-2">
+                  {selectedLayer.components[activeLocale].map((component) => (
+                    <li
+                      key={component}
+                      className="border border-white/15 bg-black/35 px-3 py-2 text-[10px] leading-snug text-gray-100 backdrop-blur-sm sm:text-xs"
+                    >
+                      {component}
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            {/* Feature lists / components */}
-            <div className="space-y-3 pt-2">
-              <h5 className="text-[10px] font-mono uppercase tracking-wider text-gray-500 font-bold border-b border-white/10 pb-1.5">
-                {uiLabels.componentsHeader}
-              </h5>
-
-              <ul className="grid grid-cols-1 gap-2.5">
-                {selectedLayer.components[activeLocale].map((comp, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-2.5 text-xs text-gray-300 font-mono"
-                  >
-                    <span
-                      className="w-1.5 h-1.5 rounded-sm mt-1.5 shrink-0 transition-colors duration-300"
-                      style={{ backgroundColor: selectedLayer.accentColor }}
-                    />
-                    <span className="leading-tight">{comp}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[9px] font-mono uppercase tracking-wider text-white/50">
+                <span>{uiLabels.poweredBy}</span>
+                <a
+                  href={image.source}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+                >
+                  {uiLabels.imageCaption} ↗
+                </a>
+                <span>{uiLabels.badgeLabel}</span>
+              </div>
             </div>
           </div>
-
-          <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-gray-500">
-            <span>{uiLabels.poweredBy}</span>
-            <span className="uppercase tracking-wider">
-              {uiLabels.badgeLabel}
-            </span>
-          </div>
-        </div>
+        </article>
       </div>
     </div>
   );

@@ -1,0 +1,280 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  BadgeCheck,
+  BrainCircuit,
+  Boxes,
+  ChevronDown,
+  Cpu,
+  Handshake,
+  Layers,
+  LayoutGrid,
+  Network,
+  Printer,
+  type LucideIcon,
+} from "lucide-react";
+
+interface HomepageNavigationProps {
+  locale: string;
+  compact?: boolean;
+  onNavigate?: () => void;
+}
+
+interface MenuOption {
+  id: string;
+  vi: string;
+  en: string;
+  detail?: string;
+  icon: LucideIcon;
+}
+
+const factoryOptions: MenuOption[] = [
+  {
+    id: "sfactory",
+    vi: "Giải pháp Sfactory",
+    en: "Sfactory Suite",
+    detail: "APS • MES • WMS • QMS • AES",
+    icon: Cpu,
+  },
+  {
+    id: "traceprint",
+    vi: "TracePrint & Edge Printing",
+    en: "TracePrint & Edge Printing",
+    detail: "Mã hóa • In tem • Khắc DPM • RFID",
+    icon: Printer,
+  },
+  {
+    id: "nd-iot-platform",
+    vi: "Giải pháp ND-IoT",
+    en: "ND-IoT Platform",
+    detail: "Edge Plug • On-Premise • Cloud Hub",
+    icon: Network,
+  },
+  {
+    id: "nd-smart-station",
+    vi: "Smart Workstation Line",
+    en: "Smart Workstation Line",
+    detail: "Test • Binding • AI Vision • Bảo hành",
+    icon: LayoutGrid,
+  },
+];
+
+const moreOptions: MenuOption[] = [
+  { id: "thiet-bi-co-loi", vi: "Hệ sinh thái thiết bị", en: "Equipment Ecosystem", icon: Boxes },
+  { id: "doi-tac", vi: "Đối tác", en: "Partners", icon: Handshake },
+  { id: "why-choose-us", vi: "Năng lực", en: "Capabilities", icon: BadgeCheck },
+];
+
+function DropdownOptions({
+  options,
+  locale,
+  onNavigate,
+  compact = false,
+}: {
+  options: MenuOption[];
+  locale: string;
+  onNavigate?: () => void;
+  compact?: boolean;
+}) {
+  const isEnglish = locale.startsWith("en");
+
+  return (
+    <div className={compact ? "flex flex-col gap-1 pl-4 pt-2" : "w-72 border border-[#d6e3eb] bg-white py-1 shadow-xl shadow-[#183b55]/15"}>
+      {options.map(({ id, vi, en, detail, icon: Icon }, index) => (
+        <Link
+          key={id}
+          href={`/${locale}#${id}`}
+          onClick={onNavigate}
+          className={`flex items-center gap-3 px-4 py-2.5 text-[#405d70] transition-colors hover:bg-[#eaf5f6] hover:text-[#087e89] ${!compact && index ? "border-t border-[#e8eef2]" : ""}`}
+        >
+          <Icon className="h-4 w-4 shrink-0 text-[#087e89]" aria-hidden="true" />
+          <span className="min-w-0">
+          <span className={`font-header block font-bold leading-snug ${compact ? "text-[13px]" : "text-sm"}`}>{isEnglish ? en : vi}</span>
+            {detail && <span className={`mt-0.5 block font-medium text-[#718899] ${compact ? "text-[10px]" : "text-[9px] lg:text-[10px]"}`}>{detail}</span>}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function DesktopDropdown({
+  id,
+  label,
+  icon: Icon,
+  options,
+  locale,
+  open,
+  onToggle,
+  onOpen,
+  onClose,
+}: {
+  id: string;
+  label: string;
+  icon: LucideIcon;
+  options: MenuOption[];
+  locale: string;
+  open: boolean;
+  onToggle: () => void;
+  onOpen: () => void;
+  onClose: () => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dismissedRef = useRef(false);
+
+  const cancelClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimerRef.current = setTimeout(() => {
+      const container = containerRef.current;
+      const focusIsInside = container?.contains(document.activeElement) ?? false;
+      const pointerIsInside = container?.matches(":hover") ?? false;
+      if (!focusIsInside && !pointerIsInside) onClose();
+      closeTimerRef.current = null;
+    }, 180);
+  };
+
+  useEffect(() => cancelClose, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative"
+      onPointerEnter={() => {
+        dismissedRef.current = false;
+        cancelClose();
+        onOpen();
+      }}
+      onPointerLeave={scheduleClose}
+      onFocus={() => {
+        if (!dismissedRef.current) onOpen();
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+        dismissedRef.current = false;
+        scheduleClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.preventDefault();
+          dismissedRef.current = true;
+          cancelClose();
+          onClose();
+          triggerRef.current?.focus();
+        }
+      }}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={`${id}-menu`}
+        onClick={onToggle}
+        className="font-header flex items-center gap-1 whitespace-nowrap text-xs font-bold uppercase tracking-tight text-[#405d70] transition-colors hover:text-[#087e89]"
+      >
+        <Icon className="h-3.5 w-3.5 text-[#087e89]" aria-hidden="true" />
+        <span>{label}</span>
+        <ChevronDown className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+      <div
+        id={`${id}-menu`}
+        hidden={!open}
+        className="absolute left-0 top-full z-50 pt-3"
+      >
+        <DropdownOptions options={options} locale={locale} onNavigate={onClose} />
+      </div>
+    </div>
+  );
+}
+
+export function HomepageDesktopNavigation({ locale, compact = false }: HomepageNavigationProps) {
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const isEnglish = locale.startsWith("en");
+  const moreLabel = isEnglish ? "More" : "Xem thêm";
+
+  const linkClass = "font-header whitespace-nowrap text-xs font-bold uppercase tracking-tight text-[#405d70] transition-colors hover:text-[#087e89]";
+
+  return (
+    <nav
+      aria-label={isEnglish ? "Homepage sections" : "Mục trên trang chủ"}
+      className={`font-header hidden items-center gap-3 ml-3 ${compact ? "lg:flex xl:hidden" : "xl:flex"}`}
+    >
+      <Link className={linkClass} href={`/${locale}#gioi-thieu`}>
+        {isEnglish ? "About" : "Giới thiệu"}
+      </Link>
+      <DesktopDropdown
+        id={`factory-solutions-${compact ? "compact" : "wide"}`}
+        label={isEnglish ? "Smart Factory" : "Giải pháp nhà máy"}
+        icon={Layers}
+        options={factoryOptions}
+        locale={locale}
+        open={openMenu === "factory"}
+        onToggle={() => setOpenMenu(openMenu === "factory" ? null : "factory")}
+        onOpen={() => setOpenMenu("factory")}
+        onClose={() => setOpenMenu((current) => current === "factory" ? null : current)}
+      />
+      <Link className={linkClass} href={`/${locale}#dich-vu-si`}>
+        {isEnglish ? "IT-IoT Integration" : compact ? "Tích hợp IT-IoT" : "Tích hợp IT-IoT"}
+      </Link>
+      <Link className={`flex items-center gap-1 ${linkClass}`} href={`/${locale}#nd-ai-solutions`}>
+        <BrainCircuit className="h-3.5 w-3.5 text-[#087e89]" aria-hidden="true" />
+        {isEnglish ? "AI Solutions" : "Giải pháp AI"}
+      </Link>
+      <DesktopDropdown
+        id={`more-home-sections-${compact ? "compact" : "wide"}`}
+        label={moreLabel}
+        icon={Boxes}
+        options={moreOptions}
+        locale={locale}
+        open={openMenu === "more"}
+        onToggle={() => setOpenMenu(openMenu === "more" ? null : "more")}
+        onOpen={() => setOpenMenu("more")}
+        onClose={() => setOpenMenu((current) => current === "more" ? null : current)}
+      />
+    </nav>
+  );
+}
+
+export function HomepageMobileNavigation({ locale, onNavigate }: HomepageNavigationProps) {
+  const isEnglish = locale.startsWith("en");
+  const linkClass = "font-header block py-2 text-sm font-medium text-[#39596f] transition-colors hover:text-[#087e89]";
+
+  return (
+    <div className="font-header flex flex-col divide-y divide-[#e4edf1]">
+      <Link href={`/${locale}#gioi-thieu`} onClick={onNavigate} className={linkClass}>
+        {isEnglish ? "About" : "Giới thiệu"}
+      </Link>
+      <details className="group py-2">
+        <summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-semibold text-[#087e89] [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2"><Layers className="h-4 w-4" aria-hidden="true" />{isEnglish ? "Smart Factory Solutions" : "Giải pháp nhà máy thông minh"}</span>
+          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <DropdownOptions options={factoryOptions} locale={locale} onNavigate={onNavigate} compact />
+      </details>
+      <Link href={`/${locale}#dich-vu-si`} onClick={onNavigate} className={linkClass}>
+        {isEnglish ? "IT-IoT Integration" : "Tích hợp IT-IoT"}
+      </Link>
+      <Link href={`/${locale}#nd-ai-solutions`} onClick={onNavigate} className={`${linkClass} flex items-center gap-2`}>
+        <BrainCircuit className="h-4 w-4 text-[#087e89]" aria-hidden="true" />
+        {isEnglish ? "Custom AI Solutions" : "Giải pháp AI theo yêu cầu"}
+      </Link>
+      <details className="group py-2">
+        <summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-medium text-[#39596f] [&::-webkit-details-marker]:hidden">
+          <span>{isEnglish ? "More" : "Xem thêm"}</span>
+          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <DropdownOptions options={moreOptions} locale={locale} onNavigate={onNavigate} compact />
+      </details>
+    </div>
+  );
+}

@@ -14,3 +14,11 @@ Timeline record of workspace transitions:
 
 ### Deprecated / Merged
 * Overwrote legacy `.ai/system-architecture.md`, `.ai/development-standards.md`, and `.ai/MIGRATION_NOTES.md` with redirect notices.
+
+## [2026-12-04] - Homepage Agent Documentation
+
+### Added / Updated
+* Added `.agent/homepage/` index, shared UI and tech-stack guides, and section briefs for all current homepage sections.
+* Added `.agent/README.md` as the task-context entrypoint and linked it from `.ai/README.md`.
+* Reconciled stale homepage workflow, component READMEs, frontend domain map, product context, animation pattern, and environment notes with current source.
+* Recorded that homepage content is mostly inline/localized and that `getHomepage()` currently uses mock data while the Strapi request is disabled.

@@ -64,7 +64,8 @@ COPY --from=build /opt/app ./
 ENV PATH /opt/node_modules/.bin:$PATH
 
 # Create non-root user and set permissions
-RUN chown -R node:node /opt/app
+RUN mkdir -p /opt/app/public/uploads /opt/app/.cache \
+    && chown -R node:node /opt/app/public/uploads /opt/app/.cache
 USER node
 
 # Expose port

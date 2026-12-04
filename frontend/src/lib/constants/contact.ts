@@ -14,10 +14,10 @@ export const CLINIC_INFO = {
   vietNamName: "Nguyễn Dương Solutions LLC",
 
   // Dialable phone values (raw)
-  phone1: "+84901234567",
+  phone1: "+84903710018",
   phone2: "+84907654321",
 
-  email: "contact@nguyenduong.ai",
+  email: "solution@nguyenduongtech.com",
 
   // Addresses
   address: "Hanoi, Vietnam",

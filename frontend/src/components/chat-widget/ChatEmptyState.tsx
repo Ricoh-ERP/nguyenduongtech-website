@@ -15,11 +15,13 @@ import type { AIChatConfig } from "@/src/types/strapi";
 interface ChatEmptyStateProps {
   onQuickReply: (prompt: string) => void;
   aiChatConfig?: AIChatConfig | null;
+  lightTheme?: boolean;
 }
 
 export function ChatEmptyState({
   onQuickReply,
   aiChatConfig,
+  lightTheme = false,
 }: ChatEmptyStateProps) {
   const t = useTranslations("chat");
 
@@ -30,7 +32,9 @@ export function ChatEmptyState({
         className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 overflow-hidden relative ${
           aiChatConfig?.aiAvatar?.url
             ? "bg-transparent shadow-none"
-            : "bg-gradient-to-br from-[#E8351A] to-[#a8220f] shadow-[0_4px_16px_rgba(232,53,26,0.25)]"
+            : lightTheme
+              ? "bg-gradient-to-br from-[#168eae] to-[#087e89] shadow-[0_4px_16px_rgba(8,126,137,0.2)]"
+              : "bg-gradient-to-br from-[#E8351A] to-[#a8220f] shadow-[0_4px_16px_rgba(232,53,26,0.25)]"
         }`}
       >
         {aiChatConfig?.aiAvatar?.url ? (
@@ -66,18 +70,18 @@ export function ChatEmptyState({
 
       {/* Greeting / Welcome message */}
       {aiChatConfig?.welcomeMessage ? (
-        <div className="text-sm text-gray-300 mb-5 max-w-[280px] leading-relaxed whitespace-pre-line">
+        <div className={`text-sm mb-5 max-w-[280px] leading-relaxed whitespace-pre-line ${lightTheme ? "text-[#536b7d]" : "text-gray-300"}`}>
           {aiChatConfig.welcomeMessage}
         </div>
       ) : (
         <>
-          <h3 className="text-base font-semibold text-white mb-1">
+          <h3 className={`text-base font-semibold mb-1 ${lightTheme ? "text-[#163a54]" : "text-white"}`}>
             {t("welcome_title")}
           </h3>
-          <p className="text-sm text-gray-400 mb-1 leading-snug">
+          <p className={`text-sm mb-1 leading-snug ${lightTheme ? "text-[#536b7d]" : "text-gray-400"}`}>
             {t("welcome_subtitle")}
           </p>
-          <p className="text-xs text-gray-500 mb-5 max-w-[250px] leading-relaxed">
+          <p className={`text-xs mb-5 max-w-[250px] leading-relaxed ${lightTheme ? "text-[#718899]" : "text-gray-500"}`}>
             {t("welcome_body")}
           </p>
         </>
@@ -85,13 +89,14 @@ export function ChatEmptyState({
 
       {/* Quick replies */}
       <div className="w-full">
-        <p className="text-xs text-gray-500 mb-2 text-left font-semibold font-mono uppercase tracking-wider">
+          <p className={`text-xs mb-2 text-left font-semibold font-mono uppercase tracking-wider ${lightTheme ? "text-[#718899]" : "text-gray-500"}`}>
           {t("common_questions_label")}
         </p>
         <ChatQuickReplies
           onSelect={onQuickReply}
           className="justify-start"
           customReplies={aiChatConfig?.commonQuestions}
+          lightTheme={lightTheme}
         />
       </div>
     </div>

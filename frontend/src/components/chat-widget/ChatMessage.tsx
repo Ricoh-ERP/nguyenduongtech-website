@@ -19,12 +19,14 @@ interface ChatMessageProps {
   message: ChatMessageType;
   isStreaming?: boolean;
   aiChatConfig?: AIChatConfig | null;
+  lightTheme?: boolean;
 }
 
 export function ChatMessage({
   message,
   isStreaming,
   aiChatConfig,
+  lightTheme = false,
 }: ChatMessageProps) {
   const [selectedFullImage, setSelectedFullImage] = useState<string | null>(
     null,
@@ -85,7 +87,9 @@ export function ChatMessage({
           <div
             className={cn(
               "relative rounded-2xl px-4 py-2.5 text-sm leading-relaxed break-words shadow-sm font-normal text-white",
-              "bg-gradient-to-br from-[#E8351A] to-[#a8220f] rounded-tr-sm",
+              lightTheme
+                ? "bg-gradient-to-br from-[#168eae] to-[#087e89] rounded-tr-sm"
+                : "bg-gradient-to-br from-[#E8351A] to-[#a8220f] rounded-tr-sm",
             )}
           >
             <p>{message.content}</p>
@@ -147,7 +151,9 @@ export function ChatMessage({
           "flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center overflow-hidden shadow-sm relative",
           aiChatConfig?.aiAvatar?.url
             ? "bg-transparent shadow-none"
-            : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
+            : lightTheme
+              ? "bg-gradient-to-br from-[#168eae] to-[#087e89]"
+              : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
         )}
       >
         {aiChatConfig?.aiAvatar?.url ? (
@@ -183,7 +189,9 @@ export function ChatMessage({
       {/* Message bubble */}
       <div
         className={cn(
-          "relative max-w-[82%] rounded-2xl px-3.5 py-2.5 bg-[#121212] border border-white/5 text-[#F7F5F2] rounded-bl-sm shadow-[0_1px_4px_rgba(0,0,0,0.3)]",
+          lightTheme
+            ? "relative max-w-[82%] rounded-2xl rounded-bl-sm border border-[#dce7ed] bg-[#f1f6fa] px-3.5 py-2.5 text-[#27465e] shadow-[0_1px_4px_rgba(16,42,67,0.08)]"
+            : "relative max-w-[82%] rounded-2xl rounded-bl-sm border border-white/5 bg-[#121212] px-3.5 py-2.5 text-[#F7F5F2] shadow-[0_1px_4px_rgba(0,0,0,0.3)]",
         )}
       >
         {message.images && message.images.length > 0 && (
@@ -206,11 +214,11 @@ export function ChatMessage({
           </div>
         )}
 
-        <ChatMarkdown content={message.content} />
+        <ChatMarkdown content={message.content} lightTheme={lightTheme} />
 
         {/* Streaming cursor */}
         {isStreaming && (
-          <span className="inline-block w-0.5 h-3.5 bg-[#E8351A] ml-0.5 animate-pulse rounded-full align-middle" />
+          <span className={`inline-block w-0.5 h-3.5 ${lightTheme ? "bg-[#087e89]" : "bg-[#E8351A]"} ml-0.5 animate-pulse rounded-full align-middle`} />
         )}
       </div>
 
@@ -267,9 +275,10 @@ export function ChatMessage({
  */
 interface ThinkingBubbleProps {
   aiChatConfig?: AIChatConfig | null;
+  lightTheme?: boolean;
 }
 
-export function ThinkingBubble({ aiChatConfig }: ThinkingBubbleProps) {
+export function ThinkingBubble({ aiChatConfig, lightTheme = false }: ThinkingBubbleProps) {
   return (
     <div className="flex gap-2 items-end animate-in fade-in slide-in-from-bottom-2 duration-300">
       {/* Assistant avatar */}
@@ -278,7 +287,9 @@ export function ThinkingBubble({ aiChatConfig }: ThinkingBubbleProps) {
           "flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center overflow-hidden shadow-sm relative",
           aiChatConfig?.aiAvatar?.url
             ? "bg-transparent shadow-none"
-            : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
+            : lightTheme
+              ? "bg-gradient-to-br from-[#168eae] to-[#087e89]"
+              : "bg-gradient-to-br from-[#E8351A] to-[#a8220f]",
         )}
       >
         {aiChatConfig?.aiAvatar?.url ? (
@@ -310,14 +321,14 @@ export function ThinkingBubble({ aiChatConfig }: ThinkingBubbleProps) {
         )}
       </div>
 
-      <div className="bg-[#121212] border border-white/5 rounded-2xl rounded-bl-sm px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.3)] relative overflow-hidden">
+      <div className={`rounded-2xl rounded-bl-sm border px-4 py-3 shadow-sm relative overflow-hidden ${lightTheme ? "border-[#dce7ed] bg-[#f1f6fa]" : "border-white/5 bg-[#121212] shadow-[0_2px_8px_rgba(0,0,0,0.3)]"}`}>
         {/* Subtle pulsing background glow indicating active processing */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#E8351A]/5 to-transparent animate-pulse pointer-events-none" />
+        <div className={`absolute inset-0 bg-gradient-to-r ${lightTheme ? "from-[#087e89]/[0.08]" : "from-[#E8351A]/5"} to-transparent animate-pulse pointer-events-none`} />
 
         <div className="flex items-center gap-1.5 h-4 relative z-10">
-          <span className="w-1.5 h-1.5 bg-[#E8351A] rounded-full animate-bounce [animation-delay:-0.3s]" />
-          <span className="w-1.5 h-1.5 bg-[#E8351A] rounded-full animate-bounce [animation-delay:-0.15s]" />
-          <span className="w-1.5 h-1.5 bg-[#E8351A] rounded-full animate-bounce" />
+          <span className={`w-1.5 h-1.5 ${lightTheme ? "bg-[#087e89]" : "bg-[#E8351A]"} rounded-full animate-bounce [animation-delay:-0.3s]`} />
+          <span className={`w-1.5 h-1.5 ${lightTheme ? "bg-[#087e89]" : "bg-[#E8351A]"} rounded-full animate-bounce [animation-delay:-0.15s]`} />
+          <span className={`w-1.5 h-1.5 ${lightTheme ? "bg-[#087e89]" : "bg-[#E8351A]"} rounded-full animate-bounce`} />
         </div>
       </div>
     </div>

@@ -59,7 +59,7 @@ export default async function PricingPage({ params }: PageProps) {
           </div>
           <div className="pt-6">
             <Link
-              href={`/${locale}/contact?track=ready-made`}
+              href={`/${locale}?track=ready-made#contact`}
               className="block w-full text-center py-3 bg-transparent hover:bg-white/5 text-white border border-white/20 hover:border-white rounded-sm font-extrabold text-sm transition-colors"
             >
               {t("cta")}
@@ -95,7 +95,7 @@ export default async function PricingPage({ params }: PageProps) {
           </div>
           <div className="pt-6">
             <Link
-              href={`/${locale}/contact?track=custom-build`}
+              href={`/${locale}?track=custom-build#contact`}
               className="block w-full text-center py-3 bg-[#E8351A] hover:bg-[#C12711] text-white rounded-sm font-extrabold text-sm border border-[#E8351A] transition-colors shadow-lg shadow-red-500/10"
             >
               {t("cta")}

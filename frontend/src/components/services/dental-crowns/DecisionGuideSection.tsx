@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { getLocale } from "next-intl/server";
 import {
   Crown,
   Sparkles,
@@ -37,7 +38,8 @@ interface DecisionGuideSectionProps {
   };
 }
 
-export const DecisionGuideSection = ({ data }: DecisionGuideSectionProps) => {
+export const DecisionGuideSection = async ({ data }: DecisionGuideSectionProps) => {
+  const locale = await getLocale();
   const d = data || {};
   const treatments = d?.treatments || CROWNS_TREATMENTS_FALLBACK;
 
@@ -142,7 +144,7 @@ export const DecisionGuideSection = ({ data }: DecisionGuideSectionProps) => {
             Still unsure? Get a personalized treatment recommendation.
           </p>
           <Link
-            href="/contact"
+            href={`/${locale}#contact`}
             className="inline-flex items-center justify-center h-14 px-8 rounded-full bg-primary text-primary-foreground font-bold text-lg hover:bg-primary/90 transition-all shadow-[0_8px_30px_rgba(2,132,199,0.3)] hover:shadow-[0_10px_40px_rgba(2,132,199,0.4)] hover:-translate-y-1"
           >
             Book Consultation
