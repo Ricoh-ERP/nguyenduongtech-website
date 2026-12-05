@@ -27,6 +27,8 @@ export default function Footer({ locale = "vi" }: { locale?: string }) {
               <li><a href="#traceprint" className="transition-colors hover:text-[#087e89]">TracePrint & Edge Printing</a></li>
               <li><a href="#dich-vu-si" className="transition-colors hover:text-[#087e89]">{isVi ? "Quy hoạch mạng lõi VLAN xưởng" : "Factory Core VLAN Planning"}</a></li>
               <li><a href="#nd-smart-station" className="transition-colors hover:text-[#087e89]">Smart Workstation Line</a></li>
+              <li><a href="#nd-ai-solutions" className="transition-colors hover:text-[#087e89]">{isVi ? "AI tùy biến theo nghiệp vụ" : "Custom AI Solutions"}</a></li>
+              <li><a href="#nd-enterprise-ai" className="transition-colors hover:text-[#087e89]">{isVi ? "AI doanh nghiệp" : "Enterprise AI"}</a></li>
             </ul>
           </div>
           <div className="space-y-4">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import InquiryForm from "@/src/components/omnisync/InquiryForm";
@@ -13,9 +13,24 @@ import {
 } from "@/src/components/ui/dialog";
 
 const OPEN_INQUIRY_EVENT = "nd-system:open-inquiry";
+type InquiryType = "ready-made" | "custom-build" | "partnership" | "other";
+type InquiryOpenOptions = {
+  inquiryType?: InquiryType;
+  returnFocusTo?: HTMLElement | null;
+};
 
-export function openHomepageInquiryModal() {
-  window.dispatchEvent(new Event(OPEN_INQUIRY_EVENT));
+function isInquiryType(value: unknown): value is InquiryType {
+  return value === "ready-made" || value === "custom-build" || value === "partnership" || value === "other";
+}
+
+export function openHomepageInquiryModal(options?: InquiryOpenOptions) {
+  const activeElement = document.activeElement;
+  const returnFocusTo = activeElement instanceof HTMLElement && activeElement !== document.body
+    ? activeElement
+    : null;
+  window.dispatchEvent(new CustomEvent<InquiryOpenOptions>(OPEN_INQUIRY_EVENT, {
+    detail: { ...options, returnFocusTo: options?.returnFocusTo ?? returnFocusTo },
+  }));
 }
 
 export default function HomepageInquiryModal({
@@ -26,33 +41,37 @@ export default function HomepageInquiryModal({
   const t = useTranslations("contact");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const [initialInquiryType, setInitialInquiryType] = useState<
     "ready-made" | "custom-build" | "partnership" | "other"
   >("ready-made");
 
   useEffect(() => {
     const openModal = () => setOpen(true);
+    const handleOpenInquiry = (event: Event) => {
+      const detail = (event as CustomEvent<InquiryOpenOptions | undefined>).detail;
+      returnFocusRef.current = detail?.returnFocusTo ?? null;
+      setInitialInquiryType(isInquiryType(detail?.inquiryType) ? detail.inquiryType : "ready-made");
+      openModal();
+    };
     const syncFromHash = () => {
       if (pathname !== `/${locale}` && pathname !== `/${locale}/`) return;
       if (window.location.hash !== "#contact") return;
 
       const track = new URLSearchParams(window.location.search).get("track");
-      if (
-        track === "ready-made" ||
-        track === "custom-build" ||
-        track === "partnership" ||
-        track === "other"
-      ) {
-        setInitialInquiryType(track);
-      }
+      const activeElement = document.activeElement;
+      returnFocusRef.current = activeElement instanceof HTMLElement && activeElement !== document.body
+        ? activeElement
+        : null;
+      setInitialInquiryType(isInquiryType(track) ? track : "ready-made");
       openModal();
     };
 
     syncFromHash();
-    window.addEventListener(OPEN_INQUIRY_EVENT, openModal);
+    window.addEventListener(OPEN_INQUIRY_EVENT, handleOpenInquiry);
     window.addEventListener("hashchange", syncFromHash);
     return () => {
-      window.removeEventListener(OPEN_INQUIRY_EVENT, openModal);
+      window.removeEventListener(OPEN_INQUIRY_EVENT, handleOpenInquiry);
       window.removeEventListener("hashchange", syncFromHash);
     };
   }, [locale, pathname]);
@@ -70,7 +89,17 @@ export default function HomepageInquiryModal({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="flex max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-2xl flex-col gap-0 overflow-hidden rounded-md border border-[#d6e3eb] bg-[#f7fafc] p-0 text-[#102a43] shadow-[0_24px_80px_rgba(16,42,67,0.24)] sm:w-[calc(100%-3rem)]">
+      <DialogContent
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef.current;
+          returnFocusRef.current = null;
+          if (target?.isConnected) {
+            event.preventDefault();
+            target.focus({ preventScroll: true });
+          }
+        }}
+        className="flex max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-2xl flex-col gap-0 overflow-hidden rounded-md border border-[#d6e3eb] bg-[#f7fafc] p-0 text-[#102a43] shadow-[0_24px_80px_rgba(16,42,67,0.24)] sm:w-[calc(100%-3rem)]"
+      >
         <DialogHeader className="shrink-0 border-b border-[#dce7ed] bg-white px-5 py-5 pr-14 text-left sm:px-7 sm:py-6 sm:pr-16">
           <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#087e89]">
             {locale === "vi" ? "Nguyễn Dương Solutions · Tư vấn tích hợp" : "Nguyen Duong Solutions · Integration consulting"}

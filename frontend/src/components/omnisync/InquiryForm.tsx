@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, ArrowLeft, Send, CheckCircle } from "lucide-react";
 
@@ -14,6 +14,12 @@ export default function InquiryForm({
   initialInquiryType?: InquiryType;
 }) {
   const t = useTranslations("contact");
+  const inquiryTypeLabels: Record<InquiryType, string> = {
+    "ready-made": t("types.ready-made"),
+    "custom-build": t("types.custom-build"),
+    partnership: t("types.partnership"),
+    other: t("types.other"),
+  };
   const [step, setStep] = useState<number>(1);
   const [formData, setFormData] = useState({
     company_name: "",
@@ -30,6 +36,12 @@ export default function InquiryForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    setFormData((current) => current.inquiry_type === initialInquiryType
+      ? current
+      : { ...current, inquiry_type: initialInquiryType });
+  }, [initialInquiryType]);
 
   const validateStep = (currentStep: number) => {
     const stepErrors: Record<string, string> = {};
@@ -327,7 +339,7 @@ export default function InquiryForm({
               </p>
               <p>
                 <strong>{t("type")}:</strong>{" "}
-                {t(`types.${formData.inquiry_type}` as any)}
+                {inquiryTypeLabels[formData.inquiry_type]}
               </p>
             </div>
           </div>

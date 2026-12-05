@@ -13,10 +13,11 @@ This is the entry point for understanding or improving the localized ND System h
 | 5 | ND-IoT · `nd-iot-platform` | Explain the Edge, on-premise, and cloud platform tiers | [nd-iot-platform.md](sections/nd-iot-platform.md) |
 | 6 | Smart Workstation · `nd-smart-station` | Present modular station solutions for test, binding, vision, and warranty workflows | [smart-workstation.md](sections/smart-workstation.md) |
 | 7 | Custom AI · `nd-ai-solutions` | Group AI capabilities into Vision, Agent, and LLM use cases | [custom-ai.md](sections/custom-ai.md) |
-| 8 | Core equipment · `thiet-bi-co-loi` | Show hardware categories supporting industrial integration | [core-equipment.md](sections/core-equipment.md) |
-| 9 | Customers & partners · `doi-tac` | Show industry references with company links, photos, and logos | [customers-partners.md](sections/customers-partners.md) |
-| 10 | Capabilities · `why-choose-us` | Explain delivery strengths and support positioning | [capabilities.md](sections/capabilities.md) |
-| 11 | Demo booking CTA · `contact` | Invite a consultation and open the inquiry form modal | [demo-cta.md](sections/demo-cta.md) |
+| 8 | Enterprise AI · `nd-enterprise-ai` | Explain private enterprise knowledge, governed analytics, decision support, and deployment options using a synthetic interactive demo | [enterprise-ai.md](sections/enterprise-ai.md) |
+| 9 | Core equipment · `thiet-bi-co-loi` | Show hardware categories supporting industrial integration | [core-equipment.md](sections/core-equipment.md) |
+| 10 | Customers & partners · `doi-tac` | Show industry references with company links, photos, and logos | [customers-partners.md](sections/customers-partners.md) |
+| 11 | Capabilities · `why-choose-us` | Explain delivery strengths and support positioning | [capabilities.md](sections/capabilities.md) |
+| 12 | Demo booking CTA · `contact` | Invite a consultation and open the inquiry form modal | [demo-cta.md](sections/demo-cta.md) |
 
 The shared header, dropdown navigation, inquiry modal, footer, floating contact actions, and chat are covered in [shared UI](SHARED_UI.md). The implementation stack and cross-section guardrails are in [tech stack and conventions](TECH_STACK.md).
 

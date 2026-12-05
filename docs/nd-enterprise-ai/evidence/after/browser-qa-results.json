@@ -1,0 +1,148 @@
+{
+  "baseUrl": "http://127.0.0.1:3037",
+  "browser": "Chromium via workspace Playwright",
+  "timestamp": "2026-12-04T16:25:32.909Z",
+  "viewportWidths": [
+    1440,
+    1024,
+    768,
+    720,
+    390,
+    320
+  ],
+  "results": [
+    {
+      "id": "V02/vi",
+      "status": "PASS",
+      "detail": "No horizontal overflow at 320/390/720/768/1024/1440 CSS px; 720px is the narrow-layout proxy for 200% desktop zoom, not a browser zoom run."
+    },
+    {
+      "id": "V02/en",
+      "status": "PASS",
+      "detail": "No horizontal overflow at 320/390/720/768/1024/1440 CSS px; 720px is the narrow-layout proxy for 200% desktop zoom, not a browser zoom run."
+    },
+    {
+      "id": "N01/desktop",
+      "status": "PASS",
+      "detail": "AI submenu opens, remains open while pointer moves to an option, closes on Escape, and navigates to its section anchor."
+    },
+    {
+      "id": "N01/deep-link",
+      "status": "PASS",
+      "detail": "The shared homepage menu on /vi/about navigates to /vi#nd-enterprise-ai."
+    },
+    {
+      "id": "N01/compact/footer",
+      "status": "PASS",
+      "detail": "The 1024px compact menu shows Enterprise AI; homepage footer and existing LLM card link to the new anchor."
+    },
+    {
+      "id": "N03",
+      "status": "PASS",
+      "detail": "Both localized routes render and the header locale control switches to English."
+    },
+    {
+      "id": "N01/mobile",
+      "status": "PASS",
+      "detail": "Mobile menu exposes both AI links inside a keyboard-native details/summary submenu."
+    },
+    {
+      "id": "D01",
+      "status": "PASS",
+      "detail": "Current SOP citation opens its version/page/section and excerpt; archived version is not shown."
+    },
+    {
+      "id": "D02",
+      "status": "PASS",
+      "detail": "Unsupported policy question abstains; clearing sample removes answer/source and reloading restores fixture."
+    },
+    {
+      "id": "D03/D04/D05/A01",
+      "status": "PASS",
+      "detail": "Q2 metrics render from the fixture with a readable source table; keyboard tabs, evidence link, and hypothesis labels work."
+    },
+    {
+      "id": "D06",
+      "status": "PASS",
+      "detail": "On-premise, private cloud, and controlled hybrid change the labeled topology and boundary copy."
+    },
+    {
+      "id": "D07",
+      "status": "PASS",
+      "detail": "No workbench fetch/XHR calls and no local/session storage added by demo interactions."
+    },
+    {
+      "id": "N02",
+      "status": "PASS",
+      "detail": "Enterprise CTA opens modal with custom-build selected using local-only dummy input; the existing contact hash opens and Escape clears it; no inquiry was submitted."
+    },
+    {
+      "id": "A02/axe",
+      "status": "PASS",
+      "detail": "axe-core WCAG 2.1 A/AA scan found no violations in the five changed section roots."
+    },
+    {
+      "id": "M01",
+      "status": "PASS",
+      "detail": "Reduced-motion mode keeps readable static SVG and an accessible completed status."
+    },
+    {
+      "id": "M01/M02",
+      "status": "PASS",
+      "detail": "Normal-motion sequence can play, pause, replay, and pauses after leaving its viewport."
+    },
+    {
+      "id": "P01/A01",
+      "status": "PASS",
+      "detail": "Core proposition, topology, and default synthetic Q&A are present without JavaScript; interactivity remains optional."
+    },
+    {
+      "id": "M02",
+      "status": "PASS_WITH_BASELINE_LIMITATION",
+      "detail": "9 React #418 hydration warning(s) occurred; the same warning reproduces on the pre-change homepage. 0 external Google Font network warning(s) and 1 Google Fonts CSP warning(s) were observed. No other page/console errors occurred."
+    }
+  ],
+  "runtimeErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Connecting to 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap' violates the following Content Security Policy directive: \"connect-src 'self' http://localhost:18444 https://neurosus.com wss://neurosus.com https://*.trycloudflare.com ws://*.trycloudflare.com wss://*.trycloudflare.com https://www.google.com\". The action has been blocked."
+  ],
+  "knownBaselineHydrationWarnings": 9,
+  "externalFontNetworkWarnings": 0,
+  "externalFontPolicyWarnings": 1,
+  "unexpectedRuntimeErrors": [],
+  "screenshots": [
+    "en-demo-1024.jpg",
+    "en-demo-1440.jpg",
+    "en-demo-320.jpg",
+    "en-demo-390.jpg",
+    "en-homepage-full.jpg",
+    "vi-analytics-q2-table.jpg",
+    "vi-capability-path-320.jpg",
+    "vi-data-flow-motion.jpg",
+    "vi-demo-1024.jpg",
+    "vi-demo-1440.jpg",
+    "vi-demo-320.jpg",
+    "vi-demo-390.jpg",
+    "vi-deployment-hybrid.jpg",
+    "vi-deployment-on-premise.jpg",
+    "vi-deployment-private-cloud.jpg",
+    "vi-enterprise-inquiry-modal.jpg",
+    "vi-homepage-full.jpg",
+    "vi-knowledge-current-citation.jpg",
+    "vi-knowledge-insufficient-evidence.jpg",
+    "vi-navigation-compact-1024.jpg",
+    "vi-navigation-dropdown.jpg",
+    "vi-navigation-mobile.jpg",
+    "vi-no-javascript-static.jpg",
+    "vi-reduced-motion-flow.jpg",
+    "vi-strategy-review.jpg"
+  ]
+}

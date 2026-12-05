@@ -13,10 +13,11 @@ This guide covers elements that affect multiple homepage sections or the page sh
 
 ## Inquiry modal behavior
 
-- `openHomepageInquiryModal()` dispatches the `nd-system:open-inquiry` browser event. The modal listens for it and opens.
+- `openHomepageInquiryModal()` dispatches the `nd-system:open-inquiry` browser event. It accepts an optional validated `inquiryType` detail; callers without options continue to select `ready-made`. The modal listens for the event and opens.
 - Opening `/${locale}#contact` on the homepage also opens the modal; closing it clears the hash while preserving the current path and query string.
 - The CTA opens the modal directly when already on the homepage; from other pages it navigates to the localized homepage contact hash.
 - `track` query values can select the initial inquiry type (`ready-made`, `custom-build`, `partnership`, or `other`). Preserve this contract if changing CTA links or modal routing.
+- Enterprise AI opens the same modal with `custom-build`; do not add a new form route, API, or CMS enum for this section.
 
 ## Navigation and accessibility
 

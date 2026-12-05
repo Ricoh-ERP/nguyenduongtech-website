@@ -8,6 +8,7 @@ import {
   Boxes,
   ChevronDown,
   Cpu,
+  Database,
   Handshake,
   Layers,
   LayoutGrid,
@@ -65,6 +66,11 @@ const moreOptions: MenuOption[] = [
   { id: "thiet-bi-co-loi", vi: "Hệ sinh thái thiết bị", en: "Equipment Ecosystem", icon: Boxes },
   { id: "doi-tac", vi: "Đối tác", en: "Partners", icon: Handshake },
   { id: "why-choose-us", vi: "Năng lực", en: "Capabilities", icon: BadgeCheck },
+];
+
+const aiOptions: MenuOption[] = [
+  { id: "nd-ai-solutions", vi: "AI tùy biến theo nghiệp vụ", en: "Custom AI Solutions", detail: "Vision · Agent · LLM", icon: BrainCircuit },
+  { id: "nd-enterprise-ai", vi: "AI doanh nghiệp", en: "Enterprise AI", detail: "Knowledge · Analytics · Private AI", icon: Database },
 ];
 
 function DropdownOptions({
@@ -226,10 +232,17 @@ export function HomepageDesktopNavigation({ locale, compact = false }: HomepageN
       <Link className={linkClass} href={`/${locale}#dich-vu-si`}>
         {isEnglish ? "IT-IoT Integration" : compact ? "Tích hợp IT-IoT" : "Tích hợp IT-IoT"}
       </Link>
-      <Link className={`flex items-center gap-1 ${linkClass}`} href={`/${locale}#nd-ai-solutions`}>
-        <BrainCircuit className="h-3.5 w-3.5 text-[#087e89]" aria-hidden="true" />
-        {isEnglish ? "AI Solutions" : "Giải pháp AI"}
-      </Link>
+      <DesktopDropdown
+        id={`ai-solutions-${compact ? "compact" : "wide"}`}
+        label={isEnglish ? "AI Solutions" : "Giải pháp AI"}
+        icon={BrainCircuit}
+        options={aiOptions}
+        locale={locale}
+        open={openMenu === "ai"}
+        onToggle={() => setOpenMenu(openMenu === "ai" ? null : "ai")}
+        onOpen={() => setOpenMenu("ai")}
+        onClose={() => setOpenMenu((current) => current === "ai" ? null : current)}
+      />
       <DesktopDropdown
         id={`more-home-sections-${compact ? "compact" : "wide"}`}
         label={moreLabel}
@@ -264,10 +277,13 @@ export function HomepageMobileNavigation({ locale, onNavigate }: HomepageNavigat
       <Link href={`/${locale}#dich-vu-si`} onClick={onNavigate} className={linkClass}>
         {isEnglish ? "IT-IoT Integration" : "Tích hợp IT-IoT"}
       </Link>
-      <Link href={`/${locale}#nd-ai-solutions`} onClick={onNavigate} className={`${linkClass} flex items-center gap-2`}>
-        <BrainCircuit className="h-4 w-4 text-[#087e89]" aria-hidden="true" />
-        {isEnglish ? "Custom AI Solutions" : "Giải pháp AI theo yêu cầu"}
-      </Link>
+      <details className="group py-2">
+        <summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-semibold text-[#087e89] [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2"><BrainCircuit className="h-4 w-4" aria-hidden="true" />{isEnglish ? "AI Solutions" : "Giải pháp AI"}</span>
+          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <DropdownOptions options={aiOptions} locale={locale} onNavigate={onNavigate} compact />
+      </details>
       <details className="group py-2">
         <summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-medium text-[#39596f] [&::-webkit-details-marker]:hidden">
           <span>{isEnglish ? "More" : "Xem thêm"}</span>

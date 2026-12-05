@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import SFactoryFlowMap from "./SFactoryFlowMap";
 import IndustrialProcessMotion from "./IndustrialProcessMotion";
+import EnterpriseAISection from "./enterprise-ai/EnterpriseAISection";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 
 type Localized = { vi: string; en: string };
@@ -62,8 +63,6 @@ function Reveal({ children }: { children: React.ReactNode }) {
 
 const shell = "border-b border-[#d5e2eb] py-12 md:py-20";
 const frame = "mx-auto max-w-7xl px-4 sm:px-6 md:px-12 lg:px-16 xl:px-20";
-const panel = "rounded-[2px] border border-[#d3e0e9] bg-white shadow-sm shadow-[#244d66]/[0.035] transition-colors duration-200 hover:border-[#008b96]/40";
-
 const modules = [
   { icon: CalendarDays, code: "APS", label: { vi: "Lập lịch nâng cao", en: "Advanced Planning" }, body: { vi: "Hoạch định và lập lịch sản xuất tự động dựa trên tài nguyên thực tế. Tối ưu hóa năng suất máy móc, nhân lực.", en: "Automated production planning and scheduling based on live resources. Optimizes machine/labor capacity." } },
   { icon: Activity, code: "MES", label: { vi: "Điều hành sản xuất", en: "Manufacturing Execution" }, body: { vi: "Giám sát hiện trường thời gian thực. Theo dõi tiến độ đơn hàng, đo OEE tức thời, phát hiện nhanh điểm nghẽn.", en: "Real-time shopfloor control. Tracks order progress, instantaneous OEE, and pinpoints bottlenecks." } },
@@ -362,12 +361,15 @@ export default function HomeIndustrialSections({ locale }: { locale: string }) {
                   <ul className="space-y-3">
                     {items.map(([label, body]) => <li key={label.en} className="border-l-2 border-[#8dbac1] pl-3 text-[11px] leading-relaxed text-[#536b7d] lg:text-[12px]"><strong className="mr-1 text-[#173a54]">{text(label, isVi)}</strong>{text(body, isVi)}</li>)}
                   </ul>
+                  {title.en.startsWith("AI LLM") && <a href="#nd-enterprise-ai" className="mt-4 inline-flex min-h-9 items-center gap-2 border-b border-[#087e89] text-[11px] font-bold text-[#087e89] hover:text-[#075f68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087e89]">{isVi ? "Khám phá AI doanh nghiệp" : "Explore Enterprise AI"}<ArrowRight className="h-3 w-3" aria-hidden="true" /></a>}
                 </article>
               ))}
             </div>
           </div></Reveal>
         </div>
       </section>
+
+      <EnterpriseAISection locale={locale} />
 
       <section id="thiet-bi-co-loi" className={`${shell} scroll-mt-24 bg-[#eef4f8]`}>
         <div className={frame}>
@@ -399,7 +401,7 @@ export default function HomeIndustrialSections({ locale }: { locale: string }) {
         <div className={frame}>
           <SectionHeading isVi={isVi} kicker="References" title={{ vi: "Khách Hàng & Đối Tác Tiêu Biểu", en: "Featured Customers & Partners" }} description={{ vi: "ND SYSTEM tự hào đồng hành và được tin dùng bởi các tập đoàn, doanh nghiệp dẫn đầu đa ngành.", en: "ND SYSTEM is proud to be trusted by leading corporations across multiple industries." }} />
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-4">
-            {partners.map((partner, index) => (
+            {partners.map((partner) => (
               <a
                 key={partner.name}
                 href={partner.href}

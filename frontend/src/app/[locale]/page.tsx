@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         ? "ND System | Practical Digitalization for Manufacturers"
         : "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
     description: locale.startsWith("en")
-      ? "Practical digital transformation for manufacturers, connecting real-time shop-floor data with IoT, business applications, data warehouses, and AI transformation."
-      : "Triển khai số hóa thực chiến cho doanh nghiệp sản xuất: kết nối dữ liệu hiện trường thời gian thực với IoT, hệ sinh thái ứng dụng, Data Warehouse và AI Transformation.",
+      ? "Practical digital transformation for manufacturers, connecting real-time shop-floor data with IoT, business applications, data warehouses, and private enterprise AI."
+      : "Triển khai số hóa thực chiến cho doanh nghiệp sản xuất: kết nối dữ liệu hiện trường thời gian thực với IoT, hệ sinh thái ứng dụng, Data Warehouse và AI doanh nghiệp riêng.",
   };
 }
 
