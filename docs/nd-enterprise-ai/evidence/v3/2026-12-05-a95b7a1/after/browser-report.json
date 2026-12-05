@@ -1,7 +1,7 @@
 {
-  "baseUrl": "http://127.0.0.1:3045",
+  "baseUrl": "https://nguyenduongtech.com",
   "browser": "156.0.8078.4",
-  "capturedAt": "2026-12-05T14:17:59.830Z",
+  "capturedAt": "2026-12-05T14:41:25.175Z",
   "responsive": [
     {
       "locale": "vi",
@@ -400,37 +400,37 @@
   "checkpoints": [
     {
       "targetMs": 2000,
-      "actualMs": 2100,
+      "actualMs": 2002,
       "focusRequest": "R02"
     },
     {
       "targetMs": 3000,
-      "actualMs": 3150,
+      "actualMs": 3013,
       "focusRequest": "R01"
     },
     {
       "targetMs": 3350,
-      "actualMs": 3380,
+      "actualMs": 3520,
       "focusRequest": "R02"
     },
     {
       "targetMs": 4050,
-      "actualMs": 4169,
+      "actualMs": 4295,
       "focusRequest": "R02"
     },
     {
       "targetMs": 5500,
-      "actualMs": 5500,
+      "actualMs": 5590,
       "focusRequest": "R02"
     },
     {
       "targetMs": 5700,
-      "actualMs": 5712,
+      "actualMs": 5852,
       "focusRequest": "R01"
     },
     {
       "targetMs": 9200,
-      "actualMs": 9278,
+      "actualMs": 9212,
       "focusRequest": "R01"
     },
     {
@@ -462,52 +462,59 @@
       "method": "GET",
       "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2",
       "type": "font"
-    },
-    {
-      "method": "GET",
-      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2",
-      "type": "font"
     }
   ],
   "storageWrites": [],
   "performance": {
-    "longTaskCount": 8,
-    "maxLongTaskMs": 190,
-    "navigationTtfbMs": 113.80000019073486,
-    "scriptTransferBytesObserved": 441942,
+    "longTaskCount": 11,
+    "maxLongTaskMs": 130,
+    "navigationTtfbMs": 403.30000019073486,
+    "scriptTransferBytesObserved": 443669,
     "caveat": "Single local Chromium run without CPU/network throttling; long tasks include initial page hydration and are diagnostic, not a controlled performance budget comparison.",
     "desktopLongTasks": [
       {
+        "durationMs": 94,
+        "startTimeMs": 632
+      },
+      {
+        "durationMs": 130,
+        "startTimeMs": 744.2000007629395
+      },
+      {
+        "durationMs": 62,
+        "startTimeMs": 876.9000005722046
+      },
+      {
+        "durationMs": 72,
+        "startTimeMs": 986.6000003814697
+      },
+      {
+        "durationMs": 52,
+        "startTimeMs": 1717.3000001907349
+      },
+      {
         "durationMs": 99,
-        "startTimeMs": 326.80000019073486
+        "startTimeMs": 1777.1000003814697
       },
       {
-        "durationMs": 190,
-        "startTimeMs": 613.1999998092651
-      },
-      {
-        "durationMs": 92,
-        "startTimeMs": 1038.1999998092651
-      },
-      {
-        "durationMs": 61,
-        "startTimeMs": 1214.0999994277954
-      },
-      {
-        "durationMs": 51,
-        "startTimeMs": 5756.800000190735
-      },
-      {
-        "durationMs": 64,
-        "startTimeMs": 11545.099999427795
-      },
-      {
-        "durationMs": 54,
-        "startTimeMs": 14578.699999809265
+        "durationMs": 60,
+        "startTimeMs": 1880.3000001907349
       },
       {
         "durationMs": 56,
-        "startTimeMs": 16617.5
+        "startTimeMs": 6507.5
+      },
+      {
+        "durationMs": 73,
+        "startTimeMs": 12381.900000572205
+      },
+      {
+        "durationMs": 52,
+        "startTimeMs": 17364.70000076294
+      },
+      {
+        "durationMs": 51,
+        "startTimeMs": 21009.5
       }
     ]
   }

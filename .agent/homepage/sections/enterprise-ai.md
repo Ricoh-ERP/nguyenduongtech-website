@@ -27,7 +27,7 @@ The rest of the Enterprise AI section includes the synthetic workbench, period-b
 - Match the light industrial homepage palette, Inter body/header typography, JetBrains Mono technical labels, and restrained square/near-square borders.
 - Keep process direction explicit and accurately distinguish ingress, queue admission, bounded workers, parallel retrieval, structured analytics, evidence/abstention, verification, and return to the original requester. Do not reintroduce random corpus scanning, disappearing answers, multiple queues, unsupported answer bubbles, or a single global completion state.
 - Reuse existing GSAP `MotionPathPlugin`, React, Lucide, Tailwind, and Radix Dialog. Node's built-in test runner covers the pure engine. Workspace-root Playwright is used for browser QA. Do not add dependencies, APIs, storage, assets, or live services for this simulator without a scoped architecture review.
-- Preserve other homepage sections, the existing Custom AI groups, inquiry behavior, and contextual-imagery disclaimer. This v3 implementation is a local frontend demonstration. Do not deploy, merge, or push it without authorization.
+- Preserve other homepage sections, the existing Custom AI groups, inquiry behavior, and contextual-imagery disclaimer. The v3 simulator is deployed as a deterministic, fixture-based homepage demonstration; it is not a live AI service. Require explicit user authorization before any future production deployment, merge, or push.
 
 ## QA entry points
 
