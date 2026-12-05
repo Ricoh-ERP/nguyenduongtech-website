@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-05T05:42:45.782Z",
+  "base": "production frontend runtime",
+  "checks": [
+    {
+      "locale": "vi",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440,
+      "height": 868,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "vi",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024,
+      "height": 1593,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "vi",
+      "width": 768,
+      "doc": 768,
+      "body": 768,
+      "height": 1788,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "vi",
+      "width": 720,
+      "doc": 720,
+      "body": 720,
+      "height": 1770,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "vi",
+      "width": 390,
+      "doc": 390,
+      "body": 390,
+      "height": 2334,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "vi",
+      "width": 320,
+      "doc": 320,
+      "body": 320,
+      "height": 2405,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440,
+      "height": 873,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "en",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024,
+      "height": 1596,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "doc": 768,
+      "body": 768,
+      "height": 1831,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "en",
+      "width": 720,
+      "doc": 720,
+      "body": 720,
+      "height": 1788,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "doc": 390,
+      "body": 390,
+      "height": 2353,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    },
+    {
+      "locale": "en",
+      "width": 320,
+      "doc": 320,
+      "body": 320,
+      "height": 2475,
+      "files": 24,
+      "icons": true,
+      "requests": 5,
+      "answers": 5,
+      "edges": 28,
+      "paths": true,
+      "archive": 1,
+      "state": "static"
+    }
+  ],
+  "screenshots": [
+    "docs/nd-enterprise-ai/evidence/after/vi-rag-redesign-desktop.png",
+    "docs/nd-enterprise-ai/evidence/after/vi-rag-redesign-mobile.png",
+    "docs/nd-enterprise-ai/evidence/after/vi-rag-redesign-motion.png"
+  ],
+  "tooltip": {
+    "hover": true,
+    "focus": true,
+    "contained": true
+  },
+  "touch": {
+    "opens": true,
+    "closesOnSecondTap": true
+  },
+  "motion": {
+    "requestMoves": true,
+    "selectedCurrentSources": [
+      "SOP-QC-07-v2",
+      "OPS-03-v1",
+      "HR-02-v3"
+    ],
+    "archiveNeverSelected": true,
+    "analyticsBranch": true,
+    "returned": [
+      "quality",
+      "analytics",
+      "weekly",
+      "leave",
+      "unknown"
+    ],
+    "unsupportedSource": "none"
+  },
+  "status": "PASS",
+  "finalProductionRecheck": {
+    "timestamp": "2026-12-05T05:48:00Z",
+    "productionRoute": "https://nguyenduongtech.com/vi",
+    "publicHTTP": 200,
+    "directOriginHTTP": 200,
+    "frontendImage": "sha256:ab17b37c3ca343be8839c2763bd85dd9325a46edaeb180bd558a13bacdafcd23",
+    "composeHealth": {
+      "frontend": "healthy",
+      "cms": "healthy",
+      "postgres": "healthy"
+    },
+    "screenshots": "Captured from deployed runtime with fixed global header hidden; map-only captures.",
+    "responsiveCaptures": [
+      {
+        "viewport": 1440,
+        "mapWidth": 1120,
+        "mapHeight": 861.11,
+        "headingInset": 8,
+        "documents": 24,
+        "connectors": 28
+      },
+      {
+        "viewport": 390,
+        "mapWidth": 318,
+        "mapHeight": 2342,
+        "headingInset": 8,
+        "documents": 24,
+        "connectors": 28
+      }
+    ]
+  }
+}

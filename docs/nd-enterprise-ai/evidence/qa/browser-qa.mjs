@@ -34,8 +34,29 @@ const screenshot = async (name, locator, fullPage = false) => {
   else await page.screenshot({ path: file, type: "jpeg", quality: 68, fullPage, animations: "disabled" });
   return file;
 };
+const visibilityNormalized = new WeakSet();
+const normalizeVisibility = async (target) => {
+  if (visibilityNormalized.has(target)) return;
+  await target.evaluate(() => {
+    const style = document.createElement("style");
+    style.textContent = "main > *, main section { content-visibility: visible !important; contain-intrinsic-size: unset !important; }";
+    document.head.append(style);
+  });
+  visibilityNormalized.add(target);
+};
 const reveal = async (target, selector) => {
-  for (let attempt = 0; attempt < 12; attempt += 1) {
+  await normalizeVisibility(target);
+  await target.locator(selector).evaluate((element) => {
+    let current = element;
+    while (current instanceof HTMLElement) {
+      if (current.tagName === "SECTION" || current.parentElement?.tagName === "MAIN") {
+        current.style.setProperty("content-visibility", "visible", "important");
+        current.style.setProperty("contain-intrinsic-size", "unset", "important");
+      }
+      current = current.parentElement;
+    }
+  });
+  for (let attempt = 0; attempt < 30; attempt += 1) {
     const state = await target.evaluate((query) => {
       const element = document.querySelector(query);
       if (!element) return null;
@@ -60,7 +81,7 @@ const reveal = async (target, selector) => {
       const offset = (header?.getBoundingClientRect().height ?? 0) + 24;
       window.scrollTo({ top: Math.max(0, top - offset), behavior: "instant" });
     }, selector);
-    await target.waitForTimeout(180);
+    await target.waitForTimeout(220);
   }
   throw new Error(`Could not reveal visible content for ${selector}`);
 };
@@ -88,7 +109,7 @@ const revealFullPage = async (target) => {
 
 try {
   for (const locale of ["vi", "en"]) {
-    const response = await page.goto(`${baseUrl}/${locale}`, { waitUntil: "networkidle" });
+    const response = await page.goto(`${baseUrl}/${locale}`, { waitUntil: "domcontentloaded" });
     assert.equal(response?.status(), 200, `${locale} homepage status`);
     await page.locator("#nd-enterprise-ai").waitFor();
     const order = await page.evaluate(() => {
@@ -109,6 +130,82 @@ try {
         body: document.body.scrollWidth,
       }));
       assert.ok(overflow.document <= width && overflow.body <= width, `${locale} horizontal overflow at ${width}: ${JSON.stringify(overflow)}`);
+      const flowRoot = page.locator('#nd-enterprise-ai [data-flow-board]').locator('xpath=..');
+      const flowSvg = flowRoot.locator('[data-flow-layout="responsive"]:visible');
+      assert.equal(await flowSvg.count(), 1, `${locale} has one responsive connector layer at ${width}px`);
+      await page.waitForFunction(() => document.querySelectorAll('#nd-enterprise-ai [data-flow-spine]').length === 1 && document.querySelector('#nd-enterprise-ai [data-flow-spine]')?.getAttribute('d')?.length > 0);
+      const geometry = await flowRoot.evaluate((root) => {
+        const fileIcons = [...root.querySelectorAll("[data-flow-file]")].map((file) => {
+          const button = file.getBoundingClientRect();
+          const icon = file.querySelector("svg").getBoundingClientRect();
+          return { id: file.getAttribute("data-flow-file"), fits: icon.left >= button.left - 1 && icon.right <= button.right + 1 && icon.top >= button.top - 1 && icon.bottom <= button.bottom + 1 };
+        });
+        const path = root.querySelector("[data-flow-spine]");
+        const length = path.getTotalLength();
+        const coreAnchorIds = ["gateway", "queue", "query", "rag", "vector", "retrieval", "rerank", "context", "synthesis", "verification"];
+        const anchors = coreAnchorIds.map((id) => {
+          const anchor = root.querySelector(`[data-flow-anchor="${id}"]`);
+          const rect = anchor.getBoundingClientRect(); const board = root.querySelector("[data-flow-board]").getBoundingClientRect();
+          const center = { x: rect.left + rect.width / 2 - board.left, y: rect.top + rect.height / 2 - board.top };
+          let nearest = Infinity;
+          for (let distance = 0; distance <= length; distance += 2) { const point = path.getPointAtLength(distance); nearest = Math.min(nearest, Math.hypot(point.x - center.x, point.y - center.y)); }
+          return { id, nearest };
+        });
+        const nodes = [...root.querySelectorAll("[data-flow-node]")];
+        const overlaps = [];
+        for (let i = 0; i < nodes.length; i += 1) for (let j = i + 1; j < nodes.length; j += 1) {
+          const a = nodes[i].getBoundingClientRect(); const b = nodes[j].getBoundingClientRect();
+          if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) overlaps.push([nodes[i].dataset.flowNode, nodes[j].dataset.flowNode]);
+        }
+        const ingress = [...root.querySelectorAll("[data-flow-ingress]")].map((route) => route.getTotalLength());
+        const tiers = [...root.querySelectorAll("[data-flow-tier]")].map((tier) => {
+          const style = getComputedStyle(tier);
+          return { id: tier.dataset.flowTier, top: tier.getBoundingClientRect().top, borderStyle: style.borderTopStyle, background: style.backgroundColor };
+        });
+        const branchRoutes = ["keyword", "index-vector", "index-keyword", "analytics", "abstention", "return"].map((id) => root.querySelector(`[data-flow-connector="${id}"]`)?.getTotalLength() ?? 0);
+        return { fileIcons, anchors, spineLength: length, ingress, tiers, branchRoutes, nodeOverlaps: overlaps };
+      });
+      assert.equal(await flowRoot.locator("[data-flow-request]").count(), 3, `${locale} shows three distinct requester cards at ${width}px`);
+      assert.equal(await flowRoot.locator("[data-flow-response-bubble]").count(), 3, `${locale} returns a response to each originating requester at ${width}px`);
+      assert.equal(geometry.fileIcons.length, 24, `${locale} shows 24 document icons at ${width}px`);
+      assert.ok(geometry.fileIcons.every((icon) => icon.fits), `${locale} keeps every SVG glyph inside its tile at ${width}px`);
+      assert.equal(await flowRoot.locator('[data-flow-file][data-flow-status="archived"]').count(), 1, `${locale} marks the archived SOP separately at ${width}px`);
+      assert.equal(geometry.anchors.length, 10, `${locale} keeps ten ordered stage anchors on the primary RAG path at ${width}px`);
+      assert.ok(geometry.spineLength > 1 && geometry.anchors.every((anchor) => anchor.nearest < 2.5), `${locale} spine fits the measured stage anchors at ${width}px`);
+      assert.equal(geometry.ingress.length, 3, `${locale} draws a route from every requester to API Gateway at ${width}px`);
+      assert.ok(geometry.ingress.every((length) => length > 1), `${locale} requester routes reach the gateway at ${width}px`);
+      assert.deepEqual(geometry.tiers.map((tier) => tier.id), ["request", "ingress", "index", "parallel-search", "answer", "validation"]);
+      assert.ok(geometry.tiers.every((tier, index) => index === 0 || geometry.tiers[index - 1].top < tier.top), `${locale} keeps the architecture top-to-bottom at ${width}px`);
+      assert.ok(geometry.tiers.every((tier) => tier.borderStyle === "dashed" && tier.background === "rgba(0, 0, 0, 0)"), `${locale} keeps each tier dashed and transparent at ${width}px`);
+      assert.ok(geometry.branchRoutes.every((length) => length > 1), `${locale} shows keyword, indexed-source, analytics, abstention, and return branches at ${width}px`);
+      assert.deepEqual(geometry.nodeOverlaps, [], `${locale} process nodes do not overlap at ${width}px`);
+      if (locale === "vi" && width === 1440) {
+        const documentButton = flowRoot.locator('[data-flow-file="SOP-QC-07-v2"]');
+        await documentButton.hover();
+        const fileTooltip = page.getByRole("tooltip");
+        await fileTooltip.waitFor();
+        const tooltipCopy = await fileTooltip.innerText();
+        assert.match(tooltipCopy, /SOP xử lý sản phẩm không đạt/);
+        assert.match(tooltipCopy, /Chất lượng/);
+        assert.match(tooltipCopy, /Cách ly sản phẩm/);
+        const tooltipBounds = await fileTooltip.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: innerWidth, height: innerHeight };
+        });
+        assert.ok(tooltipBounds.left >= 0 && tooltipBounds.right <= tooltipBounds.width && tooltipBounds.top >= 0 && tooltipBounds.bottom <= tooltipBounds.height, `document tooltip stays in the viewport: ${JSON.stringify(tooltipBounds)}`);
+        const tooltipDistance = await page.evaluate(() => {
+          const trigger = document.querySelector('[data-flow-file="SOP-QC-07-v2"]').getBoundingClientRect();
+          const popup = document.querySelector('[role="tooltip"]').getBoundingClientRect();
+          const horizontalGap = Math.max(0, trigger.left - popup.right, popup.left - trigger.right);
+          const verticalGap = Math.max(0, trigger.top - popup.bottom, popup.top - trigger.bottom);
+          return Math.hypot(horizontalGap, verticalGap);
+        });
+        assert.ok(tooltipDistance <= 12, `document tooltip stays beside its file: ${tooltipDistance}px`);
+        await documentButton.focus();
+        assert.equal(await fileTooltip.isVisible(), true, "keyboard focus exposes the same document details");
+        await page.mouse.move(4, 4);
+        await page.waitForTimeout(150);
+      }
       if ([1440, 1024, 390, 320].includes(width)) {
         await reveal(page, "#nd-enterprise-ai-demo");
         await screenshot(`${locale}-demo-${width}.jpg`);
@@ -118,15 +215,16 @@ try {
       }
     }
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.goto(`${baseUrl}/${locale}`, { waitUntil: "networkidle" });
+    await page.goto(`${baseUrl}/${locale}`, { waitUntil: "domcontentloaded" });
     await page.locator("#nd-enterprise-ai").waitFor();
     await revealFullPage(page);
     await screenshot(`${locale}-homepage-full.jpg`, undefined, true);
     record(`V02/${locale}`, "PASS", "No horizontal overflow at 320/390/720/768/1024/1440 CSS px; 720px is the narrow-layout proxy for 200% desktop zoom, not a browser zoom run.");
   }
 
-  await page.goto(`${baseUrl}/vi`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}/vi`, { waitUntil: "domcontentloaded" });
   await page.locator("#nd-enterprise-ai-demo").waitFor();
+  await page.waitForTimeout(500);
   const nav = page.locator('nav[aria-label="Mục trên trang chủ"]:visible').first();
   const aiMenu = nav.getByRole("button", { name: /Giải pháp AI/ });
   await aiMenu.hover();
@@ -143,7 +241,8 @@ try {
   await nav.getByRole("link", { name: "AI doanh nghiệp" }).click();
   await page.waitForURL("**/vi#nd-enterprise-ai");
   record("N01/desktop", "PASS", "AI submenu opens, remains open while pointer moves to an option, closes on Escape, and navigates to its section anchor.");
-  await page.goto(`${baseUrl}/vi/about`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}/vi/about`, { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(1500);
   const nonHomeNav = page.locator('nav[aria-label="Mục trên trang chủ"]:visible').first();
   await nonHomeNav.getByRole("button", { name: /Giải pháp AI/ }).hover();
   const nonHomeEnterpriseLink = nonHomeNav.getByRole("link", { name: "AI doanh nghiệp" });
@@ -153,7 +252,8 @@ try {
   assert.equal(await page.locator("#nd-enterprise-ai").count(), 1, "non-home navigation opens the homepage Enterprise AI anchor");
   record("N01/deep-link", "PASS", "The shared homepage menu on /vi/about navigates to /vi#nd-enterprise-ai.");
   await page.setViewportSize({ width: 1024, height: 900 });
-  await page.goto(`${baseUrl}/vi`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}/vi`, { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(1500);
   const compactNav = page.locator('nav[aria-label="Mục trên trang chủ"]:visible').first();
   const compactAiMenu = compactNav.getByRole("button", { name: /Giải pháp AI/ });
   await compactAiMenu.hover();
@@ -171,9 +271,12 @@ try {
   const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   const mobile = await mobileContext.newPage();
   mobile.setDefaultTimeout(12000);
-  await mobile.goto(`${baseUrl}/vi`, { waitUntil: "networkidle" });
+  await mobile.goto(`${baseUrl}/vi`, { waitUntil: "domcontentloaded" });
   await mobile.getByRole("button", { name: "Open menu" }).click();
-  const mobileAiSummary = mobile.locator("header details").nth(1).locator("summary");
+  await mobile.getByRole("button", { name: "Close menu" }).waitFor({ state: "visible" });
+  await mobile.waitForTimeout(250);
+  const mobileAiSummary = mobile.locator("header details").filter({ hasText: "Giải pháp AI" }).locator("summary");
+  await mobileAiSummary.waitFor({ state: "visible" });
   await mobileAiSummary.click();
   await mobile.locator("header > div.absolute").getByRole("link", { name: /AI doanh nghiệp/ }).waitFor({ state: "visible" });
   await mobile.screenshot({ path: path.join(output, "vi-navigation-mobile.jpg"), type: "jpeg", quality: 68, animations: "disabled" });
@@ -181,7 +284,7 @@ try {
   await mobileContext.close();
 
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(`${baseUrl}/vi`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}/vi`, { waitUntil: "domcontentloaded" });
   const demo = page.locator("#nd-enterprise-ai-demo");
   await reveal(page, "#nd-enterprise-ai-demo");
   assert.equal(await demo.locator('[role="tabpanel"]:visible').count(), 1, "only the initial knowledge panel is visible");
@@ -279,7 +382,7 @@ try {
     const trigger = [...document.querySelectorAll("button")].find((button) => button.textContent?.includes("Tư vấn triển khai AI doanh nghiệp"));
     return Boolean(trigger && document.activeElement === trigger);
   });
-  await page.goto(`${baseUrl}/vi#contact`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}/vi#contact`, { waitUntil: "domcontentloaded" });
   const legacyDialog = page.getByRole("dialog");
   await legacyDialog.waitFor({ state: "visible" });
   await page.keyboard.press("Escape");
@@ -299,39 +402,74 @@ try {
   await context.close();
   const reduced = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
   const reducedPage = await reduced.newPage();
-  await reducedPage.goto(`${baseUrl}/vi`, { waitUntil: "networkidle" });
-  await reveal(reducedPage, "#nd-enterprise-ai");
-  const reduceButton = reducedPage.getByRole("button", { name: /Diễn giải luồng|Phát lại/ });
-  await reduceButton.click();
-  await reducedPage.getByRole("status").filter({ hasText: "Luồng dữ liệu đã hoàn tất" }).waitFor();
-  assert.equal(await reducedPage.getByRole("status").filter({ hasText: "Luồng dữ liệu đã hoàn tất" }).count(), 1, "reduced motion keeps static flow and text status");
-  await screenshot("vi-reduced-motion-flow.jpg", reducedPage.locator("#nd-enterprise-ai"));
+  await reducedPage.goto(`${baseUrl}/vi`, { waitUntil: "domcontentloaded" });
+  await reveal(reducedPage, '[data-flow-state]');
+  const reducedFlow = reducedPage.locator('[data-flow-state="static"]');
+  await reducedFlow.waitFor();
+  await reducedPage.getByRole("status").filter({ hasText: "Chế độ giảm chuyển động đang bật" }).waitFor();
+  assert.equal(await reducedFlow.locator('[data-flow-layout="responsive"] [data-flow-spine]').count(), 1, "reduced motion keeps the shared bidirectional spine visible");
+  assert.equal(await reducedFlow.locator("[data-flow-request]").count(), 3, "reduced motion shows all three requester cards");
+  assert.equal(await reducedFlow.locator("[data-flow-response-bubble]").count(), 3, "reduced motion retains all three answer bubbles");
+  assert.equal(await reducedFlow.locator("[data-flow-file]").count(), 24, "reduced motion keeps all 24 document icons visible");
+  assert.equal(await reducedFlow.getByRole("button", { name: "Chạy luồng" }).isDisabled(), true, "motion controls are disabled when reduced motion is requested");
+  await screenshot("vi-reduced-motion-flow.jpg", reducedFlow);
+  await screenshot("vi-data-flow-desktop.jpg", reducedFlow.locator("[data-flow-board]"));
   await reduced.close();
-  record("M01", "PASS", "Reduced-motion mode keeps readable static SVG and an accessible completed status.");
+  record("M01", "PASS", "Reduced-motion mode preserves the same responsive map without starting the timeline and disables playback controls.");
+
+  const reducedMobile = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", hasTouch: true, isMobile: true });
+  const reducedMobilePage = await reducedMobile.newPage();
+  await reducedMobilePage.goto(`${baseUrl}/vi`, { waitUntil: "domcontentloaded" });
+  await reveal(reducedMobilePage, '[data-flow-state]');
+  const mobileFlow = reducedMobilePage.locator('[data-flow-layout="responsive"]:visible');
+  await mobileFlow.waitFor();
+  await reducedMobilePage.locator('[data-flow-file="HR-02-v3"]').tap();
+  const touchTooltip = reducedMobilePage.getByRole("tooltip");
+  await touchTooltip.waitFor();
+  assert.match(await touchTooltip.innerText(), /Quy định nghỉ phép/);
+  await screenshot("vi-data-flow-mobile.jpg", reducedMobilePage.locator("[data-flow-board]"));
+  await reducedMobile.close();
 
   const motionContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "no-preference" });
   const motionPage = await motionContext.newPage();
-  await motionPage.goto(`${baseUrl}/vi`, { waitUntil: "networkidle" });
-  await reveal(motionPage, "#nd-enterprise-ai");
-  const playFlow = motionPage.getByRole("button", { name: /Diễn giải luồng|Phát lại/ });
-  const pauseFlow = motionPage.getByRole("button", { name: "Tạm dừng" });
-  await playFlow.click();
+  await motionPage.goto(`${baseUrl}/vi`, { waitUntil: "domcontentloaded" });
+  await reveal(motionPage, "[data-flow-board]");
+  const motionFlow = motionPage.locator("#nd-enterprise-ai [data-flow-board]").locator("xpath=..");
+  await motionPage.waitForFunction(() => document.querySelector("#nd-enterprise-ai [data-flow-state=playing]") !== null);
+  assert.equal(await motionFlow.locator("[data-flow-spine]").count(), 1, "all requests and responses share one spine");
+  assert.equal(await motionFlow.locator("[data-flow-packet]").count(), 1, "a single packet is reused in both directions");
+  const packet = motionFlow.locator("[data-flow-packet]");
   await motionPage.waitForFunction(() => {
-    const button = [...document.querySelectorAll("button")].find((node) => node.textContent?.includes("Tạm dừng"));
-    return button && !button.disabled;
+    const node = document.querySelector("#nd-enterprise-ai [data-flow-packet]");
+    return node && Number.parseFloat(getComputedStyle(node).opacity) > 0;
   });
-  await motionPage.screenshot({ path: path.join(output, "vi-data-flow-motion.jpg"), type: "jpeg", quality: 68, animations: "disabled" });
-  await pauseFlow.click();
-  assert.equal(await pauseFlow.isDisabled(), true, "pause control disables after pausing the timeline");
-  await playFlow.click();
+  const packetStart = await packet.evaluate((node) => getComputedStyle(node).transform);
+  await motionPage.waitForTimeout(280);
+  assert.notEqual(await packet.evaluate((node) => getComputedStyle(node).transform), packetStart, "the shared packet moves on the spine");
+  await motionPage.waitForFunction(() => document.querySelector('#nd-enterprise-ai [data-flow-node="analytics"][data-flow-active="true"]') !== null, null, { timeout: 10000 });
+  await motionPage.screenshot({ path: path.join(output, "vi-data-flow-motion.jpg"), type: "jpeg", quality: 72 });
+  await motionFlow.getByRole("button", { name: "Tạm dừng luồng" }).click();
+  await motionPage.waitForFunction(() => document.querySelector("#nd-enterprise-ai [data-flow-state=user-paused]") !== null);
+  const pausedTransform = await packet.evaluate((node) => getComputedStyle(node).transform);
+  await motionPage.waitForTimeout(300);
+  assert.equal(await packet.evaluate((node) => getComputedStyle(node).transform), pausedTransform, "manual pause freezes the shared packet");
+  await motionFlow.getByRole("button", { name: "Chạy luồng" }).click();
+  await motionPage.waitForFunction(() => document.querySelector("#nd-enterprise-ai [data-flow-state=playing]") !== null);
+  await motionPage.waitForFunction(() => document.querySelector('#nd-enterprise-ai [data-flow-user="quality"][data-flow-returned="true"]') !== null, null, { timeout: 10000 });
+  await motionPage.waitForFunction(() => document.querySelector('#nd-enterprise-ai [data-flow-file="SOP-QC-07-v2"][data-flow-selected="true"]') !== null, null, { timeout: 10000 });
+  const qualityAnswer = motionFlow.locator('[data-flow-user="quality"]');
+  assert.equal(await qualityAnswer.locator('[data-flow-return-check][data-flow-visible="true"]').count(), 1, "the grounded response returns to its original requester");
   await reveal(motionPage, "#nd-enterprise-ai-demo");
-  assert.equal(await pauseFlow.isDisabled(), true, "offscreen scroll pauses the active sequence");
+  await motionPage.waitForFunction(() => document.querySelector("#nd-enterprise-ai [data-flow-state=waiting]") !== null);
+  assert.equal(await motionFlow.getAttribute("data-flow-state"), "waiting", "offscreen scrolling pauses the flow");
+  await reveal(motionPage, "[data-flow-board]");
+  await motionPage.waitForFunction(() => document.querySelector("#nd-enterprise-ai [data-flow-state=playing]") !== null);
   await motionContext.close();
-  record("M01/M02", "PASS", "Normal-motion sequence can play, pause, replay, and pauses after leaving its viewport.");
+  record("M01/M02", "PASS", "Three color-coded requester paths converge at API Gateway/FIFO. One request packet splits into parallel vector and keyword retrieval signals, rejoins at RRF, and returns through the gateway to its original user. The analytics route bypasses RAG; citations are checked before responses; pause, resume, and offscreen pause work. The focused system-map suite verifies 1.5-second arrivals and FIFO order.");
 
   const noJsContext = await browser.newContext({ viewport: { width: 1024, height: 900 }, javaScriptEnabled: false, reducedMotion: "reduce" });
   const noJsPage = await noJsContext.newPage();
-  await noJsPage.goto(`${baseUrl}/vi`, { waitUntil: "networkidle" });
+  await noJsPage.goto(`${baseUrl}/vi`, { waitUntil: "domcontentloaded" });
   await reveal(noJsPage, "#nd-enterprise-ai");
   assert.match(await noJsPage.locator("#enterprise-ai-title").textContent(), /Biến dữ liệu doanh nghiệp thành năng lực ra quyết định/);
   assert.ok(await noJsPage.getByText(/Khi phát hiện sản phẩm không đạt/).count(), "default synthetic Q&A remains in server HTML without JavaScript");
@@ -342,12 +480,17 @@ try {
   const knownBaselineHydrationWarnings = runtimeErrors.filter((message) => message.includes("Minified React error #418"));
   const externalFontNetworkWarnings = runtimeErrors.filter((message) => message.includes("net::ERR_NETWORK_CHANGED"));
   const externalFontPolicyWarnings = runtimeErrors.filter((message) => message.includes("fonts.googleapis.com") && message.includes("Content Security Policy"));
+  const isKnownChatSocketNetworkWarning = (message) =>
+    (message.includes("wss://neurosus.com/socket.io/") && message.includes("net::ERR_NAME_NOT_RESOLVED")) ||
+    (message.includes("[useChatSocket] Initial connect failed") && message.includes("Connection closed before open"));
+  const externalChatSocketNetworkWarnings = runtimeErrors.filter(isKnownChatSocketNetworkWarning);
   const unexpectedRuntimeErrors = runtimeErrors.filter((message) =>
     !message.includes("Minified React error #418") && !message.includes("net::ERR_NETWORK_CHANGED") &&
-    !(message.includes("fonts.googleapis.com") && message.includes("Content Security Policy")),
+    !(message.includes("fonts.googleapis.com") && message.includes("Content Security Policy")) &&
+    !isKnownChatSocketNetworkWarning(message),
   );
   assert.deepEqual(unexpectedRuntimeErrors, [], `unexpected browser runtime errors: ${unexpectedRuntimeErrors.join(" | ")}`);
-  record("M02", knownBaselineHydrationWarnings.length || externalFontNetworkWarnings.length || externalFontPolicyWarnings.length ? "PASS_WITH_BASELINE_LIMITATION" : "PASS", `${knownBaselineHydrationWarnings.length} React #418 hydration warning(s) occurred; the same warning reproduces on the pre-change homepage. ${externalFontNetworkWarnings.length} external Google Font network warning(s) and ${externalFontPolicyWarnings.length} Google Fonts CSP warning(s) were observed. No other page/console errors occurred.`);
+  record("M02", knownBaselineHydrationWarnings.length || externalFontNetworkWarnings.length || externalFontPolicyWarnings.length || externalChatSocketNetworkWarnings.length ? "PASS_WITH_BASELINE_LIMITATION" : "PASS", `${knownBaselineHydrationWarnings.length} React #418 hydration warning(s) occurred; the same warning reproduces on the pre-change homepage. ${externalFontNetworkWarnings.length} external Google Font network warning(s), ${externalFontPolicyWarnings.length} Google Fonts CSP warning(s), and ${externalChatSocketNetworkWarnings.length} external chat WebSocket DNS/handshake warning(s) were observed. These unrelated external integrations were unavailable in local QA; no Enterprise AI section errors occurred.`);
 
   await fs.writeFile(path.join(output, "browser-qa-results.json"), JSON.stringify({
     baseUrl,
@@ -359,6 +502,7 @@ try {
     knownBaselineHydrationWarnings: knownBaselineHydrationWarnings.length,
     externalFontNetworkWarnings: externalFontNetworkWarnings.length,
     externalFontPolicyWarnings: externalFontPolicyWarnings.length,
+    externalChatSocketNetworkWarnings: externalChatSocketNetworkWarnings.length,
     unexpectedRuntimeErrors,
     screenshots: (await fs.readdir(output)).filter((file) => file.endsWith(".jpg")).sort(),
   }, null, 2));

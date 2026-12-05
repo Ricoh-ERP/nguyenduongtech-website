@@ -1,29 +1,658 @@
 {
   "synthetic": true,
-  "label": {"vi": "Dữ liệu giả lập — không kết nối hệ thống thật", "en": "Synthetic data — no live system connection"},
+  "label": {
+    "vi": "Dữ liệu giả lập — không kết nối hệ thống thật",
+    "en": "Synthetic data — no live system connection"
+  },
   "currency": "VND",
   "unit": "million",
   "year": 2026,
   "asOf": "2026-06-30",
   "source": "sales-monthly.csv (synthetic fixture)",
   "monthly": [
-    {"month": "2026-01", "revenueA": 550, "revenueB": 350, "cogs": 630},
-    {"month": "2026-02", "revenueA": 600, "revenueB": 400, "cogs": 700},
-    {"month": "2026-03", "revenueA": 650, "revenueB": 450, "cogs": 770},
-    {"month": "2026-04", "revenueA": 650, "revenueB": 400, "cogs": 780},
-    {"month": "2026-05", "revenueA": 700, "revenueB": 400, "cogs": 825},
-    {"month": "2026-06", "revenueA": 750, "revenueB": 400, "cogs": 870}
+    {
+      "month": "2026-01",
+      "revenueA": 550,
+      "revenueB": 350,
+      "cogs": 630
+    },
+    {
+      "month": "2026-02",
+      "revenueA": 600,
+      "revenueB": 400,
+      "cogs": 700
+    },
+    {
+      "month": "2026-03",
+      "revenueA": 650,
+      "revenueB": 450,
+      "cogs": 770
+    },
+    {
+      "month": "2026-04",
+      "revenueA": 650,
+      "revenueB": 400,
+      "cogs": 780
+    },
+    {
+      "month": "2026-05",
+      "revenueA": 700,
+      "revenueB": 400,
+      "cogs": 825
+    },
+    {
+      "month": "2026-06",
+      "revenueA": 750,
+      "revenueB": 400,
+      "cogs": 870
+    }
   ],
   "documents": [
-    {"id":"SOP-QC-07-v2", "title":{"vi":"SOP xử lý sản phẩm không đạt", "en":"Nonconforming product SOP"}, "version":"2", "status":"current", "page":4, "section":"3", "excerpt":{"vi":"Cách ly sản phẩm không đạt, lập phiếu ghi nhận sự cố và chờ quyết định xử lý của QA. Không giải phóng sản phẩm khi chưa được phê duyệt.", "en":"Hold and isolate nonconforming product, create an incident record, and await QA disposition. Do not release product before authorization."}},
-    {"id":"SOP-QC-07-v1", "title":{"vi":"SOP xử lý sản phẩm không đạt (lưu trữ)", "en":"Nonconforming product SOP (archived)"}, "version":"1", "status":"archived", "page":3, "section":"2", "excerpt":{"vi":"Cách ly sản phẩm không đạt và báo cáo người phụ trách chuyền để chuyển QA xem xét.", "en":"Hold nonconforming product and notify the line lead for QA review."}},
-    {"id":"HR-02-v3", "title":{"vi":"Quy định nghỉ phép", "en":"Leave policy"}, "version":"3", "status":"current", "page":8, "section":"5", "excerpt":{"vi":"Đơn nghỉ phép năm cần được gửi ít nhất 3 ngày làm việc trước ngày nghỉ dự kiến, trừ trường hợp khẩn cấp; cần quản lý phê duyệt.", "en":"Annual leave requests must be submitted at least three working days before planned leave, except emergencies, and require manager approval."}},
-    {"id":"OPS-03-v1", "title":{"vi":"Quy trình họp sản xuất tuần", "en":"Weekly production review SOP"}, "version":"1", "status":"current", "page":2, "section":"2", "excerpt":{"vi":"Đối chiếu kế hoạch và thực tế, ghi nhận ba nguyên nhân dừng máy chính. Trưởng nhóm chịu trách nhiệm theo dõi hành động.", "en":"Compare planned versus actual output, record the top three downtime causes, and assign follow-up to the team lead."}}
+    {
+      "id": "SOP-QC-07-v2",
+      "title": {
+        "vi": "SOP xử lý sản phẩm không đạt",
+        "en": "Nonconforming product SOP"
+      },
+      "version": "2",
+      "status": "current",
+      "page": 4,
+      "section": "3",
+      "excerpt": {
+        "vi": "Cách ly sản phẩm không đạt, lập phiếu ghi nhận sự cố và chờ quyết định xử lý của QA. Không giải phóng sản phẩm khi chưa được phê duyệt.",
+        "en": "Hold and isolate nonconforming product, create an incident record, and await QA disposition. Do not release product before authorization."
+      },
+      "format": "pdf",
+      "category": {
+        "vi": "Chất lượng",
+        "en": "Quality"
+      }
+    },
+    {
+      "id": "SOP-QC-07-v1",
+      "title": {
+        "vi": "SOP xử lý sản phẩm không đạt (lưu trữ)",
+        "en": "Nonconforming product SOP (archived)"
+      },
+      "version": "1",
+      "status": "archived",
+      "page": 3,
+      "section": "2",
+      "excerpt": {
+        "vi": "Cách ly sản phẩm không đạt và báo cáo người phụ trách chuyền để chuyển QA xem xét.",
+        "en": "Hold nonconforming product and notify the line lead for QA review."
+      },
+      "format": "pdf",
+      "category": {
+        "vi": "Chất lượng",
+        "en": "Quality"
+      }
+    },
+    {
+      "id": "HR-02-v3",
+      "title": {
+        "vi": "Quy định nghỉ phép",
+        "en": "Leave policy"
+      },
+      "version": "3",
+      "status": "current",
+      "page": 8,
+      "section": "5",
+      "excerpt": {
+        "vi": "Đơn nghỉ phép năm cần được gửi ít nhất 3 ngày làm việc trước ngày nghỉ dự kiến, trừ trường hợp khẩn cấp; cần quản lý phê duyệt.",
+        "en": "Annual leave requests must be submitted at least three working days before planned leave, except emergencies, and require manager approval."
+      },
+      "format": "docx",
+      "category": {
+        "vi": "Nhân sự",
+        "en": "Human resources"
+      }
+    },
+    {
+      "id": "OPS-03-v1",
+      "title": {
+        "vi": "Quy trình họp sản xuất tuần",
+        "en": "Weekly production review SOP"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 2,
+      "section": "2",
+      "excerpt": {
+        "vi": "Đối chiếu kế hoạch và thực tế, ghi nhận ba nguyên nhân dừng máy chính. Trưởng nhóm chịu trách nhiệm theo dõi hành động.",
+        "en": "Compare planned versus actual output, record the top three downtime causes, and assign follow-up to the team lead."
+      },
+      "format": "xlsx",
+      "category": {
+        "vi": "Điều hành chuyền",
+        "en": "Line operations"
+      }
+    },
+    {
+      "id": "EHS-PTW-02-v1",
+      "title": {
+        "vi": "Quy tắc an toàn tại trạm gia công",
+        "en": "Machine-cell safety rules"
+      },
+      "format": "pdf",
+      "category": {
+        "vi": "An toàn máy",
+        "en": "Machine safety"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 5,
+      "section": "5",
+      "excerpt": {
+        "vi": "Trạm gia công dừng trước khi mở vùng bảo vệ; xác nhận trạng thái an toàn theo biểu mẫu mô phỏng.",
+        "en": "Stop the machining cell before opening the guarded area; confirm the safe state using the sample checklist."
+      }
+    },
+    {
+      "id": "MNT-CNC-11-v2",
+      "title": {
+        "vi": "Bảo trì định kỳ máy CNC",
+        "en": "CNC preventive maintenance"
+      },
+      "format": "docx",
+      "category": {
+        "vi": "Bảo trì",
+        "en": "Maintenance"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 6,
+      "section": "1",
+      "excerpt": {
+        "vi": "Danh mục bảo trì mô phỏng gồm kiểm tra bôi trơn, cửa bảo vệ và tình trạng bộ lọc.",
+        "en": "Sample preventive checklist covers lubrication, guard doors, and filter condition."
+      }
+    },
+    {
+      "id": "QMS-CAL-04-v1",
+      "title": {
+        "vi": "Theo dõi hiệu chuẩn thiết bị đo",
+        "en": "Gauge calibration register"
+      },
+      "format": "xlsx",
+      "category": {
+        "vi": "Chất lượng",
+        "en": "Quality"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 7,
+      "section": "2",
+      "excerpt": {
+        "vi": "Bảng mẫu theo dõi mã thiết bị, ngày hiệu chuẩn và trạng thái xác nhận.",
+        "en": "Sample register tracks instrument ID, calibration date, and verification state."
+      }
+    },
+    {
+      "id": "MES-SETUP-03-v1",
+      "title": {
+        "vi": "Phiếu xác nhận setup chuyền",
+        "en": "Line setup verification form"
+      },
+      "format": "form",
+      "category": {
+        "vi": "Điều hành chuyền",
+        "en": "Line operations"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 8,
+      "section": "3",
+      "excerpt": {
+        "vi": "Phiếu mô phỏng ghi nhận mã sản phẩm, thông số setup và người xác nhận đầu ca.",
+        "en": "Sample form records product code, setup values, and shift-start verification."
+      }
+    },
+    {
+      "id": "WMS-PICK-08-v1",
+      "title": {
+        "vi": "Hướng dẫn cấp phát vật tư",
+        "en": "Material issue work instruction"
+      },
+      "format": "pdf",
+      "category": {
+        "vi": "Kho vận",
+        "en": "Warehouse"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 9,
+      "section": "4",
+      "excerpt": {
+        "vi": "Hướng dẫn mẫu đối chiếu mã vật tư, vị trí lưu và lệnh cấp phát trước khi giao.",
+        "en": "Sample instruction checks material code, storage location, and issue order before handoff."
+      }
+    },
+    {
+      "id": "QMS-NCR-09-v1",
+      "title": {
+        "vi": "Quy trình ghi nhận điểm không phù hợp",
+        "en": "Nonconformance reporting procedure"
+      },
+      "format": "docx",
+      "category": {
+        "vi": "Chất lượng",
+        "en": "Quality"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 10,
+      "section": "5",
+      "excerpt": {
+        "vi": "Quy trình mẫu yêu cầu ghi nhận hiện trạng, phạm vi ảnh hưởng và bước xử lý tiếp theo.",
+        "en": "Sample process records condition, affected scope, and the next disposition step."
+      }
+    },
+    {
+      "id": "ERP-BOM-05-v1",
+      "title": {
+        "vi": "Định mức vật tư sản phẩm mẫu",
+        "en": "Sample product bill of materials"
+      },
+      "format": "xlsx",
+      "category": {
+        "vi": "Sản xuất",
+        "en": "Production"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 11,
+      "section": "1",
+      "excerpt": {
+        "vi": "Bảng mẫu mô tả mã thành phẩm, cấu phần và đơn vị tính để đối chiếu nghiệp vụ.",
+        "en": "Sample table lists finished-good code, components, and units for workflow review."
+      }
+    },
+    {
+      "id": "TRACE-LOT-06-v1",
+      "title": {
+        "vi": "Quy tắc truy xuất lô sản xuất",
+        "en": "Production lot traceability rules"
+      },
+      "format": "pdf",
+      "category": {
+        "vi": "Truy xuất",
+        "en": "Traceability"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 12,
+      "section": "2",
+      "excerpt": {
+        "vi": "Hướng dẫn mẫu liên kết lô nguyên liệu, lệnh sản xuất và mã lô thành phẩm.",
+        "en": "Sample guide links incoming lots, production orders, and finished-good lots."
+      }
+    },
+    {
+      "id": "OEE-LOG-02-v1",
+      "title": {
+        "vi": "Từ điển sự kiện dừng máy",
+        "en": "Machine stop event dictionary"
+      },
+      "format": "csv",
+      "category": {
+        "vi": "Hiệu suất",
+        "en": "Performance"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 1,
+      "section": "3",
+      "excerpt": {
+        "vi": "Dữ liệu mô phỏng quy ước mã sự kiện, nhóm nguyên nhân và thời điểm ghi nhận.",
+        "en": "Synthetic data defines event codes, cause groups, and recording timestamps."
+      }
+    },
+    {
+      "id": "ENERGY-MTR-01-v1",
+      "title": {
+        "vi": "Danh mục điểm đo năng lượng",
+        "en": "Energy meter point register"
+      },
+      "format": "xlsx",
+      "category": {
+        "vi": "Năng lượng",
+        "en": "Energy"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 2,
+      "section": "4",
+      "excerpt": {
+        "vi": "Danh mục mẫu gồm mã điểm đo, khu vực và đơn vị của tín hiệu năng lượng.",
+        "en": "Sample register lists meter point, area, and energy signal unit."
+      }
+    },
+    {
+      "id": "CAL-GAUGE-10-v1",
+      "title": {
+        "vi": "Sơ đồ vị trí thiết bị đo",
+        "en": "Gauge location drawing"
+      },
+      "format": "drawing",
+      "category": {
+        "vi": "Chất lượng",
+        "en": "Quality"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 3,
+      "section": "5",
+      "excerpt": {
+        "vi": "Bản vẽ mô phỏng định vị các điểm đo kiểm tra quanh khu vực lắp ráp.",
+        "en": "Illustrative drawing locates inspection gauges around the assembly area."
+      }
+    },
+    {
+      "id": "PACK-LABEL-03-v1",
+      "title": {
+        "vi": "Quy cách nhãn thùng thành phẩm",
+        "en": "Finished carton label specification"
+      },
+      "format": "pdf",
+      "category": {
+        "vi": "Đóng gói",
+        "en": "Packaging"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 4,
+      "section": "1",
+      "excerpt": {
+        "vi": "Quy cách mẫu chỉ rõ trường mã hàng, lô, số lượng và vị trí nhãn trên thùng.",
+        "en": "Sample specification defines item, lot, quantity, and carton label placement."
+      }
+    },
+    {
+      "id": "WH-COUNT-04-v1",
+      "title": {
+        "vi": "Biểu mẫu kiểm kê vị trí kho",
+        "en": "Warehouse location count sheet"
+      },
+      "format": "form",
+      "category": {
+        "vi": "Kho vận",
+        "en": "Warehouse"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 5,
+      "section": "2",
+      "excerpt": {
+        "vi": "Biểu mẫu mô phỏng đối chiếu vị trí, mã vật tư, số lượng và chênh lệch kiểm kê.",
+        "en": "Sample form compares bin location, material code, quantity, and count variance."
+      }
+    },
+    {
+      "id": "PLC-ALARM-12-v1",
+      "title": {
+        "vi": "Danh mục cảnh báo thiết bị",
+        "en": "Equipment alarm reference"
+      },
+      "format": "pdf",
+      "category": {
+        "vi": "Thiết bị",
+        "en": "Equipment"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 6,
+      "section": "3",
+      "excerpt": {
+        "vi": "Tài liệu mẫu giải nghĩa mã cảnh báo và bước xác minh an toàn được phép.",
+        "en": "Sample reference explains alarm codes and permitted safety verification steps."
+      }
+    },
+    {
+      "id": "SHIFT-HAND-02-v1",
+      "title": {
+        "vi": "Sổ bàn giao giữa các ca",
+        "en": "Shift handover log"
+      },
+      "format": "docx",
+      "category": {
+        "vi": "Điều hành chuyền",
+        "en": "Line operations"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 7,
+      "section": "4",
+      "excerpt": {
+        "vi": "Biểu mẫu mẫu lưu sản lượng, việc tồn và điểm cần chú ý cho ca tiếp theo.",
+        "en": "Sample handover records output, open actions, and notes for the next shift."
+      }
+    },
+    {
+      "id": "SOP-CLEAN-05-v1",
+      "title": {
+        "vi": "Hướng dẫn vệ sinh khu vực sản xuất",
+        "en": "Production-area cleaning instruction"
+      },
+      "format": "pdf",
+      "category": {
+        "vi": "Vận hành",
+        "en": "Operations"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 8,
+      "section": "5",
+      "excerpt": {
+        "vi": "Hướng dẫn mẫu liệt kê khu vực, dụng cụ phù hợp và bước xác nhận sau vệ sinh.",
+        "en": "Sample guide lists areas, suitable tools, and post-cleaning verification steps."
+      }
+    },
+    {
+      "id": "MES-ORDER-07-v1",
+      "title": {
+        "vi": "Phiếu theo dõi lệnh sản xuất",
+        "en": "Production order tracking sheet"
+      },
+      "format": "xlsx",
+      "category": {
+        "vi": "Điều hành chuyền",
+        "en": "Line operations"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 9,
+      "section": "1",
+      "excerpt": {
+        "vi": "Bảng mô phỏng theo dõi lệnh, công đoạn, trạng thái và sản lượng ghi nhận.",
+        "en": "Synthetic table tracks order, operation, status, and recorded output."
+      }
+    },
+    {
+      "id": "QMS-AUDIT-03-v1",
+      "title": {
+        "vi": "Danh sách kiểm tra đánh giá nội bộ",
+        "en": "Internal audit checklist"
+      },
+      "format": "form",
+      "category": {
+        "vi": "Chất lượng",
+        "en": "Quality"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 10,
+      "section": "2",
+      "excerpt": {
+        "vi": "Danh sách mẫu lưu tiêu chí, bằng chứng xem xét và kết quả đánh giá.",
+        "en": "Sample checklist records criteria, reviewed evidence, and audit outcome."
+      }
+    },
+    {
+      "id": "MAINT-SPARE-06-v1",
+      "title": {
+        "vi": "Danh mục phụ tùng thay thế",
+        "en": "Spare parts register"
+      },
+      "format": "csv",
+      "category": {
+        "vi": "Bảo trì",
+        "en": "Maintenance"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 11,
+      "section": "3",
+      "excerpt": {
+        "vi": "Danh mục mô phỏng gồm mã phụ tùng, thiết bị tương thích và mức tồn tham chiếu.",
+        "en": "Synthetic register lists spare code, compatible equipment, and reference stock level."
+      }
+    },
+    {
+      "id": "APS-CAP-02-v1",
+      "title": {
+        "vi": "Bảng năng lực công đoạn",
+        "en": "Operation capacity reference"
+      },
+      "format": "xlsx",
+      "category": {
+        "vi": "Kế hoạch",
+        "en": "Planning"
+      },
+      "version": "1",
+      "status": "current",
+      "page": 12,
+      "section": "4",
+      "excerpt": {
+        "vi": "Bảng mẫu liên kết công đoạn, năng lực tham chiếu và lịch sản xuất giả lập.",
+        "en": "Sample table links operations, reference capacity, and an illustrative production schedule."
+      }
+    }
   ],
   "questions": [
-    {"id":"qc", "question":{"vi":"Khi phát hiện sản phẩm không đạt, cần xử lý thế nào?", "en":"What should happen when a nonconforming product is detected?"}, "citationIds":["SOP-QC-07-v2"], "answer":{"vi":"Cách ly sản phẩm, lập phiếu sự cố và chờ QA quyết định xử lý. Không giải phóng trước khi được phê duyệt.", "en":"Hold the product, create an incident record, and await QA disposition. Do not release it before authorization."}},
-    {"id":"leave", "question":{"vi":"Cần gửi đơn nghỉ phép trước bao lâu?", "en":"How far in advance should leave be requested?"}, "citationIds":["HR-02-v3"], "answer":{"vi":"Ít nhất 3 ngày làm việc trước ngày nghỉ dự kiến, trừ trường hợp khẩn cấp. Cần quản lý phê duyệt.", "en":"At least three working days before planned leave, except emergencies. Manager approval is required."}},
-    {"id":"ops", "question":{"vi":"Cuộc họp sản xuất tuần cần xem những gì?", "en":"What should the weekly production review cover?"}, "citationIds":["OPS-03-v1"], "answer":{"vi":"Đối chiếu kế hoạch và thực tế, ghi nhận ba nguyên nhân dừng máy chính; trưởng nhóm theo dõi hành động.", "en":"Compare plan versus actual, record the top three downtime causes, and assign follow-up to the team lead."}},
-    {"id":"unknown", "question":{"vi":"Mức thưởng Tết năm tới là bao nhiêu?", "en":"What is next year's holiday bonus?"}, "citationIds":[], "answer":{"vi":"Không đủ dữ liệu trong tài liệu mẫu để trả lời câu hỏi này.", "en":"Insufficient evidence in the sample documents to answer this question."}}
+    {
+      "id": "qc",
+      "question": {
+        "vi": "Khi phát hiện sản phẩm không đạt, cần xử lý thế nào?",
+        "en": "What should happen when a nonconforming product is detected?"
+      },
+      "citationIds": [
+        "SOP-QC-07-v2"
+      ],
+      "answer": {
+        "vi": "Cách ly sản phẩm, lập phiếu sự cố và chờ QA quyết định xử lý. Không giải phóng trước khi được phê duyệt.",
+        "en": "Hold the product, create an incident record, and await QA disposition. Do not release it before authorization."
+      }
+    },
+    {
+      "id": "leave",
+      "question": {
+        "vi": "Cần gửi đơn nghỉ phép trước bao lâu?",
+        "en": "How far in advance should leave be requested?"
+      },
+      "citationIds": [
+        "HR-02-v3"
+      ],
+      "answer": {
+        "vi": "Ít nhất 3 ngày làm việc trước ngày nghỉ dự kiến, trừ trường hợp khẩn cấp. Cần quản lý phê duyệt.",
+        "en": "At least three working days before planned leave, except emergencies. Manager approval is required."
+      }
+    },
+    {
+      "id": "ops",
+      "question": {
+        "vi": "Cuộc họp sản xuất tuần cần xem những gì?",
+        "en": "What should the weekly production review cover?"
+      },
+      "citationIds": [
+        "OPS-03-v1"
+      ],
+      "answer": {
+        "vi": "Đối chiếu kế hoạch và thực tế, ghi nhận ba nguyên nhân dừng máy chính; trưởng nhóm theo dõi hành động.",
+        "en": "Compare plan versus actual, record the top three downtime causes, and assign follow-up to the team lead."
+      }
+    },
+    {
+      "id": "unknown",
+      "question": {
+        "vi": "Mức thưởng Tết năm tới là bao nhiêu?",
+        "en": "What is next year's holiday bonus?"
+      },
+      "citationIds": [],
+      "answer": {
+        "vi": "Không đủ dữ liệu trong tài liệu mẫu để trả lời câu hỏi này.",
+        "en": "Insufficient evidence in the sample documents to answer this question."
+      }
+    },
+    {
+      "id": "maintenance",
+      "question": {
+        "vi": "Máy CNC cần kiểm tra gì khi bảo trì định kỳ?",
+        "en": "What should be checked during scheduled CNC maintenance?"
+      },
+      "citationIds": [
+        "MNT-CNC-11-v2"
+      ],
+      "answer": {
+        "vi": "Kiểm tra bôi trơn, cửa bảo vệ và tình trạng bộ lọc.",
+        "en": "Check lubrication, safety doors, and filter condition."
+      }
+    },
+    {
+      "id": "safety",
+      "question": {
+        "vi": "Trước khi mở vùng bảo vệ trạm gia công cần làm gì?",
+        "en": "What must happen before opening a machining-station guard?"
+      },
+      "citationIds": [
+        "EHS-PTW-02-v1"
+      ],
+      "answer": {
+        "vi": "Dừng trạm trước khi mở vùng bảo vệ và xác nhận trạng thái an toàn.",
+        "en": "Stop the station before opening the guard and confirm its safe state."
+      }
+    },
+    {
+      "id": "warehouse",
+      "question": {
+        "vi": "Cần đối chiếu gì trước khi cấp phát vật tư?",
+        "en": "What should be checked before issuing materials?"
+      },
+      "citationIds": [
+        "WMS-PICK-08-v1"
+      ],
+      "answer": {
+        "vi": "Đối chiếu mã vật tư, vị trí lưu và lệnh cấp phát.",
+        "en": "Check the material code, storage location, and issue order."
+      }
+    },
+    {
+      "id": "traceability",
+      "question": {
+        "vi": "Truy xuất lô cần liên kết những thông tin nào?",
+        "en": "Which records are linked for lot traceability?"
+      },
+      "citationIds": [
+        "TRACE-LOT-06-v1"
+      ],
+      "answer": {
+        "vi": "Liên kết lô nguyên liệu, lệnh sản xuất và mã lô thành phẩm.",
+        "en": "Link the material lot, production order, and finished-goods lot code."
+      }
+    },
+    {
+      "id": "handover",
+      "question": {
+        "vi": "Sổ bàn giao ca cần ghi lại những gì?",
+        "en": "What belongs in the shift handover log?"
+      },
+      "citationIds": [
+        "SHIFT-HAND-02-v1"
+      ],
+      "answer": {
+        "vi": "Ghi sản lượng, việc còn tồn và điểm cần lưu ý cho ca sau.",
+        "en": "Record output, outstanding work, and notes for the next shift."
+      }
+    }
   ]
 }

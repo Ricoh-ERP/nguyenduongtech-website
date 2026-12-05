@@ -1,0 +1,37 @@
+{
+  "baseUrl": "http://100.109.54.207:18443",
+  "browser": "Chromium via workspace Playwright",
+  "timestamp": "2026-12-05T09:01:47.782Z",
+  "results": [
+    {
+      "id": "layered-layout",
+      "status": "PASS",
+      "detail": "Six vertical tiers have dashed outlines and transparent backgrounds. Three color-coded requester routes converge at API Gateway; the indexed corpus feeds parallel vector and BM25 search, which join at RRF before reranking, context selection, generation, and verification. Analytics and abstention remain distinct routes. Geometry, icons, and overflow pass at 320/390/768/1024/1440px."
+    },
+    {
+      "id": "tooltip",
+      "status": "PASS",
+      "detail": "Document detail remains adjacent and works with pointer, keyboard focus, touch, and Escape."
+    },
+    {
+      "id": "parallel-motion",
+      "status": "PASS",
+      "detail": "Three requests arrive 1.5s apart (1500–1503ms), enter FIFO order, and process one at a time. At the RAG layer, vector and keyword packets are visible together before RRF; citations are checked against the current source, analytics bypasses document retrieval, unsupported requests abstain, and each answer returns to its origin."
+    },
+    {
+      "id": "touch",
+      "status": "PASS",
+      "detail": "Document detail opens on touch and stays within the mobile viewport."
+    },
+    {
+      "id": "scan",
+      "status": "PASS",
+      "detail": "The scanner animates over the indexed file grid and stops at its measured boundary on a 320px viewport."
+    }
+  ],
+  "screenshots": [
+    "vi-rag-request-map-desktop.jpg",
+    "vi-rag-request-map-motion.jpg",
+    "vi-rag-request-map-mobile.jpg"
+  ]
+}

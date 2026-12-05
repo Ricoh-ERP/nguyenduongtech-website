@@ -5,6 +5,8 @@ export type LocaleText = { vi: string; en: string };
 export type DemoDocument = {
   id: string;
   title: LocaleText;
+  format: "pdf" | "docx" | "xlsx" | "csv" | "drawing" | "form";
+  category: LocaleText;
   version: string;
   status: "current" | "archived";
   page: number;

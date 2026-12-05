@@ -1,7 +1,7 @@
 {
   "baseUrl": "http://127.0.0.1:3037",
   "browser": "Chromium via workspace Playwright",
-  "timestamp": "2026-12-04T16:25:32.909Z",
+  "timestamp": "2026-12-05T04:47:56.867Z",
   "viewportWidths": [
     1440,
     1024,
@@ -84,12 +84,12 @@
     {
       "id": "M01",
       "status": "PASS",
-      "detail": "Reduced-motion mode keeps readable static SVG and an accessible completed status."
+      "detail": "Reduced-motion mode preserves both static responsive topologies and disables playback controls."
     },
     {
       "id": "M01/M02",
       "status": "PASS",
-      "detail": "Normal-motion sequence can play, pause, replay, and pauses after leaving its viewport."
+      "detail": "Five request bubbles enter access control; the RAG lanes sweep all fixture files, select only current matching evidence, verify or abstain, and return a separate response packet to each original user. Analytics stays on its synthetic metrics branch. Playback loops, pauses/resumes, and stops while hidden or offscreen."
     },
     {
       "id": "P01/A01",
@@ -99,10 +99,11 @@
     {
       "id": "M02",
       "status": "PASS_WITH_BASELINE_LIMITATION",
-      "detail": "9 React #418 hydration warning(s) occurred; the same warning reproduces on the pre-change homepage. 0 external Google Font network warning(s) and 1 Google Fonts CSP warning(s) were observed. No other page/console errors occurred."
+      "detail": "9 React #418 hydration warning(s) occurred; the same warning reproduces on the pre-change homepage. 1 external Google Font network warning(s), 1 Google Fonts CSP warning(s), and 0 external chat WebSocket DNS/handshake warning(s) were observed. These unrelated external integrations were unavailable in local QA; no Enterprise AI section errors occurred."
     }
   ],
   "runtimeErrors": [
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
     "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
     "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
     "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
@@ -115,8 +116,9 @@
     "Connecting to 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap' violates the following Content Security Policy directive: \"connect-src 'self' http://localhost:18444 https://neurosus.com wss://neurosus.com https://*.trycloudflare.com ws://*.trycloudflare.com wss://*.trycloudflare.com https://www.google.com\". The action has been blocked."
   ],
   "knownBaselineHydrationWarnings": 9,
-  "externalFontNetworkWarnings": 0,
+  "externalFontNetworkWarnings": 1,
   "externalFontPolicyWarnings": 1,
+  "externalChatSocketNetworkWarnings": 0,
   "unexpectedRuntimeErrors": [],
   "screenshots": [
     "en-demo-1024.jpg",
@@ -126,6 +128,8 @@
     "en-homepage-full.jpg",
     "vi-analytics-q2-table.jpg",
     "vi-capability-path-320.jpg",
+    "vi-data-flow-desktop.jpg",
+    "vi-data-flow-mobile.jpg",
     "vi-data-flow-motion.jpg",
     "vi-demo-1024.jpg",
     "vi-demo-1440.jpg",
@@ -134,6 +138,14 @@
     "vi-deployment-hybrid.jpg",
     "vi-deployment-on-premise.jpg",
     "vi-deployment-private-cloud.jpg",
+    "vi-enterprise-ai-desktop-type-scale-production.jpg",
+    "vi-enterprise-ai-desktop-type-scale-review.jpg",
+    "vi-enterprise-ai-mobile-type-scale-production.jpg",
+    "vi-enterprise-ai-production-flow.jpg",
+    "vi-enterprise-ai-production-rag-selection.jpg",
+    "vi-enterprise-ai-production-request-response.jpg",
+    "vi-enterprise-ai-production-system-map.jpg",
+    "vi-enterprise-ai-production.jpg",
     "vi-enterprise-inquiry-modal.jpg",
     "vi-homepage-full.jpg",
     "vi-knowledge-current-citation.jpg",

@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "label": {"vi": "Dữ liệu giả lập — không kết nối hệ thống thật", "en": "Synthetic data — no live system connection"},
+  "currency": "VND",
+  "unit": "million",
+  "year": 2026,
+  "asOf": "2026-06-30",
+  "source": "sales-monthly.csv (synthetic fixture)",
+  "monthly": [
+    {"month": "2026-01", "revenueA": 550, "revenueB": 350, "cogs": 630},
+    {"month": "2026-02", "revenueA": 600, "revenueB": 400, "cogs": 700},
+    {"month": "2026-03", "revenueA": 650, "revenueB": 450, "cogs": 770},
+    {"month": "2026-04", "revenueA": 650, "revenueB": 400, "cogs": 780},
+    {"month": "2026-05", "revenueA": 700, "revenueB": 400, "cogs": 825},
+    {"month": "2026-06", "revenueA": 750, "revenueB": 400, "cogs": 870}
+  ],
+  "documents": [
+    {"id":"SOP-QC-07-v2", "title":{"vi":"SOP xử lý sản phẩm không đạt", "en":"Nonconforming product SOP"}, "version":"2", "status":"current", "page":4, "section":"3", "excerpt":{"vi":"Cách ly sản phẩm không đạt, lập phiếu ghi nhận sự cố và chờ quyết định xử lý của QA. Không giải phóng sản phẩm khi chưa được phê duyệt.", "en":"Hold and isolate nonconforming product, create an incident record, and await QA disposition. Do not release product before authorization."}},
+    {"id":"SOP-QC-07-v1", "title":{"vi":"SOP xử lý sản phẩm không đạt (lưu trữ)", "en":"Nonconforming product SOP (archived)"}, "version":"1", "status":"archived", "page":3, "section":"2", "excerpt":{"vi":"Cách ly sản phẩm không đạt và báo cáo người phụ trách chuyền để chuyển QA xem xét.", "en":"Hold nonconforming product and notify the line lead for QA review."}},
+    {"id":"HR-02-v3", "title":{"vi":"Quy định nghỉ phép", "en":"Leave policy"}, "version":"3", "status":"current", "page":8, "section":"5", "excerpt":{"vi":"Đơn nghỉ phép năm cần được gửi ít nhất 3 ngày làm việc trước ngày nghỉ dự kiến, trừ trường hợp khẩn cấp; cần quản lý phê duyệt.", "en":"Annual leave requests must be submitted at least three working days before planned leave, except emergencies, and require manager approval."}},
+    {"id":"OPS-03-v1", "title":{"vi":"Quy trình họp sản xuất tuần", "en":"Weekly production review SOP"}, "version":"1", "status":"current", "page":2, "section":"2", "excerpt":{"vi":"Đối chiếu kế hoạch và thực tế, ghi nhận ba nguyên nhân dừng máy chính. Trưởng nhóm chịu trách nhiệm theo dõi hành động.", "en":"Compare planned versus actual output, record the top three downtime causes, and assign follow-up to the team lead."}}
+  ],
+  "questions": [
+    {"id":"qc", "question":{"vi":"Khi phát hiện sản phẩm không đạt, cần xử lý thế nào?", "en":"What should happen when a nonconforming product is detected?"}, "citationIds":["SOP-QC-07-v2"], "answer":{"vi":"Cách ly sản phẩm, lập phiếu sự cố và chờ QA quyết định xử lý. Không giải phóng trước khi được phê duyệt.", "en":"Hold the product, create an incident record, and await QA disposition. Do not release it before authorization."}},
+    {"id":"leave", "question":{"vi":"Cần gửi đơn nghỉ phép trước bao lâu?", "en":"How far in advance should leave be requested?"}, "citationIds":["HR-02-v3"], "answer":{"vi":"Ít nhất 3 ngày làm việc trước ngày nghỉ dự kiến, trừ trường hợp khẩn cấp. Cần quản lý phê duyệt.", "en":"At least three working days before planned leave, except emergencies. Manager approval is required."}},
+    {"id":"ops", "question":{"vi":"Cuộc họp sản xuất tuần cần xem những gì?", "en":"What should the weekly production review cover?"}, "citationIds":["OPS-03-v1"], "answer":{"vi":"Đối chiếu kế hoạch và thực tế, ghi nhận ba nguyên nhân dừng máy chính; trưởng nhóm theo dõi hành động.", "en":"Compare plan versus actual, record the top three downtime causes, and assign follow-up to the team lead."}},
+    {"id":"unknown", "question":{"vi":"Mức thưởng Tết năm tới là bao nhiêu?", "en":"What is next year's holiday bonus?"}, "citationIds":[], "answer":{"vi":"Không đủ dữ liệu trong tài liệu mẫu để trả lời câu hỏi này.", "en":"Insufficient evidence in the sample documents to answer this question."}}
+  ]
+}

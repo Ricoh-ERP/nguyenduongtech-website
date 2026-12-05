@@ -9,6 +9,7 @@
 | Consistent interface icons | Reuse named Lucide imports | frontend manifest: `lucide-react` `^1.8.0` | Inline original SVG where the icon is part of the diagram |
 | Accessible tabs/dialog patterns | Native ARIA tabs and existing Radix inquiry dialog | Radix Dialog `^1.1.15` is installed | Semantic native buttons/details |
 | Business chart | Original inline SVG plus accessible source table | No chart package added | Table and text summary remain available |
+| Continuous request, retrieval, and response choreography | Existing GSAP 3.15 `MotionPathPlugin` and ScrollTrigger | Both are already installed with GSAP; no new package or plugin registry asset | Original SVG stays static and readable when motion is disabled |
 
 No runtime or manifest dependency change is planned. React Flow, Recharts, Magic UI, shadcn registry installs, Three.js, and additional animation engines are deferred because a fixed diagram and six-point chart do not need them.
 

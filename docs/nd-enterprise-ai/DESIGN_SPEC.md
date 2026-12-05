@@ -8,8 +8,14 @@ This records the implemented design gate for the marketing experience. It is a r
 
 ```text
 ┌──────────────────────────────────────────────────────────────────┐
-│ Enterprise AI proposition              Data-flow / governance SVG│
+│ Enterprise AI proposition            Value cues                  │
 │ business outcomes + demo link                                   │
+├──────────────────────────────────────────────────────────────────┤
+│ 01 Requesters → 02 API Gateway / FIFO / query access             │
+│ 03 Indexed knowledge shelf                                      │
+│ 04 Vector search ──┐  +  Keyword/BM25 ──┴→ RRF → rerank         │
+│ 05 Top-k context → private AI OR insufficient-evidence abstain    │
+│ 06 Citation / groundedness check → response to original user     │
 ├──────────────────────────────────────────────────────────────────┤
 │ Knowledge | deterministic analytics | human-reviewed decisions  │
 ├──────────────────────────────────────────────────────────────────┤
@@ -25,14 +31,14 @@ This records the implemented design gate for the marketing experience. It is a r
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-The section is inserted after `#nd-ai-solutions` and before `#thiet-bi-co-loi`. The data-flow panel uses two SVG compositions in one component: desktop viewBox `0 0 960 430`; compact viewBox `0 0 360 710`. Deployment topology uses desktop viewBox `0 0 900 360` and mobile viewBox `0 0 360 570`. The analytics chart is a responsive SVG with viewBox `0 0 700 278`; the adjacent source table is the text equivalent.
+The section is inserted after `#nd-ai-solutions` and before `#thiet-bi-co-loi`. The responsive map is split into six top-to-bottom tiers. Each tier is enclosed by a dashed outline with a transparent background. Three representative requester paths converge on API Gateway and FIFO; color-coded ingress arrows expose the incoming direction. Requests arrive 1.5 seconds apart so the sequence can be read. The indexed file shelf feeds semantic/vector and keyword/BM25 retrieval in parallel. Candidate sets merge through RRF, are reranked, and are reduced to top‑k context before private answer synthesis. A dedicated final tier validates citation and groundedness before the response returns through the gateway to the originating user. Deterministic CSV analytics bypasses document RAG; insufficient evidence bypasses synthesis and abstains. One request packet splits into two retrieval signals, which rejoin before evidence selection. The 24-file shelf exposes adjacent hover/focus/touch details and scans its icons only while RAG processes. Only the current cited source receives a check. The analytics chart is a responsive SVG with viewBox `0 0 700 278`; the adjacent source table is the text equivalent.
 
 ### Mobile (320–767px)
 
 ```text
 ┌─────────────────────────────┐
 │ Proposition + value cues    │
-│ Compact data-flow SVG       │
+│ Responsive request/reply map│
 ├─────────────────────────────┤
 │ Capability narrative        │
 ├─────────────────────────────┤
@@ -77,6 +83,8 @@ stateDiagram-v2
 
 Every answer, metric, table row, and strategy observation reads the same local synthetic fixture. Current citations are restricted to documents marked `current`; there is no file input, visitor question field, model call, enterprise-system request, or browser storage.
 
+The request animation is illustrative, not a backend SLA or a live queue. The 1.5-second cadence staggers three representative requests for visibility; FIFO behavior is drawn separately because an API Gateway routes and throttles requests but does not itself guarantee FIFO processing. The RAG segment reflects the retrieve/rerank/relevant-context/generate sequence, then verifies the cited source before showing the response. References: [AWS API Gateway throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html), [Azure RAG retrieval guidance](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval), and [AWS RAG design guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/writing-best-practices-rag/understanding.html).
+
 The strategy panel separately labels fixture observations, an interpretation, an unverified opportunity hypothesis, an unverified threat hypothesis, missing evidence, and human-review actions/owners. Product A's +300 VND million revenue change can motivate a mix/upsell review only after validating SKU margin and repeat-purchase evidence. COGS explanations remain possibilities, not causes established by this fixture.
 
 ## Analytics contract
@@ -110,9 +118,15 @@ Measured text contrast ratios after that adjustment (WCAG AA normal-text thresho
 
 Contrast was calculated from the rendered foreground/background hex colors. This does not replace a full automated accessibility scan or screen-reader audit; those are recorded as separate QA limitations if not available.
 
-## Motion sequence
+## RAG request and response sequence
 
-The data-flow SVG has one scoped GSAP timeline (about 5.5 seconds): source nodes → intake paths → retrieval/analytics → inference → output paths. ScrollTrigger starts it on entry and pauses it when the page hides or the section exits. Explicit pause/replay controls remain available. `gsap.matchMedia()` skips the timeline under `prefers-reduced-motion: reduce`; labels, paths, and the final topology remain statically readable. No scroll pinning or scroll hijack is used.
+The three-requester map follows the query-time evidence path used in retrieval-augmented generation. A request passes an access filter, then semantic/vector and lexical/BM25 searches fan out against the indexed corpus. Their candidate chunks merge with reciprocal-rank fusion, a reranker orders the candidates by query relevance, and only a bounded top‑k context proceeds to answer generation. Citation and groundedness checks run before a response returns. The archived SOP is visible in the warehouse and participates in the illustrative scan, but is never eligible as current evidence. Unsupported questions finish at the insufficient-evidence branch without synthesis. These are simulated UI states, not live search or measured retrieval telemetry.
+
+Q2 revenue and gross margin follow a separate deterministic analytics branch backed by `sales-monthly.csv` in the synthetic fixture; they do not enter document RAG. The map exposes the selected source ID and page/section, but no model reasoning trace. Its answer examples and document IDs are fixture-derived, not customer content.
+
+This separation reflects production retrieval guidance: combine broad vector/keyword recall, merge result sets, rerank for query-specific precision, and pass only a limited relevant context to generation. Reranking is a quality/latency trade-off and should be evaluated against representative queries. Authorization must constrain retrieval before content enters generation; citation and groundedness/relevance evaluation should be checked before an answer is returned. References: [Microsoft Azure retrieval and reranking](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval), [Amazon Bedrock retrieval and citations](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html), [Amazon Bedrock reranking](https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html), [AWS RAG data and retrieval security](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/data-and-retrieval.html), and [Microsoft RAG evaluation metrics](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators?view=foundry).
+
+The layered map uses scoped GSAP MotionPath timelines. Three role-specific request bubbles appear 1.5 seconds apart and three color-coded paths converge at API Gateway. Each of the six architecture tiers uses a dashed border and transparent background. FIFO admits one request at a time. At RAG retrieval, two colored signals run simultaneously through vector and keyword branches, merge at RRF, then continue through reranking, top‑k context, synthesis, and source checks. A scanner sweeps the 24 fixture documents and only the current cited source receives a green check. Analytics remains on its separate deterministic synthetic branch; missing evidence routes to abstention. The response traverses the gateway return path to the original requester. ScrollTrigger and document visibility pause the loop offscreen or in a hidden tab; controls support pause, resume, and replay. `prefers-reduced-motion: reduce` presents the same three Q&A examples and static architecture without animation. No scroll pinning, scroll hijack, live telemetry, or data request is used.
 
 ## Dependencies and fallbacks
 
