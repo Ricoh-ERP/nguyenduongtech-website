@@ -1,0 +1,217 @@
+.simulator {
+  container-type: inline-size;
+  min-width: 0;
+  color: #173a54;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.requestGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.flowMapDesktop {
+  display: none;
+}
+
+.flowMapTablet {
+  display: none;
+}
+
+.flowMapMobile {
+  display: block;
+}
+
+.requestCard {
+  min-height: 156px;
+}
+
+.documentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.documentScroll {
+  max-height: 278px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.analyticsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.workerColumn,
+.knowledgeColumn,
+.evidenceColumn {
+  min-width: 0;
+}
+
+.mobileCompact {
+  display: block;
+}
+
+.desktopOnly {
+  display: none;
+}
+
+@container (max-width: 300px) {
+  .requestGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (min-width: 660px) {
+  .summaryGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .requestGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 12px;
+  }
+
+  .flowMapDesktop {
+    display: none;
+  }
+
+  .flowMapMobile {
+    display: none;
+  }
+
+  .flowMapTablet {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+    list-style: none;
+  }
+
+  .flowMapTablet li:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .flowMapTablet li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .requestCard {
+    min-height: 172px;
+  }
+
+  .documentGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .documentScroll {
+    max-height: 218px;
+  }
+
+  .stepper {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .analyticsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .evidenceColumn {
+    grid-column: 1 / -1;
+  }
+
+  .mobileCompact {
+    display: none;
+  }
+
+  .desktopOnly {
+    display: block;
+  }
+}
+
+@container (min-width: 660px) and (max-width: 850px) {
+  .documentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1060px) {
+  .summaryGrid {
+    gap: 12px;
+  }
+
+  .requestGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 22fr) minmax(0, 44fr) minmax(0, 34fr);
+    gap: 12px;
+  }
+
+  .evidenceColumn {
+    grid-column: auto;
+  }
+
+  .requestCard {
+    min-height: 190px;
+  }
+
+  .documentGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .documentScroll {
+    max-height: 312px;
+  }
+
+  .flowMapDesktop {
+    display: block;
+  }
+
+  .flowMapTablet,
+  .flowMapMobile {
+    display: none;
+  }
+
+  .analyticsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simulator *,
+  .simulator *::before,
+  .simulator *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

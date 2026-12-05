@@ -1,0 +1,51 @@
+{
+  "capturedAt": "2026-12-05T14:22:59Z",
+  "repository": {
+    "branch": "feat/nd-enterprise-ai-homepage",
+    "head": "a95b7a1af6d849478e127569ad798caf940eac87",
+    "workingTree": "dirty; v3 changes are uncommitted"
+  },
+  "localBuild": {
+    "command": "cd frontend && npm run build",
+    "framework": "Next.js 15.4.11",
+    "buildId": "kOrQyxBnAOtDm0VwJMT7x",
+    "localeRouteOutput": "117 kB route / 266 kB first-load JS",
+    "warnings": [
+      "Multiple lockfiles detected; repository root package-lock.json selected.",
+      "Browserslist caniuse-lite data is 9 months old.",
+      "next start warns that output: standalone should use the standalone server entrypoint."
+    ]
+  },
+  "verification": {
+    "unit": "npm run test:request-flow — 7/7 passed",
+    "typeCheck": "npm run type-check — passed; optimized build also completed type validation",
+    "scopedLint": "npx eslint request-flow components and tests — passed",
+    "browser": {
+      "command": "ND_REQUEST_FLOW_URL=http://127.0.0.1:3045 npm run test:request-flow:browser",
+      "browser": "Chromium 156.0.8078.4",
+      "responsiveCaptures": 18,
+      "locales": ["vi", "en"],
+      "widths": [1440, 1280, 1024, 820, 768, 430, 390, 360, 320],
+      "horizontalOverflow": false,
+      "scenarioCheckpointsMs": [2000, 3000, 3350, 4050, 5500, 5700, 9200, 14200, 14700],
+      "interactions": ["identity persistence", "keyboard source dialog and Escape focus return", "24-document access and archive filter", "mobile replay/play/pause/step/speed", "offscreen pause/resume", "no-JavaScript fallback", "reduced motion"],
+      "apiOrStorageActivity": false,
+      "externalRequests": "Google Fonts only",
+      "runtimeErrors": "Three React minified hydration errors #418; pre-change homepage QA also recorded the same error (nine occurrences). No other page errors were recorded."
+    },
+    "performanceDiagnostic": {
+      "maxObservedLongTaskMs": 190,
+      "measurement": "Combined local page load, simulation, and screenshot run without CPU/network throttling; not an isolated gameplay or controlled performance result.",
+      "controlledCpuThrottling": false
+    },
+    "runtimeSmoke": {
+      "command": "npm run start -- -p 3045",
+      "url": "http://127.0.0.1:3045",
+      "status": "running locally",
+      "routes": { "/vi": 200, "/en": 200 },
+      "productionDeployment": false
+    },
+    "diffCheck": "git diff --check — passed"
+  },
+  "deployment": "Production is not deployed. Feature-branch commit and push were explicitly authorized by the user."
+}

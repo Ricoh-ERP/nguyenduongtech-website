@@ -13,6 +13,12 @@
 
 No runtime or manifest dependency change is planned. React Flow, Recharts, Magic UI, shadcn registry installs, Three.js, and additional animation engines are deferred because a fixed diagram and six-point chart do not need them.
 
+## Request flow simulator v3 (2026-12-05)
+
+The operations simulator reuses existing GSAP/MotionPathPlugin, React state, Tailwind, Lucide, and Radix Dialog. Its scheduler, deterministic retrieval, RRF/rerank selection, analytics parity, and `stateAt(t)` replay use plain `.mjs` plus Node's built-in `node:test`; no graph, state, animation, chart, or runtime package was added. Workspace-root Playwright is used for Chromium browser evidence and is not a frontend dependency. No lockfile, media asset, API, external runtime service, or browser storage was added for v3. The feature adds one browser-test script and a package script invoking already-installed workspace Playwright.
+
+Build output for the scoped route changed from the captured pre-change `103 kB / 251 kB` route / first-load figures to `117 kB / 266 kB` in final build `HdNmGIunBV1YxYn385YS7`. These are Next build output figures, not gzip size or controlled performance measurements. Final browser evidence and the build report are linked from `PROGRESS.md`; performance budgets remain unmeasured without a controlled trace.
+
 ## Browser/testing tools
 
 The frontend manifest has no test script or direct Playwright dependency. Workspace-root Playwright 1.64.1 is available. `axe-core` was already present transitively in `frontend/node_modules`; it was injected only into the local QA browser page to scan changed section roots, with no package or lockfile change. Chromium was installed in the user-level browser cache for screenshots and browser validation; neither action changed a package manifest or lockfile. Use Node's built-in test runner for pure metric cases and existing workspace browser tooling for E2E/visual checks. If the workspace browser becomes unavailable, report the exact blocker rather than adding a production dependency.

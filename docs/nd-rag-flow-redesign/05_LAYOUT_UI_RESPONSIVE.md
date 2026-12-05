@@ -1,0 +1,32 @@
+# Visual system and responsive design
+
+Design direction: **industrial AI operations workspace**, not decorative flowchart. Retain ND SYSTEM light industrial brand, navy `#102a43`, teal `#087e89`, cyan `#168eae`, pale surface `#f1f6f8`, white, border `#cbdde5`. Amber `#9b551e` for abstention, green `#31805b` for validated delivery, gray for archived/idle. Contrast check text and essential edge states; do not rely on color alone. Avoid six giant dashed boxes, centered tiny icons, extra empty space, neon/glassmorphism/huge radius. Use restrained 2–4px corners, clear 1px borders, 8px spacing grid. Inter body and JetBrains Mono for IDs/counters, use existing aliases. Section header 24–32px, zone title 16–18px, card title 14–16px, body 13–15px, metadata ≥12px (avoid 8px); mobile body 14–16px. Font sizes CSS px, not scaled via SVG viewBox.
+
+## Desktop (container ≥ 1060px; test 1280/1440/1920)
+See `reference/desktop-wireframe.svg` for composition, not final styling. Use actual container width, not just viewport. Outer map `max-w-7xl` or existing parent; don't expand other sections. Target ~880–1050px height in 1120px container depending on copy; no rigid clipping to height. Toolbar shows simulation label, play/pause, replay, speed, progress. Summary strip: submitted / waiting / running / delivered (including abstain), workers 2/2. Four requester cards in single row, each question always present, two-line minimum with natural wrap; persistent answer below or detail button. Status label and ID in card; after completion card has validated result preview (not a replacement for original question). Full answer in response dock/inspector; never clamp sole source of answer. Main process below forms 3 columns `22% / 44% / 34%` with 16px gaps, adjust using minmax; ingress/queue/workers left, indexed library and parallel vector/keyword middle, evidence/verification right. Put analytics branch in its own compact lane adjacent to library (not through RRF). Use horizontal left-to-right/vertical downward arrow direction consistently. Shared return bus along outer boundary, distinct from ingress, labeled “Trả về đúng người gửi / Return to requester”; dedicated response dock with current selected card/answer plus source. Keep graph static positions; avoid card reflow from status text. Place data event strip bottom (3 recent events + expandable full trace), with explicit simulated timestamps. Don't introduce full page sticky/pinning; entire workspace scrolls with homepage.
+
+Suggested zones: 01 requesters; 02 intake/dispatch; 03 retrieval (knowledge + analytics); 04 evidence & answer; 05 response/trace. Separate advanced details via disclosure. Render HTML cards with SVG overlay connectors only in reserved gutters, not labels. Per request color+ID: R01 teal round, R02 navy square, R03 cyan diamond, R04 amber outline/triangle. Outcomes color separate from identity. Shared node occupancy shows compact badges `[R01][R03]` (max two), not one global color reset.
+
+## Tablet (container 660–1059px, test viewport 768, 820, 1024)
+Two-by-two requester cards; toolbar wraps naturally and counters in 2×2. Below: compact ingress/queue + worker panel, then library/parallel search and evidence as two columns if container ≥ 850px, otherwise stack. Local connectors only inside each group; use labeled transition arrows between groups instead of crossing entire board. Library 4-column grid with “View all” disclosure; inspector below or next to search. Full results and event log in a collapsible dock. Target compact vertical story ~1200–1550px, not a strict pixel cap; no tiny labels, no forced landscape/horizontal scrolling. Preserve logical state if layout changes at breakpoint mid-animation. Keep focus/selection and scroll position where possible.
+
+## Mobile (container < 660px; test 320/360/390/430)
+Do **not** render three or four narrow columns or shrink desktop SVG. Use request selector chips (2×2, labels R01–04 + role/status), one selected request card with full question/answer and compact global summary (4 requests/2 slots). Below, compact accessible vertical stepper: Received → Wait/worker → Search or metrics → Evidence / abstention → Verify → Response. Current step shows detailed content and visible state. Parallel vector+BM25 two side-by-side panels only if each ≥140px; otherwise stacked with clear “runs in parallel” label. Selected step has 4–6 relevant tiles and button for full library; full library in accessible dialog/disclosure; source detail below tile list. Other steps collapse but show status; never auto-scroll the user, don't hide existing answers. Controls Play/Pause, step, Replay and speed can wrap; default no autoplay on mobile, use manual steps or explicit play. Touch targets ≥44px recommended, keyboard focus visible; no tooltip-only content. Target first-view useful interaction with selected question + state + first step; collapsed map target ≤~950–1200px at 390px, expanded content may exceed. No horizontal page overflow at 320px; text wraps, buttons do not overflow, no nested horizontal drag UI. Reduced motion static summary and same manual steps with no animation.
+
+## Localized UI copy
+| VI | EN |
+|---|---|
+| Từ yêu cầu đến câu trả lời có căn cứ | From requests to grounded answers |
+| Mô phỏng · Dữ liệu giả lập | Simulation · Synthetic data |
+| Đã tiếp nhận / Đang chờ / Đang xử lý / Đã phản hồi | Received / Waiting / Processing / Returned |
+| Hàng đợi FIFO · 2 luồng xử lý mô phỏng | FIFO queue · 2 simulated worker slots |
+| Lọc quyền & phiên bản | Access & version filters |
+| Tìm kiếm ngữ nghĩa / Tìm kiếm từ khóa | Semantic search / Keyword search |
+| Hợp nhất ứng viên / Xếp hạng lại / Chọn bằng chứng | Fuse candidates / Rerank / Select evidence |
+| Truy vấn số liệu có cấu trúc | Structured metrics query |
+| Kiểm chứng nguồn / Kiểm tra số liệu / Kiểm tra từ chối | Verify citations / Validate metrics / Validate abstention |
+| Không đủ căn cứ · Không suy đoán | Insufficient evidence · No guess |
+| Theo dõi yêu cầu / Xem bằng chứng | Follow request / View evidence |
+| Thời gian mô phỏng (không phải SLA) | Simulated time (not an SLA) |
+
+Use existing bilingual patterns; no mixed locale-only labels or hard-coded counts. Preserve accessible name and source context. Content order in DOM follows story even if CSS grid repositions; do not repeat active announcements every frame. Provide static readable text for no-JS and screen readers. Build wireframes before coding and take actual screenshots before acceptance.

@@ -1,0 +1,80 @@
+{
+  "capturedAt": "2026-12-05T13:11:42.494Z",
+  "baselineSha": "a95b7a1af6d849478e127569ad798caf940eac87",
+  "baseUrl": "http://127.0.0.1:3044",
+  "browser": "Playwright Chromium",
+  "results": [
+    {
+      "locale": "vi",
+      "width": 1440,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/vi-map-1440.jpg",
+      "bytes": 126707
+    },
+    {
+      "locale": "vi",
+      "width": 1280,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/vi-map-1280.jpg",
+      "bytes": 126704
+    },
+    {
+      "locale": "vi",
+      "width": 1024,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/vi-map-1024.jpg",
+      "bytes": 115436
+    },
+    {
+      "locale": "vi",
+      "width": 768,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/vi-map-768.jpg",
+      "bytes": 102344
+    },
+    {
+      "locale": "vi",
+      "width": 390,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/vi-map-390.jpg",
+      "bytes": 76412
+    },
+    {
+      "locale": "vi",
+      "width": 320,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/vi-map-320.jpg",
+      "bytes": 71952
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/en-map-1440.jpg",
+      "bytes": 126967
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/en-map-1280.jpg",
+      "bytes": 127034
+    },
+    {
+      "locale": "en",
+      "width": 1024,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/en-map-1024.jpg",
+      "bytes": 112849
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/en-map-768.jpg",
+      "bytes": 100826
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/en-map-390.jpg",
+      "bytes": 75559
+    },
+    {
+      "locale": "en",
+      "width": 320,
+      "file": "docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/before/en-map-320.jpg",
+      "bytes": 68829
+    }
+  ]
+}

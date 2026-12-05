@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 3,
+  "synthetic": true,
+  "clockUnit": "ms",
+  "scope": "local marketing simulation, not actual inference",
+  "sourceFixture": "frontend/src/app/[locale]/components/enterprise-ai/demo-data.fixture.json",
+  "capacity": 2,
+  "queuePolicy": "FIFO by enqueue time then arrival order; release on delivery",
+  "ingressMs": 500,
+  "rrfConstant": 60,
+  "speeds": [
+    0.5,
+    1,
+    1.5
+  ],
+  "finishMs": 14700,
+  "settleMs": 300,
+  "autoplayDesktopTabletOnce": true,
+  "autoplayMobile": false,
+  "autoRepeat": false,
+  "phaseProfiles": {
+    "rag": [
+      {
+        "id": "intent_acl",
+        "startMs": 0,
+        "endMs": 650
+      },
+      {
+        "id": "parallel_retrieval",
+        "startMs": 650,
+        "endMs": 2650
+      },
+      {
+        "id": "fusion",
+        "startMs": 2650,
+        "endMs": 3450
+      },
+      {
+        "id": "rerank",
+        "startMs": 3450,
+        "endMs": 4450
+      },
+      {
+        "id": "context_gate",
+        "startMs": 4450,
+        "endMs": 5150
+      },
+      {
+        "id": "synthesis",
+        "startMs": 5150,
+        "endMs": 6850
+      },
+      {
+        "id": "verify",
+        "startMs": 6850,
+        "endMs": 7750
+      },
+      {
+        "id": "return",
+        "startMs": 7750,
+        "endMs": 8700
+      }
+    ],
+    "analytics": [
+      {
+        "id": "intent_acl",
+        "startMs": 0,
+        "endMs": 650
+      },
+      {
+        "id": "metrics_query",
+        "startMs": 650,
+        "endMs": 2000
+      },
+      {
+        "id": "summarize",
+        "startMs": 2000,
+        "endMs": 2700
+      },
+      {
+        "id": "verify",
+        "startMs": 2700,
+        "endMs": 3250
+      },
+      {
+        "id": "return",
+        "startMs": 3250,
+        "endMs": 4200
+      }
+    ],
+    "abstain": [
+      {
+        "id": "intent_acl",
+        "startMs": 0,
+        "endMs": 650
+      },
+      {
+        "id": "parallel_retrieval",
+        "startMs": 650,
+        "endMs": 2650
+      },
+      {
+        "id": "fusion",
+        "startMs": 2650,
+        "endMs": 3450
+      },
+      {
+        "id": "rerank",
+        "startMs": 3450,
+        "endMs": 4000
+      },
+      {
+        "id": "insufficient_evidence",
+        "startMs": 4000,
+        "endMs": 4300
+      },
+      {
+        "id": "verify_abstention",
+        "startMs": 4300,
+        "endMs": 4550
+      },
+      {
+        "id": "return",
+        "startMs": 4550,
+        "endMs": 5500
+      }
+    ]
+  },
+  "branchReadyOffsetMsFromDispatch": {
+    "semantic": 2150,
+    "keyword": 2450
+  },
+  "policy": {
+    "syntheticOnly": true,
+    "requireStatus": "current",
+    "description": "Fictional category scope for illustrative access filtering. Not real authorization. Category values from existing fixture (en). Structured analytics uses separate read-only fixture scope. Do not expose excluded document content in candidate lists. Full sample library is labeled synthetic."
+  },
+  "requests": [
+    {
+      "id": "R01",
+      "requesterId": "quality",
+      "role": {
+        "vi": "Vận hành QA",
+        "en": "Quality operator"
+      },
+      "route": "rag",
+      "questionId": "qc",
+      "arrivalMs": 0,
+      "expectedEnqueueMs": 500,
+      "expectedDispatchMs": 500,
+      "expectedDeliverMs": 9200,
+      "expectedOutcome": "completed",
+      "allowedCategoriesEn": [
+        "Quality",
+        "Operations"
+      ],
+      "retrieval": {
+        "semantic": [
+          {
+            "docId": "SOP-QC-07-v2",
+            "chunkId": "SOP-QC-07-v2#excerpt-1",
+            "rank": 1
+          },
+          {
+            "docId": "QMS-NCR-09-v1",
+            "chunkId": "QMS-NCR-09-v1#excerpt-1",
+            "rank": 2
+          },
+          {
+            "docId": "QMS-CAL-04-v1",
+            "chunkId": "QMS-CAL-04-v1#excerpt-1",
+            "rank": 3
+          }
+        ],
+        "keyword": [
+          {
+            "docId": "SOP-QC-07-v2",
+            "chunkId": "SOP-QC-07-v2#excerpt-1",
+            "rank": 1
+          },
+          {
+            "docId": "QMS-NCR-09-v1",
+            "chunkId": "QMS-NCR-09-v1#excerpt-1",
+            "rank": 2
+          }
+        ],
+        "mockRerank": [
+          {
+            "chunkId": "SOP-QC-07-v2#excerpt-1",
+            "reason": "direct_evidence"
+          },
+          {
+            "chunkId": "QMS-NCR-09-v1#excerpt-1",
+            "reason": "related_only"
+          },
+          {
+            "chunkId": "QMS-CAL-04-v1#excerpt-1",
+            "reason": "irrelevant"
+          }
+        ],
+        "selectedChunkIds": [
+          "SOP-QC-07-v2#excerpt-1"
+        ],
+        "topKLimit": 1
+      }
+    },
+    {
+      "id": "R02",
+      "requesterId": "analytics",
+      "role": {
+        "vi": "Quản lý nhà máy",
+        "en": "Plant manager"
+      },
+      "route": "analytics",
+      "question": {
+        "vi": "Q2: doanh thu và biên lợi nhuận gộp?",
+        "en": "Q2 revenue and gross margin?"
+      },
+      "arrivalMs": 800,
+      "expectedEnqueueMs": 1300,
+      "expectedDispatchMs": 1300,
+      "expectedDeliverMs": 5500,
+      "expectedOutcome": "completed",
+      "structured": {
+        "sourceLabel": "sales-monthly.csv (synthetic)",
+        "fromMonth": "2026-04",
+        "throughMonth": "2026-06",
+        "currency": "VND",
+        "unit": "million",
+        "expectedRevenue": 3300,
+        "expectedCogs": 2475,
+        "expectedGrossProfit": 825,
+        "expectedGrossMarginPercent": 25
+      }
+    },
+    {
+      "id": "R03",
+      "requesterId": "weekly",
+      "role": {
+        "vi": "Điều hành sản xuất",
+        "en": "Production supervisor"
+      },
+      "route": "rag",
+      "questionId": "ops",
+      "arrivalMs": 1600,
+      "expectedEnqueueMs": 2100,
+      "expectedDispatchMs": 5500,
+      "expectedDeliverMs": 14200,
+      "expectedOutcome": "completed",
+      "allowedCategoriesEn": [
+        "Line operations",
+        "Performance",
+        "Production",
+        "Planning"
+      ],
+      "retrieval": {
+        "semantic": [
+          {
+            "docId": "OPS-03-v1",
+            "chunkId": "OPS-03-v1#excerpt-1",
+            "rank": 1
+          },
+          {
+            "docId": "OEE-LOG-02-v1",
+            "chunkId": "OEE-LOG-02-v1#excerpt-1",
+            "rank": 2
+          },
+          {
+            "docId": "SHIFT-HAND-02-v1",
+            "chunkId": "SHIFT-HAND-02-v1#excerpt-1",
+            "rank": 3
+          }
+        ],
+        "keyword": [
+          {
+            "docId": "OPS-03-v1",
+            "chunkId": "OPS-03-v1#excerpt-1",
+            "rank": 1
+          },
+          {
+            "docId": "MES-ORDER-07-v1",
+            "chunkId": "MES-ORDER-07-v1#excerpt-1",
+            "rank": 2
+          },
+          {
+            "docId": "OEE-LOG-02-v1",
+            "chunkId": "OEE-LOG-02-v1#excerpt-1",
+            "rank": 3
+          }
+        ],
+        "mockRerank": [
+          {
+            "chunkId": "OPS-03-v1#excerpt-1",
+            "reason": "direct_evidence"
+          },
+          {
+            "chunkId": "OEE-LOG-02-v1#excerpt-1",
+            "reason": "related_only"
+          },
+          {
+            "chunkId": "SHIFT-HAND-02-v1#excerpt-1",
+            "reason": "related_only"
+          },
+          {
+            "chunkId": "MES-ORDER-07-v1#excerpt-1",
+            "reason": "related_only"
+          }
+        ],
+        "selectedChunkIds": [
+          "OPS-03-v1#excerpt-1"
+        ],
+        "topKLimit": 1
+      }
+    },
+    {
+      "id": "R04",
+      "requesterId": "unknown",
+      "role": {
+        "vi": "Nhân viên",
+        "en": "Employee"
+      },
+      "route": "abstain",
+      "questionId": "unknown",
+      "arrivalMs": 2400,
+      "expectedEnqueueMs": 2900,
+      "expectedDispatchMs": 9200,
+      "expectedDeliverMs": 14700,
+      "expectedOutcome": "abstained",
+      "allowedCategoriesEn": [
+        "Human resources"
+      ],
+      "retrieval": {
+        "semantic": [
+          {
+            "docId": "HR-02-v3",
+            "chunkId": "HR-02-v3#excerpt-1",
+            "rank": 1
+          }
+        ],
+        "keyword": [],
+        "mockRerank": [
+          {
+            "chunkId": "HR-02-v3#excerpt-1",
+            "reason": "irrelevant_to_bonus"
+          }
+        ],
+        "selectedChunkIds": [],
+        "topKLimit": 1
+      }
+    }
+  ],
+  "expected": {
+    "completionOrder": [
+      "R02",
+      "R01",
+      "R03",
+      "R04"
+    ],
+    "maxActive": 2,
+    "maxWaiting": 2,
+    "t3000": {
+      "waiting": [
+        "R03",
+        "R04"
+      ],
+      "active": [
+        "R01",
+        "R02"
+      ],
+      "completed": []
+    },
+    "t5500": {
+      "waiting": [
+        "R04"
+      ],
+      "active": [
+        "R01",
+        "R03"
+      ],
+      "completed": [
+        "R02"
+      ]
+    },
+    "t9200": {
+      "waiting": [],
+      "active": [
+        "R03",
+        "R04"
+      ],
+      "completed": [
+        "R02",
+        "R01"
+      ]
+    },
+    "t14700": {
+      "waiting": [],
+      "active": [],
+      "completed": [
+        "R02",
+        "R01",
+        "R03"
+      ],
+      "abstained": [
+        "R04"
+      ]
+    }
+  }
+}
