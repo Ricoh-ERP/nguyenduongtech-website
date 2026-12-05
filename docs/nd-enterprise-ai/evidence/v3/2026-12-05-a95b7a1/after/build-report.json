@@ -47,5 +47,5 @@
     },
     "diffCheck": "git diff --check — passed"
   },
-  "deployment": "Production is not deployed. Feature-branch commit and push were explicitly authorized by the user."
+  "deployment": "Production is not deployed. Feature branch was pushed after explicit user authorization."
 }
