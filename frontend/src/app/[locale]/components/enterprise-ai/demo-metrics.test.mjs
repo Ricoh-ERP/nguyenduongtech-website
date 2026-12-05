@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import fixture from "../../../../../../docs/nd-enterprise-ai-prompts/fixtures/demo-data.json" with { type: "json" };
+import fixture from "./demo-data.fixture.json" with { type: "json" };
 import {
   calculateMetrics,
   monthlyMetrics,

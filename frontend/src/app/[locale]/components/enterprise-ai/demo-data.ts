@@ -1,4 +1,4 @@
-import fixture from "../../../../../../docs/nd-enterprise-ai-prompts/fixtures/demo-data.json";
+import fixture from "./demo-data.fixture.json";
 
 export type LocaleText = { vi: string; en: string };
 
@@ -39,8 +39,8 @@ export type DemoData = {
   questions: DemoQuestion[];
 };
 
-// The prompt-pack fixture is imported directly so the browser demo and tests use
-// the same versioned synthetic values and source excerpts.
+// Keep the fixture inside the frontend build context so Docker and local builds
+// use the same versioned synthetic values and source excerpts.
 export const demoData = fixture as DemoData;
 export const currentDocuments = demoData.documents.filter(
   (document) => document.status === "current",
