@@ -1,0 +1,76 @@
+{
+  "id": "nd-system-factory-story",
+  "file": "/models/nd-system-factory.glb",
+  "format": "glTF 2.0 binary",
+  "fileBytes": 3168504,
+  "createdWith": "Blender 5.2.5 LTS through MCP for Blender",
+  "sceneName": "ND Factory Story",
+  "meshCount": 348,
+  "presentationScale": 0.68,
+  "sourceDimensions": {
+    "unit": "Blender scene units; presentation scale, not a physical plant survey",
+    "width": 17.2,
+    "depth": 9.0
+  },
+  "fallback": {
+    "file": "/hero/nd-system-factory-poster-cutout.webp",
+    "fileBytes": 113958,
+    "source": "Transparent-background cutout edit of the Blender render from the same authored scene"
+  },
+  "animatedActors": [
+    "motion_robot_shoulder",
+    "motion_robot_elbow",
+    "motion_robot_wrist",
+    "motion_product_01",
+    "motion_product_02",
+    "motion_product_03",
+    "motion_agv_root",
+    "Conveyor_roller*",
+    "Cell_beacon_lens*"
+  ],
+  "runtimeNodeNaming": "Three.js GLTFLoader normalizes Blender spaces and slashes to underscores; camera focus and animation selectors use loaded runtime names.",
+  "cameraFocusNodes": {
+    "overview": "full scene",
+    "operations": [
+      "CNC_5-axis__cell_A_assembly",
+      "CNC_turning_center__cell_B_assembly",
+      "motion_robot_shoulder",
+      "Conveyor_bed"
+    ],
+    "workflow": [
+      "Operator_HMI_body",
+      "Operator_HMI_pedestal",
+      "Operator_HMI_screen",
+      "Operator_head",
+      "Operator_torso"
+    ],
+    "traceability": [
+      "Laser_marking_head",
+      "TracePrint_portal_crossbar",
+      "TracePrint_portal_upright",
+      "TracePrint_portal_upright001",
+      "Conveyor_bed"
+    ],
+    "connected": [
+      "motion_agv_root",
+      "Edge_gateway_cabinet"
+    ],
+    "intelligence": [
+      "Edge_gateway_cabinet",
+      "Edge_gateway_front"
+    ],
+    "partners": "full scene"
+  },
+  "contents": [
+    "two CNC-style machining cells",
+    "roller conveyor, product cartons, and a TracePrint marking portal",
+    "articulated robot arm",
+    "operator and terminal",
+    "AGV, warehouse rack, edge gateway cabinet, pallets, and maintenance trolley"
+  ],
+  "provenance": "Purpose-built illustrative geometry authored in Blender for ND SYSTEM; no third-party models or factory telemetry are included.",
+  "limitations": [
+    "This is a stylized process illustration, not a scan or model of a customer facility.",
+    "No Blender project file is stored in the website repository; the GLB and rendered fallback are the shipped artifacts."
+  ]
+}

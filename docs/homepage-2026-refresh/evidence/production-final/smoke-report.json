@@ -1,0 +1,38 @@
+{
+  "url": "https://nguyenduongtech.com",
+  "checkedAt": "2026-12-08T08:16:27.933Z",
+  "desktop": {
+    "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+    "canvas": 1,
+    "webgl2": true,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "hero": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics"
+  },
+  "mobile": {
+    "viewport": 430,
+    "documentWidth": 430,
+    "bodyWidth": 430,
+    "canvas": 0,
+    "poster": true
+  },
+  "assets": [
+    {
+      "url": "/_next/image",
+      "status": 200,
+      "size": "10658"
+    },
+    {
+      "url": "/models/nd-system-factory.glb",
+      "status": 200,
+      "size": null
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    ]
+  },
+  "passed": true
+}

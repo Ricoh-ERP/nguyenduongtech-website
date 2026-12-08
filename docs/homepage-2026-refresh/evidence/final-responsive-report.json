@@ -1,0 +1,59 @@
+{
+  "baseUrl": "http://127.0.0.1:3417",
+  "standaloneProductionBuild": true,
+  "section": "#custom-software",
+  "title": "PHÁT TRIỂN PHẦN MỀM THEO QUY TRÌNH RIÊNG",
+  "viewportWidths": [
+    {
+      "viewport": 1920,
+      "document": 1920,
+      "overflow": false
+    },
+    {
+      "viewport": 1440,
+      "document": 1440,
+      "overflow": false
+    },
+    {
+      "viewport": 1280,
+      "document": 1280,
+      "overflow": false
+    },
+    {
+      "viewport": 1024,
+      "document": 1024,
+      "overflow": false
+    },
+    {
+      "viewport": 820,
+      "document": 820,
+      "overflow": false
+    },
+    {
+      "viewport": 768,
+      "document": 768,
+      "overflow": false
+    },
+    {
+      "viewport": 430,
+      "document": 430,
+      "overflow": false
+    },
+    {
+      "viewport": 390,
+      "document": 390,
+      "overflow": false
+    },
+    {
+      "viewport": 360,
+      "document": 360,
+      "overflow": false
+    },
+    {
+      "viewport": 320,
+      "document": 320,
+      "overflow": false
+    }
+  ],
+  "pageErrors": []
+}

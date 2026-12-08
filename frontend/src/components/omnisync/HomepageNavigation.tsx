@@ -7,8 +7,8 @@ import {
   BrainCircuit,
   Boxes,
   ChevronDown,
+  Code2,
   Cpu,
-  Database,
   Handshake,
   Layers,
   LayoutGrid,
@@ -28,6 +28,7 @@ interface MenuOption {
   vi: string;
   en: string;
   detail?: string;
+  detailEn?: string;
   icon: LucideIcon;
 }
 
@@ -37,6 +38,7 @@ const factoryOptions: MenuOption[] = [
     vi: "Giải pháp Sfactory",
     en: "Sfactory Suite",
     detail: "APS • MES • WMS • QMS • AES",
+    detailEn: "APS • MES • WMS • QMS • AES",
     icon: Cpu,
   },
   {
@@ -44,6 +46,7 @@ const factoryOptions: MenuOption[] = [
     vi: "TracePrint & Edge Printing",
     en: "TracePrint & Edge Printing",
     detail: "Mã hóa • In tem • Khắc DPM • RFID",
+    detailEn: "Identify • Label • DPM • RFID",
     icon: Printer,
   },
   {
@@ -51,6 +54,7 @@ const factoryOptions: MenuOption[] = [
     vi: "Giải pháp ND-IoT",
     en: "ND-IoT Platform",
     detail: "Edge Plug • On-Premise • Cloud Hub",
+    detailEn: "Edge Plug • On-Premise • Cloud Hub",
     icon: Network,
   },
   {
@@ -58,19 +62,20 @@ const factoryOptions: MenuOption[] = [
     vi: "Smart Workstation Line",
     en: "Smart Workstation Line",
     detail: "Test • Binding • AI Vision • Bảo hành",
+    detailEn: "Test • Binding • AI Vision • Warranty",
     icon: LayoutGrid,
   },
 ];
 
 const moreOptions: MenuOption[] = [
+  { id: "custom-software", vi: "ND-Build Studio", en: "ND-Build Studio", detail: "AI-Native · Phát triển theo yêu cầu", detailEn: "AI-native · Custom development", icon: Code2 },
   { id: "thiet-bi-co-loi", vi: "Hệ sinh thái thiết bị", en: "Equipment Ecosystem", icon: Boxes },
   { id: "doi-tac", vi: "Đối tác", en: "Partners", icon: Handshake },
   { id: "why-choose-us", vi: "Năng lực", en: "Capabilities", icon: BadgeCheck },
 ];
 
 const aiOptions: MenuOption[] = [
-  { id: "nd-ai-solutions", vi: "AI tùy biến theo nghiệp vụ", en: "Custom AI Solutions", detail: "Vision · Agent · LLM", icon: BrainCircuit },
-  { id: "nd-enterprise-ai", vi: "AI doanh nghiệp", en: "Enterprise AI", detail: "Knowledge · Analytics · Private AI", icon: Database },
+  { id: "nd-ai-solutions", vi: "AI tùy biến theo nghiệp vụ", en: "Custom AI Solutions", detail: "Vision · Agent · LLM", detailEn: "Vision · Agent · LLM", icon: BrainCircuit },
 ];
 
 function DropdownOptions({
@@ -88,7 +93,7 @@ function DropdownOptions({
 
   return (
     <div className={compact ? "flex flex-col gap-1 pl-4 pt-2" : "w-72 border border-[#d6e3eb] bg-white py-1 shadow-xl shadow-[#183b55]/15"}>
-      {options.map(({ id, vi, en, detail, icon: Icon }, index) => (
+      {options.map(({ id, vi, en, detail, detailEn, icon: Icon }, index) => (
         <Link
           key={id}
           href={`/${locale}#${id}`}
@@ -98,7 +103,7 @@ function DropdownOptions({
           <Icon className="h-4 w-4 shrink-0 text-[#087e89]" aria-hidden="true" />
           <span className="min-w-0">
           <span className={`font-header block font-bold leading-snug ${compact ? "text-[13px]" : "text-sm"}`}>{isEnglish ? en : vi}</span>
-            {detail && <span className={`mt-0.5 block font-medium text-[#718899] ${compact ? "text-[10px]" : "text-[9px] lg:text-[10px]"}`}>{detail}</span>}
+            {detail && <span className={`mt-0.5 block font-medium text-[#718899] ${compact ? "text-[10px]" : "text-[9px] lg:text-[10px]"}`}>{isEnglish ? detailEn ?? detail : detail}</span>}
           </span>
         </Link>
       ))}
@@ -218,6 +223,9 @@ export function HomepageDesktopNavigation({ locale, compact = false }: HomepageN
       <Link className={linkClass} href={`/${locale}#gioi-thieu`}>
         {isEnglish ? "About" : "Giới thiệu"}
       </Link>
+      <Link className={linkClass} href={`/${locale}#software`}>
+        {isEnglish ? "Software" : "Phần mềm"}
+      </Link>
       <DesktopDropdown
         id={`factory-solutions-${compact ? "compact" : "wide"}`}
         label={isEnglish ? "Smart Factory" : "Giải pháp nhà máy"}
@@ -266,6 +274,9 @@ export function HomepageMobileNavigation({ locale, onNavigate }: HomepageNavigat
     <div className="font-header flex flex-col divide-y divide-[#e4edf1]">
       <Link href={`/${locale}#gioi-thieu`} onClick={onNavigate} className={linkClass}>
         {isEnglish ? "About" : "Giới thiệu"}
+      </Link>
+      <Link href={`/${locale}#software`} onClick={onNavigate} className={linkClass}>
+        {isEnglish ? "Software solutions" : "Giải pháp phần mềm"}
       </Link>
       <details className="group py-2">
         <summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-semibold text-[#087e89] [&::-webkit-details-marker]:hidden">

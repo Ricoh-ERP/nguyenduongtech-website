@@ -14,6 +14,7 @@ import path from "path";
 // Import modular homepage subcomponents
 import HomeHero from "./components/HomeHero";
 import HomeIndustrialSections from "./components/HomeIndustrialSections";
+import HomepageFactoryExperience from "./components/HomepageFactoryExperience";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -97,17 +98,20 @@ export default async function Homepage({ params }: PageProps) {
   return (
     <div className="bg-[#f1f6fa] pb-24 text-[#102a43]">
       <HomepageInquiryModal locale={locale} />
-      {/* 1. Hero Block */}
-      <HomeHero
-        locale={locale}
-        tagline="Industrial System Integrator"
-        title={isVi ? "Nhà Tích Hợp Hệ Thống Hạ Tầng Điện Toán & IoT Nhà Máy" : "System Integrator Computing Infra & Factory IoT"}
-        subtitle={isVi ? "Chúng tôi kết nối hoàn hảo lớp thiết bị ngoại vi vật lý (OT) như RFID, máy in tem, trạm in Edge, camera vision, PLC băng chuyền, IoT Gateway, Robot truyền suốt về trục API của các phần mềm quản trị lõi (IT)." : "We seamlessly connect physical operational technology (OT) layers like RFID, Label Printers, Edge Print Stations, Vision Cameras, Conveyor PLCs, IoT Gateways, and Robots directly to the API axis of core IT management software."}
-        ctaPrimary={isVi ? "Giải pháp Sfactory" : "Sfactory Solutions"}
-        ctaSecondary="TracePrint & Edge Printing"
-      />
+      <HomepageFactoryExperience locale={locale}>
+        <HomeHero
+          locale={locale}
+          tagline={isVi ? "Phần mềm · IoT · AI Transformation" : "Software · IoT · AI Transformation"}
+          title={isVi ? "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics" : "Software Platforms & Embedded AI Solutions for Manufacturing & Logistics"}
+          subtitle={isVi ? "Chúng tôi cung cấp hệ sinh thái phần mềm quản trị đóng gói sẵn, nhúng trực tiếp AI vào lõi quy trình nghiệp vụ và tích hợp sâu với hạ tầng IoT nhà máy, kho vận theo thời gian thực." : "We deliver ready-to-deploy operational software ecosystems, embed AI directly into core enterprise workflows, and deeply integrate with real-time industrial IoT infrastructure."}
+          ctaPrimary={isVi ? "Hệ sinh thái phần mềm" : "Software ecosystem"}
+          ctaSecondary={isVi ? "Gói AI Transformation" : "AI transformation packages"}
+          ctaPrimaryHref="#software"
+          ctaSecondaryHref="#nd-ai-solutions"
+        />
+      </HomepageFactoryExperience>
 
-      {/* SYSTEM MAP is temporarily hidden while its next iteration is prepared. */}
+      {/* The unfinished Enterprise AI decision-intelligence block stays unmounted. */}
       <HomeIndustrialSections locale={locale} />
 
       {/* 5. Booking CTA Block */}

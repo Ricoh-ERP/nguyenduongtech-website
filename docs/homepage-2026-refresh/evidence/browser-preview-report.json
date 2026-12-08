@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-08T05:56:37.727Z",
+  "baseUrl": "http://127.0.0.1:3417",
+  "localeResults": {
+    "vi": {
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "hero": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "softwareRows": 3,
+      "softwareHeadingAfterReveal": "PHẦN MỀM THEO TỪNG MÔ HÌNH VẬN HÀNH",
+      "buildStudioHeadingAfterReveal": "PHÁT TRIỂN PHẦN MỀM THEO QUY TRÌNH RIÊNG",
+      "aiPackageCount": 3,
+      "partnerLogos": 10,
+      "enterpriseAiMounted": false,
+      "pageWidth": {
+        "viewport": 1440,
+        "document": 1440
+      }
+    },
+    "en": {
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "hero": "Software Platforms & Embedded AI Solutions for Manufacturing & Logistics",
+      "softwareRows": 3,
+      "softwareHeadingAfterReveal": "SOFTWARE FOR EACH OPERATING MODEL",
+      "buildStudioHeadingAfterReveal": "BUILD SOFTWARE AROUND YOUR WORKFLOW",
+      "aiPackageCount": 3,
+      "partnerLogos": 10,
+      "enterpriseAiMounted": false,
+      "pageWidth": {
+        "viewport": 1440,
+        "document": 1440
+      }
+    }
+  },
+  "viewportResults": [
+    {
+      "viewport": 1920,
+      "document": 1920,
+      "overflow": false
+    },
+    {
+      "viewport": 1440,
+      "document": 1440,
+      "overflow": false
+    },
+    {
+      "viewport": 1280,
+      "document": 1280,
+      "overflow": false
+    },
+    {
+      "viewport": 1024,
+      "document": 1024,
+      "overflow": false
+    },
+    {
+      "viewport": 820,
+      "document": 820,
+      "overflow": false
+    },
+    {
+      "viewport": 768,
+      "document": 768,
+      "overflow": false
+    },
+    {
+      "viewport": 430,
+      "document": 430,
+      "overflow": false
+    },
+    {
+      "viewport": 390,
+      "document": 390,
+      "overflow": false
+    },
+    {
+      "viewport": 360,
+      "document": 360,
+      "overflow": false
+    },
+    {
+      "viewport": 320,
+      "document": 320,
+      "overflow": false
+    }
+  ],
+  "modalOpens": true,
+  "missingAnchors": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedLocal": []
+}

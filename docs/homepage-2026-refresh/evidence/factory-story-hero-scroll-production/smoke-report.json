@@ -1,0 +1,46 @@
+{
+  "base": "https://nguyenduongtech.com",
+  "checks": [
+    {
+      "name": "production desktop",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "hero": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "canvas": 1,
+      "webgl2": true,
+      "chapter": "1: Nhà máy kết nối",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "pass": true
+    },
+    {
+      "name": "production mobile poster fallback",
+      "canvas": 0,
+      "poster": 351,
+      "chapter": "1: Nhà máy kết nối",
+      "width": 430,
+      "scrollWidth": 430,
+      "posterStatus": 200,
+      "pass": true
+    },
+    {
+      "name": "production chapter navigation desktop and mobile",
+      "desktopChapter": "2: Điều hành sản xuất",
+      "mobileChapter": "5: IT · IoT · thiết bị",
+      "mobileCanvas": 0,
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "WebSocket connection to 'wss://neurosus.com/socket.io/?EIO=4&transport=websocket' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED",
+    "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection closed before open (code 1006)\n    at r.onclose (https://nguyenduongtech.com/_next/static/chunks/app/%5Blocale%5D/layout-294592ffe1df56c3.js:1:34636)"
+  ],
+  "status": "PASS",
+  "pageErrorsCount": 0,
+  "glbStatus": 200,
+  "screenshots": [
+    "vi-desktop-settled-1440.png",
+    "vi-mobile-430.png"
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "build": "Next.js production build",
+  "baseUrl": "http://127.0.0.1:3425",
+  "browser": "Chromium 156.0.8078.4 / SwiftShader WebGL2",
+  "checks": [
+    {
+      "name": "VI full-width 3D hero 1440x1000",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "storyWidth": 1440,
+      "stage": {
+        "x": 0,
+        "width": 1440,
+        "height": 924
+      },
+      "canvas": 1,
+      "canvasCoversStage": true,
+      "webgl2": true,
+      "poster": true,
+      "posterRect": {
+        "x": 0,
+        "y": 80,
+        "width": 1440,
+        "height": 923
+      },
+      "sceneState": "ready",
+      "active": "1: Nhà máy kết nối",
+      "storyHeight": 6924,
+      "nextSectionOutsideHero": true,
+      "pass": true
+    },
+    {
+      "name": "live 3D scene animation over time",
+      "elapsedMs": 2200,
+      "pass": true
+    },
+    {
+      "name": "VI scroll chapter 01",
+      "active": "1: Nhà máy kết nối",
+      "copy": "Phần mềm · IoT · AI TransformationNền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & LogisticsChúng tôi cung cấp hệ sinh thái phần",
+      "chapterIndex": 0,
+      "scrollY": 0,
+      "storyTop": 80,
+      "documentWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI scroll chapter 02",
+      "active": "2: Điều hành sản xuất",
+      "copy": "02 / 07CÂU CHUYỆN NHÀ MÁYĐiều hành sản xuấtAPS, MES, WMS, QMS và thiết bị hiện trường cùng vận hành trên một dòng quy trình.",
+      "chapterIndex": 1,
+      "scrollY": 987,
+      "storyTop": -907,
+      "documentWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "name": "scrolling changes camera focus on the same canvas",
+      "pass": true
+    },
+    {
+      "name": "VI scroll chapter 03",
+      "active": "3: Phần mềm theo quy trình",
+      "copy": "03 / 07CÂU CHUYỆN NHÀ MÁYPhần mềm theo quy trìnhCông cụ nghiệp vụ được tổ chức quanh cách đội ngũ thực sự làm việc.",
+      "chapterIndex": 2,
+      "scrollY": 1920,
+      "storyTop": -1840,
+      "documentWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI scroll chapter 04",
+      "active": "4: Truy xuất tại công đoạn",
+      "copy": "04 / 07CÂU CHUYỆN NHÀ MÁYTruy xuất tại công đoạnGhi nhận mã, trạng thái và lịch sử sản phẩm ngay tại dây chuyền.",
+      "chapterIndex": 3,
+      "scrollY": 2890,
+      "storyTop": -2810,
+      "documentWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI scroll chapter 05",
+      "active": "5: IT · IoT · thiết bị",
+      "copy": "05 / 07CÂU CHUYỆN NHÀ MÁYIT · IoT · thiết bịKết nối máy móc, cảm biến và ứng dụng qua hạ tầng edge tại hiện trường.",
+      "chapterIndex": 4,
+      "scrollY": 3855,
+      "storyTop": -3775,
+      "documentWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI scroll chapter 06",
+      "active": "6: AI trong nghiệp vụ",
+      "copy": "06 / 07CÂU CHUYỆN NHÀ MÁYAI trong nghiệp vụĐưa AI vào quy trình với dữ liệu và quyền kiểm soát của doanh nghiệp.",
+      "chapterIndex": 5,
+      "scrollY": 4760,
+      "storyTop": -4680,
+      "documentWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI scroll chapter 07",
+      "active": "7: Đồng hành triển khai",
+      "copy": "07 / 07CÂU CHUYỆN NHÀ MÁYĐồng hành triển khaiTích hợp và triển khai đồng bộ để hệ thống đi vào vận hành thực tế.",
+      "chapterIndex": 6,
+      "scrollY": 5760,
+      "storyTop": -5680,
+      "documentWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "name": "reverse scroll and keyboard chapter navigation",
+      "pass": true
+    },
+    {
+      "name": "hero exits into preserved homepage sections and anchors",
+      "storyBottom": 7004,
+      "detailTop": 7748,
+      "customerAnchor": true,
+      "softwareAnchor": true,
+      "pass": true
+    },
+    {
+      "name": "desktop → tablet keeps chapter and uses poster",
+      "beforeResize": {
+        "scrollY": 3881,
+        "chapter": "4"
+      },
+      "tablet": {
+        "scrollY": 3404,
+        "documentWidth": 820,
+        "bodyWidth": 820,
+        "canvas": 0,
+        "poster": true,
+        "chapter": "4"
+      },
+      "pass": true
+    },
+    {
+      "name": "tablet → desktop restores the same chapter",
+      "restored": {
+        "canvas": 1,
+        "chapter": "4",
+        "documentWidth": 1440
+      },
+      "pass": true
+    },
+    {
+      "name": "responsive 1280px",
+      "width": 1280,
+      "documentWidth": 1280,
+      "bodyWidth": 1280,
+      "canvas": 1,
+      "poster": true,
+      "posterObjectPosition": "50% 50%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 1279px",
+      "width": 1279,
+      "documentWidth": 1279,
+      "bodyWidth": 1279,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 50%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 1024px",
+      "width": 1024,
+      "documentWidth": 1024,
+      "bodyWidth": 1024,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 50%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 820px",
+      "width": 820,
+      "documentWidth": 820,
+      "bodyWidth": 820,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 50%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 768px",
+      "width": 768,
+      "documentWidth": 768,
+      "bodyWidth": 768,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 50%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 720px",
+      "width": 720,
+      "documentWidth": 720,
+      "bodyWidth": 720,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 50%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 430px",
+      "width": 430,
+      "documentWidth": 430,
+      "bodyWidth": 430,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 0%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 390px",
+      "width": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 0%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 360px",
+      "width": 360,
+      "documentWidth": 360,
+      "bodyWidth": 360,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 0%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "responsive 320px",
+      "width": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "canvas": 0,
+      "poster": true,
+      "posterObjectPosition": "50% 0%",
+      "chapter": "4",
+      "pass": true
+    },
+    {
+      "name": "EN desktop localized hero story",
+      "active": "1: Connected factory",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "heroTitle": "Software Platforms & Embedded AI Solutions for Manufacturing & Logistics",
+      "pass": true
+    },
+    {
+      "name": "no-JavaScript poster and semantic content fallback",
+      "poster": true,
+      "hero": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "name": "reduced-motion static hero scene",
+      "canvas": 0,
+      "note": true,
+      "poster": true,
+      "pass": true
+    },
+    {
+      "name": "real browser scroll-story recording",
+      "source": "video/page@58ff1f93e620dc00aaf3e444b52e09ad.webm",
+      "pass": true
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [
+      "WebSocket connection to 'wss://neurosus.com/socket.io/?EIO=4&transport=websocket' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED",
+      "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection closed before open (code 1006)\n    at r.onclose (http://127.0.0.1:3425/_next/static/chunks/app/%5Blocale%5D/layout-0c3f3dff2071d0fd.js:1:34636)"
+    ],
+    "existingChatNetwork": [
+      "WebSocket connection to 'wss://neurosus.com/socket.io/?EIO=4&transport=websocket' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED",
+      "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection closed before open (code 1006)\n    at r.onclose (http://127.0.0.1:3425/_next/static/chunks/app/%5Blocale%5D/layout-0c3f3dff2071d0fd.js:1:34636)"
+    ]
+  },
+  "videoSource": "video/page@58ff1f93e620dc00aaf3e444b52e09ad.webm",
+  "completedAt": "2026-12-08T09:09:18.794Z",
+  "status": "PASS",
+  "summary": {
+    "passed": 28,
+    "failed": 0,
+    "pageErrors": 0,
+    "consoleErrors": 2,
+    "applicationConsoleErrors": 0,
+    "existingChatNetworkErrors": 2
+  }
+}

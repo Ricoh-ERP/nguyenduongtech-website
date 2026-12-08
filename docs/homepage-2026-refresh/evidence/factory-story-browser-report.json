@@ -1,0 +1,252 @@
+{
+  "build": "Next.js production build",
+  "baseUrl": "http://127.0.0.1:3424",
+  "browser": "Chromium 156.0.8078.4 / SwiftShader WebGL2",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    {
+      "name": "VI desktop WebGL overview 1440x1000",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "canvas": 1,
+      "active": "1: Nhà máy kết nối",
+      "webgl2": true,
+      "pass": true
+    },
+    {
+      "name": "live 3D scene animation over time",
+      "elapsedMs": 2200,
+      "pass": true
+    },
+    {
+      "name": "VI chapter 01",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "canvas": 1,
+      "active": "1: Nhà máy kết nối",
+      "headingCenterDelta": 220,
+      "headingText": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "scrollY": 0,
+      "pass": true
+    },
+    {
+      "name": "VI chapter 02",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "canvas": 1,
+      "active": "2: Điều hành sản xuất",
+      "headingCenterDelta": 5,
+      "headingText": "Hệ Thống Giải Pháp Nhà Máy Thông Minh Sfactory",
+      "scrollY": 1359,
+      "pass": true
+    },
+    {
+      "name": "chapter camera focus changes the same canvas",
+      "pass": true
+    },
+    {
+      "name": "VI chapter 03",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "canvas": 1,
+      "active": "3: Phần mềm theo quy trình",
+      "headingCenterDelta": 22,
+      "headingText": "Phát triển phần mềm theo quy trình riêng",
+      "scrollY": 2678,
+      "pass": true
+    },
+    {
+      "name": "VI chapter 04",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "canvas": 1,
+      "active": "4: Truy xuất tại công đoạn",
+      "headingCenterDelta": 18,
+      "headingText": "Giải Pháp TracePrint & Edge Printing/Marking",
+      "scrollY": 3417,
+      "pass": true
+    },
+    {
+      "name": "VI chapter 05",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "canvas": 1,
+      "active": "5: IT · IoT · thiết bị",
+      "headingCenterDelta": 29,
+      "headingText": "Dịch vụ triển khai và tích hợp IT- IoT",
+      "scrollY": 4462,
+      "pass": true
+    },
+    {
+      "name": "VI chapter 06",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "canvas": 1,
+      "active": "6: AI trong nghiệp vụ",
+      "headingCenterDelta": 0,
+      "headingText": "Giải Pháp AI Tùy Biến Theo Nghiệp Vụ",
+      "scrollY": 7805,
+      "pass": true
+    },
+    {
+      "name": "VI chapter 07",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "canvas": 1,
+      "active": "7: Đồng hành triển khai",
+      "headingCenterDelta": 21,
+      "headingText": "Khách Hàng & Đối Tác Tiêu Biểu",
+      "scrollY": 10388,
+      "pass": true
+    },
+    {
+      "name": "desktop → tablet → desktop during chapter navigation",
+      "beforeScrollY": 10406,
+      "tablet": {
+        "scrollY": 10406,
+        "documentWidth": 820,
+        "bodyWidth": 820,
+        "canvas": 0,
+        "active": "6: AI trong nghiệp vụ"
+      },
+      "restored": {
+        "canvas": 1,
+        "scrollY": 10406,
+        "active": "7: Đồng hành triển khai"
+      },
+      "pass": true
+    },
+    {
+      "name": "responsive 1280px",
+      "width": 1280,
+      "documentWidth": 1280,
+      "bodyWidth": 1280,
+      "canvas": 1,
+      "pass": true
+    },
+    {
+      "name": "responsive 1279px",
+      "width": 1279,
+      "documentWidth": 1279,
+      "bodyWidth": 1279,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "responsive 1024px",
+      "width": 1024,
+      "documentWidth": 1024,
+      "bodyWidth": 1024,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "responsive 820px",
+      "width": 820,
+      "documentWidth": 820,
+      "bodyWidth": 820,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "responsive 768px",
+      "width": 768,
+      "documentWidth": 768,
+      "bodyWidth": 768,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "responsive 720px",
+      "width": 720,
+      "documentWidth": 720,
+      "bodyWidth": 720,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "responsive 430px",
+      "width": 430,
+      "documentWidth": 430,
+      "bodyWidth": 430,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "responsive 390px",
+      "width": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "responsive 360px",
+      "width": 360,
+      "documentWidth": 360,
+      "bodyWidth": 360,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "responsive 320px",
+      "width": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "EN desktop overview 1440x1000",
+      "width": 1440,
+      "canvas": 1,
+      "active": "1: Connected factory",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "pass": true
+    },
+    {
+      "name": "no-JavaScript poster fallback",
+      "posterCount": 2,
+      "pass": true
+    },
+    {
+      "name": "reduced-motion static scene",
+      "canvas": 0,
+      "note": true,
+      "poster": true,
+      "pass": true
+    },
+    {
+      "name": "real browser interaction recording",
+      "source": "video/page@9eaaef0f254f177b3fdb39c9e80d9435.webm",
+      "pass": true
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "existingChatNetwork": []
+  },
+  "videoSource": "video/page@9eaaef0f254f177b3fdb39c9e80d9435.webm",
+  "completedAt": "2026-12-08T08:05:09.964Z",
+  "status": "PASS",
+  "summary": {
+    "passed": 25,
+    "failed": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "applicationConsoleErrors": 0,
+    "existingChatNetworkErrors": 0
+  }
+}

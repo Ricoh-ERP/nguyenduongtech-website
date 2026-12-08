@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "video": "docs/homepage-2026-refresh/evidence/video/factory-story-final-review.mp4",
+ "width": 1280,
+ "height": 800,
+ "fps": 24,
+ "fps_text": "24",
+ "duration": 9.292,
+ "frames": 223,
+ "picture_duration": 9.292,
+ "audio": false,
+ "vfr": false,
+ "hdr": false,
+ "codec": "h264",
+ "canvas": { "width": 1280, "height": 800, "fps": "24", "duration": 9.292, "note": "data-width, data-height and data-duration (the picture's length) on the root composition; render with --fps at this rate" },
+ "notes": [ "no sound: the rebuild has no <audio>" ],
+ "_meta": { "version": "0.10.23", "latestVersion": "0.10.23", "updateAvailable": false, "checkedAt": "2026-12-08T07:09:20.370Z" }
+}

@@ -1,0 +1,665 @@
+.story {
+  --header-offset: 76px;
+  --chapter-count: 7;
+  position: relative;
+  height: calc((var(--chapter-count) - 1) * 100svh + (100svh - var(--header-offset)));
+  background: #eaf3f8;
+}
+
+.stage {
+  position: sticky;
+  top: var(--header-offset);
+  z-index: 1;
+  height: calc(100svh - var(--header-offset));
+  min-height: 620px;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid #cbdde5;
+  background: linear-gradient(145deg, #f4f9fb 0%, #eaf3f8 58%, #e2eef4 100%);
+  color: #102a43;
+}
+
+.stage::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(180deg, rgba(246, 251, 253, 0.16), transparent 22%, transparent 68%, rgba(226, 239, 245, 0.32)),
+    linear-gradient(90deg, rgba(243, 248, 251, 0.17), transparent 47%, rgba(234, 243, 248, 0.08));
+}
+
+.backdrop,
+.sceneWindow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.backdrop {
+  z-index: 0;
+}
+
+.backdropImage {
+  object-fit: cover;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+.backdropGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(76, 120, 143, 0.2) 0.8px, transparent 1px),
+    linear-gradient(rgba(22, 142, 174, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 142, 174, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+  opacity: 0.58;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.backdropWash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 58% 43%, rgba(112, 206, 210, 0.13), transparent 39%),
+    linear-gradient(120deg, rgba(248, 251, 253, 0.42), transparent 52%, rgba(223, 239, 245, 0.2));
+}
+
+.sceneWindow {
+  z-index: auto;
+}
+
+.sceneGlow {
+  position: absolute;
+  top: 4%;
+  left: 29%;
+  width: 54%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(78, 184, 196, 0.18);
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.poster,
+.canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
+.poster {
+  z-index: 0;
+  mix-blend-mode: normal;
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+
+.posterHidden {
+  opacity: 0;
+}
+
+.canvasHost {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvasHost > div,
+.canvasHost canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.canvasHost canvas {
+  display: block;
+  z-index: 1;
+  background: transparent !important;
+}
+
+.frameTop {
+  position: absolute;
+  z-index: 4;
+  top: 22px;
+  right: 30px;
+  left: 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #557183;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  pointer-events: none;
+}
+
+.illustrationNote,
+.loadLabel,
+.reducedNote {
+  position: absolute;
+  z-index: 4;
+  top: 49px;
+  right: 30px;
+  border: 1px solid rgba(0, 139, 150, 0.22);
+  background: rgba(246, 251, 253, 0.84);
+  padding: 7px 9px;
+  color: #557183;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.loadLabel,
+.reducedNote {
+  top: 83px;
+  color: #087e89;
+}
+
+.copyStack {
+  position: absolute;
+  z-index: 5;
+  bottom: 88px;
+  left: clamp(24px, 5.2vw, 82px);
+  width: min(760px, calc(100% - 48px));
+  height: clamp(330px, 49vh, 500px);
+  pointer-events: none;
+}
+
+.copySlide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 380ms ease, transform 380ms ease, visibility 380ms;
+  pointer-events: none;
+}
+
+.copySlideActive {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.introPanel {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+}
+
+.introCard,
+.chapterCopy {
+  border: 1px solid rgba(179, 203, 215, 0.86);
+  border-left: 3px solid #008b96;
+  background: linear-gradient(105deg, rgba(250, 253, 254, 0.96), rgba(246, 251, 253, 0.86));
+  box-shadow: 0 22px 64px rgba(20, 57, 78, 0.13);
+  backdrop-filter: blur(18px);
+}
+
+.introCard {
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(20px, 2.3vw, 34px);
+}
+
+.introTagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  border: 1px solid rgba(0, 139, 150, 0.2);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 7px 11px;
+  color: #087e89;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.105em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.introTagline span {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #168eae;
+  box-shadow: 0 0 10px rgba(22, 142, 174, 0.5);
+}
+
+.introTitle {
+  max-width: 790px;
+  margin: 17px 0 0;
+  color: #102a43;
+  font-size: clamp(2rem, 3.6vw, 3.05rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.introDescription {
+  max-width: 650px;
+  margin: 15px 0 0;
+  color: #526b7c;
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 17px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.075em;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: filter 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.primaryCta {
+  border: 1px solid #087e89;
+  background: linear-gradient(100deg, #0c929b, #168eae);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(9, 104, 119, 0.16);
+}
+
+.secondaryCta {
+  border: 1px solid rgba(22, 142, 174, 0.42);
+  background: rgba(255, 255, 255, 0.75);
+  color: #087e89;
+}
+
+.primaryCta:hover,
+.secondaryCta:hover {
+  filter: brightness(1.04);
+}
+
+.primaryCta:focus-visible,
+.secondaryCta:focus-visible,
+.chapterButton:focus-visible,
+.chapterActive:focus-visible {
+  outline: 2px solid #168eae;
+  outline-offset: 3px;
+}
+
+.introMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 21px;
+  margin-top: 19px;
+  border-top: 1px solid #d1e0e7;
+  padding-top: 13px;
+  color: #607887;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.chapterPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: 100%;
+  max-height: 100%;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.chapterCopy {
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(24px, 3.4vw, 48px);
+}
+
+.chapterEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+  color: #087e89;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.chapterEyebrow span {
+  color: #708796;
+  font-size: 8px;
+}
+
+.chapterTitle {
+  max-width: 600px;
+  margin: 18px 0 0;
+  color: #102a43;
+  font-size: clamp(2.15rem, 4.4vw, 4rem);
+  font-weight: 820;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.chapterDescription {
+  max-width: 570px;
+  margin: 15px 0 0;
+  color: #526b7c;
+  font-size: clamp(15px, 1.35vw, 19px);
+  line-height: 1.55;
+}
+
+.chapterNav {
+  position: absolute;
+  z-index: 7;
+  right: clamp(112px, 9vw, 144px);
+  bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(7px, 1vw, 16px);
+}
+
+.chapterButton,
+.chapterActive {
+  display: grid;
+  width: 36px;
+  min-width: 30px;
+  justify-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  color: #8196a1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.chapterButton:hover,
+.chapterActive {
+  color: #087e89;
+}
+
+.chapterButton i,
+.chapterActive i {
+  display: block;
+  width: 100%;
+  max-width: 38px;
+  height: 2px;
+  background: #bfd2dc;
+  transition: background-color 180ms ease, height 180ms ease;
+}
+
+.chapterActive i {
+  height: 3px;
+  background: #008b96;
+}
+
+.loader {
+  display: grid;
+  grid-template-columns: 8px auto auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #c9dce5;
+  background: rgba(247, 251, 253, 0.95);
+  padding: 10px 12px;
+  color: #29495f;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.loaderMark {
+  width: 7px;
+  height: 7px;
+  background: #168eae;
+}
+
+.loaderPercent {
+  color: #087e89;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+}
+
+@media (max-width: 1279px) {
+  .story {
+    --header-offset: 68px;
+  }
+
+  .stage {
+    min-height: 0;
+  }
+
+  .sceneGlow {
+    top: -2%;
+    left: 22%;
+    width: 66%;
+  }
+}
+
+@media (max-width: 700px) {
+  .story {
+    --header-offset: 60px;
+  }
+
+  .stage {
+    border-bottom: 0;
+  }
+
+  .backdropImage {
+    opacity: 0.08;
+  }
+
+  .poster {
+    object-position: center top;
+  }
+
+  .backdropGrid {
+    background-size: 28px 28px, 56px 56px, 56px 56px;
+  }
+
+  .frameTop {
+    top: 12px;
+    right: 16px;
+    left: 16px;
+    font-size: 7px;
+    letter-spacing: 0.09em;
+  }
+
+  .illustrationNote {
+    top: 35px;
+    right: 16px;
+    padding: 5px 7px;
+    font-size: 7px;
+  }
+
+  .loadLabel,
+  .reducedNote {
+    top: 63px;
+    right: 16px;
+  }
+
+  .copyStack {
+    right: 14px;
+    bottom: 68px;
+    left: 14px;
+    width: auto;
+    height: min(55svh, 440px);
+    min-height: 300px;
+  }
+
+  .introCard,
+  .chapterCopy {
+    padding: 17px;
+  }
+
+  .introCard,
+  .chapterCopy {
+    padding-right: 68px;
+  }
+
+  .introTagline {
+    gap: 7px;
+    padding: 6px 8px;
+    font-size: 8px;
+    letter-spacing: 0.07em;
+  }
+
+  .introTitle {
+    margin-top: 12px;
+    font-size: clamp(1.65rem, 7.8vw, 2.2rem);
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+  }
+
+  .introDescription {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .introActions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 13px;
+  }
+
+  .primaryCta,
+  .secondaryCta {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 9px;
+  }
+
+  .introMeta {
+    display: none;
+  }
+
+  .chapterEyebrow {
+    gap: 9px;
+    font-size: 8px;
+  }
+
+  .chapterEyebrow span {
+    font-size: 7px;
+  }
+
+  .chapterTitle {
+    margin-top: 13px;
+    font-size: clamp(1.9rem, 9vw, 2.7rem);
+  }
+
+  .chapterDescription {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+
+  .chapterNav {
+    right: 88px;
+    bottom: 12px;
+    left: 14px;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .chapterButton,
+  .chapterActive {
+    width: min(36px, 11vw);
+    min-width: 27px;
+    gap: 6px;
+    padding: 4px 1px;
+    font-size: 8px;
+  }
+
+  .chapterButton i,
+  .chapterActive i {
+    max-width: 33px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 701px) {
+  .stage {
+    min-height: 0;
+  }
+
+  .copyStack {
+    bottom: 70px;
+    height: min(52vh, 370px);
+  }
+
+  .introCard,
+  .chapterCopy {
+    padding: 19px 22px;
+  }
+
+  .introTitle {
+    margin-top: 10px;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+
+  .introDescription {
+    margin-top: 9px;
+  }
+
+  .introActions {
+    margin-top: 12px;
+  }
+
+  .introMeta {
+    margin-top: 11px;
+    padding-top: 9px;
+  }
+
+  .chapterTitle {
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copySlide,
+  .chapterButton,
+  .chapterActive,
+  .chapterButton i,
+  .chapterActive i,
+  .primaryCta,
+  .secondaryCta {
+    transition: none;
+  }
+}

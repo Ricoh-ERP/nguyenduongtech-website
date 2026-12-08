@@ -13,20 +13,24 @@ import {
   Cloud,
   Code2,
   Fingerprint,
+  Factory,
   Gauge,
   HardDrive,
+  HardHat,
   Printer,
   Radio,
   ScanLine,
   Server,
   ShieldCheck,
   Sparkles,
+  Truck,
+  Workflow,
+  Zap,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
 import SFactoryFlowMap from "./SFactoryFlowMap";
 import IndustrialProcessMotion from "./IndustrialProcessMotion";
-import EnterpriseAISection from "./enterprise-ai/EnterpriseAISection";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 
 type Localized = { vi: string; en: string };
@@ -71,6 +75,46 @@ const modules = [
   { icon: Wrench, code: "AES", label: { vi: "Bảo trì & Năng lượng", en: "Asset & Energy" }, body: { vi: "Quản lý vòng đời tài sản, thiết lập lịch bảo trì preventive (PM). Cảnh báo hao phí năng lượng tức thời.", en: "Manages asset lifecycles, schedules PM, and tracks live factory energy spikes." } },
 ];
 
+const softwareSuites = [
+  {
+    code: "01",
+    icon: Factory,
+    name: { vi: "Sản xuất", en: "Manufacturing" },
+    title: { vi: "Điều hành từ kế hoạch đến hiện trường", en: "Connect planning to the shop floor" },
+    body: { vi: "APS, MES, WMS, QMS và AES phối hợp quanh lệnh sản xuất, vật tư, chất lượng và trạng thái thiết bị.", en: "APS, MES, WMS, QMS and AES work around production orders, materials, quality and equipment status." },
+    flow: "APS → MES → WMS → QMS → AES",
+    href: "#sfactory",
+    action: { vi: "Xem SFactory", en: "Explore SFactory" },
+  },
+  {
+    code: "02",
+    icon: Truck,
+    name: { vi: "Kho vận & logistics", en: "Warehousing & logistics" },
+    title: { vi: "Từ vị trí lưu kho đến giao nhận", en: "From storage location to delivery" },
+    body: { vi: "Kết nối WMS đa kho, điều phối bến bãi, vận tải, đội xe và chứng từ giao nhận trên cùng hành trình vận hành.", en: "Connect multi-site WMS, yard scheduling, transport, fleet operations and delivery records across one operating journey." },
+    flow: "WMS → YMS → TMS → FLEET → e-POD",
+    href: "#dich-vu-si",
+    action: { vi: "Xem năng lực tích hợp", en: "Explore integration" },
+  },
+  {
+    code: "03",
+    icon: HardHat,
+    name: { vi: "Công trường", en: "Construction sites" },
+    title: { vi: "Theo dõi thiết bị và an toàn tại hiện trường", en: "Monitor equipment and safety on site" },
+    body: { vi: "ND-Site kết hợp AI Vision, dữ liệu IoT và bản đồ 2D để hỗ trợ theo dõi PPE, vùng nguy hiểm và thiết bị công trường.", en: "ND-Site combines AI Vision, IoT data and a 2D site map to support PPE, hazard-zone and equipment monitoring." },
+    flow: "VISION AI ↔ IOT MONITORING ↔ SITE MAP",
+    href: "#nd-ai-solutions",
+    action: { vi: "Xem giải pháp AI", en: "Explore AI solutions" },
+  },
+];
+
+const buildStudioSteps = [
+  { code: "01", icon: Workflow, title: { vi: "Phân tích nghiệp vụ", en: "Map the workflow" }, body: { vi: "Làm rõ quy trình, vai trò người dùng và điểm tích hợp trước khi thiết kế giải pháp.", en: "Clarify processes, user roles and integration points before solution design." } },
+  { code: "02", icon: Code2, title: { vi: "Spec & prototype", en: "Specify & prototype" }, body: { vi: "Chuyển yêu cầu thành đặc tả, luồng thao tác và nguyên mẫu để thống nhất phạm vi.", en: "Turn requirements into specifications, user flows and prototypes to align scope." } },
+  { code: "03", icon: Zap, title: { vi: "Phát triển có kiểm soát", en: "Build with controls" }, body: { vi: "Ứng dụng AI trong vòng đời phát triển, đi cùng review, kiểm thử và kiểm soát bảo mật.", en: "Use AI across the development lifecycle alongside review, testing and security controls." } },
+  { code: "04", icon: ShieldCheck, title: { vi: "Tích hợp & bàn giao", en: "Integrate & deliver" }, body: { vi: "Kết nối các lõi ND-IoT, ND-AI, ND-ERP qua API và bàn giao theo từng giai đoạn.", en: "Connect ND-IoT, ND-AI and ND-ERP cores through APIs, delivering in controlled stages." } },
+];
+
 const traceFeatures = [
   { icon: Printer, badge: "ZPL / BarTender", title: "Barcode & QR Label", body: { vi: "In tem WO, Lot, WIP, Thùng, Pallet trực tiếp từ dữ liệu MES/WMS real-time.", en: "Prints WO, Lot, WIP, Carton, Pallet labels live from MES/WMS data streams." } },
   { icon: Radio, badge: "UHF EPC", title: "RFID Print & Encode", body: { vi: "Sinh EPC, ghi mã RFID, verify ngay tại đầu in và lưu vết trạng thái thẻ chip.", en: "Generates EPCs, encodes RFID chips, verifies at print head, and logs tag health status." } },
@@ -103,17 +147,50 @@ const stations = [
 
 const aiSolutions = [
   { icon: Camera, title: { vi: "AI Vision: Thị Giác Thông Minh", en: "AI Vision: Intelligent Inspection" }, items: [
-    [{ vi: "Giám sát & Cảnh báo:", en: "Monitoring & Warning:" }, { vi: "Nhận diện xâm nhập vùng cấm, cảnh báo an toàn PPE, phát hiện cháy nổ sớm.", en: "Intrusion detection in restricted zones, PPE safety compliance, early fire/smoke detection." }],
-    [{ vi: "AQC & OCR:", en: "AQC & OCR:" }, { vi: "Kiểm tra ngoại quan tự động (AQC) lỗi sản phẩm tại xưởng, đọc ký tự OCR bệnh án/vận đơn.", en: "Automated quality control (AQC) for product defects, OCR digitization for waybills." }],
+    [{ vi: "Giám sát & cảnh báo:", en: "Monitoring & alerts:" }, { vi: "Nhận diện xâm nhập vùng cấm, hỗ trợ kiểm tra PPE và phát hiện khói/lửa sớm.", en: "Detect restricted-zone intrusions, support PPE checks and identify smoke or fire early." }],
+    [{ vi: "AQC & OCR:", en: "AQC & OCR:" }, { vi: "Kiểm tra ngoại quan sản phẩm, đọc mã và ký tự trên chứng từ hoặc vận đơn.", en: "Inspect product appearance and read codes or text from documents and waybills." }],
   ] },
   { icon: Bot, title: { vi: "AI Agent: Điều Phối Nghiệp Vụ", en: "AI Agent: Workflow Automation" }, items: [
-    [{ vi: "Liên thông quy trình:", en: "Process Integration:" }, { vi: "Tự động hóa luồng phê duyệt giữa các lớp MES-ERP-HIS mà không cần nhập tay.", en: "Autonomous approval workflows across MES-ERP-HIS layers without manual entry." }],
-    [{ vi: "Xử lý đối tượng:", en: "Object Processing:" }, { vi: "Phân loại và điều phối robot/công cụ thực hiện nhiệm vụ dựa trên dữ liệu thực tế.", en: "Categorizes and dispatches robots or tools to perform tasks based on live data." }],
+    [{ vi: "Liên thông quy trình:", en: "Process integration:" }, { vi: "Tự động hóa luồng phê duyệt và chuyển giao dữ liệu giữa MES, WMS, ERP và các phòng ban.", en: "Automate approvals and data handoffs across MES, WMS, ERP and business teams." }],
+    [{ vi: "Đối soát & điều phối:", en: "Reconciliation & orchestration:" }, { vi: "Đối chiếu chứng từ, nhận diện sai lệch và gợi ý tác vụ tiếp theo theo quy trình đã thiết lập.", en: "Reconcile records, identify discrepancies and suggest the next action within configured workflows." }],
   ] },
   { icon: Sparkles, title: { vi: "AI LLM: Trí Tuệ Ngôn Ngữ", en: "AI LLM: Language Intelligence" }, items: [
-    [{ vi: "Private Knowledge Base:", en: "Private Knowledge Base:" }, { vi: "Trợ lý ảo tra cứu quy chuẩn kỹ thuật, phác đồ điều trị hoặc quy định an toàn nội bộ.", en: "Virtual expert assistant for rapid lookup of internal technical standards and safety rules." }],
-    [{ vi: "Phân tích báo cáo:", en: "Report Analytics:" }, { vi: "Tóm tắt và phân tích xu hướng từ hàng nghìn dữ liệu phi cấu trúc, báo cáo vận hành.", en: "Summarizing and trend-analyzing unstructured data points and operational reports." }],
+    [{ vi: "Private Knowledge Base:", en: "Private knowledge base:" }, { vi: "Tra cứu quy chuẩn kỹ thuật, SOP, tài liệu bảo trì và quy định an toàn nội bộ.", en: "Search technical standards, SOPs, maintenance documents and internal safety policies." }],
+    [{ vi: "Hỏi đáp & phân tích:", en: "Questions & analytics:" }, { vi: "Truy vấn tiến độ, tồn kho hoặc đơn hàng theo vai trò; tổng hợp báo cáo để hỗ trợ quyết định.", en: "Ask role-aware questions about production, inventory or orders and summarize reports for decision support." }],
   ] },
+];
+
+const aiPackages = [
+  {
+    code: "01 / FOUNDATION",
+    title: { vi: "ND-Copilot · Tri thức lõi", en: "ND-Copilot · Core knowledge" },
+    body: { vi: "Trợ lý AI riêng tư trên dữ liệu nội bộ, tích hợp vào quy trình ERP, MES hoặc ND-WMS hiện có.", en: "A private AI assistant grounded in internal data and connected to existing ERP, MES or ND-WMS workflows." },
+    points: [
+      { vi: "Tra cứu SOP, tài liệu kỹ thuật và bảo trì", en: "Search SOPs, technical and maintenance documents" },
+      { vi: "Hỏi đáp dữ liệu theo quyền truy cập", en: "Role-aware questions over operational data" },
+      { vi: "Kết nối dữ liệu qua API chuẩn hóa", en: "Connect data through standardized APIs" },
+    ],
+  },
+  {
+    code: "02 / WORKFLOW",
+    title: { vi: "ND-AgentFlow · Workflow Agents", en: "ND-AgentFlow · Workflow agents" },
+    body: { vi: "Nhúng AI Agent vào quy trình đối soát, phê duyệt và điều phối giữa các hệ thống nghiệp vụ.", en: "Embed AI agents into reconciliation, approval and orchestration across business systems." },
+    points: [
+      { vi: "Đối soát vận đơn, PO và phiếu kho", en: "Reconcile waybills, purchase orders and warehouse slips" },
+      { vi: "Kích hoạt tác vụ khi phát hiện sai lệch", en: "Trigger tasks when discrepancies are found" },
+      { vi: "Liên thông ERP, MES, WMS và TMS", en: "Connect ERP, MES, WMS and TMS events" },
+    ],
+  },
+  {
+    code: "03 / OPERATIONS",
+    title: { vi: "ND-Vision AI + IoT Realtime", en: "ND-Vision AI + Real-time IoT" },
+    body: { vi: "Kết hợp dữ liệu cảm biến, AI Vision và phân tích để hỗ trợ vận hành nhà máy, kho và đội xe.", en: "Combine sensor data, AI Vision and analytics to support factories, warehouses and fleet operations." },
+    points: [
+      { vi: "Phân tích tình trạng thiết bị", en: "Analyze equipment condition" },
+      { vi: "Kiểm tra lỗi sản phẩm và an toàn PPE", en: "Inspect product defects and PPE compliance" },
+      { vi: "Hỗ trợ lập lịch sản xuất và tuyến giao hàng", en: "Support production and delivery planning" },
+    ],
+  },
 ];
 
 const equipment: { icon: LucideIcon; title: Localized; products: [string, Localized][] }[] = [
@@ -176,6 +253,32 @@ export default function HomeIndustrialSections({ locale }: { locale: string }) {
   const isVi = !locale.startsWith("en");
   return (
     <IndustrialProcessMotion>
+      <section id="software" className={`${shell} scroll-mt-24 bg-[#f7fafc]`}>
+        <div className={frame}>
+          <SectionHeading
+            isVi={isVi}
+            kicker={{ vi: "Hệ sinh thái phần mềm", en: "Operational software ecosystem" }}
+            title={{ vi: "Phần mềm theo từng mô hình vận hành", en: "Software for each operating model" }}
+            description={{ vi: "Chọn đúng bộ giải pháp theo nghiệp vụ sản xuất, kho vận hoặc công trường; kết nối với ERP và hạ tầng IoT theo hiện trạng doanh nghiệp.", en: "Select the right software suite for manufacturing, logistics or construction, then connect it to existing ERP and IoT infrastructure." }}
+          />
+          <div className="border-y border-[#cfdde5] bg-white">
+            {softwareSuites.map(({ code, icon: Icon, name, title, body, flow, href, action }) => (
+              <article key={code} className="grid gap-4 border-b border-[#e0e9ee] px-4 py-5 last:border-0 max-sm:pr-14 sm:px-6 sm:py-6 lg:grid-cols-[64px_.72fr_1.4fr_1fr_auto] lg:items-center lg:gap-6 lg:px-8">
+                <span className="flex items-center gap-3 font-mono text-xs font-semibold text-[#168eae] lg:block"><span className="grid h-10 w-10 place-items-center border border-[#c9dce4] bg-[#f4f9fa] text-[#087e89]"><Icon className="h-5 w-5" aria-hidden="true" /></span><span className="lg:mt-2 lg:block">{code}</span></span>
+                <h3 className="text-[11px] font-black uppercase tracking-[.1em] text-[#087e89]">{text(name, isVi)}</h3>
+                <div>
+                  <h4 className="text-base font-bold leading-snug text-[#102a43] sm:text-lg">{text(title, isVi)}</h4>
+                  <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-[#536b7d]">{text(body, isVi)}</p>
+                </div>
+                <div className="overflow-x-auto font-mono text-[9px] font-bold tracking-[.08em] text-[#45687c] sm:text-[10px]">{flow}</div>
+                <a href={href} className="inline-flex min-h-10 w-fit items-center gap-2 border-b border-[#83b7c0] text-[11px] font-bold text-[#087e89] transition-colors hover:border-[#087e89] hover:text-[#075f68]">{text(action, isVi)}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
+              </article>
+            ))}
+          </div>
+          <p className="mt-3 text-[10px] leading-relaxed text-[#718694]">{isVi ? "Các luồng trên mô tả phạm vi giải pháp, không phải dữ liệu vận hành trực tiếp." : "These flows describe solution scope, not live operational data."}</p>
+        </div>
+      </section>
+
       <section id="sfactory" className={`${shell} scroll-mt-24 bg-[#e9f2f7]`}>
         <div className={frame}>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -187,6 +290,36 @@ export default function HomeIndustrialSections({ locale }: { locale: string }) {
               .sort((a, b) => ["APS", "WMS", "MES", "QMS", "AES"].indexOf(a.code) - ["APS", "WMS", "MES", "QMS", "AES"].indexOf(b.code))
               .map(({ code, label, body }) => ({ code, label: text(label, isVi), body: text(body, isVi) }))}
           />
+        </div>
+      </section>
+
+      <section id="custom-software" className={`${shell} scroll-mt-24 bg-[#f7fafc]`}>
+        <div className={frame}>
+          <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
+            <SectionHeading
+              isVi={isVi}
+              kicker="ND-Build Studio · AI-Native Custom Software"
+              title={{ vi: "Phát triển phần mềm theo quy trình riêng", en: "Build software around your workflow" }}
+              description={{ vi: "Khi giải pháp đóng gói chưa bao phủ hết nghiệp vụ, ND-Build Studio đưa AI vào vòng đời phát triển để rút ngắn vòng lặp từ phân tích đến kiểm thử, trong một quy trình có kiểm soát.", en: "When packaged software does not cover a workflow, ND-Build Studio applies AI across development to shorten the loop from analysis to testing within a governed process." }}
+            />
+            <div className="mb-8 flex flex-col gap-3 border-l border-[#cbdde5] pl-5 md:mb-12 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-md text-[12px] leading-relaxed text-[#607887]">{isVi ? "Bắt đầu từ quy trình và tiêu chí nghiệm thu; tích hợp trên các lõi hiện có qua API." : "Start with the workflow and acceptance criteria; integrate with existing cores through APIs."}</p>
+              <a href="#contact" className="inline-flex min-h-10 w-fit shrink-0 items-center gap-2 bg-[#087e89] px-4 py-2.5 text-[11px] font-bold text-white transition-colors hover:bg-[#066a73]">{isVi ? "Trao đổi dự án" : "Discuss a project"}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
+            </div>
+          </div>
+          <div className="grid border-y border-[#cfdde5] bg-white sm:grid-cols-2 lg:grid-cols-4">
+            {buildStudioSteps.map(({ code, icon: Icon, title, body }, index) => (
+              <article key={code} className="relative border-b border-[#e1eaee] p-5 last:border-b-0 max-sm:pr-14 sm:p-6 lg:border-b-0 lg:border-r lg:last:border-r-0">
+                <div className="mb-6 flex items-center gap-3"><span className="grid h-9 w-9 place-items-center border border-[#c9dce4] bg-[#f4f9fa] text-[#087e89]"><Icon className="h-4 w-4" aria-hidden="true" /></span><span className="font-mono text-[10px] font-bold tracking-[.12em] text-[#168eae]">{code}</span><span className="h-px flex-1 bg-[#e0e9ee]" /></div>
+                <h3 className="text-[14px] font-bold text-[#102a43]">{text(title, isVi)}</h3>
+                <p className="mt-2 text-[12px] leading-relaxed text-[#536b7d] lg:text-[13px]">{text(body, isVi)}</p>
+                {index < buildStudioSteps.length - 1 && <ArrowRight className="absolute -right-2.5 top-8 z-10 hidden h-5 w-5 bg-white p-0.5 text-[#87aab7] lg:block" aria-hidden="true" />}
+              </article>
+            ))}
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[9px] font-semibold uppercase tracking-[.1em] text-[#718694]">
+            <span>ND-IoT Hub</span><span>ND-AI Core</span><span>ND-ERP Connect</span><span>API · CI/CD · Private Cloud</span>
+          </div>
         </div>
       </section>
 
@@ -361,15 +494,37 @@ export default function HomeIndustrialSections({ locale }: { locale: string }) {
                   <ul className="space-y-3">
                     {items.map(([label, body]) => <li key={label.en} className="border-l-2 border-[#8dbac1] pl-3 text-[11px] leading-relaxed text-[#536b7d] lg:text-[12px]"><strong className="mr-1 text-[#173a54]">{text(label, isVi)}</strong>{text(body, isVi)}</li>)}
                   </ul>
-                  {title.en.startsWith("AI LLM") && <a href="#nd-enterprise-ai" className="mt-4 inline-flex min-h-9 items-center gap-2 border-b border-[#087e89] text-[11px] font-bold text-[#087e89] hover:text-[#075f68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087e89]">{isVi ? "Khám phá AI doanh nghiệp" : "Explore Enterprise AI"}<ArrowRight className="h-3 w-3" aria-hidden="true" /></a>}
                 </article>
               ))}
             </div>
           </div></Reveal>
+          <div id="ai-packages" className="mt-10 border-t border-[#cfdee6] pt-8 md:mt-14 md:pt-10">
+            <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <span className="font-mono text-[9px] font-bold uppercase tracking-[.16em] text-[#168eae]">{isVi ? "Lộ trình triển khai" : "Deployment pathways"}</span>
+                <h3 className="mt-1 text-lg font-black text-[#102a43] sm:text-xl">{isVi ? "Ba cấp độ đưa AI vào vận hành" : "Three ways to bring AI into operations"}</h3>
+              </div>
+              <p className="max-w-lg text-[12px] leading-relaxed text-[#617988]">{isVi ? "Phạm vi được xác định theo mức độ sẵn sàng dữ liệu, hệ thống và quy trình của doanh nghiệp." : "Scope is shaped around the organization’s data, systems and process readiness."}</p>
+            </div>
+            <div className="grid border-y border-[#cfdde5] bg-white lg:grid-cols-3">
+              {aiPackages.map((item, index) => (
+                <article key={item.code} className="border-b border-[#e1eaee] p-5 last:border-b-0 max-sm:pr-14 sm:p-6 lg:border-b-0 lg:border-r lg:last:border-r-0">
+                  <div className="mb-4 flex items-center gap-3"><span className="font-mono text-[9px] font-bold tracking-[.12em] text-[#168eae]">{item.code}</span><span className="h-px flex-1 bg-[#e0e9ee]" />{index === 1 && <span className="border border-[#a9d4d0] bg-[#f1faf8] px-2 py-1 text-[8px] font-bold uppercase tracking-[.1em] text-[#087e89]">{isVi ? "Workflow" : "Workflow"}</span>}</div>
+                  <h4 className="text-[15px] font-extrabold leading-snug text-[#102a43]">{text(item.title, isVi)}</h4>
+                  <p className="mt-2 min-h-[58px] text-[12px] leading-relaxed text-[#536b7d] lg:text-[13px]">{text(item.body, isVi)}</p>
+                  <ul className="mt-4 space-y-2 border-t border-[#e7eef1] pt-4">
+                    {item.points.map((point) => <li key={point.en} className="flex gap-2 text-[11px] leading-relaxed text-[#536b7d] lg:text-[12px]"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#168eae]" aria-hidden="true" />{text(point, isVi)}</li>)}
+                  </ul>
+                  <a href="#contact" className="mt-5 inline-flex items-center gap-2 border-b border-[#a8c6ce] pb-1 text-[10px] font-bold uppercase tracking-[.08em] text-[#087e89] hover:border-[#087e89]">{isVi ? "Trao đổi lộ trình" : "Discuss a pathway"}<ArrowRight className="h-3 w-3" aria-hidden="true" /></a>
+                </article>
+              ))}
+            </div>
+            <p className="mt-3 text-[9px] leading-relaxed text-[#7b909b]">{isVi ? "Các nội dung mô tả phạm vi giải pháp; lịch trình và kết quả phụ thuộc khảo sát, dữ liệu và điều kiện triển khai cụ thể." : "These descriptions outline solution scope; timing and outcomes depend on assessment, data and deployment conditions."}</p>
+          </div>
         </div>
       </section>
 
-      <EnterpriseAISection locale={locale} />
+      {/* Enterprise AI is intentionally not mounted while its homepage section is being revised. */}
 
       <section id="thiet-bi-co-loi" className={`${shell} scroll-mt-24 bg-[#eef4f8]`}>
         <div className={frame}>

@@ -1,5 +1,7 @@
 # Enterprise AI (`nd-enterprise-ai`)
 
+> **Paused:** this section is intentionally not mounted on the homepage while its next iteration is in progress. Keep this implementation and its fixture intact for later work; do not link to its anchor from the homepage until it is re-enabled.
+
 ## Purpose and audience
 
 Explain ND SYSTEM's proposed enterprise AI integration service to manufacturing leaders and enterprise teams. The business story connects authorized documents and structured OT/IT data to evidence-backed knowledge answers, deterministic analytics, human-reviewed strategy, and project-specific private deployment choices. This is marketing and lead generation, not a live AI product.
