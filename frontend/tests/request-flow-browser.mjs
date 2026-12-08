@@ -6,8 +6,8 @@ import { createRequire } from "node:module";
 const require = createRequire(path.resolve(process.cwd(), "package.json"));
 const { chromium } = require("playwright");
 const baseUrl = process.env.ND_REQUEST_FLOW_URL ?? "http://127.0.0.1:3044";
-const evidence = path.resolve("../docs/nd-enterprise-ai/evidence/v3/2026-12-05-a95b7a1/after");
-const widths = [1440, 1280, 1024, 820, 768, 430, 390, 360, 320];
+const evidence = path.resolve("../docs/nd-enterprise-ai/evidence/geometry-alignment/after/product-regression");
+const widths = [1920, 1440, 1280, 1024, 820, 768, 430, 390, 360, 320];
 const report = { baseUrl, browser: "Chromium", capturedAt: new Date().toISOString(), responsive: [], screenshots: [], checkpoints: [], interaction: [], runtimeErrors: [], externalRequests: [], storageWrites: [], performance: {} };
 await fs.mkdir(evidence, { recursive: true });
 
@@ -17,7 +17,9 @@ const pageErrors = [];
 let recordRequests = false;
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
 const page = await context.newPage();
-page.setDefaultTimeout(15000);
+// The production homepage hydrates a number of sections before the simulator
+// effect runs; allow slower CI/loaded hosts enough time to reach its stable UI.
+page.setDefaultTimeout(30000);
 page.on("pageerror", (error) => pageErrors.push(error.message));
 page.on("request", (request) => {
   if (!recordRequests) return;

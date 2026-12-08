@@ -1,0 +1,578 @@
+{
+  "baseUrl": "http://127.0.0.1:3047",
+  "browser": "156.0.8078.4",
+  "capturedAt": "2026-12-05T18:50:49.952Z",
+  "commit": "8d96212104eddf9c956c30363779c95907dcf676+working-tree",
+  "viewportCases": [
+    {
+      "locale": "vi",
+      "width": 1920,
+      "rootWidth": 1120,
+      "rootScrollWidth": 1120,
+      "documentWidth": 1920,
+      "documentScrollWidth": 1920,
+      "mapWidth": 1118,
+      "mapHeight": 489.125,
+      "desktopDisplay": "block",
+      "mapAspect": 2.2857142857142856,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 1440,
+      "rootWidth": 1120,
+      "rootScrollWidth": 1120,
+      "documentWidth": 1440,
+      "documentScrollWidth": 1440,
+      "mapWidth": 1118,
+      "mapHeight": 489.125,
+      "desktopDisplay": "block",
+      "mapAspect": 2.2857142857142856,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 1280,
+      "rootWidth": 1120,
+      "rootScrollWidth": 1120,
+      "documentWidth": 1280,
+      "documentScrollWidth": 1280,
+      "mapWidth": 1118,
+      "mapHeight": 489.125,
+      "desktopDisplay": "block",
+      "mapAspect": 2.2857142857142856,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 1024,
+      "rootWidth": 896,
+      "rootScrollWidth": 896,
+      "documentWidth": 1024,
+      "documentScrollWidth": 1024,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 820,
+      "rootWidth": 724,
+      "rootScrollWidth": 724,
+      "documentWidth": 820,
+      "documentScrollWidth": 820,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 768,
+      "rootWidth": 672,
+      "rootScrollWidth": 672,
+      "documentWidth": 768,
+      "documentScrollWidth": 768,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 430,
+      "rootWidth": 398,
+      "rootScrollWidth": 398,
+      "documentWidth": 430,
+      "documentScrollWidth": 430,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 390,
+      "rootWidth": 318,
+      "rootScrollWidth": 318,
+      "documentWidth": 390,
+      "documentScrollWidth": 390,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 360,
+      "rootWidth": 288,
+      "rootScrollWidth": 288,
+      "documentWidth": 360,
+      "documentScrollWidth": 360,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "width": 320,
+      "rootWidth": 248,
+      "rootScrollWidth": 248,
+      "documentWidth": 320,
+      "documentScrollWidth": 320,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "vi",
+      "zoom": "200% effective viewport (720px CSS width from 1440px desktop)",
+      "width": 720,
+      "scrollWidth": 720,
+      "mapWidth": 0
+    },
+    {
+      "locale": "en",
+      "width": 1920,
+      "rootWidth": 1120,
+      "rootScrollWidth": 1120,
+      "documentWidth": 1920,
+      "documentScrollWidth": 1920,
+      "mapWidth": 1118,
+      "mapHeight": 489.125,
+      "desktopDisplay": "block",
+      "mapAspect": 2.2857142857142856,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "rootWidth": 1120,
+      "rootScrollWidth": 1120,
+      "documentWidth": 1440,
+      "documentScrollWidth": 1440,
+      "mapWidth": 1118,
+      "mapHeight": 489.125,
+      "desktopDisplay": "block",
+      "mapAspect": 2.2857142857142856,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "rootWidth": 1120,
+      "rootScrollWidth": 1120,
+      "documentWidth": 1280,
+      "documentScrollWidth": 1280,
+      "mapWidth": 1118,
+      "mapHeight": 489.125,
+      "desktopDisplay": "block",
+      "mapAspect": 2.2857142857142856,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 1024,
+      "rootWidth": 896,
+      "rootScrollWidth": 896,
+      "documentWidth": 1024,
+      "documentScrollWidth": 1024,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 820,
+      "rootWidth": 724,
+      "rootScrollWidth": 724,
+      "documentWidth": 820,
+      "documentScrollWidth": 820,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "rootWidth": 672,
+      "rootScrollWidth": 672,
+      "documentWidth": 768,
+      "documentScrollWidth": 768,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 430,
+      "rootWidth": 398,
+      "rootScrollWidth": 398,
+      "documentWidth": 430,
+      "documentScrollWidth": 430,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "rootWidth": 318,
+      "rootScrollWidth": 318,
+      "documentWidth": 390,
+      "documentScrollWidth": 390,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 360,
+      "rootWidth": 288,
+      "rootScrollWidth": 288,
+      "documentWidth": 360,
+      "documentScrollWidth": 360,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "width": 320,
+      "rootWidth": 248,
+      "rootScrollWidth": 248,
+      "documentWidth": 320,
+      "documentScrollWidth": 320,
+      "mapWidth": 0,
+      "mapHeight": 0,
+      "desktopDisplay": "none",
+      "mapAspect": null,
+      "nowMs": 14700
+    },
+    {
+      "locale": "en",
+      "zoom": "200% effective viewport (720px CSS width from 1440px desktop)",
+      "width": 720,
+      "scrollWidth": 720,
+      "mapWidth": 0
+    }
+  ],
+  "visibilityChecks": [
+    {
+      "locale": "vi",
+      "nowMs": 14700,
+      "sampleCount": 1,
+      "aligned": true
+    },
+    {
+      "locale": "en",
+      "nowMs": 14700,
+      "sampleCount": 1,
+      "aligned": true
+    }
+  ],
+  "resizeCases": [
+    {
+      "pausedAt": 1065,
+      "runningAt": 1150,
+      "resumedAt": 1300,
+      "selectedRequest": "R03",
+      "preserved": true
+    }
+  ],
+  "playbackSpeeds": [
+    {
+      "speed": 0.5,
+      "start": 0,
+      "end": 500,
+      "delta": 500,
+      "wallElapsedMs": 822.6999998092651,
+      "sampleCount": 1,
+      "maxErrorCssPx": 0.00001348159560631007
+    },
+    {
+      "speed": 1.5,
+      "start": 0,
+      "end": 1150,
+      "delta": 1150,
+      "wallElapsedMs": 817.0999994277954,
+      "sampleCount": 3,
+      "maxErrorCssPx": 0.00003366470332366589
+    }
+  ],
+  "screenshots": [
+    "vi-desktop-1920-static.png",
+    "vi-ingress-start.png",
+    "vi-fifo-admission.png",
+    "vi-parallel-split.png",
+    "vi-analytics-query.png",
+    "vi-semantic-ready.png",
+    "vi-parallel-merge.png",
+    "vi-queued-hold-and-analytics-summary.png",
+    "vi-return-r02.png",
+    "vi-return-r01.png",
+    "vi-abstention.png",
+    "vi-return-r03.png",
+    "vi-return-r04.png",
+    "en-desktop-1920-static.png",
+    "en-ingress-start.png",
+    "en-fifo-admission.png",
+    "en-parallel-split.png",
+    "en-analytics-query.png",
+    "en-semantic-ready.png",
+    "en-parallel-merge.png",
+    "en-queued-hold-and-analytics-summary.png",
+    "en-return-r02.png",
+    "en-return-r01.png",
+    "en-abstention.png",
+    "en-return-r03.png",
+    "en-return-r04.png",
+    "vi-full-cycle-final.png",
+    "vi-route-alignment-full-cycle.webm"
+  ],
+  "visiblePacketSamples": 1702,
+  "maxCenterlineErrorCssPx": 0.00013635074961053104,
+  "centerlineFailures": [],
+  "consoleErrors": [],
+  "sampledPacketCounts": {
+    "R01/request": 259,
+    "R02/request": 180,
+    "R01/semantic": 78,
+    "R01/keyword": 78,
+    "R03/request": 405,
+    "R04/request": 396,
+    "R03/semantic": 74,
+    "R03/keyword": 74,
+    "R04/semantic": 79,
+    "R04/keyword": 79
+  },
+  "sampledEdgeCounts": {
+    "gateway-request-R01": 8,
+    "gateway-queue": 13,
+    "queue-slot-0": 6,
+    "dispatch-R01": 5,
+    "worker-0-process": 13,
+    "ingress-R02": 1,
+    "gateway-request-R02": 8,
+    "worker-0-index": 6,
+    "index-read": 22,
+    "queue-slot-1": 11,
+    "index-fork": 22,
+    "fork-semantic-in": 47,
+    "fork-keyword-in": 55,
+    "dispatch-R02": 3,
+    "worker-1-process": 15,
+    "worker-1-metrics": 14,
+    "ingress-R03": 3,
+    "semantic-scan": 69,
+    "gateway-request-R03": 10,
+    "keyword-scan": 82,
+    "metrics-scan": 18,
+    "semantic-merge": 51,
+    "metrics-ready": 17,
+    "ingress-R04": 2,
+    "keyword-merge": 63,
+    "gateway-request-R04": 9,
+    "metrics-summary": 15,
+    "merge-rrf": 29,
+    "summary-scan": 10,
+    "rrf-score": 61,
+    "summary-ready": 14,
+    "rrf-rerank": 13,
+    "summary-verify": 12,
+    "rerank-score": 86,
+    "verify-analytics": 10,
+    "verify-response-router": 26,
+    "response-router-dispatch": 19,
+    "response-router-trunk-entry": 6,
+    "response-return-bottom": 45,
+    "rerank-evidence": 6,
+    "evidence-select": 49,
+    "response-return-side": 25,
+    "dispatch-R03": 7,
+    "evidence-synthesis": 90,
+    "worker-1-index": 3,
+    "synthesis-compose": 40,
+    "synthesis-verify": 41,
+    "verify-rag": 26,
+    "response-router-output": 1,
+    "dispatch-R04": 7,
+    "rerank-abstain": 7,
+    "abstain-decision": 4,
+    "abstain-verify": 7,
+    "verify-abstain": 3,
+    "return-R03": 2,
+    "return-R04": 1
+  },
+  "routesWithPositiveSamples": [
+    "R01/request",
+    "R02/request",
+    "R01/semantic",
+    "R01/keyword",
+    "R03/request",
+    "R04/request",
+    "R03/semantic",
+    "R03/keyword",
+    "R04/semantic",
+    "R04/keyword"
+  ],
+  "runtimeErrors": [
+    "vi: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "en: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "vi: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "en: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+  ],
+  "preAnswerArrivalSamples": [
+    {
+      "requestId": "R02",
+      "phaseId": "return",
+      "anchorId": "requester-R02",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R02",
+      "phaseId": "return",
+      "anchorId": "requester-R02",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R02",
+      "phaseId": "return",
+      "anchorId": "requester-R02",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R02",
+      "phaseId": "return",
+      "anchorId": "requester-R02",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R02",
+      "phaseId": "return",
+      "anchorId": "requester-R02",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R02",
+      "phaseId": "return",
+      "anchorId": "requester-R02",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R01",
+      "phaseId": "return",
+      "anchorId": "requester-R01",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R01",
+      "phaseId": "return",
+      "anchorId": "requester-R01",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R01",
+      "phaseId": "return",
+      "anchorId": "requester-R01",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R01",
+      "phaseId": "return",
+      "anchorId": "requester-R01",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R03",
+      "phaseId": "return",
+      "anchorId": "requester-R03",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R03",
+      "phaseId": "return",
+      "anchorId": "requester-R03",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R03",
+      "phaseId": "return",
+      "anchorId": "requester-R03",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R04",
+      "phaseId": "return",
+      "anchorId": "requester-R04",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R04",
+      "phaseId": "return",
+      "anchorId": "requester-R04",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R04",
+      "phaseId": "return",
+      "anchorId": "requester-R04",
+      "responseStatus": "processing"
+    },
+    {
+      "requestId": "R04",
+      "phaseId": "return",
+      "anchorId": "requester-R04",
+      "responseStatus": "processing"
+    }
+  ],
+  "pageErrorSummary": {
+    "totalPageErrors": 4,
+    "reactHydration418": 4,
+    "otherPageErrors": 0,
+    "note": "React hydration #418 is tracked separately; it was also present in prior V3 homepage browser evidence and its cause is not isolated by this SVG route test."
+  },
+  "testResults": {
+    "exactVisiblePathCenterline": "pass",
+    "positiveRealTimeSamplesForAllRequestAndBranchTokens": "pass",
+    "responsiveViewportAndResizeChecks": "pass",
+    "offscreenToVisibleRepaint": "pass",
+    "playbackSpeeds": "0.5x and 1.5x pass",
+    "pageErrors": "0 non-#418 page errors; 4 React hydration #418 errors separately recorded",
+    "consoleErrors": "no new console errors",
+    "requestFlowUnit": "13/13 passed",
+    "typeCheck": "passed",
+    "scopedESLint": "passed",
+    "productionBuild": "passed; Next.js 15.4.11; Build ID KkEGScL8wzJS7EbO17raJ",
+    "combinedBrowserCommand": "npm run test:request-flow:browser passed (product regression + rendered geometry)",
+    "simulatorRequestsAndStorage": "zero API, Socket.IO, WebSocket requests and zero browser storage writes; existing JetBrains Mono font requests are listed in product-regression/browser-report.json"
+  },
+  "buildId": "KkEGScL8wzJS7EbO17raJ",
+  "viewBox": "0 0 1280 560",
+  "locales": [
+    "vi",
+    "en"
+  ]
+}

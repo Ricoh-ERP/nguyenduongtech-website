@@ -1,0 +1,4179 @@
+{
+  "commit": "8d96212104eddf9c956c30363779c95907dcf676",
+  "capturedAt": "2026-12-05T17:08:29.519Z",
+  "runtimeBuildId": "kOrQyxBnAOtDm0VwJMT7x",
+  "sampleIntervalMs": 50,
+  "results": [
+    {
+      "locale": "vi",
+      "baselineUrl": "http://127.0.0.1:3045/vi",
+      "viewport": {
+        "width": 1440,
+        "height": 1200
+      },
+      "geometry": {
+        "viewBox": "0 0 1000 320",
+        "screenRect": {
+          "x": 161,
+          "y": 586.75,
+          "width": 1118,
+          "height": 357.75,
+          "top": 586.75,
+          "right": 1279,
+          "bottom": 944.5,
+          "left": 161
+        },
+        "screenCTM": {
+          "a": 1.11796875,
+          "b": 0,
+          "c": 0,
+          "d": 1.11796875,
+          "e": 161.015625,
+          "f": 586.75
+        },
+        "visiblePaths": [
+          {
+            "index": 0,
+            "d": "M20 100 H76 M116 100 H204 M244 100 H344 M384 100 H484 M524 100 L624 60 H744 M524 100 L624 140 H744 V100 M784 100 H834 M874 100 V176 M744 100 V176 M704 196 H834 M520 176 H634 V256 H834 M874 196 V236 H894",
+            "stroke": "rgb(145, 170, 181)",
+            "strokeWidth": "1.8px",
+            "length": 1625.4066162109375
+          },
+          {
+            "index": 1,
+            "d": "M874 176 H762 V196",
+            "stroke": "rgb(184, 117, 45)",
+            "strokeWidth": "1.8px",
+            "length": 132
+          },
+          {
+            "index": 2,
+            "d": "M834 256 H800 V288 H42 V116",
+            "stroke": "rgb(103, 167, 129)",
+            "strokeWidth": "2px",
+            "length": 996
+          },
+          {
+            "index": 3,
+            "d": "M548 100 L625 60 H748 M548 100 L625 140 H748",
+            "stroke": "rgb(91, 142, 163)",
+            "strokeWidth": "1.7px",
+            "length": 419.53961181640625
+          }
+        ],
+        "motionPaths": [
+          {
+            "selectors": [
+              [
+                "data-flow-ingress-path",
+                "R01"
+              ]
+            ],
+            "d": "M 20 83 C 48 83 48 100 78 100 H 216",
+            "length": 199.36434936523438
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-ingress-path",
+                "R02"
+              ]
+            ],
+            "d": "M 20 94 C 48 94 48 100 78 100 H 216",
+            "length": 196.43911743164062
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-ingress-path",
+                "R03"
+              ]
+            ],
+            "d": "M 20 105 C 48 105 48 100 78 100 H 216",
+            "length": 196.30563354492188
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-ingress-path",
+                "R04"
+              ]
+            ],
+            "d": "M 20 116 C 48 116 48 100 78 100 H 216",
+            "length": 198.99716186523438
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-process-path",
+                "rag"
+              ]
+            ],
+            "d": "M 216 100 H 360 H 500 L 625 60 H 748 H 840 V 182 H 880 V 256",
+            "length": 866.2440185546875
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-process-path",
+                "analytics"
+              ]
+            ],
+            "d": "M 216 100 H 360 V 184 H 498 H 640 V 256 H 880",
+            "length": 820
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-process-path",
+                "abstain"
+              ]
+            ],
+            "d": "M 216 100 H 360 H 500 L 625 140 H 748 V 184 H 790 H 840 V 182 H 880 V 256",
+            "length": 790.2440185546875
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-return-path",
+                "true"
+              ]
+            ],
+            "d": "M 880 256 H 815 V 287 H 42 V 112 H 20",
+            "length": 1066
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-branch-path",
+                "semantic"
+              ]
+            ],
+            "d": "M 548 100 L 625 60 H 748",
+            "length": 209.76980590820312
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-branch-path",
+                "keyword"
+              ]
+            ],
+            "d": "M 548 100 L 625 140 H 748 V 100",
+            "length": 249.76980590820312
+          }
+        ],
+        "nodes": [
+          {
+            "id": "gateway",
+            "x": 76,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 245.9812469482422,
+              "y": 676.1875,
+              "width": 125.21250915527344,
+              "height": 44.71875,
+              "top": 676.1875,
+              "right": 371.1937561035156,
+              "bottom": 720.90625,
+              "left": 245.9812469482422
+            }
+          },
+          {
+            "id": "queue",
+            "x": 204,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 389.08123779296875,
+              "y": 676.1875,
+              "width": 125.2125244140625,
+              "height": 44.71875,
+              "top": 676.1875,
+              "right": 514.2937622070312,
+              "bottom": 720.90625,
+              "left": 389.08123779296875
+            }
+          },
+          {
+            "id": "workers",
+            "x": 344,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 545.5968627929688,
+              "y": 676.1875,
+              "width": 125.2125244140625,
+              "height": 44.71875,
+              "top": 676.1875,
+              "right": 670.8093872070312,
+              "bottom": 720.90625,
+              "left": 545.5968627929688
+            }
+          },
+          {
+            "id": "index",
+            "x": 484,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 702.1124877929688,
+              "y": 676.1875,
+              "width": 125.2125244140625,
+              "height": 44.71875,
+              "top": 676.1875,
+              "right": 827.3250122070312,
+              "bottom": 720.90625,
+              "left": 702.1124877929688
+            }
+          },
+          {
+            "id": "semantic",
+            "x": 624,
+            "y": 40,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 858.6281127929688,
+              "y": 631.46875,
+              "width": 138.62811279296875,
+              "height": 44.71875,
+              "top": 631.46875,
+              "right": 997.2562255859375,
+              "bottom": 676.1875,
+              "left": 858.6281127929688
+            }
+          },
+          {
+            "id": "keyword",
+            "x": 624,
+            "y": 120,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 858.6281127929688,
+              "y": 720.90625,
+              "width": 138.62811279296875,
+              "height": 44.71875,
+              "top": 720.90625,
+              "right": 997.2562255859375,
+              "bottom": 765.625,
+              "left": 858.6281127929688
+            }
+          },
+          {
+            "id": "fusion",
+            "x": 744,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 992.7843627929688,
+              "y": 676.1875,
+              "width": 125.21246337890625,
+              "height": 44.71875,
+              "top": 676.1875,
+              "right": 1117.996826171875,
+              "bottom": 720.90625,
+              "left": 992.7843627929688
+            }
+          },
+          {
+            "id": "evidence",
+            "x": 834,
+            "y": 80,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 1093.401611328125,
+              "y": 676.1875,
+              "width": 138.6280517578125,
+              "height": 44.71875,
+              "top": 676.1875,
+              "right": 1232.0296630859375,
+              "bottom": 720.90625,
+              "left": 1093.401611328125
+            }
+          },
+          {
+            "id": "analytics",
+            "x": 464,
+            "y": 176,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 679.7531127929688,
+              "y": 783.5125122070312,
+              "width": 138.62811279296875,
+              "height": 44.71875,
+              "top": 783.5125122070312,
+              "right": 818.3812255859375,
+              "bottom": 828.2312622070312,
+              "left": 679.7531127929688
+            }
+          },
+          {
+            "id": "abstain",
+            "x": 704,
+            "y": 176,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 948.0656127929688,
+              "y": 783.5125122070312,
+              "width": 125.21246337890625,
+              "height": 44.71875,
+              "top": 783.5125122070312,
+              "right": 1073.278076171875,
+              "bottom": 828.2312622070312,
+              "left": 948.0656127929688
+            }
+          },
+          {
+            "id": "synthesis",
+            "x": 834,
+            "y": 176,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 1093.401611328125,
+              "y": 783.5125122070312,
+              "width": 138.6280517578125,
+              "height": 44.71875,
+              "top": 783.5125122070312,
+              "right": 1232.0296630859375,
+              "bottom": 828.2312622070312,
+              "left": 1093.401611328125
+            }
+          },
+          {
+            "id": "verify",
+            "x": 834,
+            "y": 236,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 1093.401611328125,
+              "y": 850.5906372070312,
+              "width": 138.6280517578125,
+              "height": 44.71875,
+              "top": 850.5906372070312,
+              "right": 1232.0296630859375,
+              "bottom": 895.3093872070312,
+              "left": 1093.401611328125
+            }
+          },
+          {
+            "id": "return",
+            "x": 464,
+            "y": 268,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 679.7531127929688,
+              "y": 886.3656005859375,
+              "width": 141.72808837890625,
+              "height": 44.71875,
+              "top": 886.3656005859375,
+              "right": 821.481201171875,
+              "bottom": 931.0843505859375,
+              "left": 679.7531127929688
+            }
+          }
+        ],
+        "overlaps": [
+          {
+            "a": "fusion",
+            "b": "evidence",
+            "overlapX": 22,
+            "overlapY": 40
+          }
+        ],
+        "desktopDisplay": "block",
+        "tabletDisplay": "block"
+      },
+      "samples": 964,
+      "grouped": {
+        "R01/main/ingress": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 10.295642089843795,
+          "maxCenterVsCTM": 0.000009719916781288947,
+          "distant": [
+            {
+              "timeMs": 300,
+              "distancePx": 10.3,
+              "center": {
+                "x": 399.37689208984375,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/main/rag_process": {
+          "count": 154,
+          "maxAnyVisiblePathDistance": 45.18228711843336,
+          "maxCenterVsCTM": 0.000040912628264777595,
+          "distant": [
+            {
+              "timeMs": 500,
+              "distancePx": 20.79,
+              "center": {
+                "x": 409.8694610595703,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 500,
+              "distancePx": 22.9,
+              "center": {
+                "x": 415.36767578125,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 500,
+              "distancePx": 18.78,
+              "center": {
+                "x": 419.49134826660156,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 500,
+              "distancePx": 12.66,
+              "center": {
+                "x": 425.6143341064453,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 500,
+              "distancePx": 4.79,
+              "center": {
+                "x": 433.4867706298828,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 1.71,
+              "center": {
+                "x": 449.9813690185547,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 1.82,
+              "center": {
+                "x": 457.97877502441406,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1000,
+              "distancePx": 1.14,
+              "center": {
+                "x": 481.8459777832031,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R02/main/ingress": {
+          "count": 9,
+          "maxAnyVisiblePathDistance": 20.92669677734375,
+          "maxCenterVsCTM": 0.000014783975398772001,
+          "distant": [
+            {
+              "timeMs": 800,
+              "distancePx": 5.2,
+              "center": {
+                "x": 205.3117218017578,
+                "y": 693.3602905273438
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 2.86,
+              "center": {
+                "x": 218.1843032836914,
+                "y": 695.8499755859375
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 20.93,
+              "center": {
+                "x": 274.24517822265625,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1000,
+              "distancePx": 6.87,
+              "center": {
+                "x": 288.3001708984375,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1000,
+              "distancePx": 1.56,
+              "center": {
+                "x": 315.97088623046875,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1100,
+              "distancePx": 1.91,
+              "center": {
+                "x": 346.2769470214844,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/semantic/branch_hold_or_hidden": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 2.2187461307710015,
+          "maxCenterVsCTM": 0.0000032735704350380795,
+          "distant": [
+            {
+              "timeMs": 1100,
+              "distancePx": 2.22,
+              "center": {
+                "x": 787.5365295410156,
+                "y": 691.339599609375
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R01/keyword/branch_hold_or_hidden": {
+          "count": 2,
+          "maxAnyVisiblePathDistance": 5.329503907022023,
+          "maxCenterVsCTM": 0.000012812664146726037,
+          "distant": [
+            {
+              "timeMs": 3000,
+              "distancePx": 5.33,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/semantic/semantic_search": {
+          "count": 29,
+          "maxAnyVisiblePathDistance": 1.978559684988817,
+          "maxCenterVsCTM": 0.000028991721308365278,
+          "distant": [
+            {
+              "timeMs": 1300,
+              "distancePx": 1.91,
+              "center": {
+                "x": 799.7456970214844,
+                "y": 684.9971618652344
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 1.06,
+              "center": {
+                "x": 822.2216796875,
+                "y": 673.3213195800781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 1.43,
+              "center": {
+                "x": 826.5226135253906,
+                "y": 671.0870666503906
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.35,
+              "center": {
+                "x": 835.9570007324219,
+                "y": 666.1861267089844
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.29,
+              "center": {
+                "x": 839.9804992675781,
+                "y": 664.0959777832031
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1800,
+              "distancePx": 1.08,
+              "center": {
+                "x": 886.8772888183594,
+                "y": 653.8281555175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 1.11,
+              "center": {
+                "x": 974.1172790527344,
+                "y": 653.8281555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2600,
+              "distancePx": 1.98,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 653.8281555175781
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R01/keyword/keyword_search": {
+          "count": 34,
+          "maxAnyVisiblePathDistance": 4.607151749321627,
+          "maxCenterVsCTM": 0.00003446120982637514,
+          "distant": [
+            {
+              "timeMs": 1300,
+              "distancePx": 2.2,
+              "center": {
+                "x": 793.7613830566406,
+                "y": 708.9878845214844
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 1.47,
+              "center": {
+                "x": 812.8966369628906,
+                "y": 718.9282531738281
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 1.86,
+              "center": {
+                "x": 821.8447570800781,
+                "y": 723.57666015625
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 1.52,
+              "center": {
+                "x": 826.1123352050781,
+                "y": 725.7935791015625
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.09,
+              "center": {
+                "x": 848.2761535644531,
+                "y": 737.3072509765625
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.86,
+              "center": {
+                "x": 856.9490051269531,
+                "y": 741.8126220703125
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.75,
+              "center": {
+                "x": 861.8684997558594,
+                "y": 743.2656555175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1900,
+              "distancePx": 1.09,
+              "center": {
+                "x": 896.15234375,
+                "y": 743.2656555175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R02/main/analytics_or_rag_process": {
+          "count": 69,
+          "maxAnyVisiblePathDistance": 95.60938740424612,
+          "maxCenterVsCTM": 0.00003536164711289642,
+          "distant": [
+            {
+              "timeMs": 1300,
+              "distancePx": 11.66,
+              "center": {
+                "x": 400.74000549316406,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 24.13,
+              "center": {
+                "x": 413.2156219482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 6.72,
+              "center": {
+                "x": 431.55030822753906,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 2.17,
+              "center": {
+                "x": 440.5766296386719,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 1.72,
+              "center": {
+                "x": 458.9113006591797,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1300,
+              "distancePx": 1.92,
+              "center": {
+                "x": 467.65553283691406,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.39,
+              "center": {
+                "x": 495.0165252685547,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.22,
+              "center": {
+                "x": 513.0691680908203,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/main/ingress": {
+          "count": 9,
+          "maxAnyVisiblePathDistance": 20.01092224121095,
+          "maxCenterVsCTM": 0.000012604370398806929,
+          "distant": [
+            {
+              "timeMs": 1600,
+              "distancePx": 5.35,
+              "center": {
+                "x": 195.72511291503906,
+                "y": 703.7874450683594
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.45,
+              "center": {
+                "x": 223.4758529663086,
+                "y": 699.9934692382812
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 5.09,
+              "center": {
+                "x": 251.0688247680664,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 20.01,
+              "center": {
+                "x": 265.99217224121094,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1800,
+              "distancePx": 1.53,
+              "center": {
+                "x": 293.6442413330078,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1800,
+              "distancePx": 1.34,
+              "center": {
+                "x": 307.2508239746094,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1800,
+              "distancePx": 1.39,
+              "center": {
+                "x": 334.0250549316406,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/main/fifo_hold": {
+          "count": 68,
+          "maxAnyVisiblePathDistance": 13.415621948242233,
+          "maxCenterVsCTM": 0.000009058935435291561,
+          "distant": [
+            {
+              "timeMs": 2100,
+              "distancePx": 2,
+              "center": {
+                "x": 391.0849151611328,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2300,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R04/main/ingress": {
+          "count": 9,
+          "maxAnyVisiblePathDistance": 23.4915740966797,
+          "maxCenterVsCTM": 0.000014556476913620184,
+          "distant": [
+            {
+              "timeMs": 2400,
+              "distancePx": 7.76,
+              "center": {
+                "x": 200.5706024169922,
+                "y": 714.1003112792969
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 4.28,
+              "center": {
+                "x": 225.79151916503906,
+                "y": 702.2355041503906
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2600,
+              "distancePx": 23.49,
+              "center": {
+                "x": 269.4728240966797,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2600,
+              "distancePx": 11.46,
+              "center": {
+                "x": 283.7095031738281,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2600,
+              "distancePx": 1.35,
+              "center": {
+                "x": 314.40736389160156,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2600,
+              "distancePx": 1.28,
+              "center": {
+                "x": 327.75425720214844,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2600,
+              "distancePx": 1.56,
+              "center": {
+                "x": 359.3419189453125,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R04/main/fifo_hold": {
+          "count": 126,
+          "maxAnyVisiblePathDistance": 13.415621948242233,
+          "maxCenterVsCTM": 0.000009058935435291561,
+          "distant": [
+            {
+              "timeMs": 2900,
+              "distancePx": 9.86,
+              "center": {
+                "x": 398.9376983642578,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2900,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 698.546875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R02/main/return": {
+          "count": 15,
+          "maxAnyVisiblePathDistance": 2.480878705929232,
+          "maxCenterVsCTM": 0.00002802303864466108,
+          "distant": [
+            {
+              "timeMs": 4700,
+              "distancePx": 1.29,
+              "center": {
+                "x": 928.5894165039062,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4700,
+              "distancePx": 2.08,
+              "center": {
+                "x": 885.9370727539062,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4700,
+              "distancePx": 1.92,
+              "center": {
+                "x": 844.5393676757812,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4700,
+              "distancePx": 1.47,
+              "center": {
+                "x": 739.1630859375,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4700,
+              "distancePx": 1.12,
+              "center": {
+                "x": 686.4750366210938,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 5000,
+              "distancePx": 1.16,
+              "center": {
+                "x": 601.1704711914062,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 5000,
+              "distancePx": 1.14,
+              "center": {
+                "x": 561.0271606445312,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 5000,
+              "distancePx": 1.77,
+              "center": {
+                "x": 519.6293640136719,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            }
+          ]
+        },
+        "R03/main/rag_process": {
+          "count": 156,
+          "maxAnyVisiblePathDistance": 44.81650278304872,
+          "maxCenterVsCTM": 0.000041521594845273615,
+          "distant": [
+            {
+              "timeMs": 5500,
+              "distancePx": 13.54,
+              "center": {
+                "x": 402.62184143066406,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5500,
+              "distancePx": 17.41,
+              "center": {
+                "x": 406.49559020996094,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5500,
+              "distancePx": 23.4,
+              "center": {
+                "x": 414.8678436279297,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5500,
+              "distancePx": 19.03,
+              "center": {
+                "x": 419.2414093017578,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5700,
+              "distancePx": 8.53,
+              "center": {
+                "x": 429.7379913330078,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5700,
+              "distancePx": 3.66,
+              "center": {
+                "x": 434.6114044189453,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5800,
+              "distancePx": 1.11,
+              "center": {
+                "x": 443.85838317871094,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5800,
+              "distancePx": 2.02,
+              "center": {
+                "x": 449.2316436767578,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/semantic/semantic_search": {
+          "count": 29,
+          "maxAnyVisiblePathDistance": 2.1844327324287773,
+          "maxCenterVsCTM": 0.000027485722628625343,
+          "distant": [
+            {
+              "timeMs": 6200,
+              "distancePx": 1.75,
+              "center": {
+                "x": 787.1203002929688,
+                "y": 691.5558166503906
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6200,
+              "distancePx": 1.41,
+              "center": {
+                "x": 792.2536926269531,
+                "y": 688.8891296386719
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6300,
+              "distancePx": 1.12,
+              "center": {
+                "x": 806.4052429199219,
+                "y": 681.5376586914062
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6300,
+              "distancePx": 2.18,
+              "center": {
+                "x": 815.2846374511719,
+                "y": 676.9249877929688
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6300,
+              "distancePx": 1.6,
+              "center": {
+                "x": 819.8631286621094,
+                "y": 674.5466003417969
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6600,
+              "distancePx": 1.09,
+              "center": {
+                "x": 834.1533813476562,
+                "y": 667.1230773925781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6600,
+              "distancePx": 1.45,
+              "center": {
+                "x": 839.8417053222656,
+                "y": 664.1680603027344
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6600,
+              "distancePx": 1.41,
+              "center": {
+                "x": 850.9409484863281,
+                "y": 658.4022216796875
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/keyword/keyword_search": {
+          "count": 35,
+          "maxAnyVisiblePathDistance": 4.590706029058174,
+          "maxCenterVsCTM": 0.00003069620692688293,
+          "distant": [
+            {
+              "timeMs": 6300,
+              "distancePx": 2.15,
+              "center": {
+                "x": 801.7458801269531,
+                "y": 713.1356506347656
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6300,
+              "distancePx": 1.66,
+              "center": {
+                "x": 806.1510925292969,
+                "y": 715.4241027832031
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6300,
+              "distancePx": 1.11,
+              "center": {
+                "x": 828.4526062011719,
+                "y": 727.0093078613281
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6600,
+              "distancePx": 1.93,
+              "center": {
+                "x": 833.6838073730469,
+                "y": 729.726806640625
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6600,
+              "distancePx": 1.05,
+              "center": {
+                "x": 850.3410949707031,
+                "y": 738.3799743652344
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6600,
+              "distancePx": 1.15,
+              "center": {
+                "x": 856.2606506347656,
+                "y": 741.4550476074219
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6600,
+              "distancePx": 1.44,
+              "center": {
+                "x": 862.1787414550781,
+                "y": 743.2656555175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6900,
+              "distancePx": 1.79,
+              "center": {
+                "x": 879.70849609375,
+                "y": 743.2656555175781
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R03/semantic/branch_hold_or_hidden": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 1.978559684988817,
+          "maxCenterVsCTM": 0.000011035526326884848,
+          "distant": [
+            {
+              "timeMs": 7700,
+              "distancePx": 1.98,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 653.8281555175781
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R03/keyword/branch_hold_or_hidden": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 5.329503907022023,
+          "maxCenterVsCTM": 0.000007845440860248993,
+          "distant": [
+            {
+              "timeMs": 8000,
+              "distancePx": 5.33,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/main/return": {
+          "count": 19,
+          "maxAnyVisiblePathDistance": 22.392077227827755,
+          "maxCenterVsCTM": 0.00004780328176245738,
+          "distant": [
+            {
+              "timeMs": 8300,
+              "distancePx": 22.39,
+              "center": {
+                "x": 1139.8101196289062,
+                "y": 872.9500122070312
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 2.5,
+              "center": {
+                "x": 1095.9033813476562,
+                "y": 872.9500122070312
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 1.45,
+              "center": {
+                "x": 1047.7648315429688,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 2.17,
+              "center": {
+                "x": 1001.3491516113281,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 1.32,
+              "center": {
+                "x": 959.9513549804688,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 1.95,
+              "center": {
+                "x": 877.1557312011719,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8500,
+              "distancePx": 1.4,
+              "center": {
+                "x": 801.8870544433594,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8500,
+              "distancePx": 1.23,
+              "center": {
+                "x": 762.9981994628906,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            }
+          ]
+        },
+        "R04/main/rag_process": {
+          "count": 91,
+          "maxAnyVisiblePathDistance": 21.958603024031238,
+          "maxCenterVsCTM": 0.00003468865165309818,
+          "distant": [
+            {
+              "timeMs": 9200,
+              "distancePx": 14.97,
+              "center": {
+                "x": 404.05023193359375,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9200,
+              "distancePx": 21.18,
+              "center": {
+                "x": 410.2636260986328,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9200,
+              "distancePx": 15.58,
+              "center": {
+                "x": 422.69044494628906,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 9.56,
+              "center": {
+                "x": 428.7096710205078,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 1.22,
+              "center": {
+                "x": 441.52479553222656,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 2.02,
+              "center": {
+                "x": 458.61167907714844,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 1.85,
+              "center": {
+                "x": 475.89271545410156,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9600,
+              "distancePx": 1.3,
+              "center": {
+                "x": 499.58131408691406,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R04/semantic/semantic_search": {
+          "count": 31,
+          "maxAnyVisiblePathDistance": 2.21435243802864,
+          "maxCenterVsCTM": 0.00003453914375485301,
+          "distant": [
+            {
+              "timeMs": 9900,
+              "distancePx": 2.16,
+              "center": {
+                "x": 783.5130310058594,
+                "y": 693.4297180175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 9900,
+              "distancePx": 2.09,
+              "center": {
+                "x": 799.3294372558594,
+                "y": 685.21337890625
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 2.21,
+              "center": {
+                "x": 827.2162780761719,
+                "y": 670.7267150878906
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 1.37,
+              "center": {
+                "x": 842.3390197753906,
+                "y": 662.8707580566406
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 1.86,
+              "center": {
+                "x": 846.9175109863281,
+                "y": 660.4923400878906
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 10400,
+              "distancePx": 1.02,
+              "center": {
+                "x": 871.0865478515625,
+                "y": 653.8281555175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10700,
+              "distancePx": 1.14,
+              "center": {
+                "x": 902.5117492675781,
+                "y": 653.8281555175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10700,
+              "distancePx": 1.14,
+              "center": {
+                "x": 924.8689270019531,
+                "y": 653.8281555175781
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R04/keyword/keyword_search": {
+          "count": 35,
+          "maxAnyVisiblePathDistance": 4.613110674512329,
+          "maxCenterVsCTM": 0.000027170935347924868,
+          "distant": [
+            {
+              "timeMs": 9900,
+              "distancePx": 1.74,
+              "center": {
+                "x": 794.1743469238281,
+                "y": 709.2024230957031
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 9900,
+              "distancePx": 1.29,
+              "center": {
+                "x": 808.7666931152344,
+                "y": 716.7828674316406
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 2.22,
+              "center": {
+                "x": 813.5849304199219,
+                "y": 719.2858276367188
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 2.04,
+              "center": {
+                "x": 817.7148132324219,
+                "y": 721.4312438964844
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 1.73,
+              "center": {
+                "x": 841.8059997558594,
+                "y": 733.9461364746094
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 1.08,
+              "center": {
+                "x": 846.3489074707031,
+                "y": 736.3060607910156
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10400,
+              "distancePx": 2.01,
+              "center": {
+                "x": 870.2455444335938,
+                "y": 743.2656555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 10400,
+              "distancePx": 1.17,
+              "center": {
+                "x": 880.3290100097656,
+                "y": 743.2656555175781
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R04/keyword/branch_hold_or_hidden": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 5.329503907022023,
+          "maxCenterVsCTM": 0.000007845440860248993,
+          "distant": [
+            {
+              "timeMs": 11700,
+              "distancePx": 5.33,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 698.5469055175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/main/return": {
+          "count": 17,
+          "maxAnyVisiblePathDistance": 2.443173987788637,
+          "maxCenterVsCTM": 0.00004059823198291697,
+          "distant": [
+            {
+              "timeMs": 13400,
+              "distancePx": 2.44,
+              "center": {
+                "x": 1046.5104370117188,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13400,
+              "distancePx": 2.21,
+              "center": {
+                "x": 997.585693359375,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13400,
+              "distancePx": 1.12,
+              "center": {
+                "x": 963.7147827148438,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13400,
+              "distancePx": 1.95,
+              "center": {
+                "x": 877.1557312011719,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13500,
+              "distancePx": 1.26,
+              "center": {
+                "x": 794.3601989746094,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13500,
+              "distancePx": 2.23,
+              "center": {
+                "x": 755.4713439941406,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13700,
+              "distancePx": 1.95,
+              "center": {
+                "x": 670.1668090820312,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13700,
+              "distancePx": 2.03,
+              "center": {
+                "x": 630.0234985351562,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            }
+          ]
+        },
+        "R04/main/return": {
+          "count": 19,
+          "maxAnyVisiblePathDistance": 22.666470578044585,
+          "maxCenterVsCTM": 0.000036000044900542846,
+          "distant": [
+            {
+              "timeMs": 13800,
+              "distancePx": 22.67,
+              "center": {
+                "x": 1137.3012084960938,
+                "y": 872.9500122070312
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 13800,
+              "distancePx": 1.25,
+              "center": {
+                "x": 1094.6489868164062,
+                "y": 872.9500122070312
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13800,
+              "distancePx": 16.78,
+              "center": {
+                "x": 1072.16015625,
+                "y": 896.8769226074219
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 2.35,
+              "center": {
+                "x": 1006.3670349121094,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 2.21,
+              "center": {
+                "x": 929.8439025878906,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 2.3,
+              "center": {
+                "x": 889.7005615234375,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 2.48,
+              "center": {
+                "x": 809.4138793945312,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 1.23,
+              "center": {
+                "x": 762.9981994628906,
+                "y": 907.6070861816406
+              },
+              "pathIndex": 2
+            }
+          ]
+        },
+        "R03/main/delivered": {
+          "count": 2,
+          "maxAnyVisiblePathDistance": 13.41666331266923,
+          "maxCenterVsCTM": 0.000012415051700962798,
+          "distant": [
+            {
+              "timeMs": 14200,
+              "distancePx": 1.81,
+              "center": {
+                "x": 207.97027587890625,
+                "y": 745.0732421875
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 14200,
+              "distancePx": 13.42,
+              "center": {
+                "x": 192.15631103515625,
+                "y": 711.9625549316406
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R04/main/delivered": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 3.977557373215504,
+          "maxCenterVsCTM": 0.00001214012001590821,
+          "distant": [
+            {
+              "timeMs": 14700,
+              "distancePx": 3.98,
+              "center": {
+                "x": 207.97027587890625,
+                "y": 712.4568176269531
+              },
+              "pathIndex": 2
+            }
+          ]
+        }
+      },
+      "captures": [
+        {
+          "targetMs": 250,
+          "actualClock": "0.3s / 14.7s",
+          "dataFlowNow": "256",
+          "file": "baseline-vi-00250.png"
+        },
+        {
+          "targetMs": 2450,
+          "actualClock": "2.6s / 14.7s",
+          "dataFlowNow": "2601",
+          "file": "baseline-vi-02450.png"
+        },
+        {
+          "targetMs": 3000,
+          "actualClock": "3.0s / 14.7s",
+          "dataFlowNow": "2950",
+          "file": "baseline-vi-03000.png"
+        },
+        {
+          "targetMs": 3300,
+          "actualClock": "3.3s / 14.7s",
+          "dataFlowNow": "3300",
+          "file": "baseline-vi-03300.png"
+        },
+        {
+          "targetMs": 4000,
+          "actualClock": "4.0s / 14.7s",
+          "dataFlowNow": "3950",
+          "file": "baseline-vi-04000.png"
+        },
+        {
+          "targetMs": 5500,
+          "actualClock": "5.5s / 14.7s",
+          "dataFlowNow": "5532",
+          "file": "baseline-vi-05500.png"
+        },
+        {
+          "targetMs": 9200,
+          "actualClock": "9.2s / 14.7s",
+          "dataFlowNow": "9200",
+          "file": "baseline-vi-09200.png"
+        },
+        {
+          "targetMs": 13700,
+          "actualClock": "13.7s / 14.7s",
+          "dataFlowNow": "13650",
+          "file": "baseline-vi-13700.png"
+        },
+        {
+          "targetMs": 14200,
+          "actualClock": "14.2s / 14.7s",
+          "dataFlowNow": "14154",
+          "file": "baseline-vi-14200.png"
+        },
+        {
+          "targetMs": 14700,
+          "actualClock": "14.7s / 14.7s",
+          "dataFlowNow": "14700",
+          "file": "baseline-vi-14700.png"
+        }
+      ],
+      "pageErrors": [],
+      "video": "baseline-vi-full-cycle.webm"
+    },
+    {
+      "locale": "en",
+      "baselineUrl": "http://127.0.0.1:3045/en",
+      "viewport": {
+        "width": 1440,
+        "height": 1200
+      },
+      "geometry": {
+        "viewBox": "0 0 1000 320",
+        "screenRect": {
+          "x": 161,
+          "y": 596.46875,
+          "width": 1118,
+          "height": 357.75,
+          "top": 596.46875,
+          "right": 1279,
+          "bottom": 954.21875,
+          "left": 161
+        },
+        "screenCTM": {
+          "a": 1.11796875,
+          "b": 0,
+          "c": 0,
+          "d": 1.11796875,
+          "e": 161.015625,
+          "f": 596.46875
+        },
+        "visiblePaths": [
+          {
+            "index": 0,
+            "d": "M20 100 H76 M116 100 H204 M244 100 H344 M384 100 H484 M524 100 L624 60 H744 M524 100 L624 140 H744 V100 M784 100 H834 M874 100 V176 M744 100 V176 M704 196 H834 M520 176 H634 V256 H834 M874 196 V236 H894",
+            "stroke": "rgb(145, 170, 181)",
+            "strokeWidth": "1.8px",
+            "length": 1625.4066162109375
+          },
+          {
+            "index": 1,
+            "d": "M874 176 H762 V196",
+            "stroke": "rgb(184, 117, 45)",
+            "strokeWidth": "1.8px",
+            "length": 132
+          },
+          {
+            "index": 2,
+            "d": "M834 256 H800 V288 H42 V116",
+            "stroke": "rgb(103, 167, 129)",
+            "strokeWidth": "2px",
+            "length": 996
+          },
+          {
+            "index": 3,
+            "d": "M548 100 L625 60 H748 M548 100 L625 140 H748",
+            "stroke": "rgb(91, 142, 163)",
+            "strokeWidth": "1.7px",
+            "length": 419.53961181640625
+          }
+        ],
+        "motionPaths": [
+          {
+            "selectors": [
+              [
+                "data-flow-ingress-path",
+                "R01"
+              ]
+            ],
+            "d": "M 20 83 C 48 83 48 100 78 100 H 216",
+            "length": 199.36434936523438
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-ingress-path",
+                "R02"
+              ]
+            ],
+            "d": "M 20 94 C 48 94 48 100 78 100 H 216",
+            "length": 196.43911743164062
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-ingress-path",
+                "R03"
+              ]
+            ],
+            "d": "M 20 105 C 48 105 48 100 78 100 H 216",
+            "length": 196.30563354492188
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-ingress-path",
+                "R04"
+              ]
+            ],
+            "d": "M 20 116 C 48 116 48 100 78 100 H 216",
+            "length": 198.99716186523438
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-process-path",
+                "rag"
+              ]
+            ],
+            "d": "M 216 100 H 360 H 500 L 625 60 H 748 H 840 V 182 H 880 V 256",
+            "length": 866.2440185546875
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-process-path",
+                "analytics"
+              ]
+            ],
+            "d": "M 216 100 H 360 V 184 H 498 H 640 V 256 H 880",
+            "length": 820
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-process-path",
+                "abstain"
+              ]
+            ],
+            "d": "M 216 100 H 360 H 500 L 625 140 H 748 V 184 H 790 H 840 V 182 H 880 V 256",
+            "length": 790.2440185546875
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-return-path",
+                "true"
+              ]
+            ],
+            "d": "M 880 256 H 815 V 287 H 42 V 112 H 20",
+            "length": 1066
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-branch-path",
+                "semantic"
+              ]
+            ],
+            "d": "M 548 100 L 625 60 H 748",
+            "length": 209.76980590820312
+          },
+          {
+            "selectors": [
+              [
+                "data-flow-branch-path",
+                "keyword"
+              ]
+            ],
+            "d": "M 548 100 L 625 140 H 748 V 100",
+            "length": 249.76980590820312
+          }
+        ],
+        "nodes": [
+          {
+            "id": "gateway",
+            "x": 76,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 245.9812469482422,
+              "y": 685.90625,
+              "width": 125.21250915527344,
+              "height": 44.71875,
+              "top": 685.90625,
+              "right": 371.1937561035156,
+              "bottom": 730.625,
+              "left": 245.9812469482422
+            }
+          },
+          {
+            "id": "queue",
+            "x": 204,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 389.08123779296875,
+              "y": 685.90625,
+              "width": 125.2125244140625,
+              "height": 44.71875,
+              "top": 685.90625,
+              "right": 514.2937622070312,
+              "bottom": 730.625,
+              "left": 389.08123779296875
+            }
+          },
+          {
+            "id": "workers",
+            "x": 344,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 545.5968627929688,
+              "y": 685.90625,
+              "width": 125.2125244140625,
+              "height": 44.71875,
+              "top": 685.90625,
+              "right": 670.8093872070312,
+              "bottom": 730.625,
+              "left": 545.5968627929688
+            }
+          },
+          {
+            "id": "index",
+            "x": 484,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 702.1124877929688,
+              "y": 685.90625,
+              "width": 125.2125244140625,
+              "height": 44.71875,
+              "top": 685.90625,
+              "right": 827.3250122070312,
+              "bottom": 730.625,
+              "left": 702.1124877929688
+            }
+          },
+          {
+            "id": "semantic",
+            "x": 624,
+            "y": 40,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 858.6281127929688,
+              "y": 641.1875,
+              "width": 138.62811279296875,
+              "height": 44.71875,
+              "top": 641.1875,
+              "right": 997.2562255859375,
+              "bottom": 685.90625,
+              "left": 858.6281127929688
+            }
+          },
+          {
+            "id": "keyword",
+            "x": 624,
+            "y": 120,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 858.6281127929688,
+              "y": 730.625,
+              "width": 138.62811279296875,
+              "height": 44.71875,
+              "top": 730.625,
+              "right": 997.2562255859375,
+              "bottom": 775.34375,
+              "left": 858.6281127929688
+            }
+          },
+          {
+            "id": "fusion",
+            "x": 744,
+            "y": 80,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 992.7843627929688,
+              "y": 685.90625,
+              "width": 125.21246337890625,
+              "height": 44.71875,
+              "top": 685.90625,
+              "right": 1117.996826171875,
+              "bottom": 730.625,
+              "left": 992.7843627929688
+            }
+          },
+          {
+            "id": "evidence",
+            "x": 834,
+            "y": 80,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 1093.401611328125,
+              "y": 685.90625,
+              "width": 138.6280517578125,
+              "height": 44.71875,
+              "top": 685.90625,
+              "right": 1232.0296630859375,
+              "bottom": 730.625,
+              "left": 1093.401611328125
+            }
+          },
+          {
+            "id": "analytics",
+            "x": 464,
+            "y": 176,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 679.7531127929688,
+              "y": 793.2312622070312,
+              "width": 138.62811279296875,
+              "height": 44.71875,
+              "top": 793.2312622070312,
+              "right": 818.3812255859375,
+              "bottom": 837.9500122070312,
+              "left": 679.7531127929688
+            }
+          },
+          {
+            "id": "abstain",
+            "x": 704,
+            "y": 176,
+            "width": 112,
+            "height": 40,
+            "screenRect": {
+              "x": 948.0656127929688,
+              "y": 793.2312622070312,
+              "width": 125.21246337890625,
+              "height": 44.71875,
+              "top": 793.2312622070312,
+              "right": 1073.278076171875,
+              "bottom": 837.9500122070312,
+              "left": 948.0656127929688
+            }
+          },
+          {
+            "id": "synthesis",
+            "x": 834,
+            "y": 176,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 1093.401611328125,
+              "y": 793.2312622070312,
+              "width": 138.6280517578125,
+              "height": 44.71875,
+              "top": 793.2312622070312,
+              "right": 1232.0296630859375,
+              "bottom": 837.9500122070312,
+              "left": 1093.401611328125
+            }
+          },
+          {
+            "id": "verify",
+            "x": 834,
+            "y": 236,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 1093.401611328125,
+              "y": 860.3093872070312,
+              "width": 138.6280517578125,
+              "height": 44.71875,
+              "top": 860.3093872070312,
+              "right": 1232.0296630859375,
+              "bottom": 905.0281372070312,
+              "left": 1093.401611328125
+            }
+          },
+          {
+            "id": "return",
+            "x": 464,
+            "y": 268,
+            "width": 124,
+            "height": 40,
+            "screenRect": {
+              "x": 679.7531127929688,
+              "y": 896.0843505859375,
+              "width": 141.72808837890625,
+              "height": 44.71875,
+              "top": 896.0843505859375,
+              "right": 821.481201171875,
+              "bottom": 940.8031005859375,
+              "left": 679.7531127929688
+            }
+          }
+        ],
+        "overlaps": [
+          {
+            "a": "fusion",
+            "b": "evidence",
+            "overlapX": 22,
+            "overlapY": 40
+          }
+        ],
+        "desktopDisplay": "block",
+        "tabletDisplay": "block"
+      },
+      "samples": 969,
+      "grouped": {
+        "R01/main/ingress": {
+          "count": 2,
+          "maxAnyVisiblePathDistance": 1.8271057128906705,
+          "maxCenterVsCTM": 0.00000887260938157873,
+          "distant": [
+            {
+              "timeMs": 300,
+              "distancePx": 1.83,
+              "center": {
+                "x": 390.9083557128906,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/main/rag_process": {
+          "count": 155,
+          "maxAnyVisiblePathDistance": 38.04823678800198,
+          "maxCenterVsCTM": 0.000034141540481869015,
+          "distant": [
+            {
+              "timeMs": 500,
+              "distancePx": 14.54,
+              "center": {
+                "x": 403.62152099609375,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 600,
+              "distancePx": 23.54,
+              "center": {
+                "x": 412.61859130859375,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 600,
+              "distancePx": 18.91,
+              "center": {
+                "x": 419.3663787841797,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 600,
+              "distancePx": 14.41,
+              "center": {
+                "x": 423.8649139404297,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 600,
+              "distancePx": 6.66,
+              "center": {
+                "x": 431.6123809814453,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 600,
+              "distancePx": 3.04,
+              "center": {
+                "x": 435.23619079589844,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 1.08,
+              "center": {
+                "x": 450.6061706542969,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 1.8,
+              "center": {
+                "x": 454.35496520996094,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R02/main/ingress": {
+          "count": 10,
+          "maxAnyVisiblePathDistance": 13.769734191894543,
+          "maxCenterVsCTM": 0.000015319744566021543,
+          "distant": [
+            {
+              "timeMs": 800,
+              "distancePx": 6.63,
+              "center": {
+                "x": 194.8888397216797,
+                "y": 701.9174194335938
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 2.57,
+              "center": {
+                "x": 220.3192596435547,
+                "y": 705.9793701171875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 13.77,
+              "center": {
+                "x": 259.75098419189453,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 800,
+              "distancePx": 9.07,
+              "center": {
+                "x": 286.1040802001953,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1100,
+              "distancePx": 1.79,
+              "center": {
+                "x": 328.2690124511719,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1100,
+              "distancePx": 1.99,
+              "center": {
+                "x": 341.884765625,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/semantic/branch_hold_or_hidden": {
+          "count": 4,
+          "maxAnyVisiblePathDistance": 1.978559684988817,
+          "maxCenterVsCTM": 0.000011511237222046421,
+          "distant": [
+            {
+              "timeMs": 1100,
+              "distancePx": 1.22,
+              "center": {
+                "x": 784.4842224121094,
+                "y": 702.6439514160156
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 2700,
+              "distancePx": 1.98,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 663.5469055175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 2700,
+              "distancePx": 1.98,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 663.5469055175781
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R01/keyword/branch_hold_or_hidden": {
+          "count": 4,
+          "maxAnyVisiblePathDistance": 5.329503907022023,
+          "maxCenterVsCTM": 0.000017018771116697553,
+          "distant": [
+            {
+              "timeMs": 1100,
+              "distancePx": 1.31,
+              "center": {
+                "x": 788.9431457519531,
+                "y": 716.2036437988281
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 5.33,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 708.2656555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 5.33,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 708.2656555175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/semantic/semantic_search": {
+          "count": 27,
+          "maxAnyVisiblePathDistance": 2.225374021336049,
+          "maxCenterVsCTM": 0.000025597658790030604,
+          "distant": [
+            {
+              "timeMs": 1400,
+              "distancePx": 1.12,
+              "center": {
+                "x": 806.4052429199219,
+                "y": 691.2564086914062
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 1.12,
+              "center": {
+                "x": 806.4052429199219,
+                "y": 691.2564086914062
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 2.23,
+              "center": {
+                "x": 819.3080749511719,
+                "y": 684.5536193847656
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 1.54,
+              "center": {
+                "x": 823.8865661621094,
+                "y": 682.1752014160156
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 1.24,
+              "center": {
+                "x": 834.2920837402344,
+                "y": 676.7697448730469
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 2.07,
+              "center": {
+                "x": 839.2867126464844,
+                "y": 674.1751098632812
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1900,
+              "distancePx": 1.07,
+              "center": {
+                "x": 875.7768859863281,
+                "y": 663.5469055175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/keyword/keyword_search": {
+          "count": 33,
+          "maxAnyVisiblePathDistance": 4.805592647598767,
+          "maxCenterVsCTM": 0.000027627809293822144,
+          "distant": [
+            {
+              "timeMs": 1300,
+              "distancePx": 2.14,
+              "center": {
+                "x": 797.6159362792969,
+                "y": 720.7090148925781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 1.66,
+              "center": {
+                "x": 806.1510925292969,
+                "y": 725.1428527832031
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 1.66,
+              "center": {
+                "x": 806.1510925292969,
+                "y": 725.1428527832031
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 1.78,
+              "center": {
+                "x": 833.8215026855469,
+                "y": 739.51708984375
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.28,
+              "center": {
+                "x": 852.4060974121094,
+                "y": 749.1714172363281
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.44,
+              "center": {
+                "x": 862.1787414550781,
+                "y": 752.9844055175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1900,
+              "distancePx": 2.13,
+              "center": {
+                "x": 874.8994750976562,
+                "y": 752.9844055175781
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 1900,
+              "distancePx": 1.46,
+              "center": {
+                "x": 884.5175170898438,
+                "y": 752.9844055175781
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R02/main/analytics_or_rag_process": {
+          "count": 65,
+          "maxAnyVisiblePathDistance": 96.62448974454482,
+          "maxCenterVsCTM": 0.00003757178204248861,
+          "distant": [
+            {
+              "timeMs": 1300,
+              "distancePx": 20.19,
+              "center": {
+                "x": 409.2666320800781,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 11.52,
+              "center": {
+                "x": 426.7550811767578,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 11.52,
+              "center": {
+                "x": 426.7550811767578,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 1.3,
+              "center": {
+                "x": 452.98779296875,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1400,
+              "distancePx": 1.66,
+              "center": {
+                "x": 462.29615783691406,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.67,
+              "center": {
+                "x": 493.60618591308594,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.79,
+              "center": {
+                "x": 512.5050201416016,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.71,
+              "center": {
+                "x": 521.5313110351562,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/main/ingress": {
+          "count": 10,
+          "maxAnyVisiblePathDistance": 20.888760375976574,
+          "maxCenterVsCTM": 0.00001558128118979579,
+          "distant": [
+            {
+              "timeMs": 1600,
+              "distancePx": 5.51,
+              "center": {
+                "x": 193.58647918701172,
+                "y": 713.62451171875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 1.89,
+              "center": {
+                "x": 222.5769805908203,
+                "y": 709.8363037109375
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 20.89,
+              "center": {
+                "x": 266.87001037597656,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1600,
+              "distancePx": 9.87,
+              "center": {
+                "x": 285.3047332763672,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1900,
+              "distancePx": 1.25,
+              "center": {
+                "x": 302.8616027832031,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1900,
+              "distancePx": 2.14,
+              "center": {
+                "x": 359.92144775390625,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 1900,
+              "distancePx": 5.08,
+              "center": {
+                "x": 394.1573486328125,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/main/fifo_hold": {
+          "count": 68,
+          "maxAnyVisiblePathDistance": 13.415621948242233,
+          "maxCenterVsCTM": 0.000009058935435291561,
+          "distant": [
+            {
+              "timeMs": 2100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2200,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2200,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2200,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2200,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2200,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R04/main/ingress": {
+          "count": 10,
+          "maxAnyVisiblePathDistance": 21.250076293945312,
+          "maxCenterVsCTM": 0.00001547348176370452,
+          "distant": [
+            {
+              "timeMs": 2400,
+              "distancePx": 13.45,
+              "center": {
+                "x": 194.55230712890625,
+                "y": 725.2541809082031
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 7.27,
+              "center": {
+                "x": 218.15992736816406,
+                "y": 715.4702758789062
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 3.05,
+              "center": {
+                "x": 230.4194793701172,
+                "y": 710.4378051757812
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 12.81,
+              "center": {
+                "x": 258.79530334472656,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2400,
+              "distancePx": 21.25,
+              "center": {
+                "x": 273.9217987060547,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2700,
+              "distancePx": 1.37,
+              "center": {
+                "x": 320.6359100341797,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2700,
+              "distancePx": 1.61,
+              "center": {
+                "x": 350.4439697265625,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 2700,
+              "distancePx": 1.15,
+              "center": {
+                "x": 365.5704803466797,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R04/main/fifo_hold": {
+          "count": 126,
+          "maxAnyVisiblePathDistance": 21.072290152191783,
+          "maxCenterVsCTM": 0.000009058935435291561,
+          "distant": [
+            {
+              "timeMs": 2900,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3000,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3100,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3200,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 3200,
+              "distancePx": 13.42,
+              "center": {
+                "x": 402.4968719482422,
+                "y": 708.265625
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R02/main/return": {
+          "count": 19,
+          "maxAnyVisiblePathDistance": 16.247801226436007,
+          "maxCenterVsCTM": 0.000035766990758896266,
+          "distant": [
+            {
+              "timeMs": 4600,
+              "distancePx": 11.28,
+              "center": {
+                "x": 1104.6847534179688,
+                "y": 882.6687622070312
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4600,
+              "distancePx": 16.25,
+              "center": {
+                "x": 1071.5999145507812,
+                "y": 917.3258361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4600,
+              "distancePx": 16.25,
+              "center": {
+                "x": 1071.5999145507812,
+                "y": 917.3258361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4600,
+              "distancePx": 1.32,
+              "center": {
+                "x": 959.9513549804688,
+                "y": 917.3258361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4600,
+              "distancePx": 1.53,
+              "center": {
+                "x": 882.1737060546875,
+                "y": 917.3258361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4800,
+              "distancePx": 1.16,
+              "center": {
+                "x": 843.2848510742188,
+                "y": 917.3258361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4800,
+              "distancePx": 1.34,
+              "center": {
+                "x": 761.7437438964844,
+                "y": 917.3258361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 4800,
+              "distancePx": 1.12,
+              "center": {
+                "x": 717.8369750976562,
+                "y": 917.3258361816406
+              },
+              "pathIndex": 2
+            }
+          ]
+        },
+        "R03/main/rag_process": {
+          "count": 155,
+          "maxAnyVisiblePathDistance": 38.07091324172192,
+          "maxCenterVsCTM": 0.00004921764905968308,
+          "distant": [
+            {
+              "timeMs": 5500,
+              "distancePx": 21.39,
+              "center": {
+                "x": 402.99671936035156,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5500,
+              "distancePx": 29.01,
+              "center": {
+                "x": 413.118408203125,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5600,
+              "distancePx": 25.89,
+              "center": {
+                "x": 418.11680603027344,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5700,
+              "distancePx": 22.39,
+              "center": {
+                "x": 422.865234375,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5700,
+              "distancePx": 17.51,
+              "center": {
+                "x": 431.73731994628906,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5700,
+              "distancePx": 16.25,
+              "center": {
+                "x": 438.1102600097656,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5700,
+              "distancePx": 16.25,
+              "center": {
+                "x": 438.1102600097656,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 5900,
+              "distancePx": 16.27,
+              "center": {
+                "x": 450.85609436035156,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/semantic/semantic_search": {
+          "count": 29,
+          "maxAnyVisiblePathDistance": 16.381698136507595,
+          "maxCenterVsCTM": 0.000029792999339623107,
+          "distant": [
+            {
+              "timeMs": 6200,
+              "distancePx": 3.35,
+              "center": {
+                "x": 785.7328796386719,
+                "y": 718.2452697753906
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6200,
+              "distancePx": 2.28,
+              "center": {
+                "x": 791.0050048828125,
+                "y": 715.5065002441406
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6200,
+              "distancePx": 6.08,
+              "center": {
+                "x": 795.7221984863281,
+                "y": 713.0560607910156
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6200,
+              "distancePx": 14.48,
+              "center": {
+                "x": 805.2953186035156,
+                "y": 708.0830078125
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6400,
+              "distancePx": 14.56,
+              "center": {
+                "x": 809.8737487792969,
+                "y": 705.70458984375
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6400,
+              "distancePx": 14.52,
+              "center": {
+                "x": 818.4756774902344,
+                "y": 701.2360534667969
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6400,
+              "distancePx": 14.42,
+              "center": {
+                "x": 827.9100646972656,
+                "y": 696.3351135253906
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 6400,
+              "distancePx": 14.44,
+              "center": {
+                "x": 832.4884338378906,
+                "y": 693.9566955566406
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R03/keyword/keyword_search": {
+          "count": 35,
+          "maxAnyVisiblePathDistance": 16.39096754804469,
+          "maxCenterVsCTM": 0.0000327904193471181,
+          "distant": [
+            {
+              "timeMs": 6200,
+              "distancePx": 6.49,
+              "center": {
+                "x": 785.6391906738281,
+                "y": 730.7373352050781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 6200,
+              "distancePx": 7.07,
+              "center": {
+                "x": 790.8704528808594,
+                "y": 733.4548645019531
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 6200,
+              "distancePx": 7.7,
+              "center": {
+                "x": 795.5509948730469,
+                "y": 735.8863220214844
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 6200,
+              "distancePx": 8.7,
+              "center": {
+                "x": 805.0497741699219,
+                "y": 740.8207092285156
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 6400,
+              "distancePx": 9.13,
+              "center": {
+                "x": 809.5926818847656,
+                "y": 743.1806945800781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 6400,
+              "distancePx": 10.06,
+              "center": {
+                "x": 818.1278381347656,
+                "y": 747.6145324707031
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 6400,
+              "distancePx": 11.2,
+              "center": {
+                "x": 827.4889831542969,
+                "y": 752.4774475097656
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 6400,
+              "distancePx": 11.8,
+              "center": {
+                "x": 832.0318298339844,
+                "y": 754.8373718261719
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/semantic/branch_hold_or_hidden": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 16.370039408882075,
+          "maxCenterVsCTM": 0.000011035526326884848,
+          "distant": [
+            {
+              "timeMs": 7700,
+              "distancePx": 16.37,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 679.7969055175781
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R03/keyword/branch_hold_or_hidden": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 4.472352262282764,
+          "maxCenterVsCTM": 0.000007845440860248993,
+          "distant": [
+            {
+              "timeMs": 8000,
+              "distancePx": 4.47,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R01/main/return": {
+          "count": 19,
+          "maxAnyVisiblePathDistance": 22.14645493858757,
+          "maxCenterVsCTM": 0.000032486200295579324,
+          "distant": [
+            {
+              "timeMs": 8300,
+              "distancePx": 22.15,
+              "center": {
+                "x": 1108.4482421875,
+                "y": 898.9187622070312
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 21.98,
+              "center": {
+                "x": 1069.0910034179688,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 15.15,
+              "center": {
+                "x": 1031.4566650390625,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 15.14,
+              "center": {
+                "x": 958.6968994140625,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8300,
+              "distancePx": 15.17,
+              "center": {
+                "x": 882.1737060546875,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8500,
+              "distancePx": 15.22,
+              "center": {
+                "x": 845.7937927246094,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8500,
+              "distancePx": 15.13,
+              "center": {
+                "x": 766.7616577148438,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 8500,
+              "distancePx": 15.15,
+              "center": {
+                "x": 690.2384643554688,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            }
+          ]
+        },
+        "R04/main/rag_process": {
+          "count": 91,
+          "maxAnyVisiblePathDistance": 33.567572607445044,
+          "maxCenterVsCTM": 0.000039973889609634546,
+          "distant": [
+            {
+              "timeMs": 9200,
+              "distancePx": 27.16,
+              "center": {
+                "x": 410.8461456298828,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9200,
+              "distancePx": 27.66,
+              "center": {
+                "x": 415.89453125,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 19.16,
+              "center": {
+                "x": 428.1271667480469,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 16.25,
+              "center": {
+                "x": 438.4181213378906,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 16.32,
+              "center": {
+                "x": 448.7090606689453,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 16.26,
+              "center": {
+                "x": 451.23326110839844,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9300,
+              "distancePx": 16.3,
+              "center": {
+                "x": 466.37840270996094,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9600,
+              "distancePx": 16.26,
+              "center": {
+                "x": 478.02854919433594,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R04/semantic/branch_hold_or_hidden": {
+          "count": 1,
+          "maxAnyVisiblePathDistance": 2.7901215948005937,
+          "maxCenterVsCTM": 0.00002038874776699782,
+          "distant": [
+            {
+              "timeMs": 9800,
+              "distancePx": 2.79,
+              "center": {
+                "x": 786.2878723144531,
+                "y": 717.9570007324219
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R04/keyword/branch_hold_or_hidden": {
+          "count": 2,
+          "maxAnyVisiblePathDistance": 6.512900143501952,
+          "maxCenterVsCTM": 0.00002284737082344461,
+          "distant": [
+            {
+              "timeMs": 9800,
+              "distancePx": 6.51,
+              "center": {
+                "x": 786.1898498535156,
+                "y": 731.0234069824219
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 11700,
+              "distancePx": 4.47,
+              "center": {
+                "x": 997.2562561035156,
+                "y": 724.5156555175781
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R04/semantic/semantic_search": {
+          "count": 29,
+          "maxAnyVisiblePathDistance": 16.370039408882075,
+          "maxCenterVsCTM": 0.0000256421663818954,
+          "distant": [
+            {
+              "timeMs": 9900,
+              "distancePx": 2.27,
+              "center": {
+                "x": 790.4500427246094,
+                "y": 715.7947998046875
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 9900,
+              "distancePx": 9.03,
+              "center": {
+                "x": 799.052001953125,
+                "y": 711.3262939453125
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 14.47,
+              "center": {
+                "x": 805.1565246582031,
+                "y": 708.1550598144531
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 14.44,
+              "center": {
+                "x": 812.7873229980469,
+                "y": 704.1910705566406
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 14.47,
+              "center": {
+                "x": 817.0882568359375,
+                "y": 701.956787109375
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 14.54,
+              "center": {
+                "x": 826.2451782226562,
+                "y": 697.1999816894531
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 14.47,
+              "center": {
+                "x": 830.8235778808594,
+                "y": 694.8215637207031
+              },
+              "pathIndex": 3
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 14.42,
+              "center": {
+                "x": 839.5642395019531,
+                "y": 690.2809753417969
+              },
+              "pathIndex": 3
+            }
+          ]
+        },
+        "R04/keyword/keyword_search": {
+          "count": 34,
+          "maxAnyVisiblePathDistance": 16.383244989463172,
+          "maxCenterVsCTM": 0.00002626477162918168,
+          "distant": [
+            {
+              "timeMs": 9900,
+              "distancePx": 6.97,
+              "center": {
+                "x": 790.3197937011719,
+                "y": 733.1687927246094
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 9900,
+              "distancePx": 7.95,
+              "center": {
+                "x": 798.8549499511719,
+                "y": 737.6026306152344
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 8.71,
+              "center": {
+                "x": 804.9121398925781,
+                "y": 740.7492370605469
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 9.61,
+              "center": {
+                "x": 812.4836120605469,
+                "y": 744.6824645996094
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 10.02,
+              "center": {
+                "x": 816.7511901855469,
+                "y": 746.8993835449219
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 10.92,
+              "center": {
+                "x": 825.8370056152344,
+                "y": 751.6192932128906
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 11.42,
+              "center": {
+                "x": 830.3799133300781,
+                "y": 753.979248046875
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 10100,
+              "distancePx": 12.42,
+              "center": {
+                "x": 839.0527038574219,
+                "y": 758.4845886230469
+              },
+              "pathIndex": 0
+            }
+          ]
+        },
+        "R03/main/return": {
+          "count": 19,
+          "maxAnyVisiblePathDistance": 16.90596226851143,
+          "maxCenterVsCTM": 0.000028648291496687527,
+          "distant": [
+            {
+              "timeMs": 13300,
+              "distancePx": 16.3,
+              "center": {
+                "x": 1094.6489868164062,
+                "y": 898.9187622070312
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13300,
+              "distancePx": 16.91,
+              "center": {
+                "x": 1072.16015625,
+                "y": 914.0643615722656
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13300,
+              "distancePx": 15.3,
+              "center": {
+                "x": 1015.1483764648438,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13300,
+              "distancePx": 15.23,
+              "center": {
+                "x": 938.625244140625,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13300,
+              "distancePx": 15.13,
+              "center": {
+                "x": 900.9908447265625,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13500,
+              "distancePx": 15.18,
+              "center": {
+                "x": 819.4497375488281,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13500,
+              "distancePx": 15.14,
+              "center": {
+                "x": 784.3243408203125,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13600,
+              "distancePx": 15.14,
+              "center": {
+                "x": 704.0377197265625,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            }
+          ]
+        },
+        "R04/main/return": {
+          "count": 18,
+          "maxAnyVisiblePathDistance": 21.9759899017709,
+          "maxCenterVsCTM": 0.00003891243942464514,
+          "distant": [
+            {
+              "timeMs": 13800,
+              "distancePx": 16.3,
+              "center": {
+                "x": 1094.6489868164062,
+                "y": 898.9187622070312
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13800,
+              "distancePx": 21.98,
+              "center": {
+                "x": 1069.0910034179688,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 15.15,
+              "center": {
+                "x": 1007.6215515136719,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 15.14,
+              "center": {
+                "x": 990.058837890625,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 15.19,
+              "center": {
+                "x": 893.4639892578125,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 15.19,
+              "center": {
+                "x": 821.9586791992188,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 13900,
+              "distancePx": 15.24,
+              "center": {
+                "x": 783.06982421875,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            },
+            {
+              "timeMs": 14100,
+              "distancePx": 15.17,
+              "center": {
+                "x": 707.8011474609375,
+                "y": 933.5758361816406
+              },
+              "pathIndex": 2
+            }
+          ]
+        },
+        "R04/main/delivered": {
+          "count": 2,
+          "maxAnyVisiblePathDistance": 13.558526294086628,
+          "maxCenterVsCTM": 0.000012540881818029113,
+          "distant": [
+            {
+              "timeMs": 14700,
+              "distancePx": 13.56,
+              "center": {
+                "x": 185.88392639160156,
+                "y": 721.6813049316406
+              },
+              "pathIndex": 0
+            },
+            {
+              "timeMs": 14700,
+              "distancePx": 13.56,
+              "center": {
+                "x": 185.88392639160156,
+                "y": 721.6813049316406
+              },
+              "pathIndex": 0
+            }
+          ]
+        }
+      },
+      "captures": [
+        {
+          "targetMs": 250,
+          "actualClock": "0.3s / 14.7s",
+          "dataFlowNow": "267",
+          "file": "baseline-en-00250.png"
+        },
+        {
+          "targetMs": 2450,
+          "actualClock": "2.7s / 14.7s",
+          "dataFlowNow": "2680",
+          "file": "baseline-en-02450.png"
+        },
+        {
+          "targetMs": 3000,
+          "actualClock": "3.0s / 14.7s",
+          "dataFlowNow": "2950",
+          "file": "baseline-en-03000.png"
+        },
+        {
+          "targetMs": 3300,
+          "actualClock": "3.3s / 14.7s",
+          "dataFlowNow": "3300",
+          "file": "baseline-en-03300.png"
+        },
+        {
+          "targetMs": 4000,
+          "actualClock": "4.0s / 14.7s",
+          "dataFlowNow": "3950",
+          "file": "baseline-en-04000.png"
+        },
+        {
+          "targetMs": 5500,
+          "actualClock": "5.5s / 14.7s",
+          "dataFlowNow": "5500",
+          "file": "baseline-en-05500.png"
+        },
+        {
+          "targetMs": 9200,
+          "actualClock": "9.2s / 14.7s",
+          "dataFlowNow": "9200",
+          "file": "baseline-en-09200.png"
+        },
+        {
+          "targetMs": 13700,
+          "actualClock": "13.7s / 14.7s",
+          "dataFlowNow": "13650",
+          "file": "baseline-en-13700.png"
+        },
+        {
+          "targetMs": 14200,
+          "actualClock": "14.2s / 14.7s",
+          "dataFlowNow": "14200",
+          "file": "baseline-en-14200.png"
+        },
+        {
+          "targetMs": 14700,
+          "actualClock": "14.7s / 14.7s",
+          "dataFlowNow": "14651",
+          "file": "baseline-en-14700.png"
+        }
+      ],
+      "pageErrors": [],
+      "video": "baseline-en-full-cycle.webm"
+    }
+  ]
+}

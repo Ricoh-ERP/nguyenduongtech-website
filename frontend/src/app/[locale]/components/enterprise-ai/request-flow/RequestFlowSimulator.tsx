@@ -3,13 +3,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowDownRight, CheckCircle2, CircleHelp, Clock3, Gauge, ShieldCheck, UsersRound } from "lucide-react";
 import { gsap } from "gsap";
-import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import type { DemoDocument } from "../demo-data";
 import ActivityMap from "./ActivityMap";
 import KnowledgeIndex from "./KnowledgeIndex";
 import { EventTrace, EvidenceResponsePanel, RequestCards, SummaryStrip, WorkerQueuePanel } from "./OperationsPanels";
 import RequestFlowControls from "./RequestFlowControls";
-import type { RequestDefinition, RequestRuntime, SimulationSnapshot } from "./types";
+import type { RequestRuntime, SimulationSnapshot } from "./types";
 import {
   PLAYBACK_END_MS,
   REQUEST_COLORS,
@@ -21,15 +20,10 @@ import {
   simulationSchedule,
   stateAt,
 } from "./engine.mjs";
+import { measureFlowGeometry, paintFlowPackets, type FlowLengthCache, type MeasuredFlowGeometry } from "./route-motion";
 import styles from "./request-flow.module.css";
 
-gsap.registerPlugin(MotionPathPlugin);
-
 const definitions = scenario.requests;
-const phaseStart = (request: RequestDefinition, phaseId: string) => {
-  const profile = scenario.phaseProfiles[request.route === "analytics" ? "analytics" : request.route === "abstain" ? "abstain" : "rag"];
-  return profile.find((phase) => phase.id === phaseId)?.startMs ?? 0;
-};
 
 function isVisible(element: HTMLElement) {
   const rect = element.getBoundingClientRect();
@@ -58,6 +52,8 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
   const timeRef = useRef<HTMLOutputElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const flowGeometryRef = useRef<MeasuredFlowGeometry | null>(null);
+  const flowLengthCacheRef = useRef<FlowLengthCache>(new Map());
 
   const selectedDefinition = useMemo(() => getRequestDefinition(selectedRequestId) ?? definitions[0], [selectedRequestId]);
   const selectedRequest = snapshot.requests[selectedRequestId];
@@ -68,12 +64,17 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
     setSelectedDocument(document);
   };
 
-  const paintClock = useCallback((timeMs: number) => {
+  const paintClock = useCallback((timeMs: number, forceSnapshot = false) => {
     const clamped = Math.max(0, Math.min(SIMULATION_END_MS, timeMs));
+    const root = rootRef.current;
+    if (root) {
+      if (!flowGeometryRef.current) flowGeometryRef.current = measureFlowGeometry(root, flowLengthCacheRef.current);
+      paintFlowPackets(root, clamped, flowGeometryRef.current);
+    }
     if (timeRef.current) timeRef.current.textContent = `${(clamped / 1000).toFixed(1)}s / ${(SIMULATION_END_MS / 1000).toFixed(1)}s`;
     if (progressRef.current) progressRef.current.style.width = `${clamped / SIMULATION_END_MS * 100}%`;
     if (progressBarRef.current) progressBarRef.current.setAttribute("aria-valuenow", String(Math.round(clamped)));
-    if (lastClockPaintRef.current < 0 || Math.abs(clamped - lastClockPaintRef.current) >= 250 || clamped === SIMULATION_END_MS) {
+    if (forceSnapshot || lastClockPaintRef.current < 0 || Math.abs(clamped - lastClockPaintRef.current) >= 250 || clamped === SIMULATION_END_MS) {
       lastClockPaintRef.current = clamped;
       setSnapshot(stateAt(clamped));
     }
@@ -85,7 +86,6 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     reducedRef.current = reduce;
     setReducedMotion(reduce);
-    const clock = { value: 0 };
     const timeline = gsap.timeline({
       paused: true,
       onUpdate: () => paintClock(timeline.time() * 1000),
@@ -95,72 +95,22 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
       },
     });
     timelineRef.current = timeline;
+    const clock = { value: 0 };
     timeline.to(clock, { value: 1, duration: PLAYBACK_END_MS / 1000, ease: "none" }, 0);
 
     for (const event of simulationSchedule.events) {
-      timeline.call(() => setSnapshot(stateAt(event.atMs)), [], event.atMs / 1000);
-    }
-
-    const getPath = (selector: string) => root.querySelector<SVGPathElement>(selector);
-    const requestSchedule = simulationSchedule.schedules;
-    for (const schedule of requestSchedule) {
-      const definition = definitions.find((item) => item.id === schedule.requestId);
-      const marker = root.querySelector<SVGCircleElement>(`[data-flow-token="${schedule.requestId}"]`);
-      const ingressPath = getPath(`[data-flow-ingress-path="${schedule.requestId}"]`);
-      if (!definition || !marker || !ingressPath) continue;
-      const dispatchSec = schedule.dispatchMs / 1000;
-      const deliverSec = schedule.deliverMs / 1000;
-      const returnStartMs = schedule.dispatchMs + phaseStart(definition, "return");
-      const returnStartSec = returnStartMs / 1000;
-      const processPath = getPath(`[data-flow-process-path="${definition.route}"]`);
-      const returnPath = getPath("[data-flow-return-path]");
-      const ingressSec = schedule.arrivalMs / 1000;
-      const ingressDurationSec = scenario.ingressMs / 1000;
-
-      timeline.set(marker, { opacity: 0 }, 0);
-      timeline.to(marker, {
-        motionPath: { path: ingressPath, align: ingressPath, alignOrigin: [0.5, 0.5], autoRotate: false },
-        opacity: 0.95,
-        duration: ingressDurationSec,
-        ease: "none",
-      }, ingressSec);
-      if (processPath) timeline.to(marker, {
-        motionPath: { path: processPath, align: processPath, alignOrigin: [0.5, 0.5], autoRotate: false },
-        duration: Math.max(0.01, returnStartSec - dispatchSec),
-        ease: "none",
-      }, dispatchSec);
-      if (returnPath) timeline.to(marker, {
-        motionPath: { path: returnPath, align: returnPath, alignOrigin: [0.5, 0.5], autoRotate: false },
-        duration: Math.max(0.01, deliverSec - returnStartSec),
-        ease: "none",
-      }, returnStartSec);
-      timeline.set(marker, { opacity: 0 }, deliverSec);
-
-      if (definition.route !== "analytics") {
-        const semantic = root.querySelector<SVGCircleElement>(`[data-flow-branch-token="${schedule.requestId}-semantic"]`);
-        const keyword = root.querySelector<SVGCircleElement>(`[data-flow-branch-token="${schedule.requestId}-keyword"]`);
-        const semanticPath = getPath('[data-flow-branch-path="semantic"]');
-        const keywordPath = getPath('[data-flow-branch-path="keyword"]');
-        const branchStartSec = dispatchSec + 0.65;
-        const semanticDurationSec = (scenario.branchReadyOffsetMsFromDispatch.semantic - 650) / 1000;
-        const keywordDurationSec = (scenario.branchReadyOffsetMsFromDispatch.keyword - 650) / 1000;
-        if (semantic && semanticPath) {
-          timeline.fromTo(semantic, { opacity: 0 }, { motionPath: { path: semanticPath, align: semanticPath, alignOrigin: [0.5, 0.5] }, opacity: 0.9, duration: semanticDurationSec, ease: "none" }, branchStartSec);
-          timeline.to(semantic, { opacity: 0, duration: 0.08 }, branchStartSec + semanticDurationSec);
-        }
-        if (keyword && keywordPath) {
-          timeline.fromTo(keyword, { opacity: 0 }, { motionPath: { path: keywordPath, align: keywordPath, alignOrigin: [0.5, 0.5] }, opacity: 0.9, duration: keywordDurationSec, ease: "none" }, branchStartSec);
-          timeline.to(keyword, { opacity: 0, duration: 0.08 }, branchStartSec + keywordDurationSec);
-        }
-      }
+      timeline.call(() => {
+        paintClock(event.atMs, true);
+        setSnapshot(stateAt(event.atMs));
+      }, [], event.atMs / 1000);
     }
 
     timeline.timeScale(speed);
     if (reduce) {
       userPausedRef.current = true;
       timeline.time(PLAYBACK_END_MS / 1000, true);
-      paintClock(SIMULATION_END_MS);
-    } else paintClock(0);
+      paintClock(SIMULATION_END_MS, true);
+    } else paintClock(0, true);
 
     const onPreference = (event: MediaQueryListEvent) => {
       reducedRef.current = event.matches;
@@ -170,19 +120,25 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
       if (event.matches) {
         userPausedRef.current = true;
         timeline.time(PLAYBACK_END_MS / 1000, true);
-        paintClock(SIMULATION_END_MS);
+        paintClock(SIMULATION_END_MS, true);
       } else {
         userPausedRef.current = false;
         timeline.time(0, true);
-        paintClock(0);
+        paintClock(0, true);
       }
     };
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     preference.addEventListener("change", onPreference);
+    let lastWidth = -1;
     const resizeObserver = new ResizeObserver(() => {
       const width = root.getBoundingClientRect().width;
       const nextCompact = width < 660;
       setCompact(nextCompact);
+      if (Math.abs(width - lastWidth) > 1) {
+        lastWidth = width;
+        flowGeometryRef.current = measureFlowGeometry(root, flowLengthCacheRef.current);
+        paintClock(timeline.time() * 1000);
+      }
     });
     resizeObserver.observe(root);
 
@@ -212,6 +168,11 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
         }
         return;
       }
+      // Content-visibility can defer the desktop SVG's rendered geometry while
+      // this section is offscreen. Re-measure and repaint from the existing
+      // canonical time before showing or resuming its packets.
+      flowGeometryRef.current = measureFlowGeometry(root, flowLengthCacheRef.current);
+      paintClock(timeline.time() * 1000);
       if (document.visibilityState !== "visible" || reducedRef.current) return;
       const width = root.getBoundingClientRect().width;
       if (width < 660) return;
@@ -235,6 +196,7 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
       document.removeEventListener("visibilitychange", visibility);
       resizeObserver.disconnect();
       intersection.disconnect();
+      flowGeometryRef.current = null;
       timeline.kill();
       if (timelineRef.current === timeline) timelineRef.current = null;
     };
@@ -269,7 +231,7 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
     resumeAfterVisibilityRef.current = false;
     timeline.pause();
     timeline.time(0, true);
-    paintClock(0);
+    paintClock(0, true);
     if (!reducedRef.current && (rootRef.current?.getBoundingClientRect().width ?? 0) >= 660) {
       timeline.play();
       setPlaying(true);
@@ -287,7 +249,7 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
       ? stageBoundaries.find((item) => item.atMs > current)?.atMs ?? SIMULATION_END_MS
       : [...stageBoundaries].reverse().find((item) => item.atMs < current)?.atMs ?? 0;
     timeline.time(boundary / 1000, true);
-    paintClock(boundary);
+    paintClock(boundary, true);
   };
 
   const selectedLabel = selectedDefinition.role[locale];

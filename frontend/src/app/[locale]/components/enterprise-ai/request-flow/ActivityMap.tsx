@@ -3,32 +3,39 @@
 import type { SimulationSnapshot } from "./types";
 import type { RequestDefinition } from "./types";
 import { REQUEST_COLORS } from "./engine.mjs";
+import { FLOW_ANCHORS, FLOW_EDGES, FLOW_NODES, FLOW_VIEWBOX } from "./route-geometry";
 import styles from "./request-flow.module.css";
+import { useId } from "react";
 
 const nodeBase = "fill-white stroke-[#b7ccd5] stroke-[1.2]";
+const edgeTone = { request: "#087e89", search: "#4f8399", analytics: "#607f96", abstention: "#b8752d", response: "#37825e" } as const;
+const localizedNodeCopy = {
+  vi: {
+    gateway: ["API GATEWAY", "nhận · requestId"], queue: ["HÀNG ĐỢI FIFO", ""], workers: ["2 WORKER SLOT", ""],
+    index: ["KHO CHỈ MỤC", "24 hồ sơ mô phỏng"], semantic: ["NGỮ NGHĨA", "vector · song song"], keyword: ["TỪ KHÓA", "BM25 · song song"],
+    fusion: ["HỢP NHẤT RRF", "gộp thứ hạng"], rerank: ["XẾP HẠNG LẠI", "điểm bằng chứng"], evidence: ["CỔNG BẰNG CHỨNG", "nguồn được chọn"],
+    analytics: ["CHỈ SỐ Q2", "truy vấn có cấu trúc"], summary: ["TỔNG HỢP SỐ LIỆU", "đối soát tổng"], abstain: ["TỪ CHỐI SUY ĐOÁN", "không đủ căn cứ"],
+    synthesis: ["TỔNG HỢP", "câu trả lời có căn cứ"], verify: ["KIỂM CHỨNG", "nguồn · phép tính"], return: ["ĐỊNH TUYẾN PHẢN HỒI", "requestId → requesterId"],
+  },
+  en: {
+    gateway: ["API GATEWAY", "ingress · requestId"], queue: ["FIFO QUEUE", ""], workers: ["2 WORKERS", ""],
+    index: ["INDEX LOOKUP", "24 synthetic records"], semantic: ["SEMANTIC SEARCH", "vector candidates"], keyword: ["KEYWORD SEARCH", "BM25 candidates"],
+    fusion: ["RRF FUSION", "rank merge"], rerank: ["RERANK", "evidence score"], evidence: ["EVIDENCE GATE", "selected source"],
+    analytics: ["Q2 METRICS", "structured query"], summary: ["SUMMARIZE", "verified totals"], abstain: ["ABSTAIN", "no supported claim"],
+    synthesis: ["SYNTHESIS", "grounded answer"], verify: ["VERIFY", "source · arithmetic"], return: ["RESPONSE ROUTER", "requestId → requesterId"],
+  },
+} as const;
 
-function MotionPaths({ requests }: { requests: RequestDefinition[] }) {
-  return <g data-flow-motion-paths="true" aria-hidden="true">
-    {requests.map((request, index) => {
-      const y = 83 + index * 11;
-      return <path key={request.id} data-flow-ingress-path={request.id} d={`M 20 ${y} C 48 ${y} 48 100 78 100 H 216`} className="fill-none stroke-transparent" />;
-    })}
-    <path data-flow-process-path="rag" d="M 216 100 H 360 H 500 L 625 60 H 748 H 840 V 182 H 880 V 256" className="fill-none stroke-transparent" />
-    <path data-flow-process-path="analytics" d="M 216 100 H 360 V 184 H 498 H 640 V 256 H 880" className="fill-none stroke-transparent" />
-    <path data-flow-process-path="abstain" d="M 216 100 H 360 H 500 L 625 140 H 748 V 184 H 790 H 840 V 182 H 880 V 256" className="fill-none stroke-transparent" />
-    <path data-flow-return-path="true" d="M 880 256 H 815 V 287 H 42 V 112 H 20" className="fill-none stroke-transparent" />
-    <path data-flow-branch-path="semantic" d="M 548 100 L 625 60 H 748" className="fill-none stroke-transparent" />
-    <path data-flow-branch-path="keyword" d="M 548 100 L 625 140 H 748 V 100" className="fill-none stroke-transparent" />
-    {requests.map((request, index) => {
-      const color = REQUEST_COLORS[index];
-      return <g key={`tokens-${request.id}`}>
-        <circle data-flow-token={request.id} r="6" fill={color} stroke="white" strokeWidth="2" opacity="0" />
-        {request.route === "rag" || request.route === "abstain" ? <>
-          <circle data-flow-branch-token={`${request.id}-semantic`} r="4.5" fill={color} stroke="white" strokeWidth="1.5" opacity="0" />
-          <circle data-flow-branch-token={`${request.id}-keyword`} r="4.5" fill={color} stroke="white" strokeWidth="1.5" opacity="0" />
-        </> : null}
-      </g>;
-    })}
+function FlowNodeShape({ id, x, y, width, height, title, subtitle, tone, active }: {
+  id: string; x: number; y: number; width: number; height: number; title: string; subtitle: string; tone: string; active: boolean;
+}) {
+  const stroke = tone === "teal" ? "#087e89" : tone === "amber" ? "#b8752d" : tone === "green" ? "#37825e" : "#526f85";
+  return <g data-flow-node={id} data-flow-active={active || undefined}>
+    <rect x={x} y={y} width={width} height={height} rx="2" className={nodeBase} stroke={active ? stroke : undefined} strokeWidth={active ? 2.5 : undefined} fill={active ? "#f0f7f7" : undefined} />
+    <rect x={x} y={y} width="3" height={height} fill={stroke} opacity={active ? 1 : 0.46} />
+    {active && <circle cx={x + width - 9} cy={y + 9} r="3" fill={stroke} />}
+    <text x={x + 10} y={y + Math.min(25, height * 0.36)} fill="#173a54" fontSize="9.4" fontWeight="750" letterSpacing=".16">{title}</text>
+    <text x={x + 10} y={y + Math.min(42, height * 0.59)} fill="#657b88" fontSize="8.1" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">{subtitle}</text>
   </g>;
 }
 
@@ -44,6 +51,8 @@ export default function ActivityMap({
   requestDefinitions: RequestDefinition[];
 }) {
   const isVi = locale === "vi";
+  const markerPrefix = `request-flow-${useId().replaceAll(":", "")}`;
+  const initialFork = FLOW_ANCHORS.find((anchor) => anchor.id === "search-fork")!.point;
   const selected = snapshot.requests[selectedRequestId];
   const stage = selected?.phaseId ?? "";
   const activeNode = (node: string) => {
@@ -65,17 +74,6 @@ export default function ActivityMap({
     { id: "decision", no: "04", title: isVi ? "Bằng chứng hoặc số liệu" : "Evidence or metrics", detail: isVi ? "RRF · chọn nguồn · nhánh Q2 riêng" : "RRF · select source · separate Q2 path", active: activeNode("fusion") || activeNode("evidence") || activeNode("analytics") || activeNode("abstain") },
     { id: "return", no: "05", title: isVi ? "Kiểm chứng · trả lời" : "Verify · respond", detail: isVi ? "Định tuyến về đúng requesterId" : "Route back to the original requesterId", active: activeNode("verify") || activeNode("return") },
   ];
-  const node = (id: string, x: number, y: number, width: number, title: string, subtitle: string, active = false, tone: "teal" | "amber" | "green" | "navy" = "navy") => {
-    const stroke = tone === "teal" ? "#087e89" : tone === "amber" ? "#b8752d" : tone === "green" ? "#37825e" : "#526f85";
-    return <g key={id} data-flow-node={id} data-flow-active={active || undefined}>
-      <rect x={x} y={y} width={width} height="40" rx="2" className={nodeBase} stroke={active ? stroke : undefined} strokeWidth={active ? 2.5 : undefined} fill={active ? "#f0f7f7" : undefined} />
-      <rect x={x} y={y} width="3" height="40" fill={stroke} opacity={active ? 1 : 0.46} />
-      <text x={x + 12} y={y + 16} fill="#173a54" fontSize="9.6" fontWeight="750" letterSpacing=".3">{title}</text>
-      <text x={x + 12} y={y + 29} fill="#657b88" fontSize="8.3" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">{subtitle}</text>
-      {active && <circle cx={x + width - 9} cy={y + 9} r="3" fill={stroke} />}
-    </g>;
-  };
-
   return (
     <div className="border border-[#cbdce3] bg-[#f8fbfc]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dbe6ea] px-3 py-2.5 sm:px-4">
@@ -99,42 +97,49 @@ export default function ActivityMap({
         </li>)}
       </ol>
       <div className={styles.flowMapDesktop}>
-        <svg data-flow-activity-map viewBox="0 0 1000 320" role="img" aria-label={isVi ? "Yêu cầu đi từ người dùng tới API Gateway, hàng đợi và worker; RAG tìm song song trong kho rồi chọn bằng chứng, số liệu đi qua nhánh tính riêng, câu trả lời được kiểm chứng và quay về đúng người." : "Requests pass from user through API Gateway, queue and worker; RAG searches the index in parallel and selects evidence, metrics use a separate calculation branch, and verified responses return to their original requester."} className="block h-auto w-full">
+        <svg data-flow-activity-map viewBox={FLOW_VIEWBOX} role="img" aria-label={isVi ? "Yêu cầu qua cổng API, FIFO và worker; RAG truy xuất song song hoặc dùng nhánh số liệu riêng, sau đó kiểm chứng và phản hồi đúng người gửi." : "Requests pass through API gateway, FIFO and a worker; RAG searches in parallel or uses a separate metrics route, then verifies and replies to the original requester."} className="block h-auto w-full">
           <defs>
-            <marker id="request-flow-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 7 3.5 0 7z" fill="#6b8998" /></marker>
-            <marker id="request-flow-return-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 7 3.5 0 7z" fill="#37825e" /></marker>
-            <marker id="request-flow-amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 7 3.5 0 7z" fill="#b8752d" /></marker>
+            {(["request", "search", "analytics", "abstention", "response"] as const).map((kind) => <marker key={kind} id={`${markerPrefix}-${kind}`} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 7 3.5 0 7z" fill={edgeTone[kind]} /></marker>)}
           </defs>
-          <g aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 100 H76 M116 100 H204 M244 100 H344 M384 100 H484 M524 100 L624 60 H744 M524 100 L624 140 H744 V100 M784 100 H834 M874 100 V176 M744 100 V176 M704 196 H834 M520 176 H634 V256 H834 M874 196 V236 H894" stroke="#91aab5" strokeWidth="1.8" markerEnd="url(#request-flow-arrow)" />
-            <path d="M874 176 H762 V196" stroke="#b8752d" strokeWidth="1.8" strokeDasharray="4 4" markerEnd="url(#request-flow-amber-arrow)" />
-            <path d="M834 256 H800 V288 H42 V116" stroke="#67a781" strokeWidth="2" markerEnd="url(#request-flow-return-arrow)" />
-            <path d="M548 100 L625 60 H748 M548 100 L625 140 H748" stroke="#5b8ea3" strokeWidth="1.7" strokeDasharray="4 4" markerEnd="url(#request-flow-arrow)" />
-          </g>
-          <text x="21" y="82" fill="#667e8b" fontSize="8.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">R01 · R02 · R03 · R04</text>
-          {node("gateway", 76, 80, 112, isVi ? "API GATEWAY" : "API GATEWAY", isVi ? "nhận · ACK" : "ingress · ACK", activeNode("gateway"), "teal")}
-          {node("queue", 204, 80, 112, isVi ? "HÀNG ĐỢI FIFO" : "FIFO QUEUE", isVi ? `${snapshot.queue.length} đang chờ` : `${snapshot.queue.length} waiting`, activeNode("queue"), "navy")}
-          {node("workers", 344, 80, 112, isVi ? "2 WORKER SLOT" : "2 WORKER SLOTS", `${snapshot.workers.filter((worker) => worker.requestId).length} / ${snapshot.workers.length} active`, snapshot.workers.some((worker) => worker.requestId === selectedRequestId), "teal")}
-          {node("index", 484, 80, 112, isVi ? "KHO CHỈ MỤC" : "INDEX LOOKUP", isVi ? "24 hồ sơ mẫu" : "24 sample records", activeNode("index"), "teal")}
-          {node("semantic", 624, 40, 124, isVi ? "NGỮ NGHĨA" : "SEMANTIC SEARCH", isVi ? "vector · song song" : "vector · parallel", activeNode("semantic"), "teal")}
-          {node("keyword", 624, 120, 124, isVi ? "TỪ KHÓA" : "KEYWORD SEARCH", "BM25 · parallel", activeNode("keyword"), "teal")}
-          {node("fusion", 744, 80, 112, "RRF · RERANK", isVi ? "hợp nhất · xếp hạng" : "merge · rerank", activeNode("fusion"), "teal")}
-          {node("evidence", 834, 80, 124, isVi ? "CHỌN BẰNG CHỨNG" : "EVIDENCE GATE", isVi ? "top-k · căn cứ" : "top-k · grounded", activeNode("evidence"), "teal")}
-          {node("analytics", 464, 176, 124, isVi ? "CHỈ SỐ Q2" : "Q2 METRICS", isVi ? "đường tính riêng" : "separate calculation", activeNode("analytics"), "navy")}
-          {node("abstain", 704, 176, 112, isVi ? "THIẾU CĂN CỨ" : "NO EVIDENCE", isVi ? "không tổng hợp" : "skip synthesis", activeNode("abstain"), "amber")}
-          {node("synthesis", 834, 176, 124, isVi ? "TỔNG HỢP" : "SYNTHESIS", isVi ? "từ nguồn đã chọn" : "from selected source", activeNode("synthesis"), "teal")}
-          {node("verify", 834, 236, 124, isVi ? "KIỂM CHỨNG" : "VERIFY", isVi ? "nguồn · phép tính" : "source · calculation", activeNode("verify"), "green")}
-          <g data-flow-node="return" data-flow-active={activeNode("return") || undefined}>
-            <rect x="464" y="268" width="124" height="40" rx="2" className={nodeBase} stroke={activeNode("return") ? "#37825e" : undefined} strokeWidth={activeNode("return") ? 2.5 : undefined} />
-            <rect x="464" y="268" width="3" height="40" fill="#37825e" />
-            <text x="476" y="284" fill="#173a54" fontSize="9.6" fontWeight="750">{isVi ? "ĐỊNH TUYẾN TRẢ LỜI" : "RESPONSE ROUTER"}</text>
-            <text x="476" y="297" fill="#657b88" fontSize="8.3" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">requestId → requesterId</text>
-          </g>
           <g aria-hidden="true">
-            <circle cx="20" cy="112" r="4" fill="#37825e" />
-            <text x="22" y="132" fill="#537467" fontSize="8.4" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">{isVi ? "đúng người gửi" : "original requester"}</text>
+            {FLOW_NODES.map((item) => <rect key={`base-${item.id}`} x={item.x} y={item.y} width={item.width} height={item.height} rx="2" fill="#fff" stroke="#b7ccd5" strokeWidth="1.2" />)}
           </g>
-          <MotionPaths requests={requestDefinitions} />
+          <g data-flow-visible-edges="true" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {FLOW_EDGES.filter((edge) => edge.id !== "response-router-dispatch" && edge.id !== "response-router-output").map((edge) => <path key={edge.id} data-flow-edge-id={edge.id} data-flow-edge-kind={edge.kind} data-flow-from-port={edge.fromPort} data-flow-to-port={edge.toPort} d={edge.d} stroke={edgeTone[edge.kind]} strokeWidth={edge.kind === "response" ? 2.2 : 1.8} strokeDasharray={edge.kind === "search" ? "5 4" : undefined} markerEnd={`url(#${markerPrefix}-${edge.kind})`} opacity=".86" />)}
+          </g>
+          <g data-flow-visible-anchors="true" aria-hidden="true">
+            {FLOW_ANCHORS.filter((anchor) => anchor.id !== "response-router-split").map((anchor) => <circle key={anchor.id} data-flow-anchor-id={anchor.id} data-flow-anchor-owner={anchor.owner} cx={anchor.point.x} cy={anchor.point.y} r={anchor.kind === "requester" ? 4.2 : anchor.kind === "queue" ? 3.2 : 2.8} fill={anchor.kind === "hold" ? "#fff" : anchor.kind === "requester" ? "#37825e" : "#f8fbfc"} stroke={anchor.kind === "requester" ? "#37825e" : anchor.kind === "queue" ? "#526f85" : "#4f8399"} strokeWidth="1.3" />)}
+            {requestDefinitions.map((request, index) => <text key={`requester-label-${request.id}`} x="40" y={(FLOW_ANCHORS.find((item) => item.id === `requester-${request.id}`)?.point.y ?? 0) - 6} textAnchor="end" fill={REQUEST_COLORS[index]} fontSize="8" fontWeight="800" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">{request.id}</text>)}
+            <text x="8" y="105" fill="#537467" fontSize="7.2" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">{isVi ? "NGƯỜI GỬI" : "REQUESTERS"}</text>
+          </g>
+          <g data-flow-node-labels="true">
+            {FLOW_NODES.map((item) => {
+              const active = item.id === "workers"
+                ? snapshot.workers.some((worker) => worker.requestId === selectedRequestId)
+                : activeNode(item.id);
+              const [title, baseSubtitle] = localizedNodeCopy[locale][item.id as keyof typeof localizedNodeCopy["en"]];
+              let subtitle: string = baseSubtitle;
+              if (item.id === "queue") subtitle = isVi ? `${snapshot.queue.length} đang chờ` : `${snapshot.queue.length} waiting`;
+              if (item.id === "workers") subtitle = `${snapshot.workers.filter((worker) => worker.requestId).length} / ${snapshot.workers.length} active`;
+              return <FlowNodeShape key={item.id} id={item.id} x={item.x} y={item.y} width={item.width} height={item.height} title={title} subtitle={subtitle} tone={item.tone} active={active} />;
+            })}
+          </g>
+          <g data-flow-router-overlay="true" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {FLOW_EDGES.filter((edge) => edge.id === "response-router-dispatch" || edge.id === "response-router-output").map((edge) => <path key={edge.id} data-flow-edge-id={edge.id} data-flow-edge-kind={edge.kind} data-flow-from-port={edge.fromPort} data-flow-to-port={edge.toPort} d={edge.d} stroke={edgeTone[edge.kind]} strokeWidth="2.2" markerEnd={`url(#${markerPrefix}-${edge.kind})`} opacity=".96" />)}
+            {FLOW_ANCHORS.filter((anchor) => anchor.id === "response-router-split").map((anchor) => <circle key={anchor.id} data-flow-anchor-id={anchor.id} data-flow-anchor-owner={anchor.owner} cx={anchor.point.x} cy={anchor.point.y} r="3.2" fill="#fff" stroke="#37825e" strokeWidth="1.4" />)}
+          </g>
+          <g data-flow-tokens="true" aria-hidden="true">
+            {requestDefinitions.map((request, index) => {
+              const requester = FLOW_ANCHORS.find((anchor) => anchor.id === `requester-${request.id}`)!.point;
+              return <g key={`tokens-${request.id}`}>
+                <circle data-flow-token={request.id} data-flow-request-id={request.id} data-flow-token-kind="request" cx={requester.x} cy={requester.y} r="5.8" fill={REQUEST_COLORS[index]} stroke="white" strokeWidth="1.7" opacity="0" />
+                {request.route !== "analytics" && <>
+                  <circle data-flow-branch-token={`${request.id}-semantic`} data-flow-request-id={request.id} data-flow-token-kind="semantic" cx={initialFork.x} cy={initialFork.y} r="4.5" fill={REQUEST_COLORS[index]} stroke="white" strokeWidth="1.5" opacity="0" />
+                  <circle data-flow-branch-token={`${request.id}-keyword`} data-flow-request-id={request.id} data-flow-token-kind="keyword" cx={initialFork.x} cy={initialFork.y} r="4.5" fill={REQUEST_COLORS[index]} stroke="white" strokeWidth="1.5" opacity="0" />
+                </>}
+              </g>;
+            })}
+          </g>
         </svg>
       </div>
       <ol className={styles.flowMapMobile + " list-none space-y-0 px-3 py-3"} aria-label={isVi ? "Các bước xử lý mô phỏng" : "Simulated processing steps"}>
