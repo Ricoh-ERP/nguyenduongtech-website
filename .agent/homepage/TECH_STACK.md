@@ -11,6 +11,7 @@ Verified against frontend/package.json and the current homepage source. Recheck 
 - Images/video: Next.js Image plus static assets under frontend/public/. The previous HeroMedia video is not mounted.
 - The active hero dynamically imports Three.js for WebGL2. R3F stays with the archived factory model.
 - Runtime services: Docker Compose runs only the Next.js frontend. The local Strapi/PostgreSQL service and source have been retired. Homepage and solution content uses local data; legacy frontend API helpers are not part of those content paths.
+- Production env is read from the ignored repository-root `.env`. Compose passes only the frontend port, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_CHAT_WS_URL`, reCAPTCHA, and SMTP/email settings. No Strapi, PostgreSQL, preview, or CMS token variables are required or injected. The inquiry/contact/promotion routes send through the configured team email; the public Strapi token was removed from client builds.
 - Typography currently loaded in the locale layout: Inter, JetBrains Mono, and Roboto. Responsive type tokens are defined in `src/app/globals.css` and exposed by `tailwind.config.ts` (including the `site-*` hierarchy); use these semantic classes rather than fixed pixel utilities for new or revised UI.
 
 ## Homepage source and data flow

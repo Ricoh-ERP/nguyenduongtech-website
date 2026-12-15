@@ -68,51 +68,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Submit to Strapi API
-    const strapiUrl = process.env.STRAPI_URL;
-    const strapiToken = process.env.STRAPI_API_TOKEN;
+    const notificationSent = await sendPromotionNotification({
+      phoneNumber: phone_number,
+      promotionName: promotion_name || "Special Offer",
+    });
 
-    if (!strapiToken) {
-      return NextResponse.json(
-        { success: false, error: "Server configuration error." },
-        { status: 500 },
-      );
-    }
-
-    const strapiResponse = await fetch(
-      `${strapiUrl}/api/promotion-submissions`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${strapiToken}`,
-        },
-        body: JSON.stringify({
-          data: {
-            phone_number: phone_number,
-            promotion_status: "new",
-          },
-        }),
-      },
-    );
-
-    if (!strapiResponse.ok) {
-      const errorData = await strapiResponse.json().catch(() => ({}));
+    if (!notificationSent) {
       return NextResponse.json(
         {
           success: false,
-          error: "Failed to save your submission.",
-          details: errorData,
+          error: "Could not send your request. Please try again or call us directly.",
         },
-        { status: 500 },
+        { status: 503 },
       );
     }
-
-    // Send email notifications (non-blocking)
-    sendPromotionNotification({
-      phoneNumber: phone_number,
-      promotionName: promotion_name || "Special Offer",
-    }).catch(() => {});
 
     return NextResponse.json(
       { success: true, message: "Thank you! We'll send your voucher shortly." },

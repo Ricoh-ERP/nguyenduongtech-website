@@ -88,21 +88,16 @@ export default function InquiryForm({
     setSubmitting(true);
     setSubmitError("");
     try {
-      const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL?.replace(/\/$/, "");
-      if (!strapiUrl) throw new Error("Strapi URL is not configured");
-      const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
-
-      const response = await fetch(`${strapiUrl}/api/contact-inquiries`, {
+      const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
-        body: JSON.stringify({ data: formData }),
+        body: JSON.stringify(formData),
       });
 
       if (!response.ok) {
-        throw new Error(`Contact request failed (${response.status})`);
+        throw new Error(`Inquiry request failed (${response.status})`);
       }
       setSubmitted(true);
     } catch (err) {

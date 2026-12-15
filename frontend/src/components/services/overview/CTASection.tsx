@@ -4,7 +4,6 @@ import React from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { NavigationLink } from "@/src/components/ui/NavigationLink";
-import { useEnv } from "@/src/hooks/useEnv";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 
 interface CTASectionProps {
@@ -23,15 +22,14 @@ export function CTASection({ ctaData }: CTASectionProps) {
     ? `/${locale}#contact`
     : requestedLink;
 
-  const { env } = useEnv();
-  const strapiBase = env?.NEXT_PUBLIC_STRAPI_URL || env?.STRAPI_URL || "";
+  const resolveAssetUrl = (url?: string) => {
+    if (!url) return "";
+    if (/^https?:\/\//i.test(url)) return url;
+    return `/${url.replace(/^\/+/, "")}`;
+  };
   const backgroundImage = ctaData?.background_image
     ? {
-        url: ctaData.background_image.url
-          ? ctaData.background_image.url.startsWith("http")
-            ? ctaData.background_image.url
-            : `${strapiBase}${ctaData.background_image.url}`
-          : "",
+        url: resolveAssetUrl(ctaData.background_image.url),
         alt:
           ctaData.background_image.alternativeText ||
           ctaData.background_image.name ||
@@ -41,11 +39,7 @@ export function CTASection({ ctaData }: CTASectionProps) {
 
   const humanImage = ctaData?.human_image
     ? {
-        url: ctaData.human_image.url
-          ? ctaData.human_image.url.startsWith("http")
-            ? ctaData.human_image.url
-            : `${strapiBase}${ctaData.human_image.url}`
-          : "",
+        url: resolveAssetUrl(ctaData.human_image.url),
         alt:
           ctaData.human_image.alternativeText ||
           ctaData.human_image.name ||

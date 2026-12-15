@@ -13,10 +13,61 @@ import {
   type BookingNotificationData,
   type PromotionNotificationData,
 } from "./templates/staff-notification";
+import { escapeHtml } from "./templates/helpers";
 
 // Email addresses from environment
 const EMAIL_TO_ADMIN = process.env.EMAIL_TO_ADMIN || "";
 const EMAIL_TO_STAFF = process.env.EMAIL_TO_STAFF || "";
+
+export interface EnterpriseInquiryNotificationData {
+  company_name: string;
+  contact_person: string;
+  email: string;
+  phone: string;
+  industry: string;
+  inquiry_type: string;
+  project_description: string;
+  budget_range: string;
+}
+
+/** Send a business inquiry directly by email without a CMS dependency. */
+export async function sendEnterpriseInquiryNotification(
+  data: EnterpriseInquiryNotificationData,
+): Promise<boolean> {
+  const recipients = [
+    EMAIL_TO_ADMIN,
+    ...(EMAIL_TO_STAFF && EMAIL_TO_STAFF !== EMAIL_TO_ADMIN
+      ? [EMAIL_TO_STAFF]
+      : []),
+  ].filter(Boolean);
+
+  if (!recipients.length) return false;
+
+  const rows: Array<[string, string]> = [
+    ["Company", data.company_name],
+    ["Contact", data.contact_person],
+    ["Email", data.email],
+    ["Phone", data.phone || "—"],
+    ["Industry", data.industry || "—"],
+    ["Inquiry type", data.inquiry_type],
+    ["Budget range", data.budget_range],
+  ];
+  const details = rows
+    .map(
+      ([label, value]) =>
+        `<tr><th align="left" style="padding:8px 12px;color:#617988">${escapeHtml(label)}</th><td style="padding:8px 12px;color:#102a43">${escapeHtml(value)}</td></tr>`,
+    )
+    .join("");
+  const html = `<main style="font:15px/1.6 Arial,sans-serif;color:#102a43"><h1 style="font-size:20px">ND SYSTEM · Business inquiry</h1><table style="border-collapse:collapse;width:100%">${details}</table><h2 style="font-size:16px">Project description</h2><p style="white-space:pre-wrap">${escapeHtml(data.project_description || "—")}</p></main>`;
+  const result = await sendEmail({
+    to: recipients,
+    replyTo: data.email,
+    subject: `ND SYSTEM inquiry: ${data.company_name}`,
+    html,
+  });
+
+  return result.success;
+}
 
 /**
  * Send booking notification email

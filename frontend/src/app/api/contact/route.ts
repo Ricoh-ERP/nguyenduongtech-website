@@ -58,7 +58,7 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
  * Flow:
  * 1. Validate form data with Zod
  * 2. Verify reCAPTCHA token
- * 3. Submit to Strapi API
+ * 3. Send the inquiry directly to the configured team inboxes
  * 4. Return success/error response
  */
 export async function POST(request: NextRequest) {
@@ -101,72 +101,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Submit to Strapi API
-    const strapiUrl = process.env.STRAPI_URL;
-    const strapiToken = process.env.STRAPI_API_TOKEN;
-
-    if (!strapiToken) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Server configuration error. Please contact support.",
-        },
-        { status: 500 },
-      );
-    }
-
-    const strapiResponse = await fetch(`${strapiUrl}/api/booking-submissions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${strapiToken}`,
-      },
-      body: JSON.stringify({
-        data: {
-          full_name: data.fullName,
-          phone_number: data.phoneNumber,
-          service: data.service,
-          other_service: data.otherService || null,
-          message: data.message || null,
-          ip_address:
-            request.headers.get("x-forwarded-for") ||
-            request.headers.get("x-real-ip") ||
-            "unknown",
-          user_agent: request.headers.get("user-agent"),
-          booking_status: "new",
-        },
-      }),
-    });
-
-    if (!strapiResponse.ok) {
-      const errorData = await strapiResponse.json().catch(() => ({}));
-
-      return NextResponse.json(
-        {
-          success: false,
-          error:
-            "Failed to save your submission. Please try again or call us directly.",
-          details: errorData,
-        },
-        { status: 500 },
-      );
-    }
-
-    const _strapiData = await strapiResponse.json();
-
-    // Send email notifications (non-blocking)
-    // Don't wait for emails to complete - send them in background
-    sendBookingNotifications({
+    const notificationSent = await sendBookingNotifications({
       fullName: data.fullName,
       phoneNumber: data.phoneNumber,
       service: data.service,
       otherService: data.otherService,
       message: data.message,
-    }).catch(() => {
-      // Log email errors but don't fail the request
     });
 
-    // Return success response immediately (don't wait for emails)
+    if (!notificationSent) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Could not send your request. Please try again or call us directly.",
+        },
+        { status: 503 },
+      );
+    }
+
     return NextResponse.json(
       {
         success: true,

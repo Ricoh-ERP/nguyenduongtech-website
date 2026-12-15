@@ -4,12 +4,10 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       # ── Build-time ONLY ─────────────────────────────────────────────────────
-      # Only NEXT_PUBLIC_* vars are baked into the JS bundle at build time.
-      # Server-side vars (STRAPI_URL, SMTP_*, etc.) go in environment below.
+      # Only the public-site, reCAPTCHA, and chat endpoints are baked into the
+      # JavaScript bundle. SMTP settings remain server-side at runtime.
       # ────────────────────────────────────────────────────────────────────────
       args:
-        NEXT_PUBLIC_STRAPI_URL: ${NEXT_PUBLIC_STRAPI_URL}
-        NEXT_PUBLIC_STRAPI_API_TOKEN: ${NEXT_PUBLIC_STRAPI_API_TOKEN}
         NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL}
         NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
         NEXT_PUBLIC_CHAT_WS_URL: ${NEXT_PUBLIC_CHAT_WS_URL}
@@ -20,13 +18,8 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4444
-      NEXT_PUBLIC_STRAPI_URL: ${NEXT_PUBLIC_STRAPI_URL}
-      NEXT_PUBLIC_STRAPI_API_TOKEN: ${NEXT_PUBLIC_STRAPI_API_TOKEN}
       NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL}
       NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
-      STRAPI_URL: ${STRAPI_URL}
-      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
-      NEXT_PREVIEW_SECRET: ${NEXT_PREVIEW_SECRET}
       RECAPTCHA_SECRET_KEY: ${RECAPTCHA_SECRET_KEY}
       SMTP_HOST: ${SMTP_HOST}
       SMTP_PORT: ${SMTP_PORT}
@@ -40,7 +33,6 @@ services:
       EMAIL_ENABLED: ${EMAIL_ENABLED}
       EMAIL_RETRY_ATTEMPTS: ${EMAIL_RETRY_ATTEMPTS}
       EMAIL_RETRY_DELAY: ${EMAIL_RETRY_DELAY}
-      STRAPI_WEBHOOK_SECRET: ${STRAPI_WEBHOOK_SECRET}
       NEXT_PUBLIC_CHAT_WS_URL: ${NEXT_PUBLIC_CHAT_WS_URL}
     ports:
       - "100.109.54.207:${FRONTEND_PORT}:4444"

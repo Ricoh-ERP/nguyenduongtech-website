@@ -2,11 +2,8 @@
  * Environment Variables Validation
  *
  * Uses Zod to validate required environment variables at startup.
- * - Server-side vars: validated on every server boot. Missing vars kill the process.
- * - Client-side NEXT_PUBLIC_* vars: validated at server startup too (they're baked
- *   at build, but we still check them so a bad build is caught immediately on boot).
- *
- * NO default values. NO fallbacks. Missing = crash with clear error.
+ * Required mail, reCAPTCHA, and public-site settings are checked on startup.
+ * Legacy CMS integrations are optional and are not part of the production env.
  */
 
 import { z } from "zod";
@@ -16,19 +13,6 @@ const isServer = typeof window === "undefined";
 
 // ─── Server-side schema ────────────────────────────────────────────────────────
 const serverEnvSchema = z.object({
-  // Strapi Configuration (Server-side — resolved at runtime)
-  STRAPI_URL: z
-    .string()
-    .min(1, "STRAPI_URL is required")
-    .refine(
-      (val) => val.startsWith("http://") || val.startsWith("https://"),
-      "STRAPI_URL must be a valid URL starting with http:// or https://",
-    ),
-  STRAPI_API_TOKEN: z.string().min(1, "STRAPI_API_TOKEN is required"),
-
-  // Preview Mode (Server-side)
-  NEXT_PREVIEW_SECRET: z.string().min(1, "NEXT_PREVIEW_SECRET is required"),
-
   // reCAPTCHA Secret (Server-side)
   RECAPTCHA_SECRET_KEY: z.string().min(1, "RECAPTCHA_SECRET_KEY is required"),
 
@@ -69,21 +53,10 @@ const serverEnvSchema = z.object({
 
   // Optional
   NODE_ENV: z.enum(["development", "production", "test"]).optional(),
-  STRAPI_WEBHOOK_SECRET: z.string().optional(),
 });
 
 // ─── Client-side schema (NEXT_PUBLIC_* — baked at build, checked at boot) ─────
 const clientEnvSchema = z.object({
-  NEXT_PUBLIC_STRAPI_URL: z
-    .string()
-    .min(1, "NEXT_PUBLIC_STRAPI_URL is required")
-    .refine(
-      (val) => val.startsWith("http://") || val.startsWith("https://"),
-      "NEXT_PUBLIC_STRAPI_URL must be a valid URL",
-    ),
-  NEXT_PUBLIC_STRAPI_API_TOKEN: z
-    .string()
-    .min(1, "NEXT_PUBLIC_STRAPI_API_TOKEN is required"),
   NEXT_PUBLIC_SERVER_URL: z
     .string()
     .min(1, "NEXT_PUBLIC_SERVER_URL is required"),
@@ -111,13 +84,7 @@ function formatZodErrors(error: z.ZodError, requiredVars: string[]): string {
   lines.push("\n🔍 Current status:");
   requiredVars.forEach((name) => {
     const val = process.env[name];
-    const status = val ? "✅" : "❌";
-    const display = val
-      ? val.length > 20
-        ? `${val.substring(0, 20)}...`
-        : val
-      : "NOT SET";
-    lines.push(`     ${status} ${name}: ${display}`);
+    lines.push(`     ${val ? "✅ SET" : "❌ NOT SET"} ${name}`);
   });
 
   lines.push(
@@ -150,7 +117,7 @@ let _serverEnv: ServerEnv | null = null;
 let _clientEnv: ClientEnv | null = null;
 
 // During `next build` (docker image build), Next.js executes server code to
-// pre-render pages. Runtime-only vars (STRAPI_URL, SMTP_*, etc.) are NOT
+// pre-render pages. Runtime-only vars (SMTP_*, etc.) are NOT
 // available at that point — they're injected by docker-compose at container
 // start. We skip server-side validation during the build phase and only run
 // it at true runtime (next start / node server.js).
@@ -158,9 +125,6 @@ const isBuildPhase = process.env.NEXT_PHASE === "phase-production-build";
 
 if (isServer && !isBuildPhase) {
   _serverEnv = validateEnv(serverEnvSchema, "Server env", [
-    "STRAPI_URL",
-    "STRAPI_API_TOKEN",
-    "NEXT_PREVIEW_SECRET",
     "RECAPTCHA_SECRET_KEY",
     "SMTP_HOST",
     "SMTP_PORT",
@@ -177,16 +141,12 @@ if (isServer && !isBuildPhase) {
   ]);
 
   _clientEnv = validateEnv(clientEnvSchema, "Build-time env (NEXT_PUBLIC_*)", [
-    "NEXT_PUBLIC_STRAPI_URL",
-    "NEXT_PUBLIC_STRAPI_API_TOKEN",
     "NEXT_PUBLIC_SERVER_URL",
     "NEXT_PUBLIC_RECAPTCHA_SITE_KEY",
   ]);
 } else if (isServer && isBuildPhase) {
   // Build phase: only validate NEXT_PUBLIC_* (baked into bundle — must be present now)
   _clientEnv = validateEnv(clientEnvSchema, "Build-time env (NEXT_PUBLIC_*)", [
-    "NEXT_PUBLIC_STRAPI_URL",
-    "NEXT_PUBLIC_STRAPI_API_TOKEN",
     "NEXT_PUBLIC_SERVER_URL",
     "NEXT_PUBLIC_RECAPTCHA_SITE_KEY",
   ]);
@@ -204,18 +164,10 @@ export const getServerEnv = (): ServerEnv => {
 };
 
 // ─── Server-side exports (runtime — available on server only) ────────────────
-// Guaranteed non-empty after validation; no || "" fallback needed.
-export const STRAPI_URL = isServer
-  ? process.env.STRAPI_URL || process.env.NEXT_PUBLIC_STRAPI_URL || ""
-  : "";
-export const STRAPI_API_TOKEN = isServer
-  ? process.env.STRAPI_API_TOKEN ||
-    process.env.NEXT_PUBLIC_STRAPI_API_TOKEN ||
-    ""
-  : "";
-export const NEXT_PREVIEW_SECRET = isServer
-  ? (process.env.NEXT_PREVIEW_SECRET as string)
-  : "";
+// Empty legacy values keep older, non-production modules importable without
+// requiring a CMS URL or token in the frontend environment.
+export const STRAPI_URL = "";
+export const STRAPI_API_TOKEN = "";
 export const RECAPTCHA_SECRET_KEY = isServer
   ? (process.env.RECAPTCHA_SECRET_KEY as string)
   : "";
@@ -246,17 +198,12 @@ export const EMAIL_RETRY_DELAY = isServer
   ? (process.env.EMAIL_RETRY_DELAY as string)
   : "";
 export const NODE_ENV = isServer ? (process.env.NODE_ENV ?? "") : "";
-export const STRAPI_WEBHOOK_SECRET = isServer
-  ? (process.env.STRAPI_WEBHOOK_SECRET ?? "")
-  : "";
 
 // ─── Client-side exports (build-time — available everywhere) ─────────────────
 // NEXT_PUBLIC_* vars are inlined by Next.js at build time.
 // These are validated at server boot; no || "" needed.
-export const NEXT_PUBLIC_STRAPI_URL = process.env
-  .NEXT_PUBLIC_STRAPI_URL as string;
-export const NEXT_PUBLIC_STRAPI_API_TOKEN = process.env
-  .NEXT_PUBLIC_STRAPI_API_TOKEN as string;
+export const NEXT_PUBLIC_STRAPI_URL = "";
+export const NEXT_PUBLIC_STRAPI_API_TOKEN = "";
 export const NEXT_PUBLIC_SERVER_URL = process.env
   .NEXT_PUBLIC_SERVER_URL as string;
 export const NEXT_PUBLIC_RECAPTCHA_SITE_KEY = process.env

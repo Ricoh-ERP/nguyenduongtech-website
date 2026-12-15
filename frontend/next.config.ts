@@ -2,9 +2,6 @@ import type { NextConfig } from "next";
 import path from "path";
 import createNextIntlPlugin from "next-intl/plugin";
 
-const strapiPublicUrl =
-  process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
-
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
@@ -46,12 +43,12 @@ const nextConfig: NextConfig = {
               `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
               // Fonts
               `font-src 'self' https://fonts.gstatic.com`,
-              // Images: self + Strapi uploads + data URIs + blob (Next.js image opt)
-              `img-src 'self' data: blob: ${strapiPublicUrl} https://*.trycloudflare.com https://*.unsplash.com https://*.s3.amazonaws.com https://api.dicebear.com https://cdn-icons-png.flaticon.com https://nhakhoaquoctesg.vn`,
-              // API connections: self + Strapi + Neura AI WebSocket + Cloudflare + Google reCAPTCHA
-              `connect-src 'self' ${strapiPublicUrl} https://neurosus.com wss://neurosus.com https://*.trycloudflare.com ws://*.trycloudflare.com wss://*.trycloudflare.com https://www.google.com`,
-              // Media: self + Strapi
-              `media-src 'self' ${strapiPublicUrl} https://*.trycloudflare.com`,
+              // Images: self, data URIs, blob (Next.js image opt), and approved image CDNs
+              `img-src 'self' data: blob: https://*.unsplash.com https://*.s3.amazonaws.com https://api.dicebear.com https://cdn-icons-png.flaticon.com https://nhakhoaquoctesg.vn`,
+              // API connections: self + Neura AI WebSocket + Google reCAPTCHA
+              `connect-src 'self' https://neurosus.com wss://neurosus.com https://www.google.com`,
+              // Media is served by the site itself.
+              `media-src 'self'`,
               // Workers: self + blob (Next.js)
               `worker-src 'self' blob:`,
               // Frames: Google Maps + Google reCAPTCHA
@@ -87,43 +84,10 @@ const nextConfig: NextConfig = {
   // Image optimization
   images: {
     remotePatterns: [
-      // Parse NEXT_PUBLIC_STRAPI_URL from environment
-      ...(strapiPublicUrl
-        ? (() => {
-            try {
-              const url = new URL(strapiPublicUrl);
-              return [
-                {
-                  protocol: url.protocol.replace(":", "") as "http" | "https",
-                  hostname: url.hostname,
-                  ...(url.port ? { port: url.port } : {}),
-                },
-              ];
-            } catch {
-              return [];
-            }
-          })()
-        : []),
-      // Cloudflare tunnel domain
-      {
-        protocol: "https",
-        hostname: "*.trycloudflare.com",
-      },
-      // Fallback for local development
-      {
-        protocol: "http",
-        hostname: "localhost",
-        port: "1337",
-      },
       {
         protocol: "http",
         hostname: "localhost",
         port: "3000",
-      },
-      {
-        protocol: "http",
-        hostname: "strapi",
-        port: "1337",
       },
       // Unsplash images (for placeholder/demo images)
       {
