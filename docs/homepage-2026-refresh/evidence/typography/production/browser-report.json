@@ -1,0 +1,80 @@
+{
+  "base": "https://nguyenduongtech.com",
+  "browser": "Chromium 156.0.8078.4",
+  "checks": [
+    {
+      "status": 200,
+      "url": "/vi",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "h1": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "h1Px": 64.8,
+      "navPx": 14,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "main": true,
+      "screenshot": "../docs/homepage-2026-refresh/evidence/typography/production/vi-1440.png"
+    },
+    {
+      "status": 200,
+      "url": "/en",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "h1": "Software Platforms & Embedded AI Solutions for Manufacturing & Logistics",
+      "h1Px": 64.8,
+      "navPx": 14,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "main": true,
+      "screenshot": "../docs/homepage-2026-refresh/evidence/typography/production/en-1440.png"
+    },
+    {
+      "status": 200,
+      "url": "/vi",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "h1": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "h1Px": 46.08,
+      "navPx": 14,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "main": true,
+      "screenshot": "../docs/homepage-2026-refresh/evidence/typography/production/vi-1024.png"
+    },
+    {
+      "status": 200,
+      "url": "/vi",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "h1": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "h1Px": 30.42,
+      "navPx": 14,
+      "viewport": 390,
+      "documentWidth": 390,
+      "main": true,
+      "screenshot": "../docs/homepage-2026-refresh/evidence/typography/production/vi-390.png"
+    },
+    {
+      "dropdown": "factory-solutions-wide-menu",
+      "width": 1440,
+      "openedByHover": true,
+      "clickStayedOpen": true,
+      "escapeClosed": true,
+      "options": 4
+    },
+    {
+      "dropdown": "factory-solutions-compact-menu",
+      "width": 1024,
+      "openedByHover": true,
+      "clickStayedOpen": true,
+      "escapeClosed": true,
+      "options": 4
+    }
+  ],
+  "pageErrors": [],
+  "unexpectedConsoleErrors": [],
+  "externalCspWarnings": [
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+  ]
+}

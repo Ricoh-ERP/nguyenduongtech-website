@@ -102,7 +102,7 @@ export default function AboutTeam({
                 : "Comprising deep learning researchers and industrial safety experts reviewing algorithmic risk models."}
             </p>
           </div>
-          <div className="text-[10px] font-mono text-gray-500 uppercase tracking-widest border-t border-white/5 pt-4">
+          <div className="text-site-meta font-mono text-gray-500 uppercase tracking-widest border-t border-white/5 pt-4">
             {locale === "vi" ? "Độc lập & Khách quan" : "Independent Review"}
           </div>
         </div>

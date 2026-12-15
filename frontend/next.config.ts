@@ -10,6 +10,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   // Enable standalone output for Docker
   output: "standalone",
+  // Allow isolated local previews without replacing .next used by existing servers.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
 
   // Ignore ESLint during builds for robust container compilation
   eslint: {

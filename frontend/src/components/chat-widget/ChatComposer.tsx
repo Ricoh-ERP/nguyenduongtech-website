@@ -301,7 +301,7 @@ export function ChatComposer({
         </div>
 
         {/* Footer info (hints / character limit) */}
-        <div className="flex items-center justify-between px-1 text-[11px] text-gray-500">
+        <div className="flex items-center justify-between px-1 text-site-copy-sm text-gray-500">
           {/* Character counter (only when approaching limit) */}
           {overLimit && (
             <p className="text-amber-500 leading-none font-medium">

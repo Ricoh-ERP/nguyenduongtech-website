@@ -92,10 +92,10 @@ export default function LayerArchitectureDiagram({
           className="flex flex-col rounded-sm border border-white/10 bg-[#101010] p-5 sm:p-6"
         >
           <div className="mb-5 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gray-500">
+            <span className="text-site-meta font-mono font-bold uppercase tracking-[0.2em] text-gray-500">
               {uiLabels.subHeader}
             </span>
-            <span className="text-[10px] font-mono tracking-widest text-[#E8351A]">
+            <span className="text-site-meta font-mono tracking-widest text-[#E8351A]">
               04 / LAYERS
             </span>
           </div>
@@ -132,7 +132,7 @@ export default function LayerArchitectureDiagram({
                     {icon}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="mb-1 block font-mono text-[10px] font-bold tracking-[0.16em] text-gray-500">
+                    <span className="mb-1 block font-mono text-site-meta font-bold tracking-[0.16em] text-gray-500">
                       {layer.num}
                     </span>
                     <span
@@ -157,7 +157,7 @@ export default function LayerArchitectureDiagram({
             })}
           </div>
 
-          <p className="mt-5 border-t border-white/10 pt-4 text-[9px] font-mono uppercase tracking-[0.16em] text-gray-600">
+          <p className="mt-5 border-t border-white/10 pt-4 text-site-meta font-mono uppercase tracking-[0.16em] text-gray-600">
             {uiLabels.chooseLayer}
           </p>
         </nav>
@@ -188,7 +188,7 @@ export default function LayerArchitectureDiagram({
           <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:p-9 lg:p-10">
             <div className="flex items-start justify-between gap-4">
               <span
-                className="inline-flex items-center gap-2 border px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur-sm"
+                className="inline-flex items-center gap-2 border px-3 py-2 font-mono text-site-meta font-bold uppercase tracking-[0.16em] backdrop-blur-sm"
                 style={{
                   color: selectedLayer.accentColor,
                   borderColor: `${selectedLayer.accentColor}70`,
@@ -200,7 +200,7 @@ export default function LayerArchitectureDiagram({
                 <span className="text-white/50">/</span>
                 {uiLabels.imageCaption}
               </span>
-              <span className="hidden border border-white/15 bg-black/40 px-3 py-2 font-mono text-[9px] uppercase tracking-widest text-white/60 backdrop-blur-sm sm:inline-flex">
+              <span className="hidden border border-white/15 bg-black/40 px-3 py-2 font-mono text-site-meta uppercase tracking-widest text-white/60 backdrop-blur-sm sm:inline-flex">
                 OMNISYNC AI
               </span>
             </div>
@@ -208,7 +208,7 @@ export default function LayerArchitectureDiagram({
             <div className="max-w-2xl space-y-5">
               <div className="space-y-3">
                 <p
-                  className="font-mono text-[10px] font-bold uppercase tracking-[0.22em]"
+                  className="font-mono text-site-meta font-bold uppercase tracking-[0.22em]"
                   style={{ color: selectedLayer.accentColor }}
                 >
                   {uiLabels.subHeader} · {selectedLayer.num}
@@ -222,14 +222,14 @@ export default function LayerArchitectureDiagram({
               </div>
 
               <div className="space-y-3 border-t border-white/20 pt-4">
-                <h4 className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-white/55">
+                <h4 className="font-mono text-site-meta font-bold uppercase tracking-[0.18em] text-white/55">
                   {uiLabels.componentsHeader}
                 </h4>
                 <ul className="flex flex-wrap gap-2">
                   {selectedLayer.components[activeLocale].map((component) => (
                     <li
                       key={component}
-                      className="border border-white/15 bg-black/35 px-3 py-2 text-[10px] leading-snug text-gray-100 backdrop-blur-sm sm:text-xs"
+                      className="border border-white/15 bg-black/35 px-3 py-2 text-site-meta leading-snug text-gray-100 backdrop-blur-sm sm:text-xs"
                     >
                       {component}
                     </li>
@@ -237,7 +237,7 @@ export default function LayerArchitectureDiagram({
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[9px] font-mono uppercase tracking-wider text-white/50">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-site-meta font-mono uppercase tracking-wider text-white/50">
                 <span>{uiLabels.poweredBy}</span>
                 <a
                   href={image.source}

@@ -172,7 +172,7 @@ export const JourneyStickyScroll = ({
                         >
                           {step.title}
                         </div>
-                        <div className="text-xs sm:text-sm md:text-base text-[10px] uppercase tracking-widest mt-1.5 opacity-60 font-bold text-white">
+                        <div className="text-xs sm:text-sm md:text-base text-site-meta uppercase tracking-widest mt-1.5 opacity-60 font-bold text-white">
                           {step.duration}
                         </div>
                       </div>
@@ -281,7 +281,7 @@ export const JourneyStickyScroll = ({
 
               {/* Content Block */}
               <div className="pt-2 sm:pt-1 bg-[#111827]/40 backdrop-blur-md p-4 sm:p-5 rounded-xl border border-white/5 w-full shadow-lg">
-                <div className="text-xs sm:text-sm md:text-base text-[10px] sm:text-primary-400 font-bold uppercase tracking-widest mb-1 sm:mb-2">
+                <div className="text-xs sm:text-sm md:text-base text-site-meta sm:text-primary-400 font-bold uppercase tracking-widest mb-1 sm:mb-2">
                   {step.duration}
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-2">

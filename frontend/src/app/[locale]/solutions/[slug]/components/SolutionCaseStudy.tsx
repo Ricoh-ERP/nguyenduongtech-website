@@ -58,7 +58,7 @@ export default function SolutionCaseStudy({
           </div>
 
           <div className="lg:col-span-4 bg-white/5 border border-white/10 p-8 rounded-sm text-center space-y-4">
-            <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest block">
+            <span className="text-site-meta font-mono text-gray-500 uppercase tracking-widest block">
               {locale === "vi" ? "MỨC ĐỘ HIỆU QUẢ" : "ROI METRIC"}
             </span>
             <div className="text-4xl font-black text-white font-mono">

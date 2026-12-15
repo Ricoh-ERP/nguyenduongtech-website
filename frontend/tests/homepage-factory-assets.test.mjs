@@ -51,7 +51,7 @@ test("the hero chapters form a bilingual narrative linked to existing detail sec
     "sfactory",
     "custom-software",
     "traceprint",
-    "dich-vu-si",
+    "thiet-bi-co-loi",
     "nd-ai-solutions",
     "doi-tac",
   ];

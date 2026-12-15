@@ -77,7 +77,7 @@ export function PricingSection({
           delay={0.1}
           className="relative pl-5 border-l-[3px] border-amber-300/90 bg-amber-50/40 rounded-r-2xl px-5 py-4 mb-10 sm:mb-12"
         >
-          <p className="text-[10px] font-bold text-amber-600/80 uppercase tracking-widest mb-1.5">
+          <p className="text-site-meta font-bold text-amber-600/80 uppercase tracking-widest mb-1.5">
             Note to Patient
           </p>
           <p className="text-sm sm:text-base md:text-lg text-foreground-secondary leading-relaxed italic">
@@ -172,7 +172,7 @@ export function PricingSection({
                     <h4 className="text-lg sm:text-xl font-bold text-foreground flex items-center gap-2 mb-1">
                       {item.material}
                       {isPremium && (
-                        <span className="text-xs sm:text-sm md:text-base bg-primary/10 text-primary-700 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full tracking-wide">
+                        <span className="text-xs sm:text-sm md:text-base bg-primary/10 text-primary-700 text-site-meta uppercase font-bold px-2 py-0.5 rounded-full tracking-wide">
                           Premium
                         </span>
                       )}
@@ -186,7 +186,7 @@ export function PricingSection({
                 </div>
                 <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-border/50">
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider font-bold text-foreground-secondary mb-1">
+                    <div className="text-site-copy-sm uppercase tracking-wider font-bold text-foreground-secondary mb-1">
                       Single Tooth
                     </div>
                     <div className="font-bold text-foreground">
@@ -194,7 +194,7 @@ export function PricingSection({
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider font-bold text-foreground-secondary mb-1">
+                    <div className="text-site-copy-sm uppercase tracking-wider font-bold text-foreground-secondary mb-1">
                       Full Jaw
                     </div>
                     <div className="font-bold text-primary-600">
@@ -306,7 +306,7 @@ export function PricingSection({
           <div className="space-y-8">
             <div className="flex items-center gap-4">
               <div className="h-px flex-1 bg-slate-200" />
-              <h3 className="text-[10px] lg:text-xs font-black uppercase tracking-[0.3em] text-slate-400 whitespace-nowrap">
+              <h3 className="text-site-meta lg:text-xs font-black uppercase tracking-[0.3em] text-slate-400 whitespace-nowrap">
                 Cost Influencers
               </h3>
               <div className="h-px flex-1 bg-slate-200" />

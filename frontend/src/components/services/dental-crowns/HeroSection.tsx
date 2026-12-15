@@ -125,7 +125,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                   <div className="text-xs sm:text-sm md:text-base sm:font-bold text-foreground leading-tight">
                     {badge.label}
                   </div>
-                  <div className="text-[11px] text-foreground-secondary leading-tight">
+                  <div className="text-site-copy-sm text-foreground-secondary leading-tight">
                     {badge.sub}
                   </div>
                 </div>

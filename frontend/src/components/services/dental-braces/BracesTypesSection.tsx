@@ -349,7 +349,7 @@ export function BracesTypesSection({ data }: BracesTypesSectionProps) {
 
                 {/* SECTION 2: Clinical Metrics */}
                 <div className="mt-auto">
-                  <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#165197]/40 px-1">
+                  <div className="mb-3 text-site-meta font-bold uppercase tracking-[0.2em] text-[#165197]/40 px-1">
                     Treatment Performance
                   </div>
                   <div
@@ -359,7 +359,7 @@ export function BracesTypesSection({ data }: BracesTypesSectionProps) {
                     <div className="p-5 sm:p-6 min-w-0 border-b sm:border-b-0 sm:border-r border-[#165197]/10">
                       <div className="flex items-center gap-2 text-[#165197]/60 mb-2">
                         <Clock className="w-4 h-4 flex-shrink-0" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.15em]">
+                        <span className="text-site-meta font-bold uppercase tracking-[0.15em]">
                           {activeOption?.timeLabel || "Duration"}
                         </span>
                       </div>
@@ -370,7 +370,7 @@ export function BracesTypesSection({ data }: BracesTypesSectionProps) {
                     <div className="p-5 sm:p-6 min-w-0">
                       <div className="flex items-center gap-2 text-[#165197]/60 mb-2">
                         <Target className="w-4 h-4 flex-shrink-0" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.15em]">
+                        <span className="text-site-meta font-bold uppercase tracking-[0.15em]">
                           Ideal For
                         </span>
                       </div>

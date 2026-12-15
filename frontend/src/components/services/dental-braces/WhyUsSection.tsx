@@ -188,7 +188,7 @@ export function WhyUsSection({ data }: WhyUsSectionProps) {
                           <p className="text-xs font-bold text-[#165197] tracking-tight leading-none">
                             {r?.name || ""}
                           </p>
-                          <p className="text-[9px] sm:text-[10px] text-[#165197]/70 font-bold uppercase tracking-wider mt-1 leading-none">
+                          <p className="text-site-meta sm:text-site-meta text-[#165197]/70 font-bold uppercase tracking-wider mt-1 leading-none">
                             {r?.country || ""}
                           </p>
                         </div>

@@ -90,7 +90,7 @@ export function SectionBadge({ text, className }: SectionBadgeProps) {
         />
         <span
           className={cn(
-            "text-[10px] sm:text-[11px] font-bold tracking-widest uppercase",
+            "text-site-meta sm:text-site-copy-sm font-bold tracking-widest uppercase",
             "text-primary-600",
             className,
           )}
@@ -108,7 +108,7 @@ export function SectionBadge({ text, className }: SectionBadgeProps) {
         className={cn(
           "hidden sm:inline-block px-4 py-1.5 rounded-full",
           "bg-primary-50 border border-primary-200/60",
-          "text-[11px] sm:text-xs font-bold uppercase tracking-widest text-primary-600",
+          "text-site-copy-sm sm:text-xs font-bold uppercase tracking-widest text-primary-600",
           "mb-4",
           className,
         )}

@@ -94,7 +94,7 @@ export function DoctorsSection({ data }: DoctorsSectionProps) {
                     {(doc.certifications || []).map((cert: any, j: number) => (
                       <span
                         key={j}
-                        className="text-xs sm:text-sm md:text-base px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-primary-600 uppercase tracking-wider"
+                        className="text-xs sm:text-sm md:text-base px-3 py-1 bg-white border border-slate-200 rounded-lg text-site-meta font-bold text-primary-600 uppercase tracking-wider"
                       >
                         {cert}
                       </span>

@@ -328,7 +328,7 @@ export function BookingModal() {
             </div>
             <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-white/80 to-[#f0f7ff]" />
             <div className="relative z-10 p-8 pb-9">
-              <div className="inline-flex items-center gap-1.5 bg-[#1e6fdf] text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-5">
+              <div className="inline-flex items-center gap-1.5 bg-[#1e6fdf] text-white text-site-copy-sm font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-5">
                 <Gift className="w-3 h-3" /> Limited Time Offer
               </div>
               <h2 className="text-[1.75rem] leading-tight font-bold text-[#165197] mb-3">
@@ -368,7 +368,7 @@ export function BookingModal() {
                     className="flex flex-col items-center gap-1.5 text-center"
                   >
                     <Icon className="w-5 h-5 text-[#165197]/60" />
-                    <p className="text-[#165197]/50 text-[11px] font-bold leading-tight whitespace-pre-line">
+                    <p className="text-[#165197]/50 text-site-copy-sm font-bold leading-tight whitespace-pre-line">
                       {label}
                     </p>
                   </div>
@@ -478,7 +478,7 @@ export function BookingModal() {
                 type="submit"
                 id="booking-modal-submit"
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-[#165197] hover:bg-[#1260b0] active:scale-[0.98] text-white font-bold text-[15px] shadow-lg shadow-[#165197]/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed mt-1"
+                className="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-[#165197] hover:bg-[#1260b0] active:scale-[0.98] text-white font-bold text-site-copy-lg shadow-lg shadow-[#165197]/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed mt-1"
               >
                 {isSubmitting ? (
                   <>
@@ -493,7 +493,7 @@ export function BookingModal() {
                   </>
                 )}
               </button>
-              <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#165197]/40 font-medium pt-1">
+              <p className="flex items-center justify-center gap-1.5 text-site-copy-sm text-[#165197]/40 font-medium pt-1">
                 <Lock className="w-3 h-3" />
                 Your information is secure and confidential.
               </p>

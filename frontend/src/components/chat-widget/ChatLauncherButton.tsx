@@ -16,6 +16,7 @@
 import Image from "next/image";
 import { cn } from "@/src/lib/utils";
 import type { AIChatConfig } from "@/src/types/strapi";
+import { AssistantRobotIcon } from "@/src/components/icons/FloatingActionIcons";
 
 interface ChatLauncherButtonProps {
   isOpen: boolean;
@@ -33,14 +34,15 @@ export function ChatLauncherButton({
   lightTheme = false,
 }: ChatLauncherButtonProps) {
   const hasAvatar = !!aiChatConfig?.aiAvatar?.url;
+  const assistantAccent = lightTheme ? "bg-[#625DE1]" : "bg-[#E8351A]";
 
   return (
     <div className="relative">
       {/* Pulse ring — only when closed and not having a custom avatar */}
       {!isOpen && !hasAvatar && (
         <>
-          <span className={`absolute inset-0 rounded-full ${lightTheme ? "bg-[#168eae]" : "bg-[#E8351A]"} animate-ping opacity-25 pointer-events-none`} />
-          <span className={`absolute inset-[-4px] rounded-full ${lightTheme ? "bg-[#168eae]" : "bg-[#E8351A]"} animate-ping opacity-10 pointer-events-none [animation-delay:0.4s]`} />
+          <span className={`absolute inset-0 rounded-full ${assistantAccent} animate-ping opacity-25 pointer-events-none`} />
+          <span className={`absolute inset-[-4px] rounded-full ${assistantAccent} animate-ping opacity-10 pointer-events-none [animation-delay:0.4s]`} />
         </>
       )}
 
@@ -56,12 +58,14 @@ export function ChatLauncherButton({
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
           isOpen
             ? lightTheme
-              ? "bg-[#087e89] border border-white/30 shadow-[0_8px_20px_rgba(8,126,137,0.3)]"
+              ? "bg-[#4C46C9] border border-white/40 shadow-[0_8px_22px_rgba(76,70,201,0.34)]"
               : "bg-[#121212] border border-white/10 shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
             : hasAvatar
-              ? "bg-transparent border-0 shadow-none"
+              ? lightTheme
+                ? "bg-white border-2 border-[#B8B5FF] shadow-[0_8px_24px_rgba(76,70,201,0.22)]"
+                : "bg-transparent border-0 shadow-none"
               : lightTheme
-                ? "bg-gradient-to-br from-[#168eae] to-[#087e89] shadow-[0_8px_24px_rgba(22,142,174,0.25)] hover:shadow-[0_12px_32px_rgba(22,142,174,0.38)]"
+                ? "bg-gradient-to-br from-[#6D69EF] via-[#5653D5] to-[#167D91] shadow-[0_9px_25px_rgba(80,78,202,0.34)] hover:shadow-[0_13px_32px_rgba(80,78,202,0.44)]"
                 : "bg-gradient-to-br from-[#E8351A] to-[#a8220f] shadow-[0_8px_24px_rgba(232,53,26,0.35)] hover:shadow-[0_12px_32px_rgba(232,53,26,0.55)]",
         )}
       >
@@ -111,22 +115,7 @@ export function ChatLauncherButton({
           ) : (
             /* Chat / robot icon */
             <span className="flex items-center justify-center w-full h-full">
-              <svg
-                className="w-7 h-7 text-white"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 8V4H8" />
-                <rect width="16" height="12" x="4" y="8" rx="2" />
-                <path d="M2 14h2" />
-                <path d="M20 14h2" />
-                <path d="M15 13v2" />
-                <path d="M9 13v2" />
-              </svg>
+              <AssistantRobotIcon className="h-7 w-7 sm:h-8 sm:w-8 drop-shadow-[0_1px_1px_rgba(15,23,42,0.12)]" />
             </span>
           )}
         </span>
@@ -135,7 +124,7 @@ export function ChatLauncherButton({
       {/* Unread badge */}
       {unreadCount > 0 && !isOpen && (
         <span
-          className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 leading-none shadow"
+          className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-rose-500 text-white text-site-meta font-bold rounded-full flex items-center justify-center px-1 leading-none shadow"
           aria-label={`${unreadCount} new message${unreadCount !== 1 ? "s" : ""}`}
         >
           {unreadCount > 9 ? "9+" : unreadCount}

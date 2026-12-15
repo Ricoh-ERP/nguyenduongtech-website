@@ -257,11 +257,11 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
     <header className="border border-[#cbdce3] bg-white">
       <div className="flex flex-col gap-4 px-3 py-4 sm:px-4 sm:py-4 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] font-extrabold uppercase tracking-[.13em] text-[#087e89]">{isVi ? "AI OPERATIONS SIMULATOR" : "AI OPERATIONS SIMULATOR"}<span className="border border-[#ccdbdf] bg-[#f7fafb] px-1.5 py-0.5 text-[8px] text-[#596f7b]">{isVi ? "MÔ PHỎNG · DỮ LIỆU GIẢ LẬP" : "SIMULATION · SYNTHETIC DATA"}</span></p>
-          <h3 className="mt-1 text-[19px] font-black leading-tight tracking-[-.02em] text-[#173a54] sm:text-[22px]">{isVi ? "Từ yêu cầu đến câu trả lời có căn cứ" : "From request to grounded response"}</h3>
-          <p className="mt-1 max-w-3xl text-[12px] leading-relaxed text-[#617784] sm:text-[13px]">{isVi ? "Bốn yêu cầu chạy qua API Gateway với hai worker slot logic. FIFO giữ thứ tự tiếp nhận; từng câu trả lời được giữ lại và định tuyến về đúng người gửi." : "Four requests enter through an API Gateway with two logical worker slots. FIFO preserves admission order; every answer persists and returns to its original requester."}</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-site-meta font-extrabold uppercase tracking-[.13em] text-[#087e89]">{isVi ? "AI OPERATIONS SIMULATOR" : "AI OPERATIONS SIMULATOR"}<span className="border border-[#ccdbdf] bg-[#f7fafb] px-1.5 py-0.5 text-site-micro text-[#596f7b]">{isVi ? "MÔ PHỎNG · DỮ LIỆU GIẢ LẬP" : "SIMULATION · SYNTHETIC DATA"}</span></p>
+          <h3 className="mt-1 text-site-card-title font-black leading-tight tracking-[-.02em] text-[#173a54] sm:text-site-card-title">{isVi ? "Từ yêu cầu đến câu trả lời có căn cứ" : "From request to grounded response"}</h3>
+          <p className="mt-1 max-w-3xl text-site-copy-sm leading-relaxed text-[#617784] sm:text-site-copy">{isVi ? "Bốn yêu cầu chạy qua API Gateway với hai worker slot logic. FIFO giữ thứ tự tiếp nhận; từng câu trả lời được giữ lại và định tuyến về đúng người gửi." : "Four requests enter through an API Gateway with two logical worker slots. FIFO preserves admission order; every answer persists and returns to its original requester."}</p>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#e1eaed] pt-3 font-mono text-[9px] font-bold text-[#536b7d] md:border-l md:border-t-0 md:pl-4 md:pt-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#e1eaed] pt-3 font-mono text-site-meta font-bold text-[#536b7d] md:border-l md:border-t-0 md:pl-4 md:pt-0">
           <span className="inline-flex items-center gap-1.5"><UsersRound className="h-3.5 w-3.5 text-[#087e89]" aria-hidden="true" /><strong>04</strong> {isVi ? "REQUEST" : "REQUESTS"}</span>
           <span className="h-4 w-px bg-[#d6e1e5]" />
           <span className="inline-flex items-center gap-1.5"><Gauge className="h-3.5 w-3.5 text-[#087e89]" aria-hidden="true" /><strong>{scenario.capacity}</strong> {isVi ? "WORKER SLOT" : "WORKER SLOTS"}</span>
@@ -286,7 +286,7 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
 
     <div className="mt-3">
       <SummaryStrip locale={locale} snapshot={snapshot} />
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border border-[#d3e0e5] bg-[#f7fafb] px-3 py-2 font-mono text-[9px] text-[#5f7683] sm:px-4">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border border-[#d3e0e5] bg-[#f7fafb] px-3 py-2 font-mono text-site-meta text-[#5f7683] sm:px-4">
         <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-[#087e89]" aria-hidden="true" />{isVi ? "2 slot là giới hạn mô phỏng; số liệu không đo hiệu năng hệ thống thật." : "Two slots are a simulation limit; timing is not a real system performance measure."}</span>
         <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-[#37825e]" aria-hidden="true" />{isVi ? `Đang theo dõi: ${selectedLabel} · ${selectedRequestId}` : `Following: ${selectedLabel} · ${selectedRequestId}`}</span>
       </div>
@@ -294,8 +294,8 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
 
     <section className="mt-3" aria-labelledby="request-cards-title">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-        <h4 id="request-cards-title" className="font-mono text-[10px] font-extrabold uppercase tracking-[.12em] text-[#5c7380]">{isVi ? "01 / NGƯỜI GỬI & YÊU CẦU" : "01 / REQUESTERS & QUESTIONS"}</h4>
-        <span className="font-mono text-[9px] text-[#748892]">{isVi ? "Đến cách nhau 0,8 giây · 0,5 giây ingress" : "Arrive 0.8s apart · 0.5s ingress"}</span>
+        <h4 id="request-cards-title" className="font-mono text-site-meta font-extrabold uppercase tracking-[.12em] text-[#5c7380]">{isVi ? "01 / NGƯỜI GỬI & YÊU CẦU" : "01 / REQUESTERS & QUESTIONS"}</h4>
+        <span className="font-mono text-site-meta text-[#748892]">{isVi ? "Đến cách nhau 0,8 giây · 0,5 giây ingress" : "Arrive 0.8s apart · 0.5s ingress"}</span>
       </div>
       <RequestCards locale={locale} definitions={definitions} snapshot={snapshot} selectedRequestId={selectedRequestId} colors={REQUEST_COLORS} onSelect={setSelectedRequestId} />
     </section>
@@ -322,7 +322,7 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
       <EventTrace locale={locale} snapshot={snapshot} />
     </div>
 
-    <div className="mt-3 grid gap-2 border border-[#d8e4e8] bg-[#f8fbfc] px-3 py-3 text-[11px] leading-relaxed text-[#526b7d] sm:grid-cols-2 sm:px-4">
+    <div className="mt-3 grid gap-2 border border-[#d8e4e8] bg-[#f8fbfc] px-3 py-3 text-site-copy-sm leading-relaxed text-[#526b7d] sm:grid-cols-2 sm:px-4">
       <p className="flex gap-2"><CircleHelp className="mt-0.5 h-4 w-4 shrink-0 text-[#087e89]" aria-hidden="true" />{isVi ? "Tìm kiếm ngữ nghĩa và BM25 đưa candidate độc lập; RRF hợp nhất thứ hạng, rerank phân loại mức liên quan, rồi cổng bằng chứng quyết định có tổng hợp hay từ chối." : "Semantic and BM25 retrieval produce separate candidates; RRF merges ranks, reranking assesses relevance, then the evidence gate chooses synthesis or abstention."}</p>
       <p className="flex gap-2"><ArrowDownRight className="mt-0.5 h-4 w-4 shrink-0 text-[#087e89]" aria-hidden="true" />{isVi ? "Request R02 đi riêng qua bộ tính số liệu có cấu trúc. Không có mô hình AI, cơ sở dữ liệu, tài liệu khách hàng hay telemetry thật trong mô phỏng." : "R02 uses a separate structured-metrics path. The simulation uses no AI model, database, customer document, or live telemetry."}</p>
     </div>
@@ -338,7 +338,7 @@ export default function RequestFlowSimulator({ locale: localeInput }: { locale: 
     <noscript>
       <section className="mt-3 border border-[#cbdce3] bg-white p-4">
         <h4 className="font-bold text-[#173a54]">{isVi ? "Kết quả kịch bản giả lập" : "Synthetic scenario outcomes"}</h4>
-        <ul className="mt-2 space-y-2 text-[12px] leading-relaxed text-[#405f72]">
+        <ul className="mt-2 space-y-2 text-site-copy-sm leading-relaxed text-[#405f72]">
           <li><strong>R01 · QA:</strong> {isVi ? "Cách ly sản phẩm không đạt, lập phiếu sự cố, chờ QA phê duyệt. Nguồn: SOP-QC-07-v2, trang 4, mục 3." : "Hold nonconforming product, record the incident, and wait for QA disposition. Source: SOP-QC-07-v2, page 4, section 3."}</li>
           <li><strong>R02 · {isVi ? "Số liệu Q2" : "Q2 metrics"}:</strong> {isVi ? "Doanh thu 3.300 triệu VND; giá vốn 2.475; lợi nhuận gộp 825; biên lợi nhuận 25%." : "Revenue VND 3,300 million; COGS 2,475; gross profit 825; gross margin 25%."}</li>
           <li><strong>R03 · {isVi ? "Điều hành sản xuất" : "Production review"}:</strong> {isVi ? "Đối chiếu kế hoạch và thực tế; ghi ba nguyên nhân dừng máy chính. Nguồn: OPS-03-v1, trang 2, mục 2." : "Compare plan and actual; record the top three downtime causes. Source: OPS-03-v1, page 2, section 2."}</li>

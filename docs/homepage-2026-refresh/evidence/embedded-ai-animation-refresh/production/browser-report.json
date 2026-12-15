@@ -1,0 +1,336 @@
+{
+  "baseUrl": "https://nguyenduongtech.com",
+  "browser": "Chromium 156.0.8078.4",
+  "generatedAt": "2026-12-15T03:29:47.785Z",
+  "notes": [
+    "Cloudflare Insights CSP-block messages are recorded separately from application console errors."
+  ],
+  "checks": [
+    {
+      "locale": "vi",
+      "state": "overlay and animated industrial step icon",
+      "status": "passed",
+      "overlayMetrics": {
+        "textAlign": "right",
+        "topOffset": 32.106689453125,
+        "rightOffset": 32,
+        "background": "linear-gradient(270deg, rgba(241, 248, 250, 0.98) 0%, rgba(241, 248, 250, 0.96) 72%, rgba(241, 248, 250, 0.82) 86%, rgba(241, 248, 250, 0) 100%)"
+      },
+      "iconInfo": {
+        "width": 56,
+        "borderWidth": "0px",
+        "background": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "locale": "vi",
+      "state": "default logistics",
+      "status": "passed",
+      "stages": 5
+    },
+    {
+      "locale": "vi",
+      "industry": "manufacturing",
+      "status": "passed",
+      "stages": 5,
+      "keyboard": "Home/End"
+    },
+    {
+      "locale": "vi",
+      "industry": "logistics",
+      "status": "passed",
+      "stages": 5,
+      "keyboard": "Home/End"
+    },
+    {
+      "locale": "vi",
+      "industry": "construction",
+      "status": "passed",
+      "stages": 2,
+      "keyboard": "Home/End"
+    },
+    {
+      "locale": "vi",
+      "state": "industry tabs and keyboard navigation",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "GSAP process indicator",
+      "status": "passed",
+      "routeState": {
+        "transform": "matrix(0, 0, 0, 1, 0, 0)",
+        "selectedStage": "0",
+        "bounds": {
+          "x": 292,
+          "y": 1136.234375,
+          "width": 0,
+          "height": 3,
+          "top": 1136.234375,
+          "right": 292,
+          "bottom": 1139.234375,
+          "left": 292
+        }
+      }
+    },
+    {
+      "locale": "vi",
+      "state": "responsive layouts",
+      "status": "passed",
+      "widths": [
+        1920,
+        1440,
+        1280,
+        1024,
+        820,
+        768,
+        430,
+        390,
+        360,
+        320
+      ]
+    },
+    {
+      "locale": "en",
+      "state": "all industries and stage copy",
+      "status": "passed",
+      "logisticsStages": 5,
+      "constructionStages": 2
+    },
+    {
+      "locale": "vi",
+      "state": "embedded AI replaces integration section",
+      "status": "passed",
+      "capabilities": 3,
+      "industryUseCases": 4,
+      "packages": 3,
+      "routeAlignment": {
+        "progress": 0,
+        "error": 0
+      },
+      "retiredAnchors": 0
+    },
+    {
+      "locale": "en",
+      "state": "embedded AI content and interaction",
+      "status": "passed",
+      "capabilities": 3,
+      "industryUseCases": 4
+    },
+    {
+      "locale": "vi",
+      "state": "compact equipment summary",
+      "status": "passed",
+      "categories": 4
+    },
+    {
+      "locale": "vi",
+      "state": "autoplay lifecycle",
+      "status": "passed",
+      "intervalMs": 7000,
+      "manualPauseMs": 10000,
+      "hiddenTab": "paused",
+      "offscreen": "paused"
+    },
+    {
+      "locale": "vi",
+      "state": "reduced motion",
+      "status": "passed",
+      "autoplay": "disabled",
+      "userSelection": "preserved",
+      "aiPacket": "hidden"
+    }
+  ],
+  "responsive": [
+    {
+      "width": 1920,
+      "viewport": 1920,
+      "document": 1920,
+      "section": 1920,
+      "panel": 1120,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": false
+    },
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "section": 1440,
+      "panel": 1120,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": false
+    },
+    {
+      "width": 1280,
+      "viewport": 1280,
+      "document": 1280,
+      "section": 1280,
+      "panel": 1120,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": false
+    },
+    {
+      "width": 1024,
+      "viewport": 1024,
+      "document": 1024,
+      "section": 1024,
+      "panel": 896,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": false
+    },
+    {
+      "width": 820,
+      "viewport": 820,
+      "document": 820,
+      "section": 820,
+      "panel": 724,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": true
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "section": 768,
+      "panel": 672,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": true
+    },
+    {
+      "width": 430,
+      "viewport": 430,
+      "document": 430,
+      "section": 430,
+      "panel": 398,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": true
+    },
+    {
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "section": 390,
+      "panel": 358,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": true
+    },
+    {
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "section": 360,
+      "panel": 328,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": true
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "section": 320,
+      "panel": 288,
+      "selectedIndustry": "logistics",
+      "stageNavigationScrolls": true
+    }
+  ],
+  "aiResponsive": [
+    {
+      "width": 1024,
+      "viewportWidth": 1024,
+      "documentWidth": 1024,
+      "sectionWidth": 1024,
+      "sectionScrollWidth": 1024,
+      "sectionClientWidth": 1024
+    },
+    {
+      "width": 820,
+      "viewportWidth": 820,
+      "documentWidth": 820,
+      "sectionWidth": 820,
+      "sectionScrollWidth": 820,
+      "sectionClientWidth": 820
+    },
+    {
+      "width": 768,
+      "viewportWidth": 768,
+      "documentWidth": 768,
+      "sectionWidth": 768,
+      "sectionScrollWidth": 768,
+      "sectionClientWidth": 768
+    },
+    {
+      "width": 430,
+      "viewportWidth": 430,
+      "documentWidth": 430,
+      "sectionWidth": 430,
+      "sectionScrollWidth": 430,
+      "sectionClientWidth": 430
+    },
+    {
+      "width": 390,
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "sectionWidth": 390,
+      "sectionScrollWidth": 390,
+      "sectionClientWidth": 390
+    },
+    {
+      "width": 360,
+      "viewportWidth": 360,
+      "documentWidth": 360,
+      "sectionWidth": 360,
+      "sectionScrollWidth": 360,
+      "sectionClientWidth": 360
+    },
+    {
+      "width": 320,
+      "viewportWidth": 320,
+      "documentWidth": 320,
+      "sectionWidth": 320,
+      "sectionScrollWidth": 320,
+      "sectionClientWidth": 320
+    }
+  ],
+  "assets": [
+    {
+      "industry": "logistics",
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Flogistics-wms.webp&w=1920&q=75",
+      "naturalWidth": 1000,
+      "naturalHeight": 562,
+      "alt": "Nguyên liệu cà phê được xử lý trong kho tại Lâm Đồng, ảnh minh họa"
+    },
+    {
+      "industry": "manufacturing",
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Fmanufacturing-aps.webp&w=1920&q=75",
+      "naturalWidth": 800,
+      "naturalHeight": 450,
+      "alt": "Nhân viên phối hợp kiểm tra hàng hóa và chứng từ trong kho tại Việt Nam, ảnh minh họa"
+    },
+    {
+      "industry": "logistics",
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Flogistics-wms.webp&w=1920&q=75",
+      "naturalWidth": 1000,
+      "naturalHeight": 562,
+      "alt": "Nguyên liệu cà phê được xử lý trong kho tại Lâm Đồng, ảnh minh họa"
+    },
+    {
+      "industry": "construction",
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Fconstruction-vision.webp&w=1920&q=75",
+      "naturalWidth": 1200,
+      "naturalHeight": 957,
+      "alt": "Công nhân có trang bị bảo hộ làm việc trên giàn giáo tại Việt Nam, ảnh minh họa"
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "external": [
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    ]
+  }
+}

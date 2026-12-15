@@ -53,7 +53,7 @@ export default function AboutGovernance({
                   <Database className="w-3.5 h-3.5" />
                   <span>{isolationTitle}</span>
                 </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed font-light">
+                <p className="text-site-copy-sm text-gray-400 leading-relaxed font-light">
                   {isolationDesc}
                 </p>
               </div>
@@ -63,7 +63,7 @@ export default function AboutGovernance({
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>{guardrailsTitle}</span>
                 </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed font-light">
+                <p className="text-site-copy-sm text-gray-400 leading-relaxed font-light">
                   {guardrailsDesc}
                 </p>
               </div>
@@ -73,7 +73,7 @@ export default function AboutGovernance({
                   <GitMerge className="w-3.5 h-3.5" />
                   <span>{isoTitle}</span>
                 </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed font-light">
+                <p className="text-site-copy-sm text-gray-400 leading-relaxed font-light">
                   {isoDesc}
                 </p>
               </div>

@@ -1,17 +1,5 @@
-# IT–IoT Deployment & Integration (`dich-vu-si`)
+# IT–OT–ND-IoT Integration Section (retired)
 
-## Purpose and audience
+The homepage no longer mounts the former “Từ thiết bị hiện trường đến hệ thống nghiệp vụ” section. Its former location now contains the single embedded AI section `#nd-ai-solutions`, whose source content follows “GIẢI PHÁP AI NHÚNG TRỰC TIẾP VÀO LÕI NGHIỆP VỤ” in `nd-system-2026 (1).html`.
 
-Describe project delivery capabilities for manufacturers that need physical equipment, network, edge processing, and business applications integrated.
-
-## Current content and implementation
-
-Six service cards cover industrial networking, barcode/RFID identification, IoT Gateway/IPC interfaces, AGV/AMR coordination, edge analytics/data lakes, and Andon/traceability. Bilingual content is held in the `services` array in `HomeIndustrialSections.tsx`.
-
-The section combines an illustrative integration-engineer image (`/industries/ot-integration.webp`) with a six-card grid. The cards use the shared `[data-gsap-process]` / `[data-gsap-step]` reveal. The image explicitly says it is illustrative and not a specific factory.
-
-## Review constraints
-
-- Preserve the service scope and distinguish integration work from claims that these systems are already deployed for a named site.
-- Treat technology examples and protocols as current marketing content; verify with the technical/business owner before adding compatibility guarantees.
-- Keep the image disclaimer, locale parity, mobile grid readability, and approved desktop layout.
+Do not restore the retired integration flow or its `#dich-vu-si` / `#nd-iot-platform` anchors without a direct request. Existing shop-floor hardware categories remain in `#thiet-bi-co-loi`; the cinematic hero’s connected chapter links there. The logistics software showcase links to `#nd-ai-solutions` for its OCR, inventory, and dispatch use cases.

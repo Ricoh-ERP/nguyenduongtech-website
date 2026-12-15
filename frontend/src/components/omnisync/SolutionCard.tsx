@@ -39,7 +39,7 @@ export default function SolutionCard({
         {/* Track Badge */}
         <div className="flex items-center justify-between mb-6">
           <span
-            className={`text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-sm ${
+            className={`text-site-meta font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-sm ${
               isCustom
                 ? "bg-[#E8351A]/10 text-[#E8351A] border border-[#E8351A]/20"
                 : "bg-white/5 text-gray-400 border border-white/10"

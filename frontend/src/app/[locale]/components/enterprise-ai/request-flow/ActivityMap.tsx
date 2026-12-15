@@ -78,10 +78,10 @@ export default function ActivityMap({
     <div className="border border-[#cbdce3] bg-[#f8fbfc]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dbe6ea] px-3 py-2.5 sm:px-4">
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[.12em] text-[#6a7f8c]">{isVi ? "SƠ ĐỒ VẬN HÀNH" : "OPERATIONS FLOW"} / 01</p>
-          <h4 className="mt-0.5 text-[13px] font-extrabold text-[#173a54] sm:text-[14px]">{isVi ? "Một requestId · luồng xử lý có nhánh · trả đúng người" : "One requestId · branched processing · routed to its origin"}</h4>
+          <p className="font-mono text-site-meta font-bold uppercase tracking-[.12em] text-[#6a7f8c]">{isVi ? "SƠ ĐỒ VẬN HÀNH" : "OPERATIONS FLOW"} / 01</p>
+          <h4 className="mt-0.5 text-site-copy font-extrabold text-[#173a54] sm:text-site-copy">{isVi ? "Một requestId · luồng xử lý có nhánh · trả đúng người" : "One requestId · branched processing · routed to its origin"}</h4>
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[9px] font-bold text-[#637b88]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-site-meta font-bold text-[#637b88]">
           <span className="inline-flex items-center gap-1"><i className="h-2 w-4 bg-[#087e89]" />{isVi ? "YÊU CẦU" : "REQUEST"}</span>
           <span className="inline-flex items-center gap-1"><i className="h-2 w-4 border-t-2 border-dashed border-[#5485a0]" />{isVi ? "TRUY XUẤT SONG SONG" : "PARALLEL SEARCH"}</span>
           <span className="inline-flex items-center gap-1"><i className="h-2 w-4 bg-[#37825e]" />{isVi ? "PHẢN HỒI" : "RESPONSE"}</span>
@@ -91,8 +91,8 @@ export default function ActivityMap({
       <ol className={styles.flowMapTablet} aria-label={isVi ? "Các nhóm xử lý trên máy tính bảng" : "Tablet processing groups"}>
         {tabletSteps.map((step) => <li key={step.id} data-flow-tablet-step={step.id} data-flow-active={step.active || undefined} className={`min-w-0 border-l-[3px] px-3 py-3 ${step.active ? "border-[#087e89] bg-[#eef6f7]" : "border-[#c6d8de] bg-white"}`}>
           <span className="flex items-start gap-2.5">
-            <span className="grid h-7 w-7 shrink-0 place-items-center border border-[#c6d8de] bg-white font-mono text-[11px] font-bold text-[#087e89]">{step.no}</span>
-            <span className="min-w-0"><strong className="block text-[13px] font-extrabold text-[#173a54]">{step.title}</strong><span className="mt-1 block text-[12px] leading-snug text-[#5b7380]">{step.detail}</span></span>
+            <span className="grid h-7 w-7 shrink-0 place-items-center border border-[#c6d8de] bg-white font-mono text-site-copy-sm font-bold text-[#087e89]">{step.no}</span>
+            <span className="min-w-0"><strong className="block text-site-copy font-extrabold text-[#173a54]">{step.title}</strong><span className="mt-1 block text-site-copy-sm leading-snug text-[#5b7380]">{step.detail}</span></span>
           </span>
         </li>)}
       </ol>
@@ -150,12 +150,12 @@ export default function ActivityMap({
           ["04", isVi ? "Hợp nhất, chọn bằng chứng hoặc từ chối suy đoán" : "Fuse results, select evidence, or abstain"],
           ["05", isVi ? "Kiểm chứng rồi trả về đúng người gửi" : "Verify and route back to the original requester"],
         ].map(([number, label], index) => <li key={number} className="relative flex min-h-10 items-center gap-3 border-l border-[#b4cbd3] pl-4 last:border-l-transparent">
-          <span className="absolute -left-[9px] grid h-4 w-4 place-items-center border border-[#83a9b4] bg-[#f8fbfc] font-mono text-[7px] font-bold text-[#087e89]">{number}</span>
-          <span className="text-[12px] font-semibold leading-snug text-[#294b61]">{label}</span>
-          {index === 2 && <span className="ml-auto shrink-0 font-mono text-[9px] text-[#66818e]">S + K</span>}
+          <span className="absolute -left-[9px] grid h-4 w-4 place-items-center border border-[#83a9b4] bg-[#f8fbfc] font-mono text-site-micro font-bold text-[#087e89]">{number}</span>
+          <span className="text-site-copy-sm font-semibold leading-snug text-[#294b61]">{label}</span>
+          {index === 2 && <span className="ml-auto shrink-0 font-mono text-site-meta text-[#66818e]">S + K</span>}
         </li>)}
       </ol>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[#e0e9ed] px-3 py-2 font-mono text-[9px] text-[#6a7f8c] sm:px-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[#e0e9ed] px-3 py-2 font-mono text-site-meta text-[#6a7f8c] sm:px-4">
         <span className="inline-flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-[#087e89]" />{isVi ? "Yêu cầu đang xử lý" : "Request in processing"}</span>
         <span>{isVi ? "Tín hiệu mang cùng requestId qua cả hai nhánh; nhánh song song không tạo request mới." : "Both parallel branches keep the same requestId; a branch is not a new request."}</span>
       </div>

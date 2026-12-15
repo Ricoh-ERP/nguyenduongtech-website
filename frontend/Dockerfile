@@ -1,32 +1,21 @@
-# ============================================
-# Multi-Stage Dockerfile for Next.js Frontend
-# Optimized for minimum size and ultra-fast builds using BuildKit cache mounts.
-# ============================================
+# syntax=docker/dockerfile:1.7
 
-# ============================================
-# Stage 1: Dependencies installer
-# ============================================
-FROM node:22-alpine AS deps
-# Install libc6-compat for native dependencies if needed
+# Next standalone output contains the traced server bundle and runtime packages.
+# Keep source, build tooling, and package-manager files in the builder only.
+FROM node:22-alpine AS base
+
+WORKDIR /app
+
+FROM base AS deps
 RUN apk add --no-cache libc6-compat
-WORKDIR /app
 
-# Copy dependency definition files
-COPY package.json package-lock.json* ./
+COPY package.json package-lock.json ./
 
-# Clean installation utilizing build cache for npm directory to avoid re-downloads
-RUN --mount=type=cache,target=/root/.npm npm ci
+RUN --mount=type=cache,id=nd-system-npm-cache,target=/root/.npm,sharing=locked \
+    npm ci --no-audit --no-fund
 
-# ============================================
-# Stage 2: Builder
-# ============================================
-FROM node:22-alpine AS builder
-WORKDIR /app
-
-# Leverage the node_modules from deps stage
+FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
-
-# Copy source files
 COPY . .
 
 # Build-time environment variables (Next.js inlines NEXT_PUBLIC_ variables)
@@ -59,15 +48,13 @@ RUN if [ -z "$NEXT_PUBLIC_STRAPI_URL" ]; then \
       echo "❌ NEXT_PUBLIC_RECAPTCHA_SITE_KEY build arg is required" && exit 1; \
     fi
 
-# Build application
-RUN npm run build
+RUN --mount=type=cache,id=nd-system-next-cache,target=/app/.next/cache,sharing=locked \
+    npm run build && \
+    mkdir -p .next/standalone/public && \
+    cp -a public/. .next/standalone/public/ && \
+    rm -rf .next/standalone/.next/cache
 
-# ============================================
-# Stage 3: Runner (Production)
-# ============================================
-FROM node:22-alpine AS runner
-
-WORKDIR /app
+FROM base AS runner
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -78,10 +65,8 @@ ENV HOSTNAME="0.0.0.0"
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Copy public directory
-COPY --from=builder /app/public ./public
-
-# Copy built standalone folder (built specifically for Docker deployment) and static assets
+# Copy only the standalone server bundle, traced runtime packages, public assets,
+# and browser assets. No application source tree or development dependencies.
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 

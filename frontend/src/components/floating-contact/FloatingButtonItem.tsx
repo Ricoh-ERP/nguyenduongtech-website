@@ -15,8 +15,9 @@ import { useState } from "react";
 import type { ContactMethod } from "@/src/types/strapi";
 import { Tooltip } from "@/src/components/ui/Tooltip";
 import { DynamicContactIcon, ZaloIcon } from "@/src/components/icons/ContactIcons";
-import { Phone, Mail, MessageSquare } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { cn } from "@/src/lib/utils";
+import { FloatingEmailIcon, FloatingPhoneIcon } from "@/src/components/icons/FloatingActionIcons";
 import {
   useInteractionStates,
   getStaggeredDelay,
@@ -45,6 +46,7 @@ export function FloatingButtonItem({ item, index, lightTheme = false }: Floating
 
   // Priority detection
   const isPhonePrimary = item.type === "phone";
+  const isEmail = item.type === "email";
   const hasSemanticIcon = ["phone", "zalo", "email"].includes(item.type);
   const isSecondary =
     item.type === "facebook" ||
@@ -54,6 +56,19 @@ export function FloatingButtonItem({ item, index, lightTheme = false }: Floating
 
   // Staggered delay for natural rhythm
   const animationDelay = getStaggeredDelay(index);
+  const attentionColor = lightTheme ? "green" : item.color || "blue";
+
+  const semanticButtonClass = lightTheme
+    ? isPhonePrimary
+      ? "bg-gradient-to-br from-[#15A87C] to-[#08796F] shadow-[0_9px_22px_rgba(8,121,111,0.28)]"
+      : isEmail
+        ? "bg-gradient-to-br from-[#F1A849] to-[#D16B29] shadow-[0_9px_22px_rgba(209,107,41,0.24)]"
+        : "bg-gradient-to-br from-[#168eae] to-[#087e89] shadow-[0_9px_22px_rgba(22,142,174,0.24)]"
+    : isPhonePrimary
+      ? "bg-gradient-to-br from-[#E8351A] to-[#a8220f]"
+      : isEmail
+        ? "bg-gradient-to-br from-[#E59A31] to-[#A95B14]"
+        : "bg-gradient-to-br from-amber-400 to-amber-600";
 
   // Mobile detection for reduced animation intensity
   const { isMobile, shouldSimplify } = useMobileAnimation();
@@ -180,7 +195,7 @@ export function FloatingButtonItem({ item, index, lightTheme = false }: Floating
           {isPhonePrimary && !shouldSimplify && (
             <ExpandingRings
               color={
-                (item.color || "blue") as
+                attentionColor as
                   | "blue"
                   | "green"
                   | "gradient"
@@ -239,8 +254,12 @@ export function FloatingButtonItem({ item, index, lightTheme = false }: Floating
             }}
             className="relative h-11 w-11 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent sm:h-14 sm:w-14"
             style={{
-              filter: lightTheme && item.type !== "zalo"
-                ? "drop-shadow(0 8px 18px rgba(20, 94, 112, 0.18))"
+              filter: lightTheme
+                ? isPhonePrimary
+                  ? "drop-shadow(0 8px 18px rgba(8, 121, 111, 0.24))"
+                  : isEmail
+                    ? "drop-shadow(0 8px 18px rgba(209, 107, 41, 0.2))"
+                    : "drop-shadow(0 8px 18px rgba(22, 142, 174, 0.18))"
                 : dropShadowFilters[item.type === "zalo" ? "blue" : item.color || "blue"],
             }}
             aria-label={item.label}
@@ -252,21 +271,13 @@ export function FloatingButtonItem({ item, index, lightTheme = false }: Floating
               ) : (
                 <div className={cn(
                   "flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white shadow-lg sm:h-14 sm:w-14",
-                  lightTheme
-                    ? item.type === "zalo"
-                      ? "bg-[#0068ff]"
-                      : "bg-gradient-to-br from-[#168eae] to-[#087e89]"
-                    : item.type === "phone"
-                      ? "bg-gradient-to-br from-[#E8351A] to-[#a8220f]"
-                      : item.type === "zalo"
-                        ? "bg-[#0068ff]"
-                        : "bg-gradient-to-br from-amber-400 to-amber-600"
+                  item.type === "zalo" ? "bg-[#0068ff]" : semanticButtonClass
                 )}>
-                  {item.type === "phone" && <Phone className="w-5.5 h-5.5" />}
+                  {isPhonePrimary && <FloatingPhoneIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
                   {item.type === "zalo" && <ZaloIcon className="w-7 h-7" />}
-                  {item.type === "email" && <Mail className="w-5.5 h-5.5" />}
+                  {isEmail && <FloatingEmailIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
                   {item.type !== "phone" && item.type !== "zalo" && item.type !== "email" && (
-                    <MessageSquare className="w-5.5 h-5.5" />
+                    <MessageSquare className="h-5 w-5" />
                   )}
                 </div>
               )}

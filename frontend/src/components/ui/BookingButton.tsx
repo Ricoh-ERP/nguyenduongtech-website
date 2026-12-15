@@ -66,7 +66,7 @@ export const BookingButton = ({
           ))}
       </div>
       {subtitle && (
-        <span className="text-[10px] sm:text-xs text-sky-100 font-normal mt-0.5">
+        <span className="text-site-meta sm:text-xs text-sky-100 font-normal mt-0.5">
           {subtitle}
         </span>
       )}

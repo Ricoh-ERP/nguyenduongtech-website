@@ -1,21 +1,5 @@
-# ND-IoT Platform Ecosystem (`nd-iot-platform`)
+# ND-IoT Platform Homepage Section (retired)
 
-## Purpose and audience
+The former homepage anchor `#nd-iot-platform` belonged to the removed IT–OT–ND-IoT integration section. It is not rendered or linked. General network, Auto-ID, intralogistics, Vision, and sensor categories remain under `#thiet-bi-co-loi`; AI-related logistics use cases are under `#nd-ai-solutions`.
 
-Explain the platform's three deployment/processing tiers to IT, OT, and factory infrastructure decision makers.
-
-## Current content and implementation
-
-The `edgeLayers` array in `HomeIndustrialSections.tsx` defines:
-
-1. **ND IoT Edge Plug** — field/IPC edge processing and protocol translation.
-2. **ND IoT Hub Enterprise** — on-premise factory coordination and application connectivity.
-3. **ND IoT Hub Smart Infra** — Docker-based remote/cloud deployment.
-
-The section pairs an infrastructure image (`/industries/server-infrastructure.webp`) with numbered tier descriptions and a GSAP scroll reveal.
-
-## Review constraints
-
-- Keep the tiers and their deployment contexts distinct. Do not imply all deployments run in cloud or on-premise unless copy says so.
-- Protocol and application names are marketing/technical claims; confirm current support before changing them.
-- The server image is illustrative. Preserve VI/EN parity and responsive content order.
+Do not restore the legacy anchor as a link to AI content. A dedicated ND-IoT platform section requires a direct product/content request.

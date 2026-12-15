@@ -25,7 +25,7 @@ export default function Header({ locale = "vi" }: { locale?: string }) {
 
   const loginLabel = locale === "vi" ? "Đăng nhập" : "Sign in";
   const loginClass =
-    "font-header inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border border-[#0a5c5c] bg-[#0a5c5c] px-3 py-2 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:border-[#087e89] hover:bg-[#087e89] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a5c5c] focus-visible:ring-offset-2";
+    "font-header inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border border-[#0a5c5c] bg-[#0a5c5c] px-3 py-2 text-site-copy-sm font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:border-[#087e89] hover:bg-[#087e89] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a5c5c] focus-visible:ring-offset-2";
 
   return (
     <header
@@ -96,7 +96,7 @@ export default function Header({ locale = "vi" }: { locale?: string }) {
           {!isHomepage && (
             <Link
               href={`/${locale}#contact`}
-              className="font-header whitespace-nowrap rounded-md border border-[#168eae] bg-gradient-to-r from-[#0c929b] to-[#168eae] px-3 py-2 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm transition hover:brightness-105"
+              className="font-header whitespace-nowrap rounded-md border border-[#168eae] bg-gradient-to-r from-[#0c929b] to-[#168eae] px-3 py-2 text-site-copy-sm font-bold uppercase tracking-wide text-white shadow-sm transition hover:brightness-105"
             >
               {locale === "vi" ? "Liên hệ" : "Contact"}
             </Link>
@@ -110,7 +110,7 @@ export default function Header({ locale = "vi" }: { locale?: string }) {
 
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <div
-            className={`font-header flex items-center gap-1.5 rounded border px-1.5 py-1 text-[11px] font-bold ${
+            className={`font-header flex items-center gap-1.5 rounded border px-1.5 py-1 text-site-copy-sm font-bold ${
               isHomepage
                 ? "border-[#d6e3eb] bg-white/70 text-[#536b7d]"
                 : "border-white/10 bg-white/5 text-gray-400"

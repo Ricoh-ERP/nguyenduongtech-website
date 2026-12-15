@@ -198,7 +198,7 @@ function StatCard({
           />
         </div>
       )}
-      <div className="text-xl min-[375px]:text-2xl sm:text-3xl lg:text-[38px] font-bold text-primary-600 leading-none flex items-baseline justify-center whitespace-nowrap">
+      <div className="text-xl min-[375px]:text-2xl sm:text-3xl lg:text-site-page-title font-bold text-primary-600 leading-none flex items-baseline justify-center whitespace-nowrap">
         <span>{formattedCount}</span>
         {stat.suffix && (
           <span className="text-base min-[375px]:text-lg sm:text-xl lg:text-2xl ml-0.5">

@@ -1,0 +1,250 @@
+.story {
+  --header: 80px;
+  color: #102a43;
+  background: #eff7fb;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 73% 46%,
+      #80d5e5 0%,
+      #d5edf7 27%,
+      transparent 55%
+    ),
+    linear-gradient(120deg, #fff, #e9f5fa 68%, #f9fcfd);
+}
+.stage article {
+  padding: 32px 7vw;
+  display: grid;
+  gap: 4vw;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+}
+.stage article img {
+  width: 100%;
+  height: auto;
+}
+.stage small,
+.stage footer {
+  font:
+    600 13px "JetBrains Mono",
+    monospace;
+  color: #076e7d;
+  letter-spacing: 0.06em;
+}
+.stage h2 {
+  font-size: clamp(2.5rem, 4.4vw, 5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  font-weight: 800;
+  margin: 16px 0;
+}
+.stage h2 + p {
+  font-size: clamp(1rem, 1.45vw, 1.38rem);
+  color: #36546b;
+  line-height: 1.55;
+  max-width: 32em;
+}
+.stage h2 + p + a {
+  display: inline-block;
+  font-weight: 700;
+  color: #006d78;
+  margin-top: 22px;
+  border-bottom: 1px solid;
+}
+.stage canvas,
+.stage footer,
+.poster {
+  display: none;
+}
+.story[data-cinematic-static="false"] {
+  height: calc(900svh - var(--header));
+}
+.story[data-cinematic-static="false"] .stage {
+  position: sticky;
+  top: var(--header);
+  height: calc(100svh - var(--header));
+}
+.story[data-cinematic-static="false"] :is(canvas, .poster) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.poster:after {
+  content: "";
+  position: absolute;
+  left: 72%;
+  top: 48%;
+  width: min(43.2vw, 76svh);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(150deg, #92e6f675, #014777bd),
+    url("/hero/earth-sm.webp") 99% center / auto 100%;
+  box-shadow:
+    inset -40px -40px 90px #052744,
+    0 0 50px #79d6ea;
+}
+.story[data-ready="true"] .poster {
+  visibility: hidden;
+}
+.story[data-cinematic-static="false"] article {
+  position: absolute;
+  inset: 0 auto 58px 6%;
+  width: 39%;
+  display: flex;
+  padding: 0;
+}
+.story[data-cinematic-static="false"] article:first-of-type {
+  width: 40%;
+}
+.story[data-cinematic-static="false"] article img {
+  display: none;
+}
+
+.story[data-cinematic-static="false"] footer {
+  position: absolute;
+  bottom: 20px;
+  left: 6%;
+  right: 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+@media (min-width: 900px) and (max-height: 810px) {
+  .stage h1 {
+    font-size: min(4vw, 7svh);
+  }
+  .stage h1 + p {
+    font-size: 16px;
+  }
+  .stage h1 + p + div a {
+    padding: 9px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 899px) {
+  .stage {
+    background: radial-gradient(
+      ellipse at 50% 20%,
+      #a6ddeb,
+      #e6f5fa 36%,
+      #fff 82%
+    );
+  }
+  .stage article {
+    grid-template-columns: 1fr;
+  }
+  .story[data-cinematic-static="false"] {
+    height: calc(650svh - var(--header));
+  }
+  .story[data-cinematic-static="false"] .stage article {
+    inset: 5% 60px auto 5%;
+    width: auto;
+    display: block;
+  }
+  .story[data-cinematic-static="false"] article:first-of-type {
+    width: auto;
+  }
+  .stage article section {
+    min-height: 0;
+  }
+  .stage article h1 {
+    font-size: clamp(24px, min(7.5vw, 3.85svh), 38px);
+    margin-top: 7px;
+  }
+  .stage article h1 + p {
+    font-size: clamp(14px, 1.85svh, 17px);
+    line-height: 1.36;
+    margin-top: 9px;
+  }
+  .stage article h1 + p + div {
+    margin-top: 12px;
+    gap: 6px;
+  }
+  .stage article h1 + p + div a {
+    min-height: 38px;
+    padding: 7px;
+    font-size: 12px;
+  }
+  .stage article h1 + p + div + div {
+    display: none;
+  }
+  .stage h2 {
+    font-size: clamp(28px, 7vw, 44px);
+    margin: 9px 0;
+  }
+  .stage h2 + p + a {
+    margin-top: 12px;
+  }
+  .story[data-cinematic-static="false"] footer {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    bottom: 12px;
+    gap: 7px;
+    font-size: 11px;
+  }
+  .poster:after {
+    left: 50%;
+    top: 20%;
+    width: min(64vw, 32svh);
+  }
+}
+@media (max-width: 899px) and (max-height: 760px) {
+  .stage article h1 + p {
+    display: none;
+  }
+}
+@media (min-width: 900px) {
+  .story[data-cinematic-static="false"] canvas {
+    mask-image: linear-gradient(90deg, transparent 42%, #000 50%);
+  }
+  .story[data-cinematic-static="false"] article h1 {
+    font-size: clamp(34px, min(4vw, 6.8svh), 67px);
+  }
+  .story[data-cinematic-static="false"] article h1 + p + div a {
+    padding: 10px 12px;
+    font-size: clamp(11px, 0.91vw, 14px);
+  }
+}
+@media (max-width: 899px) and (max-height: 760px) {
+  .story[data-cinematic-static="true"] article h1 + p {
+    display: block;
+  }
+}
+/* Avoid requesting the static story before motion preferences resolve.
+   With scripting disabled the seven original articles stay in normal flow. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 620px) {
+  .story:not([data-cinematic-static]) article:not(:first-of-type),
+  .story:not([data-cinematic-static]) article img {
+    display: none;
+  }
+  .story:not([data-cinematic-static]) .stage {
+    min-height: calc(100svh - var(--header));
+  }
+  .story:not([data-cinematic-static]) article:first-of-type {
+    display: flex;
+    padding: 0;
+    position: absolute;
+    inset: 0 auto 58px 6%;
+    width: 40%;
+  }
+  .story:not([data-cinematic-static]) .poster {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  @media (max-width: 899px) {
+    .story:not([data-cinematic-static]) article:first-of-type {
+      inset: auto 60px 91px 5%;
+      width: auto;
+    }
+  }
+}

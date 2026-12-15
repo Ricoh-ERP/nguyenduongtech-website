@@ -50,7 +50,7 @@ const IndicationCard = ({ item }: { item: IndicationItem }) => {
         {(isTruncated || isExpanded) && (
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="mt-3 group/btn inline-flex items-center gap-2 text-[10px] font-black text-primary-600 hover:text-primary-700 transition-all duration-200 w-fit"
+            className="mt-3 group/btn inline-flex items-center gap-2 text-site-meta font-black text-primary-600 hover:text-primary-700 transition-all duration-200 w-fit"
           >
             <span className="tracking-widest uppercase">
               {isExpanded ? "SHOW LESS" : "READ MORE"}

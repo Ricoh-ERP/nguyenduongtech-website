@@ -79,7 +79,7 @@ export default function SolutionsArchitecture({
                     {layer.components[activeLocale].map((tag, idx) => (
                       <span
                         key={idx}
-                        className="text-[10px] font-mono bg-white/5 border border-white/10 text-gray-400 px-2.5 py-1 rounded-sm uppercase"
+                        className="text-site-meta font-mono bg-white/5 border border-white/10 text-gray-400 px-2.5 py-1 rounded-sm uppercase"
                       >
                         {tag}
                       </span>

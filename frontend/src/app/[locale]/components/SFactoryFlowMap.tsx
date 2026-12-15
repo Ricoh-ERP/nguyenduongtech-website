@@ -5,14 +5,7 @@ import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  Activity,
-  Boxes,
-  CalendarDays,
-  CheckCircle2,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { Activity } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -21,7 +14,6 @@ type Stage = {
   name: { vi: string; en: string };
   action: { vi: string; en: string };
   descriptor: { vi: string; en: string };
-  icon: LucideIcon;
   accent: string;
 };
 
@@ -30,35 +22,30 @@ const stages: Record<string, Stage> = {
     name: { vi: "HOẠCH ĐỊNH", en: "PLAN" },
     action: { vi: "Lập kế hoạch", en: "Plan resources" },
     descriptor: { vi: "Đơn hàng · Năng lực · Lịch máy", en: "Orders · Capacity · Machine schedule" },
-    icon: CalendarDays,
     accent: "#267f96",
   },
   WMS: {
     name: { vi: "CẤP PHÁT", en: "SUPPLY" },
     action: { vi: "Chuẩn bị vật tư", en: "Prepare materials" },
     descriptor: { vi: "Tồn kho · Lô · Cấp chuyền", en: "Inventory · Lots · Line supply" },
-    icon: Boxes,
     accent: "#b77835",
   },
   MES: {
     name: { vi: "SẢN XUẤT", en: "EXECUTE" },
     action: { vi: "Điều hành chuyền", en: "Run production" },
     descriptor: { vi: "Lệnh sản xuất · Công đoạn", en: "Work orders · Operations" },
-    icon: Activity,
     accent: "#168b80",
   },
   QMS: {
     name: { vi: "CHẤT LƯỢNG", en: "VERIFY" },
     action: { vi: "Kiểm tra công đoạn", en: "Inspect quality" },
     descriptor: { vi: "Thông số · Kiểm tra · Truy xuất", en: "Parameters · Inspection · Trace" },
-    icon: CheckCircle2,
     accent: "#5376a5",
   },
   AES: {
     name: { vi: "TÀI SẢN · NĂNG LƯỢNG", en: "ASSET · ENERGY" },
     action: { vi: "Bảo trì & cải tiến", en: "Maintain & improve" },
     descriptor: { vi: "Thiết bị · Bảo trì · Năng lượng", en: "Assets · Maintenance · Energy" },
-    icon: Wrench,
     accent: "#4f806a",
   },
 };
@@ -674,11 +661,9 @@ export default function SFactoryFlowMap({
         <div className="flex items-center gap-3">
           <span className="inline-flex h-7 w-7 items-center justify-center border border-[#bdd3dc] bg-white text-[#087e89]"><Activity className="h-4 w-4" aria-hidden="true" /></span>
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[.12em] text-[#173a54] sm:tracking-[.16em]">Sfactory <span className="mx-1 text-[#9aafb9]">/</span> {isVi ? "Bản đồ vận hành" : "Operations map"}</p>
-            <p className="mt-0.5 text-[9px] uppercase tracking-[.1em] text-[#718999] sm:tracking-[.12em]">OT <span className="mx-1 text-[#168eae]">↔</span> IT · {isVi ? "Luồng chức năng minh họa" : "Illustrative functional flow"}</p>
+            <p className="text-site-meta font-black uppercase tracking-[.12em] text-[#173a54] sm:tracking-[.16em]">Sfactory <span className="mx-1 text-[#9aafb9]">/</span> {isVi ? "Bản đồ vận hành" : "Operations map"}</p>
           </div>
         </div>
-        <span className="border-l-2 border-[#c58a4d] pl-2 text-[9px] text-[#718999]">{isVi ? "Không hiển thị dữ liệu sản xuất thực tế" : "No live production data"}</span>
       </div>
 
       <div className="relative h-[190px] overflow-hidden bg-[#dce8ed] sm:h-[210px] lg:h-[240px]">
@@ -691,17 +676,15 @@ export default function SFactoryFlowMap({
         </svg>
         <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-3 sm:gap-4 sm:p-6 lg:p-8">
           <div className="max-w-lg text-white">
-            <span className="mb-2 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.18em] text-[#aee0df]"><span className="h-px w-7 bg-[#aee0df]" />{isVi ? "Từ hiện trường đến điều hành" : "From shopfloor to operations"}</span>
+            <span className="mb-2 inline-flex items-center gap-2 text-site-meta font-bold uppercase tracking-[.18em] text-[#aee0df]"><span className="h-px w-7 bg-[#aee0df]" />{isVi ? "Từ hiện trường đến điều hành" : "From shopfloor to operations"}</span>
             <p className="text-lg font-semibold leading-tight tracking-tight sm:text-xl lg:text-2xl">{isVi ? "Một dòng chảy xuyên suốt nhà máy" : "One connected flow across the factory"}</p>
           </div>
-          <span className="border border-white/25 bg-[#102d42]/55 px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider text-white/85">{isVi ? "Ảnh minh họa" : "Illustrative image"}</span>
         </div>
       </div>
 
       <div className="relative px-3 pb-4 pt-4 sm:px-5 sm:pb-5 sm:pt-5 lg:px-6 lg:pb-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <span className="text-[10px] font-bold uppercase tracking-[.12em] text-[#526f80] sm:text-[9px] sm:tracking-[.16em]">{isVi ? "Luồng giải pháp" : "Solution flow"}</span>
-          <span className="flex flex-wrap items-center gap-1.5 text-[9px] text-[#8297a3] sm:gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#168eae]" />{isVi ? "Luồng chính" : "Primary flow"}<span className="ml-1 h-px w-4 border-t border-dashed border-[#899ca6] sm:ml-2 sm:w-5" />{isVi ? "Vòng phản hồi" : "Feedback loop"}</span>
+          <span className="text-site-meta font-bold uppercase tracking-[.12em] text-[#526f80] sm:text-site-meta sm:tracking-[.16em]">{isVi ? "Luồng giải pháp" : "Solution flow"}</span>
         </div>
         <div className="relative">
           <div className="pointer-events-none absolute left-[18px] top-5 bottom-8 z-0 w-px bg-[#bfd3db] xl:hidden" aria-hidden="true" />
@@ -717,37 +700,30 @@ export default function SFactoryFlowMap({
             {[120, 360, 600, 840, 1080].map((cx) => <circle key={cx} cx={cx} cy="18" r="5" fill="#fff" stroke="#278fa0" strokeWidth="2" />)}
             <circle className="sfactory-flow-packet" cx="120" cy="18" r="3.5" fill="#087e89" />
           </svg>
-          <p className="mb-2 text-[10px] font-medium text-[#8297a3] md:hidden">{isVi ? "Vuốt ngang để xem 5 phân hệ →" : "Swipe to explore all 5 modules →"}</p>
+          <p className="mb-2 text-site-meta font-medium text-[#8297a3] md:hidden">{isVi ? "Vuốt ngang để xem 5 phân hệ →" : "Swipe to explore all 5 modules →"}</p>
           <div className="sfactory-stage-grid relative z-10 grid auto-cols-[84%] grid-flow-col snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:auto-cols-auto md:grid-flow-row md:grid-cols-2 md:gap-2.5 md:overflow-visible md:pb-0 xl:grid-cols-5 xl:gap-3">
             {modules.map((module, index) => {
               const stage = stages[module.code];
               if (!stage) return null;
-              const Icon = stage.icon;
               return (
-                <article key={module.code} className="sfactory-map-stage group relative grid min-w-0 snap-start grid-cols-[42px_1fr] gap-x-3 border border-[#d5e2e8] bg-white px-3.5 py-3 transition-colors duration-200 hover:border-[#78aab3] xl:block xl:min-h-[304px] xl:px-3.5 xl:pb-4 xl:pt-[54px]">
-                  <div className="relative col-span-2 -mx-1.5 mb-1 flex h-[120px] items-center justify-center overflow-hidden border-b border-[#e8eff2] bg-[linear-gradient(135deg,#f8fbfc,#edf4f6)] xl:mx-0 xl:mb-3 xl:h-[118px] xl:border xl:border-[#e1eaee]">
-                    <span className="absolute left-2 top-2 z-10 font-mono text-[8px] font-semibold tracking-[.12em] text-[#8298a3]">0{index + 1} <span className="text-[#c3d2d8]">/</span> {module.code}</span>
-                    <span className="absolute right-2 top-2 z-10 text-[8px] font-semibold uppercase tracking-[.12em]" style={{ color: stage.accent }}>{module.code === "AES" ? (isVi ? "TÀI SẢN" : "ASSETS") : stage.name[isVi ? "vi" : "en"]}</span>
-                    <StageIllustration code={module.code} />
-                  </div>
-                  <div className="col-start-2 min-w-0">
-                    <div className="mb-1 hidden items-center gap-2 xl:flex">
-                      <span className="sfactory-stage-icon flex h-7 w-7 items-center justify-center border border-[#bfd6df] bg-white text-[#087e89]"><Icon className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" /></span>
-                      <span className="font-mono text-[8px] font-semibold uppercase tracking-[.12em] text-[#718999]">0{index + 1} / {stage.name[isVi ? "vi" : "en"]}</span>
+                <article key={module.code} className="sfactory-map-stage group relative grid min-w-0 snap-start grid-cols-[42px_1fr] gap-x-3 border border-[#d5e2e8] bg-white px-3.5 py-3 transition-colors duration-200 hover:border-[#78aab3] md:min-h-[340px] xl:flex xl:min-h-[356px] xl:flex-col xl:px-3.5 xl:pb-4 xl:pt-[54px]">
+                  <div className="relative col-span-2 -mx-1.5 mb-1 flex h-[148px] flex-col items-center justify-center overflow-hidden border-b border-[#e8eff2] bg-[linear-gradient(135deg,#f8fbfc,#edf4f6)] px-2 xl:mx-0 xl:mb-3 xl:h-[156px] xl:border xl:border-[#e1eaee]">
+                    <span className="shrink-0 text-center font-mono text-site-meta font-bold tracking-[.12em] text-[#718999]">{String(index + 1).padStart(2, "0")} <span className="text-[#b5c6cd]">/</span> {module.code}</span>
+                    <div className="h-[98px] w-full shrink-0 xl:h-[112px]">
+                      <StageIllustration code={module.code} />
                     </div>
-                    <h3 className="text-[13px] font-black uppercase tracking-wide text-[#173a54] lg:text-[13px]">{module.code} <span className="font-semibold text-[#486579]">· {stage.action[isVi ? "vi" : "en"]}</span></h3>
-                    <p className="mb-1 mt-1 text-[11px] font-semibold text-[#168eae] lg:text-[11px]">{module.label}</p>
-                    <p className="mb-2 text-[12px] leading-relaxed text-[#536b7d] lg:text-[11px]">{module.body}</p>
-                    <p className="border-t border-[#e8eff2] pt-2 text-[9px] font-medium tracking-wide text-[#8195a0] lg:text-[8px]">{stage.descriptor[isVi ? "vi" : "en"]}</p>
+                    <span className="relative z-10 -mt-0.5 text-center font-mono text-site-meta font-bold uppercase tracking-[.12em]" style={{ color: stage.accent }}>{stage.name[isVi ? "vi" : "en"]}</span>
+                  </div>
+                  <div className="col-start-2 min-w-0 flex h-full flex-col xl:flex-1">
+                    <h3 className="text-site-copy font-black uppercase tracking-wide text-[#173a54] lg:text-site-copy">{module.code} <span className="font-semibold text-[#486579]">· {stage.action[isVi ? "vi" : "en"]}</span></h3>
+                    <p className="mb-1 mt-1 text-site-copy-sm font-semibold text-[#168eae] lg:text-site-copy-sm">{module.label}</p>
+                    <p className="mb-2 flex-1 text-site-copy-sm leading-relaxed text-[#536b7d] lg:text-site-copy-sm">{module.body}</p>
+                    <p className="mt-auto border-t border-[#e8eff2] pt-2 text-site-meta font-medium tracking-wide text-[#8195a0] lg:text-site-micro">{stage.descriptor[isVi ? "vi" : "en"]}</p>
                   </div>
                 </article>
               );
             })}
           </div>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#dce7ed] pt-3 text-[9px] text-[#708696] lg:text-[10px]">
-          <span className="inline-flex items-center gap-2"><span className="h-px w-7 bg-[#278fa0]" />{isVi ? "Kế hoạch → vật tư → sản xuất → chất lượng" : "Plan → materials → production → quality"}</span>
-          <span className="inline-flex items-center gap-2"><span className="h-px w-7 border-t border-dashed border-[#8197a5]" />{isVi ? "Phản hồi tài sản & năng lượng về kế hoạch" : "Asset & energy feedback into planning"}</span>
         </div>
       </div>
     </div>

@@ -66,7 +66,7 @@ export default function ErrorState({
 
       <section className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div className="max-w-2xl">
-          <div className="mb-7 inline-flex items-center gap-2 border-l-2 border-[#0c929b] bg-white/70 px-3 py-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#527084] shadow-[0_4px_18px_rgba(16,42,67,0.05)] sm:text-xs">
+          <div className="mb-7 inline-flex items-center gap-2 border-l-2 border-[#0c929b] bg-white/70 px-3 py-2 font-mono text-site-meta font-semibold tracking-[0.16em] text-[#527084] shadow-[0_4px_18px_rgba(16,42,67,0.05)] sm:text-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-[#0c929b] shadow-[0_0_10px_rgba(12,146,155,0.65)]" />
             {t.eyebrow}
           </div>
@@ -77,7 +77,7 @@ export default function ErrorState({
           <h1 className="max-w-xl text-3xl font-bold leading-[1.12] tracking-[-0.035em] text-[#102a43] sm:text-4xl lg:text-[3.25rem]">
             {isNotFound ? t.notFoundTitle : t.serverTitle}
           </h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-7 text-[#526b7c] sm:text-base">
+          <p className="mt-5 max-w-xl text-site-copy-lg leading-7 text-[#526b7c] sm:text-base">
             {isNotFound ? t.notFoundBody : t.serverBody}
           </p>
 
@@ -126,15 +126,15 @@ export default function ErrorState({
             <span className="font-mono text-[clamp(5.5rem,18vw,9.5rem)] font-semibold leading-none tracking-[-0.09em] text-[#0b6370] drop-shadow-[0_12px_22px_rgba(11,99,112,0.12)]">
               {code}
             </span>
-            <div className="mt-5 flex items-center gap-2 border-t border-[#b8d2dd] px-5 pt-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#668193] sm:text-xs">
+            <div className="mt-5 flex items-center gap-2 border-t border-[#b8d2dd] px-5 pt-3 font-mono text-site-meta font-semibold tracking-[0.2em] text-[#668193] sm:text-xs">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0c929b]" />
               {isNotFound ? "ROUTE_UNAVAILABLE" : "REQUEST_INTERRUPTED"}
             </div>
           </div>
-          <span className="absolute right-[11%] top-[13%] font-mono text-[9px] tracking-widest text-[#8aa6b4]">
+          <span className="absolute right-[11%] top-[13%] font-mono text-site-meta tracking-widest text-[#8aa6b4]">
             ND / 01
           </span>
-          <span className="absolute bottom-[12%] left-[11%] font-mono text-[9px] tracking-widest text-[#8aa6b4]">
+          <span className="absolute bottom-[12%] left-[11%] font-mono text-site-meta tracking-widest text-[#8aa6b4]">
             SYSTEM STATUS
           </span>
         </div>

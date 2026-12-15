@@ -77,7 +77,7 @@ export function WhatAreBracesSection({ data }: WhatAreBracesSectionProps) {
                       <Clock className="w-5 h-5 text-blue-600" />
                     </div>
                     <div className="flex flex-col justify-center">
-                      <div className="text-[10px] sm:text-xs text-[#165197]/70 font-bold uppercase tracking-wider mb-0.5">
+                      <div className="text-site-meta sm:text-xs text-[#165197]/70 font-bold uppercase tracking-wider mb-0.5">
                         Duration
                       </div>
                       <div className="font-bold text-[#165197] text-base sm:text-lg leading-none">
@@ -103,7 +103,7 @@ export function WhatAreBracesSection({ data }: WhatAreBracesSectionProps) {
                       <Target className="w-5 h-5 text-blue-600" />
                     </div>
                     <div className="flex flex-col justify-center">
-                      <div className="text-[10px] sm:text-xs text-[#165197]/70 font-bold uppercase tracking-wider mb-0.5">
+                      <div className="text-site-meta sm:text-xs text-[#165197]/70 font-bold uppercase tracking-wider mb-0.5">
                         Starting Age
                       </div>
                       <div className="font-bold text-[#165197] text-base sm:text-lg leading-none">

@@ -6,12 +6,16 @@ yarn-error.log*
 
 # Build output
 .next
-.next-homepage-rework-stale/
+.next-*/
 out
 dist
 build
+*.tsbuildinfo
 
 # Testing
+tests
+test-results
+playwright-report
 coverage
 .nyc_output
 *.test.ts
@@ -22,11 +26,7 @@ __tests__
 __mocks__
 
 # Environment files (will be passed as build args)
-.env
-.env.local
-.env.development
-.env.test
-.env.production.local
+.env*
 
 # Git
 .git

@@ -25,7 +25,7 @@ const chapters = [
   { vi: "Điều hành sản xuất", en: "Production operations", anchor: "sfactory" },
   { vi: "Phần mềm theo quy trình", en: "Software around workflows", anchor: "custom-software" },
   { vi: "Truy xuất tại công đoạn", en: "Traceability at the line", anchor: "traceprint" },
-  { vi: "IT · IoT · thiết bị", en: "IT · IoT · equipment", anchor: "dich-vu-si" },
+  { vi: "IT · IoT · thiết bị", en: "IT · IoT · equipment", anchor: "thiet-bi-co-loi" },
   { vi: "AI trong nghiệp vụ", en: "AI in business workflows", anchor: "nd-ai-solutions" },
   { vi: "Đồng hành triển khai", en: "Delivery with partners", anchor: "doi-tac" },
 ];

@@ -109,7 +109,7 @@ export const DecisionGuideSection = async ({ data }: DecisionGuideSectionProps) 
               <Activity className="w-5 h-5 text-primary-500" />
               Clinical Recommendations
             </h4>
-            <div className="text-xs sm:text-sm md:text-base text-[11px] sm:font-bold text-sky-700 bg-sky-100 px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 w-fit border border-sky-200">
+            <div className="text-xs sm:text-sm md:text-base text-site-copy-sm sm:font-bold text-sky-700 bg-sky-100 px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 w-fit border border-sky-200">
               <HelpCircle className="w-3.5 h-3.5" /> Quick Reference
             </div>
           </div>

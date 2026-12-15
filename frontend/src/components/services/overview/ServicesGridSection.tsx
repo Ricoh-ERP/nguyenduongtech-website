@@ -36,7 +36,7 @@ export function ServicesGridSection({ data }: ServicesGridSectionProps) {
         {/* Header + Filter */}
         <div className="mb-8 sm:mb-10 md:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <PerformanceAnimation preset="slide-up-subtle" whileInView={true}>
-            <p className="text-xs sm:text-sm md:text-base text-[10px] sm:font-bold uppercase tracking-widest text-blue-600 mb-1">
+            <p className="text-xs sm:text-sm md:text-base text-site-meta sm:font-bold uppercase tracking-widest text-blue-600 mb-1">
               All Services
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-[1.15] tracking-tight">

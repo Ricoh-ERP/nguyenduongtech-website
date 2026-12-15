@@ -1,0 +1,34 @@
+{
+  "noJS": 7,
+  "noWebGL": 7,
+  "reduced": 7,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "initial": [
+    [
+      "http://localhost:3461/hero/earth-sm.webp",
+      296292
+    ],
+    [
+      "http://localhost:3461/hero/earth.webp",
+      1319472
+    ]
+  ],
+  "timing": {
+    "fps": 35.50190822982098
+  },
+  "devtools": [
+    {
+      "name": "LayoutCount",
+      "value": 8
+    },
+    {
+      "name": "TaskDuration",
+      "value": 14.731418
+    },
+    {
+      "name": "JSHeapUsedSize",
+      "value": 12284964
+    }
+  ],
+  "contextLost": 7
+}

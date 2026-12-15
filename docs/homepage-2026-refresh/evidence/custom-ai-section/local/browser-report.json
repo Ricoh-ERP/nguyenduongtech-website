@@ -1,0 +1,243 @@
+{
+  "baseUrl": "http://127.0.0.1:3450",
+  "runs": [
+    {
+      "locale": "vi",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 1000
+      },
+      "status": 200,
+      "title": "Giải Pháp AI Nhúng Trực Tiếp Vào Lõi Nghiệp Vụ",
+      "packageCount": 3,
+      "packageLinks": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "capabilityCount": 3,
+      "selected": 1,
+      "summaries": [
+        "AQC · truy xuất serial",
+        "Bảo trì dự báo · PPE",
+        "Lỗi vải · năng suất chuyền",
+        "OCR · tồn kho · điều phối xe"
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fimages%2Fcinematic%2F06-control-center.png&w=750&q=75",
+          "loaded": true,
+          "width": 748
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Findustries%2Ftraceprint-line.webp&w=384&q=75",
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Fpv-coating-factory.jpg&w=384&q=75",
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Ftng-facility.jpg&w=384&q=75",
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Fhonda-logicom-vietnam.jpg&w=384&q=75",
+          "loaded": true,
+          "width": 280
+        }
+      ],
+      "flowPathLength": 675.998046875,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "sectionHeight": 1774,
+      "focusSelection": "02 / TRI THỨC\nTrợ lý tri thức nghiệp vụ\nTra cứu SOP, tài liệu kỹ thuật, bảo trì; hỏi tiến độ và tồn kho theo quyền.\nPRIVATE RAG\nSOP\nROLE-BASED",
+      "hoverTransform": "matrix(1, 0, 0, 1, 0, -4.0791)",
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "locale": "vi",
+      "viewport": {
+        "name": "mobile-390",
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "title": "Giải Pháp AI Nhúng Trực Tiếp Vào Lõi Nghiệp Vụ",
+      "packageCount": 3,
+      "packageLinks": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "capabilityCount": 3,
+      "selected": 1,
+      "summaries": [
+        "AQC · truy xuất serial",
+        "Bảo trì dự báo · PPE",
+        "Lỗi vải · năng suất chuyền",
+        "OCR · tồn kho · điều phối xe"
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fimages%2Fcinematic%2F06-control-center.png&w=640&q=75",
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Findustries%2Ftraceprint-line.webp&w=256&q=75",
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Fpv-coating-factory.jpg&w=256&q=75",
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Ftng-facility.jpg&w=256&q=75",
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Fhonda-logicom-vietnam.jpg&w=256&q=75",
+          "loaded": true,
+          "width": 179
+        }
+      ],
+      "flowPathLength": 675.998046875,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sectionHeight": 3058,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 1000
+      },
+      "status": 200,
+      "title": "AI Embedded Directly Into Business Operations",
+      "packageCount": 3,
+      "packageLinks": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "capabilityCount": 3,
+      "selected": 1,
+      "summaries": [
+        "AQC · serial traceability",
+        "Predictive maintenance · PPE",
+        "Fabric defects · line yield",
+        "OCR · inventory · fleet dispatch"
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fimages%2Fcinematic%2F06-control-center.png&w=750&q=75",
+          "loaded": true,
+          "width": 748
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Findustries%2Ftraceprint-line.webp&w=384&q=75",
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Fpv-coating-factory.jpg&w=384&q=75",
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Ftng-facility.jpg&w=384&q=75",
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Fhonda-logicom-vietnam.jpg&w=384&q=75",
+          "loaded": true,
+          "width": 280
+        }
+      ],
+      "flowPathLength": 675.998046875,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "sectionHeight": 1837,
+      "focusSelection": "02 / KNOWLEDGE\nPrivate business assistant\nSearch SOPs, technical and maintenance documents; ask role-aware questions about progress and stock.\nPRIVATE RAG\nSOP\nROLE-BASED",
+      "hoverTransform": "matrix(1, 0, 0, 1, 0, -4.0774)",
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "mobile-390",
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "title": "AI Embedded Directly Into Business Operations",
+      "packageCount": 3,
+      "packageLinks": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "capabilityCount": 3,
+      "selected": 1,
+      "summaries": [
+        "AQC · serial traceability",
+        "Predictive maintenance · PPE",
+        "Fabric defects · line yield",
+        "OCR · inventory · fleet dispatch"
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fimages%2Fcinematic%2F06-control-center.png&w=640&q=75",
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Findustries%2Ftraceprint-line.webp&w=256&q=75",
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Fpv-coating-factory.jpg&w=256&q=75",
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Ftng-facility.jpg&w=256&q=75",
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "src": "http://127.0.0.1:3450/_next/image?url=%2Fpartners%2Fhonda-logicom-vietnam.jpg&w=256&q=75",
+          "loaded": true,
+          "width": 179
+        }
+      ],
+      "flowPathLength": 675.998046875,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "sectionHeight": 3172,
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ],
+  "reducedMotion": {
+    "preference": true,
+    "routeInlineDashArray": "",
+    "imagesLoaded": true
+  },
+  "failures": []
+}

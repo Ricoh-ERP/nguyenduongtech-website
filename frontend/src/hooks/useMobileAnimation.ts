@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 
 /**
  * useMobileAnimation
@@ -23,22 +22,31 @@ import { useReducedMotion } from "framer-motion";
  *   <MotionDiv ...> — on mobile switches to plain <div> after hydration
  */
 export function useMobileAnimation() {
-  const prefersReduced = useReducedMotion();
-  // Must start false — SSR renders false, client first render matches → no hydration mismatch.
-  // useEffect fires after hydration to set the real value.
+  // Keep media preferences false through SSR and the first browser render.
+  // A synchronous reduced-motion read can make MotionDiv render a plain div
+  // while the server rendered motion.div, causing React hydration error #418.
   const [isMobile, setIsMobile] = useState(false);
+  const [prefersReduced, setPrefersReduced] = useState(false);
 
   useEffect(() => {
-    const mql = window.matchMedia("(max-width: 767px)");
-    setIsMobile(mql.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMobile = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+    const updateReduced = (event: MediaQueryListEvent) => setPrefersReduced(event.matches);
+
+    setIsMobile(mobileQuery.matches);
+    setPrefersReduced(reducedQuery.matches);
+    mobileQuery.addEventListener("change", updateMobile);
+    reducedQuery.addEventListener("change", updateReduced);
+    return () => {
+      mobileQuery.removeEventListener("change", updateMobile);
+      reducedQuery.removeEventListener("change", updateReduced);
+    };
   }, []);
 
   return {
     isMobile,
-    prefersReduced: !!prefersReduced,
-    shouldSimplify: isMobile || !!prefersReduced,
+    prefersReduced,
+    shouldSimplify: isMobile || prefersReduced,
   };
 }

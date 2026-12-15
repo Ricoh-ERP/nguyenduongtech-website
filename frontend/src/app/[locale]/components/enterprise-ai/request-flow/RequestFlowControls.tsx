@@ -39,7 +39,7 @@ export default function RequestFlowControls({
         <button type="button" onClick={() => onStep(-1)} aria-label={isVi ? "Lùi một mốc xử lý" : "Previous simulation stage"} className="grid h-11 w-11 shrink-0 place-items-center border border-[#b9cfd7] bg-white text-[#173a54] hover:border-[#087e89] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087e89]">
           <SkipBack className="h-4 w-4" aria-hidden="true" />
         </button>
-        <button type="button" onClick={playing ? onPause : onPlay} disabled={reducedMotion || nowMs >= durationMs} aria-label={playing ? (isVi ? "Tạm dừng mô phỏng" : "Pause simulation") : (isVi ? "Chạy mô phỏng" : "Play simulation")} className="inline-flex h-11 items-center justify-center gap-2 border border-[#087e89] bg-[#087e89] px-3 text-[12px] font-bold text-white hover:bg-[#076d77] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087e89]">
+        <button type="button" onClick={playing ? onPause : onPlay} disabled={reducedMotion || nowMs >= durationMs} aria-label={playing ? (isVi ? "Tạm dừng mô phỏng" : "Pause simulation") : (isVi ? "Chạy mô phỏng" : "Play simulation")} className="inline-flex h-11 items-center justify-center gap-2 border border-[#087e89] bg-[#087e89] px-3 text-site-copy-sm font-bold text-white hover:bg-[#076d77] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087e89]">
           {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
           {playing ? (isVi ? "Tạm dừng" : "Pause") : (isVi ? "Chạy" : "Play")}
         </button>
@@ -54,12 +54,12 @@ export default function RequestFlowControls({
       <div className="flex min-w-0 flex-wrap items-center gap-3 sm:justify-end">
         <fieldset className="flex items-center gap-1" aria-label={isVi ? "Tốc độ mô phỏng" : "Simulation speed"}>
           <legend className="sr-only">{isVi ? "Tốc độ mô phỏng" : "Simulation speed"}</legend>
-          {speeds.map((value) => <button key={value} type="button" aria-pressed={speed === value} onClick={() => onSpeed(value)} className={`h-11 min-w-12 border px-2 font-mono text-[12px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087e89] ${speed === value ? "border-[#087e89] bg-[#e5f3f3] text-[#075f68]" : "border-[#cbdbe2] bg-white text-[#526b7d] hover:border-[#087e89]"}`}>
+          {speeds.map((value) => <button key={value} type="button" aria-pressed={speed === value} onClick={() => onSpeed(value)} className={`h-11 min-w-12 border px-2 font-mono text-site-copy-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087e89] ${speed === value ? "border-[#087e89] bg-[#e5f3f3] text-[#075f68]" : "border-[#cbdbe2] bg-white text-[#526b7d] hover:border-[#087e89]"}`}>
             {value}×
           </button>)}
         </fieldset>
         <div className="min-w-28 flex-1 sm:flex-none" aria-label={`${elapsed} / ${total} ${isVi ? "giây mô phỏng" : "simulated seconds"}`}>
-          <div className="mb-1 flex items-center justify-between font-mono text-[10px] text-[#536b7d]">
+          <div className="mb-1 flex items-center justify-between font-mono text-site-meta text-[#536b7d]">
             <span>{isVi ? "THỜI GIAN MÔ PHỎNG" : "SIMULATED TIME"}</span>
             <output data-flow-clock>{elapsed}s / {total}s</output>
           </div>
@@ -68,7 +68,7 @@ export default function RequestFlowControls({
           </div>
         </div>
       </div>
-      {reducedMotion && <p className="basis-full text-[11px] leading-relaxed text-[#536b7d]">{isVi ? "Đang bật giảm chuyển động. Có thể xem từng mốc bằng các nút tiến/lùi." : "Reduced motion is enabled. Use the previous/next controls to inspect each stage."}</p>}
+      {reducedMotion && <p className="basis-full text-site-copy-sm leading-relaxed text-[#536b7d]">{isVi ? "Đang bật giảm chuyển động. Có thể xem từng mốc bằng các nút tiến/lùi." : "Reduced motion is enabled. Use the previous/next controls to inspect each stage."}</p>}
     </div>
   );
 }

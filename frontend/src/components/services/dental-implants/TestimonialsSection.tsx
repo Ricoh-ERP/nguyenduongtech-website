@@ -115,7 +115,7 @@ export function TestimonialsSection({ data }: TestimonialsSectionProps) {
                   &quot;{r.quote}&quot;
                 </p>
                 <div className="mt-8 pt-6 border-t border-slate-50 flex justify-between items-center">
-                  <span className="text-xs sm:text-sm md:text-base text-[10px] font-bold text-sky-500 uppercase tracking-widest">
+                  <span className="text-xs sm:text-sm md:text-base text-site-meta font-bold text-sky-500 uppercase tracking-widest">
                     Verified Patient
                   </span>
                   <Check size={14} className="text-sky-500" />

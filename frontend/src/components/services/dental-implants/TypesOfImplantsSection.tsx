@@ -50,7 +50,7 @@ export function TypesOfImplantsSection({ data }: TypesOfImplantsSectionProps) {
                 )}
               >
                 {opt.highlight && (
-                  <div className="absolute top-0 right-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-bl-2xl rounded-tr-[2rem] bg-gradient-to-r from-sky-500 to-[#165197] text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest shadow-md z-10">
+                  <div className="absolute top-0 right-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-bl-2xl rounded-tr-[2rem] bg-gradient-to-r from-sky-500 to-[#165197] text-white text-site-meta sm:text-xs font-bold uppercase tracking-widest shadow-md z-10">
                     <Star size={12} className="text-sky-200" />{" "}
                     {opt.title?.includes("All-on-4")
                       ? "HIGHLY RECOMMENDED"

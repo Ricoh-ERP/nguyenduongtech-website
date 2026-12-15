@@ -173,7 +173,7 @@ export function RecognizedExcellence({
                         </div>
                         {/* Number + label — right */}
                         <div className="flex flex-col">
-                          <p className="text-xl min-[375px]:text-2xl sm:text-3xl lg:text-[38px] font-bold text-[#165197] leading-none mb-2">
+                          <p className="text-xl min-[375px]:text-2xl sm:text-3xl lg:text-site-page-title font-bold text-[#165197] leading-none mb-2">
                             {shouldSimplify ? (
                               (stat.value ?? stat.number)
                             ) : (

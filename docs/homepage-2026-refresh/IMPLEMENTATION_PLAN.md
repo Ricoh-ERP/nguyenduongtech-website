@@ -1,63 +1,58 @@
-# Homepage 2026 Refresh — Implementation Plan
+# Homepage 2026 Refresh — Current Implementation Plan
 
 ## Goal and constraints
 
-Translate the supplied 2026 HTML copy into the existing localized Next.js homepage and present its manufacturing/software/AI story through one shared industrial scene. Keep the approved light ice-blue/white palette and navy/teal typography. Preserve the customer/partner section, established section anchors, navigation, form modal, contact controls, chat integration, and all unrelated work. Keep “Biến dữ liệu doanh nghiệp thành năng lực ra quyết định” unmounted while that section is unfinished.
+Keep the approved light industrial homepage, bilingual business content, navigation, anchors, CTA/form behavior, customers/partners, and all downstream sections. Replace the mounted seven-chapter Blender/WebGL hero with a cinematic photo-driven scroll story built from the supplied images in frontend/public/images/cinematic/.
 
-The 3D scene is an explanatory illustration, not a customer facility, real digital twin, telemetry view, or operational integration. Semantic HTML remains the source of business content and calls to action.
+The existing Blender implementation remains in source as a recoverable baseline but is not mounted. Photos are AI-generated industrial illustrations, not verified customer facilities, live telemetry, or operational integration.
 
-## Sequential phases and completion gates
+## Sequential implementation phases
 
-### Phase 0 — Repository and business review
+### Phase 0 — Repository and asset baseline
 
-- Read repository instructions, existing homepage/agent docs, section composition, package manifests, visual system, localized copy, the user-provided HTML, and current local worktree status.
-- Preserve all pre-existing modified and untracked content. Do not merge, push, or deploy.
-- Use the existing 52-site review at RESEARCH_52_SITES.md; avoid repeating the whole inventory. Pull forward applicable industrial and 2026 scroll-story patterns.
-- Gate: content map, page ownership, palette, branch state, and responsive constraints recorded.
+- Check repository instructions, current branch/worktree, homepage component ownership, dependencies, UI conventions, and all supplied image compositions.
+- Preserve pre-existing work and user-provided image files. Do not clean, reset, push, merge, or deploy.
+- Reuse GSAP, ScrollTrigger, @gsap/react, and Next Image; do not add a 3D or animation dependency.
+- Gate: record the active hero owner, seven content/anchor IDs, image mapping, image dimensions, and responsive constraints.
 
-### Phase 1 — Visual concept
+### Phase 1 — One-chapter proof of concept
 
-- Use the existing Stitch project and light industrial design system to inspect a full-width, sticky hero stage with one central industrial scene and compact semantic copy overlays.
-- Compare generated frames with the actual website. Treat a broken or incomplete AI-generated frame as a draft, never acceptance evidence.
-- Gate: existing website tokens and actual rendered model—not generated mockup markup—set the production target.
+- Build the pinned photo stage around 03-manufacturing.png with bounded zoom/pan, a reversible ScrollTrigger timeline, native chapter copy, and an SVG text-mask opening.
+- Preview the actual local page in the browser at desktop and mobile widths. Refine crop, contrast, type placement, and transitions from screenshots.
+- Gate: the manufacturing scene reads clearly, the headline/CTAs remain accessible, and reverse scrolling does not jump or leave stale styles.
 
-### Phase 2 — Original industrial scene
+### Phase 2 — Seven-chapter story
 
-- Build a separate named scene in connected Blender without editing the existing office scene.
-- Include CNC cells, operator station, conveyor and products, robot, TracePrint portal/sensors, AGV, warehouse rack, edge cabinet, and platform details.
-- Export one compact GLB with stable actor node names and a matching static render. Keep the visitor-visible scene explicitly illustrative.
-- Gate: review Blender render, verify GLB size/nodes, and return the original office scene as the active scene.
+- Map the existing chapters without changing their copy, IDs, anchor destinations, or order.
+- Use Master Image for overview; then 03-manufacturing, 02-factory-interior, 05-print-station, 04-warehouse, 06-control-center, and 07-connected-ecosystem. Omit 01-factory-exterior from this seven-scene sequence.
+- Define per-image desktop/mobile crop, focal origin, pan, and zoom. Use image wipes, crossfades, and typography transitions without large opaque cards or excessive zoom.
+- Preload the first image and progressively request later scenes through Next Image optimization.
+- Gate: each scene communicates its matching chapter while preserving the current light industrial visual language.
 
-### Phase 3 — Shared web experience
+### Phase 3 — Responsive, accessible, and fallback behavior
 
-- Make HomepageFactoryExperience.tsx own the hero only; render one R3F Canvas and one shared model in a sticky full-width stage, followed by the existing detailed solution sections in normal flow.
-- Drive seven reversible chapter stops from the hero's normalized scroll range. A passive scroll listener owns progress; GSAP smooths the camera and animates authored robot joints, conveyor rollers/products, beacon, and AGV. Pause actor loops and rendering offscreen; preserve the current chapter when responsive dimensions change.
-- Keep the opening hero copy and CTAs in an overlay, add concise bilingual copy for the other six stops, and retain links to the matching detail-section anchors.
-- Preserve the header, business sections, customer/partner content, existing anchors, inquiry modal, contact actions, chat, and full-width CTA.
-- Below 1280px, under reduced motion, or on WebGL/model failure, keep the sticky stage and chapter copy with the same-scene poster instead of mounting a hidden Canvas.
-- Gate: both locales render; no new runtime dependency, backend endpoint, customer claim, or fake telemetry.
+- Keep one pinned stage across six viewport-height intervals. The single timeline controls scene transforms, chapter copy, and the active step; direct chapter links seek to the corresponding progress point.
+- On resize/orientation changes, retain story progress and remeasure the ScrollTrigger. Keep all scene content in native HTML.
+- Reduced-motion users receive seven static photo-and-copy chapters in normal flow; server-rendered opening content and no-JavaScript copy remain readable.
+- Gate: VI/EN, keyboard navigation, reverse scroll, resize preservation, reduced motion, responsive crop, and overflow pass.
 
-### Phase 4 — Preview and acceptance
+### Phase 4 — Verification and evidence
 
-- Run type-check, scoped ESLint, and production build. Preview VI and EN locally.
-- Inspect the full-width scene/copy overlay and all seven scroll stops at 1440px; inspect 1280/1024/tablet/mobile widths, chapter retention on resize, reduced motion, static fallback, and browser console.
-- Verify anchor buttons, modal/CTA, customer content, hidden Enterprise AI, responsive overflow, WebGL model request and animation states. Capture stills and a short QA recording; review actual rendered evidence and record limitations.
-- Use HyperFrames only for deterministic QA evidence if it can capture the real page without changing product UI. Do not create a marketing video.
-- Gate: document actual results and any unmet acceptance items in PROGRESS.md.
+- Run the cinematic mapping/assets test, legacy Blender asset test, type-check, scoped ESLint, isolated production build, and Playwright against the local production preview.
+- Capture each chapter at its active scroll position, plus opening, mobile, reduced-motion, and EN stills. Record image response formats, browser/page errors, and responsive dimensions.
+- Gate: report actual results and remaining limitations in PROGRESS.md; do not claim browser acceptance until the rendered screenshots and interactions have been inspected.
 
 ### Phase 5 — Release
 
-- Keep local changes on the existing branch. No commit, merge, push, production build publication, or deployment without explicit authorization.
+- Keep the implementation local. No production deployment, merge, push, or commit without explicit authorization.
 
 ## Tool roles
 
-- Stitch: layout exploration and design-system reference, not production-code authority.
-- Blender MCP: original 3D scene authoring and review, leaving the existing office scene intact.
-- GSAP / @gsap/react: scoped scene actor motion and reversible hero-scroll-derived camera progression.
-- HyperFrames and Video Shotcraft: short evidence capture only if usable for actual QA; no promotional video scope.
-- GitHub MCP: read-only repository/base-branch review; no remote writes.
-- Playwright/Chrome browser: local production-preview checks, screenshots, and page-error review.
+- GSAP / ScrollTrigger / @gsap/react: one scoped, reversible pinned-story timeline.
+- Next Image: local responsive crops, priority opening image, progressive WebP/AVIF optimization.
+- Playwright / Chrome: production-mode preview, screenshots, responsive interaction checks, and browser error review.
+- Existing Blender and 3D tools: not used for this photo-driven feature.
 
 ## Acceptance status
 
-Track each phase in PROGRESS.md. Keep implementation status distinct from browser-verified acceptance; do not mark full acceptance while a required viewport or interaction remains unreviewed.
+Keep implementation status distinct from browser-verified acceptance. Track each phase and evidence location in PROGRESS.md. Existing business sections, navigation, customer content, and inquiry behavior must remain intact.

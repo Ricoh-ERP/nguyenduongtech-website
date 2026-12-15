@@ -117,7 +117,7 @@ export function ProcedureSection({ data }: ProcedureSectionProps) {
                     <div className="lg:hidden text-sky-400 font-bold text-sm sm:text-base tracking-[0.2em] uppercase">
                       {activeStep + 1} / {steps.length}
                     </div>
-                    <h3 className="text-3xl sm:text-4xl lg:text-[48px] font-bold text-white leading-[1.15] tracking-tight">
+                    <h3 className="text-3xl sm:text-4xl lg:text-site-display font-bold text-white leading-[1.15] tracking-tight">
                       {currentStep.title}
                     </h3>
                     <p className="text-lg sm:text-lg md:text-xl text-white/70 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">

@@ -1,0 +1,1496 @@
+{
+  "baseUrl": "http://127.0.0.1:3427",
+  "browser": "Chromium 156.0.8078.4",
+  "routes": [
+    {
+      "locale": "vi",
+      "route": "",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 236,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 15,
+        "p90": 18,
+        "under14": 25,
+        "atMost12": 9
+      },
+      "headingPx": 64.8,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "",
+      "width": 390,
+      "status": 200,
+      "url": "/vi",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 231,
+      "fontPx": {
+        "p10": 12,
+        "median": 15,
+        "p90": 16,
+        "under14": 45,
+        "atMost12": 34
+      },
+      "headingPx": 30.42,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/about",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi/about",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 96,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16,
+        "p90": 21.312,
+        "under14": 17,
+        "atMost12": 0
+      },
+      "headingPx": 64,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/about",
+      "width": 390,
+      "status": 200,
+      "url": "/vi/about",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 84,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 24,
+        "under14": 22,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/blog",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi/blog",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 74,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 18,
+        "p90": 19,
+        "under14": 14,
+        "atMost12": 0
+      },
+      "headingPx": 56,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/blog",
+      "width": 390,
+      "status": 200,
+      "url": "/vi/blog",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 62,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 18,
+        "under14": 18,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/blog/future-of-computer-vision-in-hse",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi/blog/future-of-computer-vision-in-hse",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 48,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16.992,
+        "p90": 18,
+        "under14": 5,
+        "atMost12": 0
+      },
+      "headingPx": 56,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/blog/future-of-computer-vision-in-hse",
+      "width": 390,
+      "status": 200,
+      "url": "/vi/blog/future-of-computer-vision-in-hse",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 36,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 16,
+        "under14": 9,
+        "atMost12": 0
+      },
+      "headingPx": 32,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/case-studies",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi/case-studies",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 60,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16,
+        "p90": 19,
+        "under14": 8,
+        "atMost12": 0
+      },
+      "headingPx": 56,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/case-studies",
+      "width": 390,
+      "status": 200,
+      "url": "/vi/case-studies",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 48,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 24,
+        "under14": 12,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/pricing",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi/pricing",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 60,
+      "fontPx": {
+        "p10": 14,
+        "median": 16,
+        "p90": 18,
+        "under14": 6,
+        "atMost12": 0
+      },
+      "headingPx": 56,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/pricing",
+      "width": 390,
+      "status": 200,
+      "url": "/vi/pricing",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 48,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 16,
+        "under14": 10,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/solutions",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi/solutions",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 101,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16,
+        "p90": 19,
+        "under14": 20,
+        "atMost12": 0
+      },
+      "headingPx": 64,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/solutions",
+      "width": 390,
+      "status": 200,
+      "url": "/vi/solutions",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 89,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 20,
+        "under14": 24,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/solutions/visionguard",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi/solutions/visionguard",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 107,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 15.552,
+        "p90": 21.312,
+        "under14": 33,
+        "atMost12": 0
+      },
+      "headingPx": 64,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/solutions/visionguard",
+      "width": 390,
+      "status": 200,
+      "url": "/vi/solutions/visionguard",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 95,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 24,
+        "under14": 37,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/technology",
+      "width": 1440,
+      "status": 200,
+      "url": "/vi/technology",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 77,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16,
+        "p90": 21.312,
+        "under14": 14,
+        "atMost12": 0
+      },
+      "headingPx": 64,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "vi",
+      "route": "/technology",
+      "width": 390,
+      "status": 200,
+      "url": "/vi/technology",
+      "title": "ND System | Số hóa thực chiến cho doanh nghiệp sản xuất",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 65,
+      "fontPx": {
+        "p10": 12,
+        "median": 15,
+        "p90": 24,
+        "under14": 18,
+        "atMost12": 8
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "",
+      "width": 1440,
+      "status": 200,
+      "url": "/en",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 236,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 15,
+        "p90": 18,
+        "under14": 25,
+        "atMost12": 9
+      },
+      "headingPx": 64.8,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "",
+      "width": 390,
+      "status": 200,
+      "url": "/en",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 231,
+      "fontPx": {
+        "p10": 12,
+        "median": 15,
+        "p90": 16,
+        "under14": 45,
+        "atMost12": 34
+      },
+      "headingPx": 30.42,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/about",
+      "width": 1440,
+      "status": 200,
+      "url": "/en/about",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 96,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16,
+        "p90": 21.312,
+        "under14": 17,
+        "atMost12": 0
+      },
+      "headingPx": 64,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/about",
+      "width": 390,
+      "status": 200,
+      "url": "/en/about",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 84,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 24,
+        "under14": 22,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/blog",
+      "width": 1440,
+      "status": 200,
+      "url": "/en/blog",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 74,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 18,
+        "p90": 19,
+        "under14": 14,
+        "atMost12": 0
+      },
+      "headingPx": 56,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/blog",
+      "width": 390,
+      "status": 200,
+      "url": "/en/blog",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 62,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 18,
+        "under14": 18,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/blog/future-of-computer-vision-in-hse",
+      "width": 1440,
+      "status": 200,
+      "url": "/en/blog/future-of-computer-vision-in-hse",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 48,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16.992,
+        "p90": 18,
+        "under14": 5,
+        "atMost12": 0
+      },
+      "headingPx": 56,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/blog/future-of-computer-vision-in-hse",
+      "width": 390,
+      "status": 200,
+      "url": "/en/blog/future-of-computer-vision-in-hse",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 36,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 16,
+        "under14": 9,
+        "atMost12": 0
+      },
+      "headingPx": 32,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/case-studies",
+      "width": 1440,
+      "status": 200,
+      "url": "/en/case-studies",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 60,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16,
+        "p90": 19,
+        "under14": 8,
+        "atMost12": 0
+      },
+      "headingPx": 56,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/case-studies",
+      "width": 390,
+      "status": 200,
+      "url": "/en/case-studies",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 48,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 24,
+        "under14": 12,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/pricing",
+      "width": 1440,
+      "status": 200,
+      "url": "/en/pricing",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 60,
+      "fontPx": {
+        "p10": 14,
+        "median": 16,
+        "p90": 18,
+        "under14": 6,
+        "atMost12": 0
+      },
+      "headingPx": 56,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/pricing",
+      "width": 390,
+      "status": 200,
+      "url": "/en/pricing",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 48,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 16,
+        "under14": 10,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/solutions",
+      "width": 1440,
+      "status": 200,
+      "url": "/en/solutions",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 101,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16,
+        "p90": 19,
+        "under14": 20,
+        "atMost12": 0
+      },
+      "headingPx": 64,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/solutions",
+      "width": 390,
+      "status": 200,
+      "url": "/en/solutions",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 89,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 20,
+        "under14": 24,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/solutions/visionguard",
+      "width": 1440,
+      "status": 200,
+      "url": "/en/solutions/visionguard",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 107,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 15.552,
+        "p90": 21.312,
+        "under14": 33,
+        "atMost12": 0
+      },
+      "headingPx": 64,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/solutions/visionguard",
+      "width": 390,
+      "status": 200,
+      "url": "/en/solutions/visionguard",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 95,
+      "fontPx": {
+        "p10": 13,
+        "median": 15,
+        "p90": 24,
+        "under14": 37,
+        "atMost12": 0
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/technology",
+      "width": 1440,
+      "status": 200,
+      "url": "/en/technology",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "visibleTextElements": 77,
+      "fontPx": {
+        "p10": 13.248,
+        "median": 16,
+        "p90": 21.312,
+        "under14": 14,
+        "atMost12": 0
+      },
+      "headingPx": 64,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    },
+    {
+      "locale": "en",
+      "route": "/technology",
+      "width": 390,
+      "status": 200,
+      "url": "/en/technology",
+      "title": "ND System | Practical Digitalization for Manufacturers",
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "visibleTextElements": 65,
+      "fontPx": {
+        "p10": 12,
+        "median": 15,
+        "p90": 24,
+        "under14": 18,
+        "atMost12": 8
+      },
+      "headingPx": 40,
+      "navPx": 14,
+      "hasMain": true,
+      "hasBodyText": true
+    }
+  ],
+  "responsive": [
+    {
+      "width": 1920,
+      "viewportWidth": 1920,
+      "documentWidth": 1920,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        }
+      ],
+      "headingPx": 67.2
+    },
+    {
+      "width": 1440,
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        }
+      ],
+      "headingPx": 64.8
+    },
+    {
+      "width": 1280,
+      "viewportWidth": 1280,
+      "documentWidth": 1280,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        }
+      ],
+      "headingPx": 57.6
+    },
+    {
+      "width": 1024,
+      "viewportWidth": 1024,
+      "documentWidth": 1024,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "rect",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        }
+      ],
+      "headingPx": 46.08
+    },
+    {
+      "width": 820,
+      "viewportWidth": 820,
+      "documentWidth": 820,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "rect",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        }
+      ],
+      "headingPx": 39.2
+    },
+    {
+      "width": 768,
+      "viewportWidth": 768,
+      "documentWidth": 768,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "rect",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        }
+      ],
+      "headingPx": 39.2
+    },
+    {
+      "width": 720,
+      "viewportWidth": 720,
+      "documentWidth": 720,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "rect",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        }
+      ],
+      "headingPx": 39.2
+    },
+    {
+      "width": 430,
+      "viewportWidth": 430,
+      "documentWidth": 430,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "rect",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        }
+      ],
+      "headingPx": 33.54
+    },
+    {
+      "width": 390,
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "flex shrink-0 items-center gap-2 lg:hidden"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "className": "rounded p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e89] text-[#3959"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        }
+      ],
+      "headingPx": 30.42
+    },
+    {
+      "width": 360,
+      "viewportWidth": 360,
+      "documentWidth": 360,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "rect",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        }
+      ],
+      "headingPx": 29.6
+    },
+    {
+      "width": 320,
+      "viewportWidth": 320,
+      "documentWidth": 320,
+      "overflowNodes": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "rect",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        },
+        {
+          "tag": "IMG",
+          "id": "",
+          "className": "cinematic-factory_photo__efDni"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "cinematic-factory_mediaPlane__bLgUA"
+        }
+      ],
+      "headingPx": 29.6
+    },
+    {
+      "width": 1920,
+      "reducedMotion": true,
+      "viewportWidth": 1920,
+      "documentWidth": 1920,
+      "staticStory": true
+    },
+    {
+      "width": 1440,
+      "reducedMotion": true,
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "staticStory": true
+    },
+    {
+      "width": 1024,
+      "reducedMotion": true,
+      "viewportWidth": 1024,
+      "documentWidth": 1024,
+      "staticStory": true
+    },
+    {
+      "width": 820,
+      "reducedMotion": true,
+      "viewportWidth": 820,
+      "documentWidth": 820,
+      "staticStory": true
+    },
+    {
+      "width": 390,
+      "reducedMotion": true,
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "staticStory": true
+    },
+    {
+      "width": 320,
+      "reducedMotion": true,
+      "viewportWidth": 320,
+      "documentWidth": 320,
+      "staticStory": true
+    }
+  ],
+  "interactions": [
+    {
+      "width": 1440,
+      "menuId": "factory-solutions-wide-menu",
+      "options": 4,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "navigationFontPx": 14,
+      "hover": true,
+      "clickAfterHover": true,
+      "keyboardOpen": true,
+      "escapeDismissed": true
+    },
+    {
+      "width": 1024,
+      "menuId": "factory-solutions-compact-menu",
+      "options": 4,
+      "documentWidth": 1024,
+      "viewportWidth": 1024,
+      "navigationFontPx": 14,
+      "hover": true,
+      "clickAfterHover": true,
+      "keyboardOpen": true,
+      "escapeDismissed": true
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "networkChurn": [],
+    "knownChat": []
+  },
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:3427/vi?_rsc=fovu8",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi/blog/future-of-computer-vision-in-hse?_rsc=fovu8",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi/blog/workflow-automation-for-livestream-commerce?_rsc=fovu8",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi/blog/human-in-the-loop-governance-in-ai?_rsc=fovu8",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi?_rsc=fovu8",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi/blog/future-of-computer-vision-in-hse?_rsc=fovu8",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi?_rsc=184dn",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi/blog?_rsc=184dn",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi?_rsc=184dn",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi?_rsc=1wgtz",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi?_rsc=jf5wu",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi?_rsc=jf5wu",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/vi?_rsc=13ep6",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en?_rsc=1qval",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en/blog/future-of-computer-vision-in-hse?_rsc=1qval",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en/blog/workflow-automation-for-livestream-commerce?_rsc=1qval",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en/blog/human-in-the-loop-governance-in-ai?_rsc=1qval",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en?_rsc=18kcq",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en?_rsc=18kcq",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en?_rsc=1wqas",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en?_rsc=1a0io",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en/solutions?_rsc=1a0io",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:3427/en?_rsc=1a0io",
+      "error": "net::ERR_ABORTED"
+    }
+  ]
+}

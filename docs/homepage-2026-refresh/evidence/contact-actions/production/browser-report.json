@@ -1,0 +1,158 @@
+{
+  "url": "http://100.109.54.207:18443/vi",
+  "browser": "Chromium 156.0.8078.4",
+  "viewports": [
+    {
+      "status": 200,
+      "inner": {
+        "w": 1440,
+        "h": 900
+      },
+      "documentWidth": 1440,
+      "buttons": [
+        {
+          "label": "Gọi điện tư vấn",
+          "x": 1356,
+          "y": 680,
+          "w": 65,
+          "h": 65,
+          "display": "block",
+          "opacity": "1",
+          "svgParts": 3
+        },
+        {
+          "label": "Gửi Email",
+          "x": 1360,
+          "y": 752,
+          "w": 56,
+          "h": 56,
+          "display": "block",
+          "opacity": "1",
+          "svgParts": 4
+        },
+        {
+          "label": "Close chat",
+          "x": 1264,
+          "y": 372,
+          "w": 30,
+          "h": 30,
+          "display": "flex",
+          "opacity": "1",
+          "svgParts": 1
+        },
+        {
+          "label": "Send message",
+          "x": 1252,
+          "y": 796,
+          "w": 30,
+          "h": 30,
+          "display": "flex",
+          "opacity": "1",
+          "svgParts": 1
+        },
+        {
+          "label": "Open OMNISYNC AI Assistant",
+          "x": 1360,
+          "y": 820,
+          "w": 56,
+          "h": 56,
+          "display": "flex",
+          "opacity": "1",
+          "svgParts": 10
+        }
+      ],
+      "screenshot": "../docs/homepage-2026-refresh/evidence/contact-actions/production/vi-1440.png"
+    },
+    {
+      "status": 200,
+      "inner": {
+        "w": 390,
+        "h": 844
+      },
+      "documentWidth": 390,
+      "buttons": [
+        {
+          "label": "Open menu",
+          "x": 368,
+          "y": 24,
+          "w": 32,
+          "h": 32,
+          "display": "block",
+          "opacity": "1",
+          "svgParts": 3
+        },
+        {
+          "label": "Gọi điện tư vấn",
+          "x": 334,
+          "y": 688,
+          "w": 44,
+          "h": 44,
+          "display": "block",
+          "opacity": "1",
+          "svgParts": 3
+        },
+        {
+          "label": "Gửi Email",
+          "x": 334,
+          "y": 738,
+          "w": 44,
+          "h": 44,
+          "display": "block",
+          "opacity": "1",
+          "svgParts": 4
+        },
+        {
+          "label": "Maximize chat",
+          "x": 297,
+          "y": 859,
+          "w": 32,
+          "h": 32,
+          "display": "flex",
+          "opacity": "1",
+          "svgParts": 4
+        },
+        {
+          "label": "Close chat",
+          "x": 341,
+          "y": 859,
+          "w": 32,
+          "h": 32,
+          "display": "flex",
+          "opacity": "1",
+          "svgParts": 1
+        },
+        {
+          "label": "Send message",
+          "x": 328,
+          "y": 1538,
+          "w": 32,
+          "h": 32,
+          "display": "flex",
+          "opacity": "1",
+          "svgParts": 1
+        },
+        {
+          "label": "Open OMNISYNC AI Assistant",
+          "x": 334,
+          "y": 788,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "opacity": "1",
+          "svgParts": 10
+        }
+      ],
+      "screenshot": "../docs/homepage-2026-refresh/evidence/contact-actions/production/vi-390.png"
+    }
+  ],
+  "errors": [],
+  "interactions": {
+    "launcherOpened": true,
+    "dialogCloseDismissed": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "openStateDialogScreenshot": "../docs/homepage-2026-refresh/evidence/contact-actions/production/chat-open-mobile.png"
+  }
+}

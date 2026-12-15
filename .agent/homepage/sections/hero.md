@@ -1,29 +1,25 @@
-# Hero — Seven-step factory story (`gioi-thieu`)
+# Hero — Industrial orbit
 
-## Purpose and audience
+## Ownership
 
-Introduce ND System's software ecosystem and embedded AI offer to manufacturing and logistics enterprises, then help visitors understand how factory operations, software, traceability, IoT, AI, and implementation fit together.
+The localized homepage wraps HomeHero with industrial-orbit/IndustrialOrbitExperience. Keep the one H1, intro copy and both links in page.tsx. The hero owns #gioi-thieu. The software and AI CTAs go directly to #software and #nd-ai-solutions. Preserve all detailed sections outside the sticky stage.
 
-## Current message and locale
+factory-story-config.ts owns IDs, labels, summaries and destinations. cinematic-story-config.ts supplies photos and alt text. The exterior image bridges the globe and overview without adding a navigation step.
 
-`page.tsx` passes the bilingual hero tagline, title, subtitle, and two CTA labels to `HomeHero`. The first story stop keeps this approved positioning and the destinations `#software` and `#nd-ai-solutions`. The other six short chapter messages live in `factory-story-config.ts`; detailed business content remains in `HomeIndustrialSections.tsx` below the hero.
+- The image sequence is: overview / Master Image, operations / 03-manufacturing, workflow / 02-factory-interior, traceability / 05-print-station, connected / 04-warehouse, intelligence / 06-control-center, partners / 07-connected-ecosystem.
+- Photos are illustrative AI-generated imagery, not verified customer sites or live factory telemetry.
 
-## Layout and interaction
+## One reversible scene
 
-- `HomepageFactoryExperience.tsx` owns one full-width, sticky stage spanning the hero's seven scroll intervals. The factory model stays central; chapter copy appears in a compact light overlay. There is no separate right-side scene rail.
-- Normal page scroll determines chapter progress. One passive scroll handler updates the active chapter and the canonical progress value; GSAP smooths the camera through the matching focus frames and runs the existing robot, conveyor, product, beacon, and AGV loops.
-- Chapter navigation is keyboard-operable and scrolls to its matching stop. The anchor in each chapter config points to the corresponding detailed section for no-JavaScript fallback.
-- The story exits naturally into the existing solution sections. Do not move those sections into the sticky stage or change their IDs as part of hero work.
+- story.ts resolves progress from one ScrollTrigger into chapter, orbit, globe rotation, energy and regional illumination. Stage height reserves eight desktop or 5.5 narrow viewport lengths below the 80px header. Use photoStop() to convert original chapter positions to the longer story. Preserve physical scroll distance between photos. Navigation uses these mapped stops and native anchors.
+- scene.ts owns a single Three.js renderer. Only scroll, layout and asset events repaint it. The globe and foreground photo group share a camera. A second pass clears depth before drawing the transparent photos in focus order. The first light touches Vietnam. 48 illustrative sites and deterministic phases demonstrate AI diffusion without implying deployment coverage.
+- power.ts builds the dark processor face and smaller red AI badges once using canvas textures. The beam travels from the chip contact to Vietnam. Two rings and a shader wave propagate from there. The 48 sites activate in a geographic sweep with one red pulse per site. Neighboring chips can move to a free side of the exact flare. The globe turns 360 degrees after impact before any photo becomes visible. Keep all motion reversible with no idle loop.
+- shaders.ts shades relief, graticule and land dots. Local earth.webp and earth-sm.webp derive from [Natural Earth II shaded relief with water](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/), [public domain](https://www.naturalearthdata.com/about/terms-of-use/).
+- Images enter on an inclined elliptical orbit. Keep the active plane readable and the copy clear. Mobile placement accounts for measured intro height. Use the Next image optimizer and dispose distant textures.
+- The server renders seven articles. Reduced motion, short windows below 620px, disabled JS and unavailable WebGL retain normal document flow. Context loss releases the scene and restores static content.
 
-## Media and fallback
+## Recovery and QA
 
-- Shared model: `/models/nd-system-factory.glb`; transparent fallback poster: `/hero/nd-system-factory-poster-cutout.webp` (about 114 KB), edited from the same illustrative scene render.
-- At >=1280px with motion enabled, use one full-stage R3F Canvas. At narrower widths, reduced motion, no-JS, or WebGL/model failure, retain the poster and semantic copy without mounting a hidden Canvas.
-- Keep `/homepage_hero_bg.png` as a restrained cover background behind the model. The scene is illustrative and is not live factory telemetry or a named customer's facility.
-- The previous `/hero/nd-system-factory-overview.mp4` and poster remain unmounted. The server route's fixed developer-machine asset-copy block is a known environment dependency; do not assume those source files exist elsewhere.
+Restore CinematicFactoryExperience as the page wrapper to recover the photo experience. Preserve its CSS imported by HomeHero and the dormant HomepageFactoryExperience GLB baseline. The old cinematic-story-browser.mjs targets the photo version. Run the current npm browser script against a production preview per TECH_STACK.md.
 
-## Review constraints
-
-- Preserve the light industrial palette, current hero copy, bilingual meaning, title hierarchy, CTAs, customer section, and all downstream anchors.
-- Keep the model visually dominant without covering its key equipment with copy. Use overlays to integrate text with the scene; never reintroduce a boxed 3D column.
-- Verify all seven stops, forward/reverse scroll, direct chapter navigation, desktop Canvas, tablet/mobile poster, reduced motion, no-JS, and WebGL-failure fallback. Capture browser screenshots and a short real interaction recording.
+Review [evidence](../../../docs/homepage-2026-refresh/evidence/orbit-power/) for VI and EN, responsive text, chapter stops, backwards scrolling and fallback. Test real GPU frame pacing separately from software-rendered Chromium.

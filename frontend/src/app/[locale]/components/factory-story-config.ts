@@ -66,7 +66,7 @@ export const factoryChapters: FactoryChapter[] = [
   },
   {
     id: "connected",
-    anchor: "dich-vu-si",
+    anchor: "thiet-bi-co-loi",
     vi: "IT · IoT · thiết bị",
     en: "IT · IoT · equipment",
     summaryVi: "Kết nối máy móc, cảm biến và ứng dụng qua hạ tầng edge tại hiện trường.",

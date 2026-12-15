@@ -110,7 +110,7 @@ export const ServiceIndexMenu = ({
             <div
               className={`flex items-center overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isExpanded ? "max-w-[300px] opacity-100 ml-3 pr-4" : "max-w-0 opacity-0 ml-0 pr-0"}`}
             >
-              <span className="text-[12px] font-black uppercase tracking-[0.15em] text-[#165197] leading-none whitespace-nowrap">
+              <span className="text-site-copy-sm font-black uppercase tracking-[0.15em] text-[#165197] leading-none whitespace-nowrap">
                 {serviceName}
               </span>
               <ChevronDown
@@ -138,12 +138,12 @@ export const ServiceIndexMenu = ({
                       />
                       <div className="flex items-center gap-3">
                         <span
-                          className={`text-[11px] font-black tabular-nums transition-colors ${isActive ? "text-[#165197]/60" : "text-slate-300"}`}
+                          className={`text-site-copy-sm font-black tabular-nums transition-colors ${isActive ? "text-[#165197]/60" : "text-slate-300"}`}
                         >
                           {item.num}
                         </span>
                         <span
-                          className={`text-sm md:text-base lg:text-[18px] font-bold whitespace-nowrap transition-colors ${isActive ? "text-[#165197]" : "text-slate-500 group-hover:text-[#165197]"}`}
+                          className={`text-sm md:text-base lg:text-site-lead font-bold whitespace-nowrap transition-colors ${isActive ? "text-[#165197]" : "text-slate-500 group-hover:text-[#165197]"}`}
                         >
                           {item.label}
                         </span>
@@ -202,7 +202,7 @@ export const ServiceIndexMenu = ({
                 className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl text-left transition-colors ${isActive ? "bg-[#165197]/5 text-[#165197]" : "text-slate-600 hover:bg-slate-50"}`}
               >
                 <span
-                  className={`text-[11px] font-black tabular-nums w-6 shrink-0 ${isActive ? "text-[#165197]/60" : "text-slate-300"}`}
+                  className={`text-site-copy-sm font-black tabular-nums w-6 shrink-0 ${isActive ? "text-[#165197]/60" : "text-slate-300"}`}
                 >
                   {item.num}
                 </span>

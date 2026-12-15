@@ -65,10 +65,10 @@ export default function SolutionHero({
             </Link>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm bg-[#E8351A]/10 text-[#E8351A] border border-[#E8351A]/20">
+              <span className="text-site-meta font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm bg-[#E8351A]/10 text-[#E8351A] border border-[#E8351A]/20">
                 {isCustom ? track2BadgeText : track1BadgeText}
               </span>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm bg-white/5 text-gray-400 border border-white/10">
+              <span className="text-site-meta font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm bg-white/5 text-gray-400 border border-white/10">
                 {locale === "vi"
                   ? "Đã kiểm chứng sản xuất"
                   : "Production Verified"}
@@ -126,7 +126,7 @@ export default function SolutionHero({
             </p>
             <div className="border-t border-white/5 pt-6 flex justify-around text-left">
               <div>
-                <span className="text-[10px] font-mono text-gray-500 block">
+                <span className="text-site-meta font-mono text-gray-500 block">
                   {locale === "vi" ? "KIỂU TRIỂN KHAI" : "DEPLOYMENT"}
                 </span>
                 <span className="text-xs font-bold text-[#E8351A] font-mono">
@@ -134,7 +134,7 @@ export default function SolutionHero({
                 </span>
               </div>
               <div>
-                <span className="text-[10px] font-mono text-gray-500 block">
+                <span className="text-site-meta font-mono text-gray-500 block">
                   {locale === "vi" ? "ĐỘ TRỄ PHẢN HỒI" : "RESPONSE LATENCY"}
                 </span>
                 <span className="text-xs font-bold text-white font-mono">

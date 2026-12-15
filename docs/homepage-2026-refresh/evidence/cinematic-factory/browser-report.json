@@ -1,0 +1,308 @@
+{
+  "baseUrl": "http://127.0.0.1:3426",
+  "browser": "Chromium 156.0.8078.4",
+  "checks": [
+    {
+      "name": "VI desktop opening at 1440×900",
+      "locale": "/vi",
+      "chapterCount": 7,
+      "canvasCount": 0,
+      "chapter": "0",
+      "heading": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "stage": {
+        "x": 0,
+        "y": 80,
+        "width": 1440,
+        "height": 824
+      },
+      "image": {
+        "currentSrc": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2FMaster%20Image.png&w=1920&q=82",
+        "width": 1254,
+        "height": 705
+      },
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "anchors": true,
+      "ctaHrefs": [
+        "#software",
+        "#nd-ai-solutions"
+      ],
+      "pass": true
+    },
+    {
+      "name": "progressive image loading at opening",
+      "requestedImages": 2,
+      "pass": true
+    },
+    {
+      "name": "VI cinematic chapter 01",
+      "chapter": "0",
+      "scene": "overview",
+      "sceneOpacity": 1,
+      "sceneVisibility": "visible",
+      "imageLoaded": true,
+      "copyVisible": true,
+      "copyText": "Phần mềm · IoT · AI TransformationNền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & LogisticsChúng tôi cung cấp hệ sinh thái phần mềm quản trị đóng gói sẵn, nhúng trực t",
+      "scrollY": 4,
+      "stageY": 76,
+      "width": 1440,
+      "documentWidth": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI cinematic chapter 02",
+      "chapter": "1",
+      "scene": "operations",
+      "sceneOpacity": 1,
+      "sceneVisibility": "visible",
+      "imageLoaded": true,
+      "copyVisible": true,
+      "copyText": "02 / 07HỆ SINH THÁI CÔNG NGHIỆPĐiều hành sản xuấtAPS, MES, WMS, QMS và thiết bị hiện trường cùng vận hành trên một dòng quy trình.",
+      "scrollY": 904,
+      "stageY": 76,
+      "width": 1440,
+      "documentWidth": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI cinematic chapter 03",
+      "chapter": "2",
+      "scene": "workflow",
+      "sceneOpacity": 1,
+      "sceneVisibility": "visible",
+      "imageLoaded": true,
+      "copyVisible": true,
+      "copyText": "03 / 07HỆ SINH THÁI CÔNG NGHIỆPPhần mềm theo quy trìnhCông cụ nghiệp vụ được tổ chức quanh cách đội ngũ thực sự làm việc.",
+      "scrollY": 1804,
+      "stageY": 76,
+      "width": 1440,
+      "documentWidth": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI cinematic chapter 04",
+      "chapter": "3",
+      "scene": "traceability",
+      "sceneOpacity": 1,
+      "sceneVisibility": "visible",
+      "imageLoaded": true,
+      "copyVisible": true,
+      "copyText": "04 / 07HỆ SINH THÁI CÔNG NGHIỆPTruy xuất tại công đoạnGhi nhận mã, trạng thái và lịch sử sản phẩm ngay tại dây chuyền.",
+      "scrollY": 2704,
+      "stageY": 76,
+      "width": 1440,
+      "documentWidth": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI cinematic chapter 05",
+      "chapter": "4",
+      "scene": "connected",
+      "sceneOpacity": 1,
+      "sceneVisibility": "visible",
+      "imageLoaded": true,
+      "copyVisible": true,
+      "copyText": "05 / 07HỆ SINH THÁI CÔNG NGHIỆPIT · IoT · thiết bịKết nối máy móc, cảm biến và ứng dụng qua hạ tầng edge tại hiện trường.",
+      "scrollY": 3604,
+      "stageY": 76,
+      "width": 1440,
+      "documentWidth": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI cinematic chapter 06",
+      "chapter": "5",
+      "scene": "intelligence",
+      "sceneOpacity": 1,
+      "sceneVisibility": "visible",
+      "imageLoaded": true,
+      "copyVisible": true,
+      "copyText": "06 / 07HỆ SINH THÁI CÔNG NGHIỆPAI trong nghiệp vụĐưa AI vào quy trình với dữ liệu và quyền kiểm soát của doanh nghiệp.",
+      "scrollY": 4504,
+      "stageY": 76,
+      "width": 1440,
+      "documentWidth": 1440,
+      "pass": true
+    },
+    {
+      "name": "VI cinematic chapter 07",
+      "chapter": "6",
+      "scene": "partners",
+      "sceneOpacity": 1,
+      "sceneVisibility": "visible",
+      "imageLoaded": true,
+      "copyVisible": true,
+      "copyText": "07 / 07HỆ SINH THÁI CÔNG NGHIỆPĐồng hành triển khaiTích hợp và triển khai đồng bộ để hệ thống đi vào vận hành thực tế.",
+      "scrollY": 5404,
+      "stageY": 76,
+      "width": 1440,
+      "documentWidth": 1440,
+      "pass": true
+    },
+    {
+      "name": "reverse scroll returns to the selected chapter",
+      "chapter": "2",
+      "scrollY": 2179,
+      "pass": true
+    },
+    {
+      "name": "desktop to tablet resize preserves story position",
+      "chapter": "2",
+      "width": 820,
+      "documentWidth": 820,
+      "stageHeight": 832,
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "mobile crop and pinned layout at 390×844",
+      "chapter": "2",
+      "width": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "stage": {
+        "width": 390,
+        "height": 784
+      },
+      "pass": true
+    },
+    {
+      "name": "small mobile overflow check at 320px",
+      "width": 320,
+      "documentWidth": 320,
+      "chapter": "2",
+      "pass": true
+    },
+    {
+      "name": "EN chapter and localization at desktop",
+      "heading": "AI in business workflows",
+      "chapter": "5",
+      "canvas": 0,
+      "pass": true
+    },
+    {
+      "name": "reduced motion renders seven static chapters",
+      "chapterCount": 7,
+      "canvas": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "headings": [
+        "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+        "Điều hành sản xuất",
+        "Phần mềm theo quy trình",
+        "Truy xuất tại công đoạn",
+        "IT · IoT · thiết bị",
+        "AI trong nghiệp vụ",
+        "Đồng hành triển khai"
+      ],
+      "pass": true
+    },
+    {
+      "name": "optimized cinematic image responses",
+      "count": 14,
+      "formats": [
+        "image/webp"
+      ],
+      "pass": true
+    }
+  ],
+  "imageResponses": [
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fbrand%2Fnd-system-logo.png&w=256&q=75",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2FMaster%20Image.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fsfactory%2Fsmart-factory-floor.webp&w=1200&q=75",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F03-manufacturing.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F02-factory-interior.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F05-print-station.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F04-warehouse.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F06-control-center.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F07-connected-ecosystem.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fbrand%2Fnd-system-logo.png&w=256&q=75",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2FMaster%20Image.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F03-manufacturing.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fsfactory%2Fsmart-factory-floor.webp&w=1200&q=75",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F02-factory-interior.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F05-print-station.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F04-warehouse.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F06-control-center.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "http://127.0.0.1:3426/_next/image?url=%2Fimages%2Fcinematic%2F07-connected-ecosystem.png&w=1920&q=82",
+      "status": 200,
+      "contentType": "image/webp"
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "knownChat": []
+  },
+  "result": "PASS",
+  "finishedAt": "2026-12-08T11:07:36.678Z"
+}

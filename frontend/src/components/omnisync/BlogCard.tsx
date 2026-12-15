@@ -50,7 +50,7 @@ export default function BlogCard({
             sizes="(max-width: 768px) 100vw, 33vw"
           />
           <div className="absolute top-4 left-4">
-            <span className="text-[10px] font-mono font-bold bg-[#0D0D0D] text-white px-2.5 py-1 rounded-sm border border-white/10">
+            <span className="text-site-meta font-mono font-bold bg-[#0D0D0D] text-white px-2.5 py-1 rounded-sm border border-white/10">
               {formatCategory(category)}
             </span>
           </div>

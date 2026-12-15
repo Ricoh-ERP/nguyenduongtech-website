@@ -190,7 +190,7 @@ export const ProcessSection = ({
                         >
                           {step?.title || ""}
                         </div>
-                        <div className="text-[10px] uppercase tracking-widest mt-1.5 text-white opacity-60 font-bold">
+                        <div className="text-site-meta uppercase tracking-widest mt-1.5 text-white opacity-60 font-bold">
                           {step?.duration || step?.num || ""}
                         </div>
                       </div>

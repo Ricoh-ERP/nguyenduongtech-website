@@ -324,7 +324,7 @@ export function TreatmentSection({ data }: TreatmentSectionProps) {
                   >
                     <div className="flex items-center gap-2 text-[#165197]/60 mb-2">
                       <Clock className="w-4 h-4 flex-shrink-0" />
-                      <span className="text-[10px] font-bold uppercase tracking-[0.15em]">
+                      <span className="text-site-meta font-bold uppercase tracking-[0.15em]">
                         Duration
                       </span>
                     </div>
@@ -338,7 +338,7 @@ export function TreatmentSection({ data }: TreatmentSectionProps) {
                   <div className="p-5 sm:p-6 min-w-0">
                     <div className="flex items-center gap-2 text-[#165197]/60 mb-2">
                       <Activity className="w-4 h-4 flex-shrink-0" />
-                      <span className="text-[10px] font-bold uppercase tracking-[0.15em]">
+                      <span className="text-site-meta font-bold uppercase tracking-[0.15em]">
                         Concentration
                       </span>
                     </div>

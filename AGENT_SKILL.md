@@ -21,3 +21,10 @@ Use this workflow when adding, updating, or reviewing a homepage section. The cu
 ## CMS changes
 
 Do not add a Strapi component/dynamic-zone block based on the old workflow below. First confirm that the homepage query and renderer have been migrated to CMS-driven content and that the user asked for that migration. The current `getHomepage()` returns `MOCK_HOMEPAGE` and has its Strapi request commented out.
+
+## Production deployment
+
+- When the user explicitly asks to deploy the website to production, use `./scripts/deploy-production.sh` from the repository. Do not repeat ad hoc Compose build/recreate commands when this script is available.
+- The script builds and replaces only the `frontend` service, saves the currently running frontend image under a timestamped rollback tag, waits for the Docker healthcheck, and requests `/vi` and `/en` inside the new container. It does not rebuild or restart Strapi or Postgres.
+- To additionally verify the reverse-proxy domain, pass `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. The script restores the previous image if deployment health or an enabled smoke check fails.
+- Production deployment does not imply permission to commit, push, merge, or make unrelated service changes.

@@ -63,7 +63,7 @@ const ExpandableText = ({
       {(isTruncated || isExpanded) && (
         <button
           onClick={handleToggle}
-          className="mt-3 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.18em] text-primary-600 hover:text-primary-700 transition-colors"
+          className="mt-3 inline-flex items-center gap-2 text-site-copy-sm font-black uppercase tracking-[0.18em] text-primary-600 hover:text-primary-700 transition-colors"
         >
           {isExpanded ? collapseLabel : expandLabel}
           <ChevronDown

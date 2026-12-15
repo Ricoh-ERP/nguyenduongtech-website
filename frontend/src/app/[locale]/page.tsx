@@ -14,7 +14,7 @@ import path from "path";
 // Import modular homepage subcomponents
 import HomeHero from "./components/HomeHero";
 import HomeIndustrialSections from "./components/HomeIndustrialSections";
-import HomepageFactoryExperience from "./components/HomepageFactoryExperience";
+import IndustrialOrbitExperience from "./components/industrial-orbit/IndustrialOrbitExperience";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -98,7 +98,7 @@ export default async function Homepage({ params }: PageProps) {
   return (
     <div className="bg-[#f1f6fa] pb-24 text-[#102a43]">
       <HomepageInquiryModal locale={locale} />
-      <HomepageFactoryExperience locale={locale}>
+      <IndustrialOrbitExperience locale={locale}>
         <HomeHero
           locale={locale}
           tagline={isVi ? "Phần mềm · IoT · AI Transformation" : "Software · IoT · AI Transformation"}
@@ -109,7 +109,7 @@ export default async function Homepage({ params }: PageProps) {
           ctaPrimaryHref="#software"
           ctaSecondaryHref="#nd-ai-solutions"
         />
-      </HomepageFactoryExperience>
+      </IndustrialOrbitExperience>
 
       {/* The unfinished Enterprise AI decision-intelligence block stays unmounted. */}
       <HomeIndustrialSections locale={locale} />

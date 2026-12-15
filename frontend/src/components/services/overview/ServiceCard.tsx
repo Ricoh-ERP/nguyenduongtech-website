@@ -98,7 +98,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-60" />
 
           <span
-            className={`absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${theme.text} backdrop-blur-sm shadow-sm`}
+            className={`absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-site-meta font-bold uppercase tracking-wider ${theme.text} backdrop-blur-sm shadow-sm`}
           >
             {service.category}
           </span>
@@ -112,7 +112,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
           <p className="text-base sm:text-lg md:text-xl text-foreground-secondary leading-relaxed mb-4 line-clamp-2 font-medium">
             {service.description}
           </p>
-          <span className="inline-flex items-center gap-1 text-[13px] font-bold text-primary-600 group-hover:gap-2 transition-all duration-200">
+          <span className="inline-flex items-center gap-1 text-site-copy font-bold text-primary-600 group-hover:gap-2 transition-all duration-200">
             Explore service
             <ChevronRight className="h-4 w-4" />
           </span>

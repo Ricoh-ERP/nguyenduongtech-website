@@ -1,84 +1,4 @@
 services:
-  strapi:
-    build:
-      context: ./strapi-cms
-      dockerfile: Dockerfile
-    image: vanhoadotbui2628/ai_enterprise_cms:1.0.0
-    platform: linux/amd64
-    container_name: ai_enterprise_cms
-    restart: unless-stopped
-    environment:
-      HOST: 0.0.0.0
-      PORT: 1337
-      NODE_ENV: production
-      DATABASE_CLIENT: postgres
-      DATABASE_HOST: ${POSTGRES_HOST}
-      DATABASE_PORT: ${POSTGRES_PORT}
-      DATABASE_NAME: ${POSTGRES_DB}
-      DATABASE_USERNAME: ${POSTGRES_USER}
-      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
-      DATABASE_SSL: "false"
-      DATABASE_SCHEMA: public
-
-      # Secrets
-      APP_KEYS: ${STRAPI_APP_KEYS}
-      API_TOKEN_SALT: ${STRAPI_API_TOKEN_SALT}
-      ADMIN_JWT_SECRET: ${STRAPI_ADMIN_JWT_SECRET}
-      TRANSFER_TOKEN_SALT: ${STRAPI_TRANSFER_TOKEN_SALT}
-      JWT_SECRET: ${STRAPI_JWT_SECRET}
-
-      # URLs
-      PUBLIC_URL: ${STRAPI_PUBLIC_URL}
-      FRONTEND_URL: ${FRONTEND_URL}
-      NEXTJS_URL: ${NEXTJS_URL}
-      PREVIEW_SECRET: ${NEXT_PREVIEW_SECRET}
-      STRAPI_WEBHOOK_SECRET: ${STRAPI_WEBHOOK_SECRET}
-      # Cloudflare tunnel — hostname only (no https://), used by allowedHosts + CORS
-      CLOUDFLARE_TUNNEL_HOST: ${CLOUDFLARE_TUNNEL_HOST}
-    volumes:
-      - strapi_uploads:/opt/app/public/uploads
-      - strapi_cache:/opt/app/.cache
-    ports:
-      - "${STRAPI_PORT}:1337"
-    networks:
-      - dental-network
-    depends_on:
-      postgres:
-        condition: service_healthy
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "require('http').get('http://127.0.0.1:1337/_health', (r) => {process.exit(r.statusCode === 200 || r.statusCode === 204 ? 0 : 1)})",
-        ]
-      interval: 30s
-      timeout: 10s
-      start_period: 60s
-      retries: 3
-
-  postgres:
-    image: postgres:16-alpine
-    container_name: ai_enterprise_postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - dental-network
-    ports:
-      - "${POSTGRES_PUBLISHED_PORT}:5432"
-
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   frontend:
     build:
       context: ./frontend
@@ -94,7 +14,7 @@ services:
         NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
         NEXT_PUBLIC_CHAT_WS_URL: ${NEXT_PUBLIC_CHAT_WS_URL}
     platform: linux/amd64
-    image: vanhoadotbui2628/ai_enterprise_frontend:1.0.0
+    image: vanhoadotbui2628/ai_enterprise_frontend:latest
     container_name: ai_enterprise_frontend
     restart: unless-stopped
     environment:
@@ -124,11 +44,6 @@ services:
       NEXT_PUBLIC_CHAT_WS_URL: ${NEXT_PUBLIC_CHAT_WS_URL}
     ports:
       - "100.109.54.207:${FRONTEND_PORT}:4444"
-    networks:
-      - dental-network
-    depends_on:
-      strapi:
-        condition: service_healthy
     healthcheck:
       test:
         [
@@ -143,20 +58,3 @@ services:
       timeout: 10s
       start_period: 40s
       retries: 3
-
-volumes:
-  postgres_data:
-    driver: local
-    name: nd-system-website-postgres-data
-
-  strapi_uploads:
-    driver: local
-    name: nd-system-website-strapi-uploads
-
-  strapi_cache:
-    driver: local
-    name: nd-system-website-strapi-cache
-networks:
-  dental-network:
-    driver: bridge
-    name: nd-system-website-network

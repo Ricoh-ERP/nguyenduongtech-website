@@ -1,0 +1,216 @@
+{
+  "baseUrl": "http://100.109.54.207:18443",
+  "browser": "Chromium",
+  "runs": [
+    {
+      "locale": "vi",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 1000
+      },
+      "status": 200,
+      "title": "Giải Pháp AI Nhúng Trực Tiếp Vào Lõi Nghiệp Vụ",
+      "packages": 3,
+      "packageLinks": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "captions": [
+        "AQC · truy xuất serial",
+        "Bảo trì dự báo · PPE",
+        "Lỗi vải · năng suất chuyền",
+        "OCR · tồn kho · điều phối xe"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "width": 748
+        },
+        {
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "loaded": true,
+          "width": 280
+        }
+      ],
+      "capabilities": 3,
+      "selected": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "keyboardSelected": "true",
+      "hoverTransform": "matrix(1, 0, 0, 1, 0, -4.07935)",
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "locale": "vi",
+      "viewport": {
+        "name": "mobile-390",
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "title": "Giải Pháp AI Nhúng Trực Tiếp Vào Lõi Nghiệp Vụ",
+      "packages": 3,
+      "packageLinks": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "captions": [
+        "AQC · truy xuất serial",
+        "Bảo trì dự báo · PPE",
+        "Lỗi vải · năng suất chuyền",
+        "OCR · tồn kho · điều phối xe"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "loaded": true,
+          "width": 179
+        }
+      ],
+      "capabilities": 3,
+      "selected": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 1000
+      },
+      "status": 200,
+      "title": "AI Embedded Directly Into Business Operations",
+      "packages": 3,
+      "packageLinks": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "captions": [
+        "AQC · serial traceability",
+        "Predictive maintenance · PPE",
+        "Fabric defects · line yield",
+        "OCR · inventory · fleet dispatch"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "width": 748
+        },
+        {
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "loaded": true,
+          "width": 280
+        },
+        {
+          "loaded": true,
+          "width": 280
+        }
+      ],
+      "capabilities": 3,
+      "selected": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "keyboardSelected": "true",
+      "hoverTransform": "matrix(1, 0, 0, 1, 0, -4.07994)",
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "mobile-390",
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "title": "AI Embedded Directly Into Business Operations",
+      "packages": 3,
+      "packageLinks": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "captions": [
+        "AQC · serial traceability",
+        "Predictive maintenance · PPE",
+        "Fabric defects · line yield",
+        "OCR · inventory · fleet dispatch"
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "loaded": true,
+          "width": 179
+        },
+        {
+          "loaded": true,
+          "width": 179
+        }
+      ],
+      "capabilities": 3,
+      "selected": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ],
+  "reducedMotion": {
+    "preference": true,
+    "routeInlineDashArray": "",
+    "imagesLoaded": true
+  },
+  "failures": []
+}

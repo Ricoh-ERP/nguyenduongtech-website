@@ -78,7 +78,7 @@ export function DecorativeBadge({
       {/* Badge text */}
       <span
         className={cn(
-          "text-[10px] sm:text-[11px] md:text-xs font-bold tracking-widest uppercase",
+          "text-site-meta sm:text-site-copy-sm md:text-xs font-bold tracking-widest uppercase",
           colorStyles.textColor,
         )}
       >

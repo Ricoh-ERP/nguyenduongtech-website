@@ -6,10 +6,8 @@ Show the infrastructure and industrial-device categories that can support system
 
 ## Current content and implementation
 
-The `equipment` array in `HomeIndustrialSections.tsx` groups offerings into server infrastructure, Auto-ID/RFID printing, AGV/robotics, and vision/sensors. The `equipmentPhotos` array supplies four illustrative images used by index. Product and vendor labels/descriptions are bilingual where applicable.
+The `equipment` array in `HomeIndustrialSections.tsx` is a compact text-and-icon summary of four categories: infrastructure/networking, Auto-ID, intralogistics automation, and vision/sensors. It intentionally omits vendor model lists and category photos so this secondary section does not compete with the software and logistics content.
 
 ## Review constraints
 
-- The listed vendors/models/protocols are explicit commercial and technical claims. Verify model availability, supported capacity, and partnership status before editing.
-- Keep image-to-category ordering aligned between `equipment` and `equipmentPhotos`.
-- Avoid implying that every listed item is installed at one site or bundled in every project. Preserve responsive card balance and VI/EN parity.
+- Avoid implying that every category is installed at one site or bundled in every project. Preserve responsive balance, the `#thiet-bi-co-loi` anchor, and VI/EN parity.

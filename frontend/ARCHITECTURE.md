@@ -1,4 +1,6 @@
-# Architecture Overview - Next.js + Strapi
+> Historical architecture note: this file describes the previous Strapi-backed deployment. The current Compose runtime contains only the Next.js frontend; local Strapi/PostgreSQL source and services have been retired. See [`README.md`](README.md) and [`DOCUMENTATION.md`](DOCUMENTATION.md) for the current runtime. The details below are retained as legacy reference material.
+
+# Architecture Overview - Next.js
 
 ## System Architecture
 

@@ -122,7 +122,7 @@ export function ClinicSection({ data }: ClinicSectionProps) {
           {/* RIGHT: Testimonials */}
           <div className="space-y-4">
             <p
-              className="text-[10px] font-bold uppercase tracking-[0.15em] mb-2"
+              className="text-site-meta font-bold uppercase tracking-[0.15em] mb-2"
               style={{ color: "var(--color-primary-400)" }}
             >
               Patient Reviews · Google
@@ -143,7 +143,7 @@ export function ClinicSection({ data }: ClinicSectionProps) {
                     />
                   ))}
                   <span
-                    className="text-[10px] font-bold uppercase tracking-widest ml-auto"
+                    className="text-site-meta font-bold uppercase tracking-widest ml-auto"
                     style={{ color: "var(--color-primary-300)" }}
                   >
                     via Google

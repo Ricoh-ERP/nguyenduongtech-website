@@ -1,0 +1,128 @@
+{
+  "baseUrl": "http://127.0.0.1:3429",
+  "browser": "Chromium 156.0.8078.4",
+  "checks": [
+    {
+      "locale": "vi",
+      "state": "default logistics",
+      "status": "passed",
+      "stages": 5,
+      "routeState": [
+        {
+          "length": 800,
+          "dasharray": "800px",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "state": "industry tabs and keyboard",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "state": "default logistics content",
+      "status": "passed",
+      "stages": 5
+    },
+    {
+      "locale": "vi",
+      "state": "legacy ND-IoT anchor",
+      "status": "passed",
+      "targetTop": 6260.296875
+    },
+    {
+      "locale": "vi",
+      "state": "combined IT-OT-ND-IoT section",
+      "status": "passed",
+      "stages": 3
+    },
+    {
+      "locale": "vi",
+      "state": "compact equipment summary",
+      "status": "passed",
+      "categories": 4
+    },
+    {
+      "locale": "vi",
+      "state": "reduced motion",
+      "status": "passed",
+      "route": {
+        "routeCount": 2,
+        "dasharray": "none",
+        "dashoffset": 0,
+        "length": 800
+      }
+    }
+  ],
+  "responsive": [
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "panel": 1120,
+      "selected": "Kho vận & Logistics"
+    },
+    {
+      "width": 1280,
+      "viewport": 1280,
+      "document": 1280,
+      "panel": 1120,
+      "selected": "Kho vận & Logistics"
+    },
+    {
+      "width": 1024,
+      "viewport": 1024,
+      "document": 1024,
+      "panel": 896,
+      "selected": "Kho vận & Logistics"
+    },
+    {
+      "width": 820,
+      "viewport": 820,
+      "document": 820,
+      "panel": 724,
+      "selected": "Kho vận & Logistics"
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "panel": 672,
+      "selected": "Kho vận & Logistics"
+    },
+    {
+      "width": 430,
+      "viewport": 430,
+      "document": 430,
+      "panel": 398,
+      "selected": "Kho vận & Logistics"
+    },
+    {
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "panel": 358,
+      "selected": "Kho vận & Logistics"
+    },
+    {
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "panel": 328,
+      "selected": "Kho vận & Logistics"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "panel": 288,
+      "selected": "Kho vận & Logistics"
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": []
+  }
+}

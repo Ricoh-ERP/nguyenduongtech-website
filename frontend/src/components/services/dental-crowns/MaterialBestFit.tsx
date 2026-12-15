@@ -50,7 +50,7 @@ export const MaterialTable = ({ materials }: { materials: MaterialItem[] }) => {
                 <td className="px-6 py-6">
                   <span
                     className={cn(
-                      "inline-flex items-center px-3 py-1 rounded-full text-[10px] lg:text-lg font-bold tracking-wider whitespace-nowrap bg-primary-50 text-[#165197]",
+                      "inline-flex items-center px-3 py-1 rounded-full text-site-meta lg:text-lg font-bold tracking-wider whitespace-nowrap bg-primary-50 text-[#165197]",
                     )}
                   >
                     {m.badge}
@@ -84,7 +84,7 @@ export const MaterialBestFit = ({
     <div className="mt-12 lg:mt-16">
       <div className="flex items-center gap-4 mb-8">
         <div className="h-px flex-1 bg-primary-100" />
-        <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-primary-400 whitespace-nowrap">
+        <h3 className="text-site-meta sm:text-xs font-black uppercase tracking-[0.3em] text-primary-400 whitespace-nowrap">
           Best For
         </h3>
         <div className="h-px flex-1 bg-primary-100" />

@@ -1,0 +1,39 @@
+{
+  "390": {
+    "static": "false",
+    "overflow": 0
+  },
+  "844": {
+    "static": "true",
+    "overflow": 0
+  },
+  "1366": {
+    "static": "false",
+    "overflow": 0
+  },
+  "nav1": {
+    "chapter": "1",
+    "scroll": 3679
+  },
+  "nav6": {
+    "chapter": "6",
+    "scroll": 5683
+  },
+  "nav2": {
+    "chapter": "2",
+    "scroll": 4093
+  },
+  "nav0": {
+    "chapter": "0",
+    "scroll": 0
+  },
+  "motionless": true,
+  "software": [
+    "#software",
+    176
+  ],
+  "nd-ai-solutions": [
+    "#nd-ai-solutions",
+    176.375
+  ]
+}

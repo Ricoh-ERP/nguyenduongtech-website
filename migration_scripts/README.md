@@ -1,5 +1,7 @@
 # Migration Scripts
 
+> Archived legacy tooling: the Strapi/PostgreSQL runtime and `strapi-cms/` source were retired. These historical scripts are not part of the active frontend build or runtime and should not be run against production.
+
 ## Overview
 
 This directory contains migration and seed scripts for the Strapi CMS.

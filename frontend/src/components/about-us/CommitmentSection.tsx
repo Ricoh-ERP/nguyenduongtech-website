@@ -166,7 +166,7 @@ export function CommitmentSection({
                   >
                     {/* Corner Tag */}
                     <div className="absolute top-0 right-0 px-6 py-2 bg-primary-600 rounded-tr-[2.5rem] rounded-bl-2xl shadow-sm z-20">
-                      <p className="text-[10px] md:text-xs font-bold text-white uppercase tracking-widest">
+                      <p className="text-site-meta md:text-xs font-bold text-white uppercase tracking-widest">
                         Primary Commitment
                       </p>
                     </div>

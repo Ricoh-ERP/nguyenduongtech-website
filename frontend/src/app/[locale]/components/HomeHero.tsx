@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import styles from "./factory-story.module.css";
+import styles from "./cinematic-factory.module.css";
 
 interface HomeHeroProps {
   locale: string;
@@ -15,7 +15,6 @@ interface HomeHeroProps {
 }
 
 export default function HomeHero({
-  locale,
   tagline,
   title,
   subtitle,
@@ -24,10 +23,8 @@ export default function HomeHero({
   ctaPrimaryHref,
   ctaSecondaryHref,
 }: HomeHeroProps) {
-  const isEnglish = locale.startsWith("en");
-
   return (
-    <section id="gioi-thieu" className={styles.introPanel} aria-labelledby="homepage-hero-title">
+    <section className={styles.introPanel} aria-labelledby="homepage-hero-title">
       <div className={styles.introCard}>
         <div className={styles.introTagline}>
           <span aria-hidden="true" />
@@ -45,11 +42,6 @@ export default function HomeHero({
           <Link href={ctaSecondaryHref} className={styles.secondaryCta}>
             {ctaSecondary}
           </Link>
-        </div>
-        <div className={styles.introMeta} aria-label={isEnglish ? "Capabilities" : "Năng lực"}>
-          <span>IT · OT Integration</span>
-          <span>Software Ecosystem</span>
-          <span>Private AI</span>
         </div>
       </div>
     </section>

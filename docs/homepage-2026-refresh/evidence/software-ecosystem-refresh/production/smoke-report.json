@@ -1,0 +1,59 @@
+{
+  "baseUrl": "https://nguyenduongtech.com",
+  "browser": "Chromium 156.0.8078.4",
+  "checks": [
+    {
+      "locale": "vi",
+      "state": "default logistics and optimized photo",
+      "status": "passed",
+      "image": {
+        "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Findustry-logistics.webp&w=1080&q=75",
+        "width": 835,
+        "height": 556,
+        "type": true
+      }
+    },
+    {
+      "locale": "vi",
+      "state": "construction second stage interaction",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "mobile responsive",
+      "status": "passed",
+      "viewport": 390,
+      "document": 390,
+      "industry": "construction"
+    },
+    {
+      "locale": "en",
+      "state": "localized logistics content",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "construction second-stage image decode on active runtime",
+      "status": "passed",
+      "image": {
+        "endpoint": "active NetBird frontend container",
+        "width": 835,
+        "height": 470,
+        "complete": true
+      },
+      "screenshot": "screenshots/vi-construction-map-1440.png"
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    ],
+    "knownExternal": [
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    ],
+    "applicationConsoleErrors": []
+  }
+}

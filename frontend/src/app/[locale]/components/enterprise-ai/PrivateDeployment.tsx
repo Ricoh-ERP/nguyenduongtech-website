@@ -130,21 +130,21 @@ export default function PrivateDeployment({ locale }: { locale: string }) {
     <section aria-labelledby="enterprise-deployment-title" className="border-b border-[#d1e0e7] bg-[#f7fafb] py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 max-[420px]:pr-14 sm:px-6 md:px-12 lg:px-16 xl:px-20">
         <div className="mb-7 max-w-3xl">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#076d77]">{isVi ? "HẠ TẦNG & QUẢN TRỊ" : "INFRASTRUCTURE & GOVERNANCE"}</p>
+          <p className="font-mono text-site-meta font-bold uppercase tracking-[.16em] text-[#076d77]">{isVi ? "HẠ TẦNG & QUẢN TRỊ" : "INFRASTRUCTURE & GOVERNANCE"}</p>
           <h2 id="enterprise-deployment-title" className="mt-2 text-2xl font-black leading-tight tracking-tight text-[#102a43] sm:text-3xl">{isVi ? "Hạ tầng AI theo yêu cầu kiểm soát dữ liệu" : "AI infrastructure aligned with data-control requirements"}</h2>
           <p className="mt-3 text-sm leading-relaxed text-[#536b7d]">{isVi ? "Chọn ranh giới triển khai để xem dịch vụ nào có thể đặt ở đâu. Phương án cuối cùng cần được thiết kế và kiểm chứng theo dữ liệu, mô hình, vận hành và chính sách của từng dự án." : "Choose a deployment boundary to see where services may run. The final design must be validated against each project's data, model, operations, and policy requirements."}</p>
         </div>
 
         <div className="grid overflow-hidden border border-[#bfd2db] bg-white lg:grid-cols-[.72fr_1.28fr]">
           <div className="border-b border-[#d6e3e9] bg-[#edf4f7] lg:border-b-0 lg:border-r">
-            <div className="border-b border-[#d6e3e9] px-4 py-3"><p className="font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#536b7d]">{isVi ? "CHỌN MÔ HÌNH" : "SELECT A PROFILE"}</p></div>
+            <div className="border-b border-[#d6e3e9] px-4 py-3"><p className="font-mono text-site-meta font-bold uppercase tracking-[.14em] text-[#536b7d]">{isVi ? "CHỌN MÔ HÌNH" : "SELECT A PROFILE"}</p></div>
             <div className="divide-y divide-[#dbe6ea]">
               {deploymentProfiles.map((item, index) => {
                 const active = item.id === selected;
                 const Icon = item.id === "on-premise" ? Server : item.id === "private-cloud" ? Cloud : Network;
                 return <button key={item.id} type="button" aria-pressed={active} onClick={() => setSelected(item.id)} className={`flex min-h-[88px] w-full items-start gap-3 px-4 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#087e89] motion-reduce:transition-none ${active ? "bg-white" : "hover:bg-white/65"}`}>
                   <span className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center border ${active ? "border-[#8ebac1] bg-[#edf6f6] text-[#076d77]" : "border-[#d4e1e6] bg-[#f9fbfc] text-[#536b7d]"}`}><Icon className="h-4 w-4" aria-hidden="true" /></span>
-                  <span className="min-w-0 flex-1"><span className="mb-1 block font-mono text-[9px] text-[#536b7d]">0{index + 1} / {isVi ? "TRIỂN KHAI" : "DEPLOYMENT"}</span><span className="block text-[13px] font-bold text-[#173a54]">{item.title[isVi ? "vi" : "en"]}</span><span className="mt-1 block text-[11px] leading-relaxed text-[#536b7d]">{item.summary[isVi ? "vi" : "en"]}</span></span>
+                  <span className="min-w-0 flex-1"><span className="mb-1 block font-mono text-site-meta text-[#536b7d]">0{index + 1} / {isVi ? "TRIỂN KHAI" : "DEPLOYMENT"}</span><span className="block text-site-copy font-bold text-[#173a54]">{item.title[isVi ? "vi" : "en"]}</span><span className="mt-1 block text-site-copy-sm leading-relaxed text-[#536b7d]">{item.summary[isVi ? "vi" : "en"]}</span></span>
                   <span className={`mt-2 h-2.5 w-2.5 shrink-0 ${active ? "bg-[#087e89]" : "border border-[#aebfc8]"}`} aria-hidden="true" />
                 </button>;
               })}
@@ -153,11 +153,11 @@ export default function PrivateDeployment({ locale }: { locale: string }) {
 
           <div className="min-w-0 p-3 sm:p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#dce7eb] pb-3">
-              <div><p className="font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#076d77]">ND SYSTEM / {isVi ? "SƠ ĐỒ THAM CHIẾU" : "REFERENCE TOPOLOGY"}</p><h3 className="mt-1 text-sm font-bold text-[#173a54]">{profile.boundary[isVi ? "vi" : "en"]}</h3></div>
-              <span className="border border-[#d5e2e8] bg-[#f7fafb] px-2 py-1 font-mono text-[9px] text-[#536b7d]">{isVi ? "MINH HỌA · KHÔNG PHẢI TRIỂN KHAI THẬT" : "ILLUSTRATIVE · NOT A LIVE DEPLOYMENT"}</span>
+              <div><p className="font-mono text-site-meta font-bold uppercase tracking-[.14em] text-[#076d77]">ND SYSTEM / {isVi ? "SƠ ĐỒ THAM CHIẾU" : "REFERENCE TOPOLOGY"}</p><h3 className="mt-1 text-sm font-bold text-[#173a54]">{profile.boundary[isVi ? "vi" : "en"]}</h3></div>
+              <span className="border border-[#d5e2e8] bg-[#f7fafb] px-2 py-1 font-mono text-site-meta text-[#536b7d]">{isVi ? "MINH HỌA · KHÔNG PHẢI TRIỂN KHAI THẬT" : "ILLUSTRATIVE · NOT A LIVE DEPLOYMENT"}</span>
             </div>
             <div className="overflow-hidden border border-[#d5e2e8] bg-[#f7fafb] p-2 sm:p-3"><Topology locale={locale} profile={selected} /></div>
-            <div className="mt-3 flex items-start gap-2 border-l-2 border-[#d3964e] bg-[#fcf8f1] px-3 py-2.5 text-[11px] leading-relaxed text-[#745d39]"><Cloud className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{profile.note[isVi ? "vi" : "en"]}</div>
+            <div className="mt-3 flex items-start gap-2 border-l-2 border-[#d3964e] bg-[#fcf8f1] px-3 py-2.5 text-site-copy-sm leading-relaxed text-[#745d39]"><Cloud className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{profile.note[isVi ? "vi" : "en"]}</div>
           </div>
         </div>
 
@@ -166,11 +166,11 @@ export default function PrivateDeployment({ locale }: { locale: string }) {
             const Icon = controlIcons[index];
             return <div key={control.en} className={`flex items-start gap-3 px-3 py-3 ${index < 2 ? "border-b border-[#e0e9ed]" : ""} ${index % 2 === 0 ? "sm:border-r sm:border-[#e0e9ed]" : ""} ${index >= 2 ? "sm:border-t sm:border-[#e0e9ed]" : ""}`}>
               <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center border border-[#d2e2e7] bg-[#f4f8fa] text-[#076d77]"><Icon className="h-3.5 w-3.5" aria-hidden="true" /></span>
-              <p className="text-[11px] leading-relaxed text-[#536b7d]">{control[isVi ? "vi" : "en"]}</p>
+              <p className="text-site-copy-sm leading-relaxed text-[#536b7d]">{control[isVi ? "vi" : "en"]}</p>
             </div>;
           })}
         </div>
-        <p className="mt-3 text-[10px] leading-relaxed text-[#536b7d]">{isVi ? "Tự host không tự động đồng nghĩa với toàn bộ dữ liệu ở lại nội bộ. Cần rà soát model, embedding, parsing, telemetry, backup, cập nhật và cổng ra theo đúng phạm vi triển khai." : "Self-hosting does not automatically mean all data stays inside. Review model, embeddings, parsing, telemetry, backups, updates, and egress for the actual deployment scope."}</p>
+        <p className="mt-3 text-site-meta leading-relaxed text-[#536b7d]">{isVi ? "Tự host không tự động đồng nghĩa với toàn bộ dữ liệu ở lại nội bộ. Cần rà soát model, embedding, parsing, telemetry, backup, cập nhật và cổng ra theo đúng phạm vi triển khai." : "Self-hosting does not automatically mean all data stays inside. Review model, embeddings, parsing, telemetry, backups, updates, and egress for the actual deployment scope."}</p>
       </div>
     </section>
   );

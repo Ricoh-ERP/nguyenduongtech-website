@@ -124,12 +124,12 @@ function BeforeAfterSlider({ item }: { item: Item }) {
 
       {/* Labels - Glass Pill Style 2026 */}
       <div className="absolute top-6 left-6 z-20 bg-white/40 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/30 shadow-sm">
-        <span className="text-xs sm:text-sm md:text-base text-foreground text-[10px] font-bold tracking-[0.1em] uppercase">
+        <span className="text-xs sm:text-sm md:text-base text-foreground text-site-meta font-bold tracking-[0.1em] uppercase">
           Before
         </span>
       </div>
       <div className="absolute top-6 right-6 z-20 bg-primary-500/30 backdrop-blur-md px-4 py-1.5 rounded-full border border-primary-400/30 shadow-sm">
-        <span className="text-xs sm:text-sm md:text-base text-foreground text-[10px] font-bold tracking-[0.1em] uppercase">
+        <span className="text-xs sm:text-sm md:text-base text-foreground text-site-meta font-bold tracking-[0.1em] uppercase">
           After
         </span>
       </div>
@@ -451,7 +451,7 @@ export function CombinedTestimonialResult({
 
                     {/* Line 2: Country & View Results (Flex Space-Between) */}
                     <div className="flex items-center justify-between gap-4">
-                      <div className="flex items-center text-neutral-500 font-medium text-[11px] sm:text-[13px]">
+                      <div className="flex items-center text-neutral-500 font-medium text-site-copy-sm sm:text-site-copy">
                         {activeItem.country || "International Patient"}
                       </div>
 

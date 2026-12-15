@@ -91,7 +91,7 @@ export function DiscolorationSection({ data }: DiscolorationSectionProps) {
                   <h3 className="text-lg sm:text-xl font-bold text-foreground leading-tight">
                     {extrinsic.title || ""}
                   </h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-amber-600">
+                  <p className="text-site-meta font-bold uppercase tracking-widest text-amber-600">
                     Surface-level · Enamel only
                   </p>
                 </div>
@@ -183,7 +183,7 @@ export function DiscolorationSection({ data }: DiscolorationSectionProps) {
                     {intrinsic.title || ""}
                   </h3>
                   <p
-                    className="text-[10px] font-bold uppercase tracking-widest"
+                    className="text-site-meta font-bold uppercase tracking-widest"
                     style={{ color: "var(--color-primary-400)" }}
                   >
                     Internal · Within enamel & dentin

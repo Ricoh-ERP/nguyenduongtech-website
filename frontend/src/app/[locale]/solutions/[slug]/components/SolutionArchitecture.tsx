@@ -52,7 +52,7 @@ export default function SolutionArchitecture({
               {layer.details.map((detail, dIdx) => (
                 <span
                   key={dIdx}
-                  className="text-[10px] font-mono bg-white/5 border border-white/10 px-3 py-1.5 rounded-sm text-gray-300"
+                  className="text-site-meta font-mono bg-white/5 border border-white/10 px-3 py-1.5 rounded-sm text-gray-300"
                 >
                   {detail}
                 </span>

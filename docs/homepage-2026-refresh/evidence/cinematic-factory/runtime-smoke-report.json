@@ -1,0 +1,66 @@
+{
+  "baseUrl": "http://127.0.0.1:18445",
+  "checks": [
+    {
+      "name": "VI opening at 1440px",
+      "chapterCount": 7,
+      "chapter": "0",
+      "width": 1440,
+      "viewport": 1440,
+      "pass": true
+    },
+    {
+      "name": "chapter navigation",
+      "chapter": 1,
+      "pass": true
+    },
+    {
+      "name": "mobile resize without overflow",
+      "width": 390,
+      "viewport": 390,
+      "chapter": "1",
+      "pass": true
+    },
+    {
+      "name": "EN route",
+      "status": 200,
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "knownChatLogs": [
+    "WebSocket connection to 'wss://neurosus.com/socket.io/' failed: Error during WebSocket handshake: Unexpected response code: 403",
+    "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection closed before open (code 1006)\n    at r.onclose (http://127.0.0.1:18445/_next/static/chunks/app/%5Blocale%5D/layout-e7b69e1823f50906.js:1:34636)",
+    "WebSocket connection to 'wss://neurosus.com/socket.io/' failed: Error during WebSocket handshake: Unexpected response code: 403",
+    "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection closed before open (code 1006)\n    at r.onclose (http://127.0.0.1:18445/_next/static/chunks/app/%5Blocale%5D/layout-e7b69e1823f50906.js:1:34636)"
+  ],
+  "imageResponses": [
+    {
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "status": 200,
+      "contentType": "image/webp"
+    }
+  ],
+  "result": "PASS",
+  "finishedAt": "2026-12-08T11:19:48.794Z"
+}

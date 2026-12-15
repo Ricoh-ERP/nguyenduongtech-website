@@ -101,7 +101,7 @@ export default function HomepageInquiryModal({
         className="flex max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-2xl flex-col gap-0 overflow-hidden rounded-md border border-[#d6e3eb] bg-[#f7fafc] p-0 text-[#102a43] shadow-[0_24px_80px_rgba(16,42,67,0.24)] sm:w-[calc(100%-3rem)]"
       >
         <DialogHeader className="shrink-0 border-b border-[#dce7ed] bg-white px-5 py-5 pr-14 text-left sm:px-7 sm:py-6 sm:pr-16">
-          <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#087e89]">
+          <p className="mb-1 font-mono text-site-meta font-bold uppercase tracking-[.16em] text-[#087e89]">
             {locale === "vi" ? "Nguyễn Dương Solutions · Tư vấn tích hợp" : "Nguyen Duong Solutions · Integration consulting"}
           </p>
           <DialogTitle className="font-header text-xl font-extrabold tracking-tight text-[#102a43] sm:text-2xl">

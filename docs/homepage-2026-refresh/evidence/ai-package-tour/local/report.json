@@ -1,0 +1,1026 @@
+{
+  "baseUrl": "http://127.0.0.1:19447",
+  "browser": "Chromium 156.0.8078.4",
+  "generatedAt": "2026-12-15T13:56:46.699Z",
+  "checks": [
+    {
+      "locale": "vi",
+      "state": "desktop card hover advances tour to second checklist",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "private-rag",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "knowledge-documents",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "erp-sql-connectors",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "ocr-documents",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "trigger-tasks",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "event-orchestration",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "predictive-maintenance",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "aqc-ppe-vision",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "aps-tms-optimization",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "keyboard focus opens; Escape dismisses",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "outside press dismisses the active tour",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "reduced motion keeps the tour static and dismissible",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "private-rag",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "knowledge-documents",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "erp-sql-connectors",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "ocr-documents",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "trigger-tasks",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "event-orchestration",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "predictive-maintenance",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "aqc-ppe-vision",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "aps-tms-optimization",
+      "state": "source copy, local image and exact connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "state": "keyboard focus opens; Escape dismisses",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "touch selects step, previous/next and close controls work",
+      "status": "passed",
+      "geometry": {
+        "ok": true,
+        "length": 16,
+        "error": 0,
+        "side": "top",
+        "trigger": {
+          "x": 195,
+          "y": 454.046875
+        },
+        "expectedStart": {
+          "x": 195,
+          "y": 441.046875
+        },
+        "actualStart": {
+          "x": 195,
+          "y": 441.046875
+        },
+        "expectedEnd": {
+          "x": 195,
+          "y": 425.046875
+        },
+        "actualEnd": {
+          "x": 195,
+          "y": 425.046875
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    }
+  ],
+  "geometry": [
+    {
+      "locale": "vi",
+      "featureId": "private-rag",
+      "ok": true,
+      "length": 17.483211517333984,
+      "error": 0,
+      "side": "right",
+      "trigger": {
+        "x": 341.328125,
+        "y": 670.828125
+      },
+      "expectedStart": {
+        "x": 493.65625,
+        "y": 670.828125
+      },
+      "actualStart": {
+        "x": 493.65625,
+        "y": 670.828125
+      },
+      "expectedEnd": {
+        "x": 509.65625,
+        "y": 677.03125
+      },
+      "actualEnd": {
+        "x": 509.65625,
+        "y": 677.03125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "featureId": "knowledge-documents",
+      "ok": true,
+      "length": 17.483211517333984,
+      "error": 0,
+      "side": "right",
+      "trigger": {
+        "x": 341.328125,
+        "y": 710.421875
+      },
+      "expectedStart": {
+        "x": 493.65625,
+        "y": 710.421875
+      },
+      "actualStart": {
+        "x": 493.65625,
+        "y": 710.421875
+      },
+      "expectedEnd": {
+        "x": 509.65625,
+        "y": 716.625
+      },
+      "actualEnd": {
+        "x": 509.65625,
+        "y": 716.625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "featureId": "erp-sql-connectors",
+      "ok": true,
+      "length": 16,
+      "error": 0,
+      "side": "top",
+      "trigger": {
+        "x": 341.328125,
+        "y": 1101.171875
+      },
+      "expectedStart": {
+        "x": 341.328125,
+        "y": 1087.375
+      },
+      "actualStart": {
+        "x": 341.328125,
+        "y": 1087.375
+      },
+      "expectedEnd": {
+        "x": 341.328125,
+        "y": 1071.375
+      },
+      "actualEnd": {
+        "x": 341.328125,
+        "y": 1071.375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "featureId": "ocr-documents",
+      "ok": true,
+      "length": 16,
+      "error": 0,
+      "side": "top",
+      "trigger": {
+        "x": 719.9921875,
+        "y": 1050.078125
+      },
+      "expectedStart": {
+        "x": 719.9921875,
+        "y": 1036.28125
+      },
+      "actualStart": {
+        "x": 719.9921875,
+        "y": 1036.28125
+      },
+      "expectedEnd": {
+        "x": 719.9921875,
+        "y": 1020.28125
+      },
+      "actualEnd": {
+        "x": 719.9921875,
+        "y": 1020.28125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "featureId": "trigger-tasks",
+      "ok": true,
+      "length": 16,
+      "error": 0,
+      "side": "top",
+      "trigger": {
+        "x": 719.9921875,
+        "y": 1101.671875
+      },
+      "expectedStart": {
+        "x": 719.9921875,
+        "y": 1087.875
+      },
+      "actualStart": {
+        "x": 719.9921875,
+        "y": 1087.875
+      },
+      "expectedEnd": {
+        "x": 719.9921875,
+        "y": 1071.875
+      },
+      "actualEnd": {
+        "x": 719.9921875,
+        "y": 1071.875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "featureId": "event-orchestration",
+      "ok": true,
+      "length": 17.483224868774414,
+      "error": 0,
+      "side": "right",
+      "trigger": {
+        "x": 719.9921875,
+        "y": 89.265625
+      },
+      "expectedStart": {
+        "x": 872.328125,
+        "y": 89.265625
+      },
+      "actualStart": {
+        "x": 872.328125,
+        "y": 89.265625
+      },
+      "expectedEnd": {
+        "x": 888.328125,
+        "y": 95.46875
+      },
+      "actualEnd": {
+        "x": 888.328125,
+        "y": 95.46875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "featureId": "predictive-maintenance",
+      "ok": true,
+      "length": 17.483224868774414,
+      "error": 0,
+      "side": "left",
+      "trigger": {
+        "x": 1098.65625,
+        "y": 88.984375
+      },
+      "expectedStart": {
+        "x": 946.328125,
+        "y": 88.984375
+      },
+      "actualStart": {
+        "x": 946.328125,
+        "y": 88.984375
+      },
+      "expectedEnd": {
+        "x": 930.328125,
+        "y": 95.1875
+      },
+      "actualEnd": {
+        "x": 930.328125,
+        "y": 95.1875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "featureId": "aqc-ppe-vision",
+      "ok": true,
+      "length": 17.48322296142578,
+      "error": 0,
+      "side": "left",
+      "trigger": {
+        "x": 1098.65625,
+        "y": 128.578125
+      },
+      "expectedStart": {
+        "x": 946.328125,
+        "y": 128.578125
+      },
+      "actualStart": {
+        "x": 946.328125,
+        "y": 128.578125
+      },
+      "expectedEnd": {
+        "x": 930.328125,
+        "y": 134.78125
+      },
+      "actualEnd": {
+        "x": 930.328125,
+        "y": 134.78125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "featureId": "aps-tms-optimization",
+      "ok": true,
+      "length": 17.48322296142578,
+      "error": 0,
+      "side": "left",
+      "trigger": {
+        "x": 1098.65625,
+        "y": 168.171875
+      },
+      "expectedStart": {
+        "x": 946.328125,
+        "y": 168.171875
+      },
+      "actualStart": {
+        "x": 946.328125,
+        "y": 168.171875
+      },
+      "expectedEnd": {
+        "x": 930.328125,
+        "y": 174.375
+      },
+      "actualEnd": {
+        "x": 930.328125,
+        "y": 174.375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "private-rag",
+      "ok": true,
+      "length": 16,
+      "error": 0,
+      "side": "top",
+      "trigger": {
+        "x": 341.328125,
+        "y": 760.390625
+      },
+      "expectedStart": {
+        "x": 341.328125,
+        "y": 746.59375
+      },
+      "actualStart": {
+        "x": 341.328125,
+        "y": 746.59375
+      },
+      "expectedEnd": {
+        "x": 341.328125,
+        "y": 730.59375
+      },
+      "actualEnd": {
+        "x": 341.328125,
+        "y": 730.59375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "knowledge-documents",
+      "ok": true,
+      "length": 16,
+      "error": 0,
+      "side": "top",
+      "trigger": {
+        "x": 341.328125,
+        "y": 1100.984375
+      },
+      "expectedStart": {
+        "x": 341.328125,
+        "y": 1087.1875
+      },
+      "actualStart": {
+        "x": 341.328125,
+        "y": 1087.1875
+      },
+      "expectedEnd": {
+        "x": 341.328125,
+        "y": 1071.1875
+      },
+      "actualEnd": {
+        "x": 341.328125,
+        "y": 1071.1875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "erp-sql-connectors",
+      "ok": true,
+      "length": 17.48320198059082,
+      "error": 0,
+      "side": "right",
+      "trigger": {
+        "x": 341.328125,
+        "y": 88.578125
+      },
+      "expectedStart": {
+        "x": 493.65625,
+        "y": 88.578125
+      },
+      "actualStart": {
+        "x": 493.65625,
+        "y": 88.578125
+      },
+      "expectedEnd": {
+        "x": 509.65625,
+        "y": 94.78125
+      },
+      "actualEnd": {
+        "x": 509.65625,
+        "y": 94.78125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "ocr-documents",
+      "ok": true,
+      "length": 16,
+      "error": 0,
+      "side": "top",
+      "trigger": {
+        "x": 719.9921875,
+        "y": 1100.71875
+      },
+      "expectedStart": {
+        "x": 719.9921875,
+        "y": 1086.921875
+      },
+      "actualStart": {
+        "x": 719.9921875,
+        "y": 1086.921875
+      },
+      "expectedEnd": {
+        "x": 719.9921875,
+        "y": 1070.921875
+      },
+      "actualEnd": {
+        "x": 719.9921875,
+        "y": 1070.921875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "trigger-tasks",
+      "ok": true,
+      "length": 17.483224868774414,
+      "error": 0,
+      "side": "right",
+      "trigger": {
+        "x": 719.9921875,
+        "y": 88.3125
+      },
+      "expectedStart": {
+        "x": 872.328125,
+        "y": 88.3125
+      },
+      "actualStart": {
+        "x": 872.328125,
+        "y": 88.3125
+      },
+      "expectedEnd": {
+        "x": 888.328125,
+        "y": 94.515625
+      },
+      "actualEnd": {
+        "x": 888.328125,
+        "y": 94.515625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "event-orchestration",
+      "ok": true,
+      "length": 17.48322296142578,
+      "error": 0,
+      "side": "right",
+      "trigger": {
+        "x": 719.9921875,
+        "y": 127.90625
+      },
+      "expectedStart": {
+        "x": 872.328125,
+        "y": 127.90625
+      },
+      "actualStart": {
+        "x": 872.328125,
+        "y": 127.90625
+      },
+      "expectedEnd": {
+        "x": 888.328125,
+        "y": 134.109375
+      },
+      "actualEnd": {
+        "x": 888.328125,
+        "y": 134.109375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "predictive-maintenance",
+      "ok": true,
+      "length": 17.483224868774414,
+      "error": 0,
+      "side": "left",
+      "trigger": {
+        "x": 1098.65625,
+        "y": 93.359375
+      },
+      "expectedStart": {
+        "x": 946.328125,
+        "y": 93.359375
+      },
+      "actualStart": {
+        "x": 946.328125,
+        "y": 93.359375
+      },
+      "expectedEnd": {
+        "x": 930.328125,
+        "y": 99.5625
+      },
+      "actualEnd": {
+        "x": 930.328125,
+        "y": 99.5625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "aqc-ppe-vision",
+      "ok": true,
+      "length": 17.48322296142578,
+      "error": 0,
+      "side": "left",
+      "trigger": {
+        "x": 1098.65625,
+        "y": 132.953125
+      },
+      "expectedStart": {
+        "x": 946.328125,
+        "y": 132.953125
+      },
+      "actualStart": {
+        "x": 946.328125,
+        "y": 132.953125
+      },
+      "expectedEnd": {
+        "x": 930.328125,
+        "y": 139.15625
+      },
+      "actualEnd": {
+        "x": 930.328125,
+        "y": 139.15625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "featureId": "aps-tms-optimization",
+      "ok": true,
+      "length": 17.48322296142578,
+      "error": 0,
+      "side": "left",
+      "trigger": {
+        "x": 1098.65625,
+        "y": 172.546875
+      },
+      "expectedStart": {
+        "x": 946.328125,
+        "y": 172.546875
+      },
+      "actualStart": {
+        "x": 946.328125,
+        "y": 172.546875
+      },
+      "expectedEnd": {
+        "x": 930.328125,
+        "y": 178.75
+      },
+      "actualEnd": {
+        "x": 930.328125,
+        "y": 178.75
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    }
+  ],
+  "responsive": [
+    {
+      "locale": "vi",
+      "viewport": 1440,
+      "document": 1440,
+      "cards": [
+        {
+          "left": 160,
+          "right": 522.65625,
+          "width": 362.65625
+        },
+        {
+          "left": 538.65625,
+          "right": 901.328125,
+          "width": 362.671875
+        },
+        {
+          "left": 917.328125,
+          "right": 1279.984375,
+          "width": 362.65625
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 1024,
+      "document": 1024,
+      "cards": [
+        {
+          "left": 64,
+          "right": 504,
+          "width": 440
+        },
+        {
+          "left": 520,
+          "right": 960,
+          "width": 440
+        },
+        {
+          "left": 64,
+          "right": 960,
+          "width": 896
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 768,
+      "document": 768,
+      "cards": [
+        {
+          "left": 48,
+          "right": 376,
+          "width": 328
+        },
+        {
+          "left": 392,
+          "right": 720,
+          "width": 328
+        },
+        {
+          "left": 48,
+          "right": 720,
+          "width": 672
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 390,
+      "document": 390,
+      "cards": [
+        {
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 360,
+      "document": 360,
+      "cards": [
+        {
+          "left": 16,
+          "right": 344,
+          "width": 328
+        },
+        {
+          "left": 16,
+          "right": 344,
+          "width": 328
+        },
+        {
+          "left": 16,
+          "right": 344,
+          "width": 328
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 320,
+      "document": 320,
+      "cards": [
+        {
+          "left": 16,
+          "right": 304,
+          "width": 288
+        },
+        {
+          "left": 16,
+          "right": 304,
+          "width": 288
+        },
+        {
+          "left": 16,
+          "right": 304,
+          "width": 288
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "document": 1440,
+      "cards": [
+        {
+          "left": 160,
+          "right": 522.65625,
+          "width": 362.65625
+        },
+        {
+          "left": 538.65625,
+          "right": 901.328125,
+          "width": 362.671875
+        },
+        {
+          "left": 917.328125,
+          "right": 1279.984375,
+          "width": 362.65625
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 1024,
+      "document": 1024,
+      "cards": [
+        {
+          "left": 64,
+          "right": 504,
+          "width": 440
+        },
+        {
+          "left": 520,
+          "right": 960,
+          "width": 440
+        },
+        {
+          "left": 64,
+          "right": 960,
+          "width": 896
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 768,
+      "document": 768,
+      "cards": [
+        {
+          "left": 48,
+          "right": 376,
+          "width": 328
+        },
+        {
+          "left": 392,
+          "right": 720,
+          "width": 328
+        },
+        {
+          "left": 48,
+          "right": 720,
+          "width": 672
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "document": 390,
+      "cards": [
+        {
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 360,
+      "document": 360,
+      "cards": [
+        {
+          "left": 16,
+          "right": 344,
+          "width": 328
+        },
+        {
+          "left": 16,
+          "right": 344,
+          "width": 328
+        },
+        {
+          "left": 16,
+          "right": 344,
+          "width": 328
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 320,
+      "document": 320,
+      "cards": [
+        {
+          "left": 16,
+          "right": 304,
+          "width": 288
+        },
+        {
+          "left": 16,
+          "right": 304,
+          "width": 288
+        },
+        {
+          "left": 16,
+          "right": 304,
+          "width": 288
+        }
+      ]
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "external": [
+      "en: Failed to load resource: net::ERR_NETWORK_CHANGED"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "baseUrl": "https://nguyenduongtech.com",
+  "browser": "Chromium 156.0.8078.4",
+  "checks": [
+    {
+      "name": "production VI cinematic opening",
+      "chapterCount": 7,
+      "chapter": "0",
+      "canvasCount": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "heading": "Nền Tảng Phần Mềm & Giải Pháp AI Cho Doanh Nghiệp Sản Xuất & Logistics",
+      "image": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fcinematic%2FMaster%20Image.png&w=1920&q=82",
+      "pass": true
+    },
+    {
+      "name": "production chapter navigation",
+      "chapter": 1,
+      "pass": true
+    },
+    {
+      "name": "production mobile resize",
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "chapter": "1",
+      "pass": true
+    },
+    {
+      "name": "production EN cinematic route",
+      "status": 200,
+      "chapterCount": 7,
+      "heading": "Software Platforms & Embedded AI Solutions for Manufacturing & Logistics",
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "knownIntegrationLogs": [
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+  ],
+  "cinematicImageResponses": [
+    {
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "status": 200,
+      "type": "image/webp"
+    }
+  ],
+  "result": "PASS",
+  "finishedAt": "2026-12-08T11:48:08.240Z"
+}

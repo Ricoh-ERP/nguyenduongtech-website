@@ -265,7 +265,7 @@ export default async function TechnologyPage({ params }: PageProps) {
       {/* 7. Integrity Disclaimer */}
       <section className="max-w-3xl mx-auto bg-gradient-to-b from-[#1A1A2E] to-[#0D0D0D] border border-white/10 rounded-sm p-8 text-white space-y-4 text-center shadow-2xl relative overflow-hidden group">
         <div className="absolute top-0 right-0 w-32 h-32 bg-[#E8351A]/5 blur-3xl rounded-full group-hover:bg-[#E8351A]/10 transition-colors duration-500 pointer-events-none" />
-        <span className="text-[10px] font-mono font-bold tracking-widest text-[#E8351A] uppercase block">
+        <span className="text-site-meta font-mono font-bold tracking-widest text-[#E8351A] uppercase block">
           ARCHITECTURE INTEGRITY
         </span>
         <h2 className="text-xl font-black font-sans tracking-tight">

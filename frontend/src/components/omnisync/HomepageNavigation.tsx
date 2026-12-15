@@ -12,7 +12,6 @@ import {
   Handshake,
   Layers,
   LayoutGrid,
-  Network,
   Printer,
   type LucideIcon,
 } from "lucide-react";
@@ -48,14 +47,6 @@ const factoryOptions: MenuOption[] = [
     detail: "Mã hóa • In tem • Khắc DPM • RFID",
     detailEn: "Identify • Label • DPM • RFID",
     icon: Printer,
-  },
-  {
-    id: "nd-iot-platform",
-    vi: "Giải pháp ND-IoT",
-    en: "ND-IoT Platform",
-    detail: "Edge Plug • On-Premise • Cloud Hub",
-    detailEn: "Edge Plug • On-Premise • Cloud Hub",
-    icon: Network,
   },
   {
     id: "nd-smart-station",
@@ -102,8 +93,8 @@ function DropdownOptions({
         >
           <Icon className="h-4 w-4 shrink-0 text-[#087e89]" aria-hidden="true" />
           <span className="min-w-0">
-          <span className={`font-header block font-bold leading-snug ${compact ? "text-[13px]" : "text-sm"}`}>{isEnglish ? en : vi}</span>
-            {detail && <span className={`mt-0.5 block font-medium text-[#718899] ${compact ? "text-[10px]" : "text-[9px] lg:text-[10px]"}`}>{isEnglish ? detailEn ?? detail : detail}</span>}
+          <span className={`font-header block font-bold leading-snug ${compact ? "text-site-copy" : "text-sm"}`}>{isEnglish ? en : vi}</span>
+            {detail && <span className={`mt-0.5 block font-medium text-[#718899] ${compact ? "text-site-meta" : "text-site-meta lg:text-site-meta"}`}>{isEnglish ? detailEn ?? detail : detail}</span>}
           </span>
         </Link>
       ))}
@@ -136,6 +127,7 @@ function DesktopDropdown({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dismissedRef = useRef(false);
+  const hoverOpenedRef = useRef(false);
 
   const cancelClose = () => {
     if (closeTimerRef.current) {
@@ -161,14 +153,16 @@ function DesktopDropdown({
     <div
       ref={containerRef}
       className="relative"
-      onPointerEnter={() => {
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
         dismissedRef.current = false;
         cancelClose();
+        hoverOpenedRef.current = !open;
         onOpen();
       }}
-      onPointerLeave={scheduleClose}
-      onFocus={() => {
-        if (!dismissedRef.current) onOpen();
+      onPointerLeave={() => {
+        hoverOpenedRef.current = false;
+        scheduleClose();
       }}
       onBlur={(event) => {
         if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
@@ -190,8 +184,18 @@ function DesktopDropdown({
         type="button"
         aria-expanded={open}
         aria-controls={`${id}-menu`}
-        onClick={onToggle}
-        className="font-header flex items-center gap-1 whitespace-nowrap text-xs font-bold uppercase tracking-tight text-[#405d70] transition-colors hover:text-[#087e89]"
+        onClick={(event) => {
+          // Pointer entry already opened the menu. Keep it open on that first
+          // click; subsequent clicks still toggle it, and keyboard activation
+          // always follows the explicit button state.
+          if (event.detail > 0 && open && hoverOpenedRef.current) {
+            hoverOpenedRef.current = false;
+            return;
+          }
+          hoverOpenedRef.current = false;
+          onToggle();
+        }}
+        className="font-header flex items-center gap-1 whitespace-nowrap text-site-nav font-bold uppercase tracking-tight text-[#405d70] transition-colors hover:text-[#087e89]"
       >
         <Icon className="h-3.5 w-3.5 text-[#087e89]" aria-hidden="true" />
         <span>{label}</span>
@@ -213,7 +217,7 @@ export function HomepageDesktopNavigation({ locale, compact = false }: HomepageN
   const isEnglish = locale.startsWith("en");
   const moreLabel = isEnglish ? "More" : "Xem thêm";
 
-  const linkClass = "font-header whitespace-nowrap text-xs font-bold uppercase tracking-tight text-[#405d70] transition-colors hover:text-[#087e89]";
+  const linkClass = "font-header whitespace-nowrap text-site-nav font-bold uppercase tracking-tight text-[#405d70] transition-colors hover:text-[#087e89]";
 
   return (
     <nav
@@ -237,9 +241,6 @@ export function HomepageDesktopNavigation({ locale, compact = false }: HomepageN
         onOpen={() => setOpenMenu("factory")}
         onClose={() => setOpenMenu((current) => current === "factory" ? null : current)}
       />
-      <Link className={linkClass} href={`/${locale}#dich-vu-si`}>
-        {isEnglish ? "IT-IoT Integration" : compact ? "Tích hợp IT-IoT" : "Tích hợp IT-IoT"}
-      </Link>
       <DesktopDropdown
         id={`ai-solutions-${compact ? "compact" : "wide"}`}
         label={isEnglish ? "AI Solutions" : "Giải pháp AI"}
@@ -285,9 +286,6 @@ export function HomepageMobileNavigation({ locale, onNavigate }: HomepageNavigat
         </summary>
         <DropdownOptions options={factoryOptions} locale={locale} onNavigate={onNavigate} compact />
       </details>
-      <Link href={`/${locale}#dich-vu-si`} onClick={onNavigate} className={linkClass}>
-        {isEnglish ? "IT-IoT Integration" : "Tích hợp IT-IoT"}
-      </Link>
       <details className="group py-2">
         <summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-semibold text-[#087e89] [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2"><BrainCircuit className="h-4 w-4" aria-hidden="true" />{isEnglish ? "AI Solutions" : "Giải pháp AI"}</span>

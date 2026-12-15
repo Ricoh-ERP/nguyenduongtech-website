@@ -20,7 +20,7 @@ export function WhyChooseSection({ data }: WhyChooseSectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 sm:mb-10 md:mb-12 text-center">
           <PerformanceAnimation preset="slide-up-subtle" whileInView={true}>
-            <p className="text-xs sm:text-sm md:text-base mb-2 text-[10px] sm:font-bold uppercase tracking-widest text-blue-600">
+            <p className="text-xs sm:text-sm md:text-base mb-2 text-site-meta sm:font-bold uppercase tracking-widest text-blue-600">
               Why Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-[1.15] tracking-tight">

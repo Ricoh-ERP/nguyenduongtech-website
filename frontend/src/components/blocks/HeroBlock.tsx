@@ -132,7 +132,7 @@ export function HeroBlock({ data }: HeroBlockProps) {
                               />
                             </div>
                           ))}
-                      <div className="w-10 h-10 rounded-full border-2 border-white bg-primary-600 flex items-center justify-center text-[12px] font-bold text-white uppercase tracking-tighter">
+                      <div className="w-10 h-10 rounded-full border-2 border-white bg-primary-600 flex items-center justify-center text-site-copy-sm font-bold text-white uppercase tracking-tighter">
                         +2k
                       </div>
                     </div>
@@ -176,7 +176,7 @@ export function HeroBlock({ data }: HeroBlockProps) {
                             />
                           </div>
                         ))}
-                    <div className="w-10 h-10 rounded-full border-2 border-white bg-primary-600 flex items-center justify-center text-[12px] font-bold text-white uppercase tracking-tighter">
+                    <div className="w-10 h-10 rounded-full border-2 border-white bg-primary-600 flex items-center justify-center text-site-copy-sm font-bold text-white uppercase tracking-tighter">
                       +2k
                     </div>
                   </div>
@@ -258,7 +258,7 @@ export function HeroBlock({ data }: HeroBlockProps) {
                               />
                             </div>
                           ))}
-                      <div className="w-10 h-10 rounded-full border-2 border-white bg-primary-600 flex items-center justify-center text-[12px] font-bold text-white uppercase tracking-tighter">
+                      <div className="w-10 h-10 rounded-full border-2 border-white bg-primary-600 flex items-center justify-center text-site-copy-sm font-bold text-white uppercase tracking-tighter">
                         +2k
                       </div>
                     </div>
@@ -302,7 +302,7 @@ export function HeroBlock({ data }: HeroBlockProps) {
                             />
                           </div>
                         ))}
-                    <div className="w-10 h-10 rounded-full border-2 border-white bg-primary-600 flex items-center justify-center text-[12px] font-bold text-white uppercase tracking-tighter">
+                    <div className="w-10 h-10 rounded-full border-2 border-white bg-primary-600 flex items-center justify-center text-site-copy-sm font-bold text-white uppercase tracking-tighter">
                       +2k
                     </div>
                   </div>
@@ -370,7 +370,7 @@ export function HeroBlock({ data }: HeroBlockProps) {
                 <div className="text-primary-600 font-bold text-3xl tracking-tighter mb-0.5">
                   15+
                 </div>
-                <div className="text-[11px] font-medium text-[#3b5982] leading-tight text-center px-4">
+                <div className="text-site-copy-sm font-medium text-[#3b5982] leading-tight text-center px-4">
                   Years of Excellence
                 </div>
                 <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#165197] flex items-center justify-center text-white">

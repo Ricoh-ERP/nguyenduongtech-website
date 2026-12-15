@@ -53,7 +53,7 @@ export function LifespanSection({
           {/* LEFT: MATERIAL LIFESPAN COMPARISON */}
           <div className="lg:w-1/2 w-full">
             <div className="flex items-center gap-4 mb-10">
-              <span className="text-[10px] sm:text-xs md:text-sm font-black text-[#165197] uppercase tracking-[0.3em] whitespace-nowrap">
+              <span className="text-site-meta sm:text-xs md:text-sm font-black text-[#165197] uppercase tracking-[0.3em] whitespace-nowrap">
                 Material Lifespan
               </span>
               <div className="h-px flex-1 bg-gradient-to-r from-[#165197]/20 to-transparent" />
@@ -101,7 +101,7 @@ export function LifespanSection({
           {/* RIGHT: CLINICAL LONGEVITY FACTORS */}
           <div className="lg:w-1/2 w-full">
             <div className="flex items-center gap-4 mb-10">
-              <span className="text-[10px] sm:text-xs md:text-sm font-black text-[#165197] uppercase tracking-[0.3em] whitespace-nowrap">
+              <span className="text-site-meta sm:text-xs md:text-sm font-black text-[#165197] uppercase tracking-[0.3em] whitespace-nowrap">
                 Longevity Factors
               </span>
               <div className="h-px flex-1 bg-gradient-to-r from-[#165197]/20 to-transparent" />

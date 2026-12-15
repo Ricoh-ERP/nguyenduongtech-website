@@ -67,6 +67,8 @@ lcov.info
 /build
 /frontend/.next/
 /frontend/.next
+/frontend/.next-*/
+/frontend/.next-cinematic-story/
 /frontend/out/
 /frontend/build/
 
@@ -231,6 +233,7 @@ ssl/
 
 # Temporary folders
 frontend/env-prod/
+frontend/.next-type-scale/
 tmp/
 temp/
 uploads_prod/
@@ -244,3 +247,5 @@ docker-compose.override.yml
 
 # Third-party research repos and tools
 third_party/
+
+/frontend/.next-orbit/

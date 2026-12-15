@@ -101,7 +101,7 @@ export function PricingSection({ data }: PricingSectionProps) {
                           {row.brand}
                         </span>
                         {row.highlight && (
-                          <span className="text-[10px] font-bold text-sky-500 uppercase tracking-widest">
+                          <span className="text-site-meta font-bold text-sky-500 uppercase tracking-widest">
                             {row.highlight} Choice
                           </span>
                         )}

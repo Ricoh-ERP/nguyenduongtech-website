@@ -99,7 +99,7 @@ function FeaturedCard({
           className="absolute top-4 left-4 z-20"
         >
           <span
-            className="text-xs sm:text-sm md:text-base inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full text-white"
+            className="text-xs sm:text-sm md:text-base inline-flex items-center gap-1.5 text-site-meta sm:text-site-copy-sm font-bold tracking-widest uppercase px-3 py-1.5 rounded-full text-white"
             style={{
               background: "linear-gradient(90deg,#165197,#1e6ab5)",
               boxShadow: "0 4px 14px rgba(22,81,151,0.55)",
@@ -120,7 +120,7 @@ function FeaturedCard({
         {doctor.experienceYears && (
           <div className="absolute top-4 right-4 z-20">
             <span
-              className="text-xs sm:text-sm md:text-base text-[11px] sm:font-bold px-3 py-1.5 rounded-full text-white"
+              className="text-xs sm:text-sm md:text-base text-site-copy-sm sm:font-bold px-3 py-1.5 rounded-full text-white"
               style={{
                 background: "rgba(255,255,255,0.16)",
                 backdropFilter: "blur(8px)",
@@ -154,7 +154,7 @@ function FeaturedCard({
               {doctor.badges.map((b) => (
                 <span
                   key={b}
-                  className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
+                  className="text-site-copy-sm font-semibold px-2.5 py-0.5 rounded-full"
                   style={{
                     background: "rgba(255,255,255,0.14)",
                     color: "rgba(255,255,255,0.9)",
@@ -223,7 +223,7 @@ function DoctorCard({
         {doctor.experienceYears && (
           <div className="absolute top-3 right-3 z-20">
             <span
-              className="text-[11px] font-bold px-2.5 py-1 rounded-full text-white"
+              className="text-site-copy-sm font-bold px-2.5 py-1 rounded-full text-white"
               style={{
                 background: "rgba(22,81,151,0.78)",
                 backdropFilter: "blur(6px)",
@@ -267,7 +267,7 @@ function DoctorCard({
                       />
                     </svg>
                   </span>
-                  <span className="text-[11px] text-white/80 font-medium">
+                  <span className="text-site-copy-sm text-white/80 font-medium">
                     {s}
                   </span>
                 </div>
@@ -280,7 +280,7 @@ function DoctorCard({
               {doctor.badges.slice(0, 3).map((b) => (
                 <span
                   key={b}
-                  className="text-xs sm:text-sm md:text-base text-[10px] font-semibold px-2 py-0.5 rounded-full"
+                  className="text-xs sm:text-sm md:text-base text-site-meta font-semibold px-2 py-0.5 rounded-full"
                   style={{
                     background: "rgba(255,255,255,0.12)",
                     color: "rgba(255,255,255,0.85)",
