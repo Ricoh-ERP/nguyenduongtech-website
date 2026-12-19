@@ -1,0 +1,274 @@
+.mobileExperience {
+  display: none;
+}
+
+.viewport {
+  position: relative;
+  isolation: isolate;
+  color: #173a54;
+}
+
+.cardStack {
+  display: grid;
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.stageCard {
+  position: relative;
+  display: grid;
+  min-height: 392px;
+  grid-template-rows: minmax(190px, 1.05fr) minmax(140px, 0.95fr);
+  overflow: hidden;
+  border: 1px solid #cbdde5;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(17 55 77 / 12%);
+  will-change: transform, opacity;
+}
+
+.visual {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #19394f;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.imageShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(9 32 50 / 35%), transparent 44%, rgb(9 32 50 / 12%));
+  pointer-events: none;
+}
+
+.imageMeta {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  max-width: calc(100% - 56px);
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 34%);
+  background: rgb(13 38 57 / 78%);
+  padding: 7px 9px;
+  color: white;
+  font: 800 10px/1.2 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.07em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.iconBox {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border: 1px solid rgb(174 231 231 / 72%);
+  color: #aee7e7;
+}
+
+.iconBox svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.8;
+}
+
+.imageIndex {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  color: rgb(255 255 255 / 88%);
+  font: 800 27px/1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: -0.08em;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 45%);
+}
+
+.copy {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 15px 15px;
+}
+
+.copy h3 {
+  margin: 0;
+  color: #102a43;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.copy p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: #536b7d;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.42;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.stepRail {
+  position: relative;
+  display: flex;
+  height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.railTrack {
+  position: absolute;
+  top: 50%;
+  right: 19px;
+  left: 19px;
+  height: 2px;
+  overflow: hidden;
+  background: #d6e4e9;
+  transform: translateY(-50%);
+}
+
+.railTrack span {
+  display: block;
+  height: 100%;
+  background: #168eae;
+  transition: width 180ms ease-out;
+}
+
+.railButton {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #bfd3dc;
+  background: #f7fafb;
+  color: #718b98;
+  font: 800 9px/1 var(--font-mono, ui-monospace, monospace);
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.railButtonActive {
+  border-color: #087e89;
+  background: #087e89;
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.railButton:focus-visible {
+  outline: 2px solid #168eae;
+  outline-offset: 3px;
+}
+
+@media (max-width: 659px) {
+  .mobileExperience {
+    display: block;
+    margin-top: 14px;
+  }
+
+  .runway[data-enhanced="true"] {
+    position: relative;
+  }
+
+  .viewport[data-enhanced="true"] {
+    position: sticky;
+    top: 88px;
+    z-index: 1;
+    display: flex;
+    height: min(620px, calc(100svh - 152px));
+    min-height: 388px;
+    overflow: hidden;
+    flex-direction: column;
+    border: 0;
+    background: transparent;
+    padding: 0 11px 4px;
+  }
+
+  .viewport[data-enhanced="true"] .cardStack {
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    display: block;
+    padding: 11px 0 5px;
+    perspective: 1000px;
+  }
+
+  .viewport[data-enhanced="true"] .stageCard {
+    position: absolute;
+    inset: 11px 0 6px;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1.12fr) minmax(128px, 0.88fr);
+    transform-style: preserve-3d;
+  }
+
+  .viewport[data-enhanced="true"] .copy {
+    padding: 12px 56px 13px 13px;
+  }
+
+  .viewport[data-enhanced="true"] .copy h3 {
+    font-size: 16px;
+  }
+
+  .viewport[data-enhanced="true"] .copy p {
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+
+  .viewport[data-enhanced="true"] .stepRail {
+    justify-content: center;
+    gap: 8px;
+    height: 41px;
+    flex: 0 0 41px;
+    padding: 0;
+  }
+
+  .viewport[data-enhanced="true"] .railTrack {
+    right: auto;
+    left: 50%;
+    width: 152px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 359px) {
+  .viewport[data-enhanced="true"] {
+    height: min(500px, calc(100svh - 142px));
+    min-height: 374px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .viewport[data-enhanced="true"] .stageCard {
+    grid-template-rows: minmax(0, 1.03fr) minmax(138px, 0.97fr);
+  }
+
+  .viewport[data-enhanced="true"] .copy p {
+    font-size: 12px;
+    -webkit-line-clamp: 5;
+  }
+
+  .viewport[data-enhanced="true"] .copy {
+    padding-right: 47px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railTrack span,
+  .railButton {
+    transition: none;
+  }
+}

@@ -14,6 +14,8 @@
     "test:site-typography:browser": "node tests/site-typography-browser.mjs",
     "test:ai-package-tour:browser": "node tests/ai-package-tour-browser.mjs",
     "test:homepage-factory:browser": "node --experimental-strip-types tests/orbit-browser.mjs",
+    "test:sfactory-responsive:browser": "node tests/sfactory-responsive-browser.mjs",
+    "test:traceprint-mobile:browser": "node tests/traceprint-mobile-browser.mjs",
     "test:software-ecosystem:browser": "node tests/software-ecosystem-browser.mjs",
     "test:request-flow": "node --experimental-strip-types --test tests/request-flow-engine.test.mjs tests/request-flow-geometry.test.mjs",
     "test:request-flow:browser": "node tests/request-flow-browser.mjs && node tests/request-flow-geometry-browser.mjs",

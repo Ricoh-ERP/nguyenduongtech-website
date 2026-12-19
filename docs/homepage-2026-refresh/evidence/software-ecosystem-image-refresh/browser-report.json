@@ -1,0 +1,85 @@
+{
+  "scope": "Software ecosystem mobile image source correction",
+  "generatedAt": "2026-12-18T08:54:07.191Z",
+  "browser": "Chromium 156.0.8078.4",
+  "viewport": "390x844",
+  "assets": [
+    {
+      "industry": "logistics",
+      "stageIndex": 0,
+      "viewport": "390x844",
+      "assetPath": "/images/software-ecosystem/operations/logistics-warehouse-control.webp",
+      "naturalWidth": 324,
+      "naturalHeight": 182,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Nhân viên điều phối vật tư và xe tự hành trong kho phân phối"
+    },
+    {
+      "industry": "logistics",
+      "stageIndex": 4,
+      "viewport": "390x844",
+      "assetPath": "/images/software-ecosystem/operations/logistics-proof-of-delivery.webp",
+      "naturalWidth": 390,
+      "naturalHeight": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Tài xế và nhân viên kho đối chiếu kiện hàng bằng thiết bị cầm tay tại cửa xuất"
+    },
+    {
+      "industry": "manufacturing",
+      "stageIndex": 1,
+      "viewport": "390x844",
+      "assetPath": "/images/software-ecosystem/operations/manufacturing-line-feeding.webp",
+      "naturalWidth": 390,
+      "naturalHeight": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Nhân viên cấp phát linh kiện bằng xe đẩy cạnh dây chuyền lắp ráp điện tử"
+    },
+    {
+      "industry": "manufacturing",
+      "stageIndex": 3,
+      "viewport": "390x844",
+      "assetPath": "/images/software-ecosystem/operations/manufacturing-quality-inspection.webp",
+      "naturalWidth": 390,
+      "naturalHeight": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Kỹ sư chất lượng kiểm tra bo mạch bằng kính hiển vi và thiết bị đo"
+    },
+    {
+      "industry": "manufacturing",
+      "stageIndex": 4,
+      "viewport": "390x844",
+      "assetPath": "/images/software-ecosystem/operations/manufacturing-preventive-maintenance.webp",
+      "naturalWidth": 390,
+      "naturalHeight": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Kỹ thuật viên dùng camera nhiệt kiểm tra động cơ trong dây chuyền tự động"
+    }
+  ],
+  "softwareSectionChecksBeforeUnrelatedFailure": 10,
+  "responsiveWidthsChecked": [
+    1920,
+    1440,
+    1280,
+    1060,
+    1059,
+    1024,
+    820,
+    768,
+    660,
+    430,
+    390,
+    360,
+    320
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "fullSuiteOutcome": "AssertionError [ERR_ASSERTION]: the featured option should retain the consultation route",
+  "productionBuild": "passed",
+  "typeCheck": "passed",
+  "scopedEslint": "passed"
+}

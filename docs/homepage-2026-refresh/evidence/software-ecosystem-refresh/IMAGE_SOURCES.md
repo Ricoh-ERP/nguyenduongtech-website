@@ -1,8 +1,38 @@
-# Industry photography sources
+# Industry imagery and source notes
 
-## Source selection
+## Current software-section image set
 
-Replaced the previous international stock-photo set with Vietnamese manufacturing, warehouse, logistics and construction scenes. Each stage keeps its own local WebP image so changing a step still changes the photograph. The files are served from `frontend/public/images/software-ecosystem/`; the browser makes no image requests to Pexels.
+The images currently used in “Giải pháp phần mềm chuyên biệt theo lĩnh vực” are 12 original AI-generated industrial scenes, saved as local WebP assets under `frontend/public/images/software-ecosystem/operations/`. They are not photographs copied from the research links below and do not depict ND SYSTEM customer sites, deployments or live operations.
+
+| Local asset | Stage shown |
+| --- | --- |
+| `manufacturing-aps-planning.webp` | Production planner reviewing a factory line plan beside precision equipment. |
+| `manufacturing-line-feeding.webp` | Refreshed 2026-12-18: operator replenishing line-side electronic component bins beside active assembly equipment, with sharp production detail across the full frame. |
+| `manufacturing-mes-execution.webp` | Technician operating a station beside an automated production line. |
+| `manufacturing-quality-inspection.webp` | Refreshed 2026-12-18: quality engineer checking a circuit board with a microscope and measurement tools at an active electronics line. |
+| `manufacturing-preventive-maintenance.webp` | Refreshed 2026-12-18: maintenance technician inspecting a motor with a thermal camera beside automated machinery. |
+| `logistics-warehouse-control.webp` | Refreshed 2026-12-18: workers and an autonomous tugger moving materials through a detailed distribution warehouse. |
+| `logistics-yard-dock.webp` | Dock coordinator guiding a truck into a warehouse bay. |
+| `logistics-transport-dispatch.webp` | Dispatch staff reviewing routes beside the truck yard. |
+| `logistics-cold-chain.webp` | Worker checking a temperature logger on insulated cold-chain totes. |
+| `logistics-proof-of-delivery.webp` | Refreshed 2026-12-18: driver and warehouse receiver verifying cartons with a handheld device at a loading dock. |
+| `construction-site-safety.webp` | Site safety engineer observing marked hazard zones and a fixed camera. |
+| `construction-site-survey.webp` | Engineer using surveying equipment and a drone to map a worksite. |
+
+Images share a bright documentary style, cool steel-blue shadows, restrained safety-yellow accents, modern Vietnamese/Southeast Asian workers and equipment. Desktop overlays remain legible through a responsive CSS gradient, while the source images retain crisp scene detail across the full width so the mobile presentation does not expose an intentionally faded/blurred edge. The five refreshed files are 1600×900 WebP at quality 82; alt text describes the visual scene without asserting a precise location, customer or real operational connection. All 12 assets are illustrative and do not depict ND SYSTEM customers, deployments or live operations.
+
+## Research references and applied cues
+
+- [Frasers Property Vietnam — planned SPX automated sorting centre in Yên Mỹ](https://www.frasersproperty.com/press-releases/2025/frasers-property-vietnam-breaks-ground-spx-express-largest-automated-sorting-centre-sea): informed the modern cross-dock/yard context and separated vehicle flows.
+- [Nippon Express — Dinh Vu Logistics Center Phase II, Hải Phòng](https://www.nipponexpress.com/index.php/press/2025/9-Jun-25-1.html): grounded the warehouse scenes in Vietnam's port-adjacent industrial/logistics environment.
+- [Gemadept — Distribution Centers](https://www.gemadept.com.vn/en/distribution-center/): informed the high-rack, lift-truck and multi-bay warehouse cues for WMS.
+- [Binh Dang — Industrial photography at a Vietnam aluminum factory](https://binhdang.me/industrial-photography-vietnam-aluminum-factory/): reference for showing equipment, scale and work activity together instead of using generic facility exteriors.
+
+These are visual/business references only. Their photos were not downloaded or reused.
+
+## Legacy Pexels assets still retained
+
+The table below records older Pexels files that remain in the repository. The updated software section uses the dedicated generated set above. Preserve the legacy files where other homepage content still references them; the browser makes no image requests to Pexels.
 
 All listed Pexels pages mark the photos as free. Pexels allows reuse and edits, does not require attribution, and disallows implying that people or brands in a photo endorse a product. These images are illustrative context only: they do not show ND SYSTEM customers, deployments, live operations or endorsements. The image crops for APS, maintenance and logistics WMS were adjusted to fit the site's wide image stage and reduce unrelated labels.
 
@@ -26,4 +56,4 @@ All listed Pexels pages mark the photos as free. Pexels allows reuse and edits, 
 | `frontend/public/images/software-ecosystem/construction-vision.webp` | [Construction Workers on Scaffolding in Vietnam](https://www.pexels.com/photo/construction-workers-on-scaffolding-in-vietnam-40554053/) — Felix Schickel | Workers wearing site safety gear on scaffolding; AI Vision and safety context. |
 | `frontend/public/images/software-ecosystem/construction-map.webp` | [Aerial View of Construction Site and Traffic in Thu Duc](https://www.pexels.com/photo/aerial-view-of-construction-site-and-traffic-in-thu-duc-32598882/) — Cầu Đường Việt Nam | Aerial construction and transport view in Thu Duc; site zones and map context. |
 
-Pexels license: [Free Stock Photo & Video License](https://www.pexels.com/license/). Local WebP assets are capped at 1800px wide and encoded at quality 82; the three deliberate detail crops remain at their native cropped width to avoid unnecessary upscaling.
+Pexels license for the legacy files: [Free Stock Photo & Video License](https://www.pexels.com/license/). The previous image set was capped at 1800px wide and encoded at quality 82; the three deliberate detail crops remain at their native cropped width to avoid unnecessary upscaling.

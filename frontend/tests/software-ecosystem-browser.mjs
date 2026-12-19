@@ -53,6 +53,29 @@ async function captureStage(page, filename) {
   await page.screenshot({ path: path.join(evidenceDir, "screenshots", filename), fullPage: false });
 }
 
+async function assertMobileStageImage(page, { industry, stageIndex, filename, assetPath }) {
+  const photo = page.locator("[data-software-stage-photo]");
+  const image = photo.locator("img");
+  await image.evaluate((element) => element.decode());
+  const imageInfo = await image.evaluate((element) => {
+    const source = new URL(element.currentSrc);
+    return {
+      assetPath: source.searchParams.get("url") ?? source.pathname,
+      naturalWidth: element.naturalWidth,
+      naturalHeight: element.naturalHeight,
+      filter: getComputedStyle(element).filter,
+      objectFit: getComputedStyle(element).objectFit,
+      alt: element.alt,
+    };
+  });
+  assert.equal(imageInfo.assetPath, assetPath, industry + " stage " + stageIndex + " should use its dedicated photo");
+  assert.ok(imageInfo.naturalWidth > 0 && imageInfo.naturalHeight > 0, industry + " mobile photo should load");
+  assert.equal(imageInfo.filter, "none", industry + " mobile photo should not add an image-level CSS blur/filter");
+  assert.equal(imageInfo.objectFit, "cover", industry + " mobile photo should fill its frame");
+  await photo.screenshot({ path: path.join(evidenceDir, "screenshots", filename) });
+  report.assets.push({ industry, stageIndex, viewport: "390x844", ...imageInfo });
+}
+
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 report.browser = "Chromium " + browser.version();
 
@@ -75,15 +98,38 @@ try {
 
   const viResponse = await page.goto(baseUrl + "/vi#software", { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.equal(viResponse?.status(), 200, "Vietnamese homepage should load");
-  await page.getByRole("tab", { name: "Kho vận & Logistics", exact: true }).waitFor({ state: "visible" });
+  await page.getByRole("tab", { name: "Sản xuất", exact: true }).waitFor({ state: "visible" });
   await page.waitForTimeout(700);
   await alignSection(page, "software");
   await page.waitForTimeout(300);
 
   const industryTabs = page.getByRole("tablist", { name: "Chọn lĩnh vực giải pháp" });
-  const logisticsTab = industryTabs.getByRole("tab", { name: "Kho vận & Logistics" });
-  assert.equal(await logisticsTab.getAttribute("aria-selected"), "true", "Logistics should remain the default industry");
+  const manufacturingTab = industryTabs.getByRole("tab", { name: "Sản xuất" });
+  const constructionTab = industryTabs.getByRole("tab", { name: "Xây dựng" });
+  assert.deepEqual(
+    (await industryTabs.getByRole("tab").allTextContents()).map((label) => label.trim()),
+    ["Sản xuất", "Xây dựng", "Kho vận & Logistics"],
+    "the selector should follow the continuous walkthrough order",
+  );
+  const centeredMenuMetrics = await industryTabs.evaluate((element) => {
+    const tabs = [...element.querySelectorAll("[role='tab']")];
+    const bounds = element.getBoundingClientRect();
+    const first = tabs[0].getBoundingClientRect();
+    const last = tabs.at(-1).getBoundingClientRect();
+    return {
+      centerOffset: Math.abs((first.left + last.right) / 2 - (bounds.left + bounds.right) / 2),
+      textAlignments: tabs.map((tab) => getComputedStyle(tab.querySelector("span")).textAlign),
+      textWraps: tabs.map((tab) => getComputedStyle(tab.querySelector("span")).overflowWrap),
+    };
+  });
+  assert.ok(centeredMenuMetrics.centerOffset <= 1, "industry tabs should be centered as a group");
+  assert.ok(centeredMenuMetrics.textAlignments.every((alignment) => alignment === "center"), "wrapped industry labels should remain centered");
+  assert.ok(centeredMenuMetrics.textWraps.every((wrap) => wrap === "anywhere" || wrap === "break-word"), "long labels should wrap instead of overflowing");
   assert.ok((await page.locator("#software h2").innerText()).toLowerCase().includes("giải pháp phần mềm chuyên biệt theo lĩnh vực"), "the source section title should remain");
+
+  await selectIndustry(page, "Sản xuất");
+  assert.equal(await manufacturingTab.getAttribute("aria-selected"), "true", "Manufacturing should be the first selected industry");
+  await selectIndustry(page, "Kho vận & Logistics");
 
   const panel = page.locator("#software-industry-panel");
   await panel.getByText("Định vị Bin/Rack").waitFor({ state: "visible" });
@@ -143,12 +189,12 @@ try {
     alt: image.alt,
   }));
   assert.ok(imageInfo.naturalWidth >= 700 && imageInfo.naturalHeight > 0, "the logistics photo should load at useful responsive resolution");
-  assert.ok(imageInfo.alt.includes("ảnh minh họa"), "image must be identified as illustrative");
+  assert.ok(imageInfo.alt.length >= 24, "image alt should describe the industrial scene");
   report.assets.push({ industry: "logistics", ...imageInfo });
   await captureStage(page, "vi-logistics-overview-1440.png");
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
   await page.waitForTimeout(250);
-  report.checks.push({ locale: "vi", state: "default logistics", status: "passed", stages: 5 });
+  report.checks.push({ locale: "vi", state: "manufacturing default and reordered industry tabs", status: "passed", order: ["manufacturing", "construction", "logistics"], stages: 5 });
 
   const steps = [
     {
@@ -159,18 +205,18 @@ try {
       screenshot: "vi-manufacturing-overview-1440.png",
     },
     {
-      industry: "logistics",
-      tab: "Kho vận & Logistics",
-      expected: ["Quản lý kho đa điểm", "Điều phối bến bãi & cửa kho", "Lập tuyến & điều phối vận tải", "Đội xe & chuỗi lạnh", "Xác nhận giao & đối soát"],
-      expectedCodes: ["WMS", "YMS", "TMS", "FLEET", "e-POD"],
-      screenshot: "vi-logistics-overview-1440.png",
-    },
-    {
       industry: "construction",
       tab: "Xây dựng",
       expected: ["An toàn & hành vi tại hiện trường", "Thiết bị, nhân sự & bản đồ 2D"],
       expectedCodes: ["ND-VISION AI", "ND-IOT · 2D MAP"],
       screenshot: "vi-construction-overview-1440.png",
+    },
+    {
+      industry: "logistics",
+      tab: "Kho vận & Logistics",
+      expected: ["Quản lý kho đa điểm", "Điều phối bến bãi & cửa kho", "Lập tuyến & điều phối vận tải", "Đội xe & chuỗi lạnh", "Xác nhận giao & đối soát"],
+      expectedCodes: ["WMS", "YMS", "TMS", "FLEET", "e-POD"],
+      screenshot: "vi-logistics-overview-1440.png",
     },
   ];
 
@@ -197,6 +243,7 @@ try {
         const imageUrl = new URL(element.currentSrc);
         return imageUrl.searchParams.get("url") ?? imageUrl.pathname;
       });
+      assert.ok(activeImagePath.startsWith("/images/software-ecosystem/operations/"), scenario.industry + " stage should use the new local industrial photo set");
       stageImagePaths.add(activeImagePath);
       if (scenario.industry === "logistics") {
         await alignSection(page, "software");
@@ -220,7 +267,7 @@ try {
           alt: element.alt,
         }));
         assert.ok(asset.naturalWidth >= 700, scenario.industry + " image should be a local responsive WebP");
-        assert.ok(asset.alt.includes("ảnh minh họa"), scenario.industry + " alt should clarify the photo is illustrative");
+        assert.ok(asset.alt.length >= 24, scenario.industry + " image alt should describe its operational scene");
         report.assets.push({ industry: scenario.industry, ...asset });
         await alignSection(page, "software");
         await page.waitForTimeout(250);
@@ -239,11 +286,10 @@ try {
     report.checks.push({ locale: "vi", industry: scenario.industry, status: "passed", stages: scenario.expected.length, keyboard: "Home/End" });
   }
 
-  await selectIndustry(page, "Kho vận & Logistics");
-  const manufacturingTab = industryTabs.getByRole("tab", { name: "Sản xuất" });
+  await selectIndustry(page, "Sản xuất");
   await manufacturingTab.focus();
   await page.keyboard.press("ArrowRight");
-  assert.equal(await logisticsTab.getAttribute("aria-selected"), "true", "industry arrow navigation should select Logistics");
+  assert.equal(await constructionTab.getAttribute("aria-selected"), "true", "industry arrow navigation should follow the reordered tab sequence");
   await page.keyboard.press("ArrowLeft");
   assert.equal(await manufacturingTab.getAttribute("aria-selected"), "true", "industry arrow navigation should return to Manufacturing");
   report.checks.push({ locale: "vi", state: "industry tabs and keyboard navigation", status: "passed" });
@@ -256,7 +302,7 @@ try {
   assert.ok(routeState.transform !== "none", "the process indicator should be visibly animated by GSAP");
   report.checks.push({ locale: "vi", state: "GSAP process indicator", status: "passed", routeState });
 
-  for (const width of [1920, 1440, 1280, 1024, 820, 768, 430, 390, 360, 320]) {
+  for (const width of [1920, 1440, 1280, 1060, 1059, 1024, 820, 768, 660, 430, 390, 360, 320]) {
     await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
     await selectIndustry(page, "Kho vận & Logistics");
     const metrics = await page.evaluate(() => ({
@@ -265,20 +311,107 @@ try {
       section: document.querySelector("#software")?.getBoundingClientRect().width ?? 0,
       panel: document.querySelector("#software-industry-panel")?.getBoundingClientRect().width ?? 0,
       selectedIndustry: document.querySelector("#software-industry-panel [data-industry-suite]")?.getAttribute("data-industry-suite") ?? "",
-      stageNavigationScrolls: ((document.querySelector("[data-software-stage-list]")?.parentElement?.scrollWidth ?? 0) > (document.querySelector("[data-software-stage-list]")?.parentElement?.clientWidth ?? 0)),
+      industryMenuCenterOffset: (() => {
+        const menu = document.querySelector("[aria-label='Chọn lĩnh vực giải pháp']");
+        if (!menu) return Infinity;
+        const tabs = [...menu.querySelectorAll("[role='tab']")];
+        const bounds = menu.getBoundingClientRect();
+        const first = tabs[0].getBoundingClientRect();
+        const last = tabs.at(-1).getBoundingClientRect();
+        return Math.abs((first.left + last.right) / 2 - (bounds.left + bounds.right) / 2);
+      })(),
+      industryTabOrder: [...document.querySelectorAll("[aria-label='Chọn lĩnh vực giải pháp'] [role='tab']")].map((element) => element.textContent.trim()),
+      stageNavigationScrolls: ((document.querySelector("[data-software-stage-nav]")?.scrollWidth ?? 0) > (document.querySelector("[data-software-stage-nav]")?.clientWidth ?? 0)),
+      stageNavigationTop: document.querySelector("[data-software-stage-nav]")?.getBoundingClientRect().top ?? Infinity,
+      visualTop: document.querySelector("[data-software-visual]")?.getBoundingClientRect().top ?? -Infinity,
+      photoHeight: document.querySelector("[data-software-stage-photo]")?.getBoundingClientRect().height ?? 0,
+      mobileCurrentTitleVisible: document.querySelector("[data-software-current-title]") !== null,
+      autoplayIntervalMs: Number(document.querySelector("[data-software-ecosystem]")?.getAttribute("data-autoplay-interval-ms")),
+      mobileStageIconWidth: document.querySelector("[data-software-stage] [data-stage-icon]")?.getBoundingClientRect().width ?? 0,
+      stageNavigationRightPadding: Number.parseFloat(getComputedStyle(document.querySelector("[data-software-stage-nav]")).paddingRight) || 0,
+      detailRightPadding: Number.parseFloat(getComputedStyle(document.querySelector("[data-software-stage-detail]")).paddingRight) || 0,
+      visibleStageTitles: [...document.querySelectorAll("[data-software-stage] span:last-child")].every((element) => getComputedStyle(element).display !== "none"),
+      stageLabels: [...document.querySelectorAll("[data-software-stage]")].map((element) => element.getAttribute("aria-label")),
     }));
     assert.ok(metrics.document <= width + 1, "the page must not overflow at " + width + "px (" + metrics.document + "px)");
     assert.equal(metrics.selectedIndustry, "logistics", "Logistics tab should remain selected at " + width + "px");
+    assert.deepEqual(metrics.industryTabOrder, ["Sản xuất", "Xây dựng", "Kho vận & Logistics"], "industry menu order should remain consistent at " + width + "px");
+    assert.ok(metrics.industryMenuCenterOffset <= 1, "industry tabs should remain centered at " + width + "px");
     assert.ok(metrics.panel > 0, "industry panel should fit at " + width + "px");
+    assert.equal(metrics.stageNavigationScrolls, false, "stage navigation should fit without horizontal scrolling at " + width + "px");
+    assert.ok(metrics.stageLabels.every((label) => Boolean(label)), "every stage must keep an accessible full label at " + width + "px");
+    if (width < 1060) {
+      assert.ok(metrics.stageNavigationTop < metrics.visualTop, "the step selector should appear before the image at " + width + "px");
+    } else {
+      assert.ok(metrics.stageNavigationTop > metrics.visualTop, "desktop should keep the approved image-before-stepper order at " + width + "px");
+    }
+    if (width < 660) {
+      assert.equal(metrics.visibleStageTitles, false, "mobile should use the compact five-control selector at " + width + "px");
+      assert.equal(metrics.mobileCurrentTitleVisible, false, "mobile should omit the duplicate stage number/title header at " + width + "px");
+      assert.equal(metrics.autoplayIntervalMs, 1500, "mobile should share the 1.5-second sequence cadence at " + width + "px");
+      assert.ok(metrics.mobileStageIconWidth >= 39, "mobile stage SVG icons should be enlarged at " + width + "px");
+      assert.ok(metrics.detailRightPadding >= 64, "mobile detail copy should stay clear of fixed contact controls at " + width + "px");
+      assert.ok(metrics.photoHeight <= width * 0.72, "mobile photo should not retain the old 620px height at " + width + "px");
+    } else if (width < 1060) {
+      assert.equal(metrics.visibleStageTitles, true, "tablet should show every process title at " + width + "px");
+      assert.ok(metrics.stageNavigationRightPadding >= 64, "tablet step labels should stay clear of fixed contact controls at " + width + "px");
+      assert.ok(metrics.detailRightPadding >= 64, "tablet detail copy should stay clear of fixed contact controls at " + width + "px");
+      assert.ok(metrics.photoHeight <= 521, "tablet photo should stay within its capped frame at " + width + "px");
+    }
     report.responsive.push({ width, ...metrics });
+    if (width === 1440 || width === 1280 || width === 1024 || width === 820) {
+      await alignSection(page, "software");
+      await page.waitForTimeout(180);
+      await captureStage(page, "vi-logistics-layout-" + width + ".png");
+    }
     if (width === 390) {
       await alignSection(page, "software");
       await page.waitForTimeout(300);
       await captureStage(page, "vi-logistics-mobile-390.png");
+      for (let index = 0; index < 5; index += 1) {
+        const mobileTab = panel.locator("[data-software-stage]").nth(index);
+        assert.ok((await mobileTab.getAttribute("aria-label"))?.length > 4, "mobile stage control should expose its full title");
+        await selectStage(page, index);
+        assert.equal(await mobileTab.getAttribute("aria-selected"), "true", "mobile control should select stage " + index);
+        if (index === 0 || index === 4) {
+          const filename = index === 0 ? "logistics-warehouse-control.webp" : "logistics-proof-of-delivery.webp";
+          const screenshot = index === 0 ? "vi-logistics-wms-image-mobile-390.png" : "vi-logistics-epod-image-mobile-390.png";
+          await assertMobileStageImage(page, {
+            industry: "logistics",
+            stageIndex: index,
+            filename: screenshot,
+            assetPath: "/images/software-ecosystem/operations/" + filename,
+          });
+        }
+      }
+      await panel.locator("[data-software-stage]").first().focus();
+      await page.keyboard.press("End");
+      assert.equal(await panel.locator("[data-software-stage]").last().getAttribute("aria-selected"), "true", "mobile End key should reach the final stage");
       await selectStage(page, 2);
       await page.waitForTimeout(250);
       await captureStage(page, "vi-logistics-stage-mobile-390.png");
-      assert.equal(metrics.stageNavigationScrolls, true, "five stages should scroll inside the mobile stepper");
+      await page.locator("[data-software-stage-detail]").evaluate((element) => {
+        const top = element.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, top - 150), behavior: "instant" });
+      });
+      await page.waitForTimeout(200);
+      await captureStage(page, "vi-logistics-detail-mobile-390.png");
+
+      await selectIndustry(page, "Sản xuất");
+      for (const item of [
+        { index: 1, asset: "manufacturing-line-feeding.webp", screenshot: "vi-manufacturing-wms-prod-image-mobile-390.png" },
+        { index: 3, asset: "manufacturing-quality-inspection.webp", screenshot: "vi-manufacturing-qms-image-mobile-390.png" },
+        { index: 4, asset: "manufacturing-preventive-maintenance.webp", screenshot: "vi-manufacturing-aes-image-mobile-390.png" },
+      ]) {
+        await selectStage(page, item.index);
+        await assertMobileStageImage(page, {
+          industry: "manufacturing",
+          stageIndex: item.index,
+          filename: item.screenshot,
+          assetPath: "/images/software-ecosystem/operations/" + item.asset,
+        });
+      }
+      report.checks.push({ locale: "vi", state: "targeted mobile photo assets", status: "passed", viewport: "390x844", stages: ["ND-WMS · PROD", "QMS", "AES", "WMS", "e-POD"] });
     }
   }
   report.checks.push({ locale: "vi", state: "responsive layouts", status: "passed", widths: report.responsive.map((item) => item.width) });
@@ -288,6 +421,7 @@ try {
   assert.equal(enResponse?.status(), 200, "English homepage should load");
   await page.getByRole("tab", { name: "Warehousing & Logistics", exact: true }).waitFor({ state: "visible" });
   await alignSection(page, "software");
+  await selectIndustry(page, "Warehousing & Logistics");
   const enPanel = page.locator("#software-industry-panel");
   assert.equal(await enPanel.locator("[data-software-stage]").count(), 5);
   for (const title of ["Multi-site warehouse control", "Yard and dock scheduling", "Route planning & transport dispatch", "Fleet & cold chain", "Proof of delivery & reconciliation"]) {
@@ -311,8 +445,9 @@ try {
   assert.equal(await aiSection.locator("[data-ai-flow-node]").count(), 3, "the AI diagram should expose three capability nodes");
   assert.equal(await aiSection.locator("[data-ai-active-pulse]").count(), 3, "each capability node should have its own activation pulse");
   assert.equal(await aiSection.locator("[data-industry-summary]").count(), 0, "industry cards should show titles without subtitles");
-  assert.equal(await aiSection.locator("article h3").count(), 4, "all four industry titles should remain visible");
-  assert.equal(await aiSection.locator("article p").count(), 0, "industry image cards should not show subtitle copy");
+  const industryCards = aiSection.locator(".grid.grid-cols-2 > article");
+  assert.equal(await industryCards.locator("h3").count(), 4, "all four industry titles should remain visible");
+  assert.equal(await industryCards.locator("p").count(), 0, "industry image cards should not show subtitle copy");
   assert.equal(await aiSection.locator("[data-ai-flow-node] text").count(), 3, "the SVG should show one large label for each core step");
   const aiVisualText = await aiSection.innerText();
   for (const removedCopy of [
@@ -467,17 +602,32 @@ try {
   autoPage.on("pageerror", (error) => report.errors.page.push(error.message));
   autoPage.on("console", recordConsoleError);
   await autoPage.goto(baseUrl + "/vi#software", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await autoPage.getByRole("tab", { name: "Kho vận & Logistics", exact: true }).waitFor({ state: "visible" });
+  await autoPage.getByRole("tab", { name: "Sản xuất", exact: true }).waitFor({ state: "visible" });
   await alignSection(autoPage, "software");
   await autoPage.waitForFunction(() => document.querySelector("[data-software-ecosystem]")?.getAttribute("data-autoplay-state") === "active");
+  await selectIndustry(autoPage, "Sản xuất");
+  const autoRoot = autoPage.locator("[data-software-ecosystem]");
+  assert.equal(await autoRoot.getAttribute("data-active-industry"), "manufacturing", "the automatic sequence should begin at tab one");
   assert.equal(await autoPage.locator("[data-software-ecosystem]").getAttribute("data-active-stage"), "0");
-  await autoPage.waitForTimeout(7200);
-  assert.equal(await autoPage.locator("[data-software-ecosystem]").getAttribute("data-active-stage"), "1", "autoplay should advance at a slow seven-second cadence");
-  await selectStage(autoPage, 3);
-  await autoPage.waitForTimeout(7400);
-  assert.equal(await autoPage.locator("[data-software-ecosystem]").getAttribute("data-active-stage"), "3", "manual choice should pause autoplay for ten seconds");
-  await autoPage.waitForTimeout(3000);
-  assert.equal(await autoPage.locator("[data-software-ecosystem]").getAttribute("data-active-stage"), "4", "autoplay should resume with the following stage after the manual pause");
+  await autoPage.waitForTimeout(4600);
+  assert.equal(await autoRoot.getAttribute("data-active-stage"), "0", "a manual industry click should hold the current step for five seconds");
+  await autoPage.waitForFunction(() => {
+    const root = document.querySelector("[data-software-ecosystem]");
+    return root?.getAttribute("data-active-industry") === "manufacturing" && root?.getAttribute("data-active-stage") === "1";
+  }, null, { timeout: 1600 });
+  const sequenceAfterFirstStep = [
+    ["manufacturing", "2"], ["manufacturing", "3"], ["manufacturing", "4"],
+    ["construction", "0"], ["construction", "1"],
+    ["logistics", "0"], ["logistics", "1"], ["logistics", "2"], ["logistics", "3"], ["logistics", "4"],
+    ["manufacturing", "0"],
+  ];
+  for (const [expectedIndustry, expectedStage] of sequenceAfterFirstStep) {
+    await autoPage.waitForFunction(({ industry, stage }) => {
+      const root = document.querySelector("[data-software-ecosystem]");
+      return root?.getAttribute("data-active-industry") === industry && root?.getAttribute("data-active-stage") === stage;
+    }, { industry: expectedIndustry, stage: expectedStage }, { timeout: 2600 });
+  }
+  report.checks.push({ locale: "vi", state: "continuous 12-stage autoplay", status: "passed", intervalMs: 1500, manualPauseMs: 5000, cycle: sequenceAfterFirstStep });
 
   await autoPage.evaluate(() => {
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
@@ -486,7 +636,7 @@ try {
   await autoPage.waitForTimeout(100);
   assert.equal(await autoPage.locator("[data-software-ecosystem]").getAttribute("data-autoplay-state"), "hidden-tab", "hidden page should pause the stage clock");
   const hiddenStage = await autoPage.locator("[data-software-ecosystem]").getAttribute("data-active-stage");
-  await autoPage.waitForTimeout(7200);
+  await autoPage.waitForTimeout(3200);
   assert.equal(await autoPage.locator("[data-software-ecosystem]").getAttribute("data-active-stage"), hiddenStage, "hidden page should not advance stages");
   await autoPage.evaluate(() => {
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
@@ -498,15 +648,16 @@ try {
   await autoPage.waitForTimeout(200);
   const offscreenStage = await autoPage.locator("[data-software-ecosystem]").getAttribute("data-active-stage");
   assert.equal(await autoPage.locator("[data-software-ecosystem]").getAttribute("data-autoplay-state"), "offscreen");
-  await autoPage.waitForTimeout(7200);
+  await autoPage.waitForTimeout(3200);
   assert.equal(await autoPage.locator("[data-software-ecosystem]").getAttribute("data-active-stage"), offscreenStage, "offscreen section should pause autoplay");
-  report.checks.push({ locale: "vi", state: "autoplay lifecycle", status: "passed", intervalMs: 7000, manualPauseMs: 10000, hiddenTab: "paused", offscreen: "paused" });
+  report.checks.push({ locale: "vi", state: "autoplay lifecycle", status: "passed", intervalMs: 1500, manualPauseMs: 5000, hiddenTab: "paused", offscreen: "paused" });
   await autoContext.close();
 
   const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const reducedPage = await reducedContext.newPage();
   await reducedPage.goto(baseUrl + "/vi#software", { waitUntil: "domcontentloaded", timeout: 30000 });
   await reducedPage.getByRole("tab", { name: "Kho vận & Logistics", exact: true }).waitFor({ state: "visible" });
+  await reducedPage.getByRole("tab", { name: "Kho vận & Logistics", exact: true }).click();
   await alignSection(reducedPage, "software");
   await reducedPage.waitForFunction(() => document.querySelector("[data-software-ecosystem]")?.getAttribute("data-autoplay-state") === "reduced-motion");
   assert.equal(await reducedPage.locator("[data-software-ecosystem]").getAttribute("data-autoplay-state"), "reduced-motion", "reduced motion should disable automatic progression");

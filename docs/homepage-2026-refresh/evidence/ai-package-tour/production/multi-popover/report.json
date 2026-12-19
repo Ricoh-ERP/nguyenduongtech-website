@@ -1,0 +1,1452 @@
+{
+  "baseUrl": "https://nguyenduongtech.com",
+  "browser": "Chromium 156.0.8078.4",
+  "generatedAt": "2026-12-18T02:13:02.023Z",
+  "checks": [
+    {
+      "locale": "vi",
+      "featureId": "private-rag",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "knowledge-documents",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "erp-sql-connectors",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "ocr-documents",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "trigger-tasks",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "event-orchestration",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "predictive-maintenance",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "aqc-ppe-vision",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "featureId": "aps-tms-optimization",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "keyboard focus opens three panels; Escape dismisses",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "outside press dismisses all three panels",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "reduced motion keeps the three popups static and dismissible",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "private-rag",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "knowledge-documents",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "erp-sql-connectors",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "ocr-documents",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "trigger-tasks",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "event-orchestration",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "predictive-maintenance",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "aqc-ppe-vision",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "featureId": "aps-tms-optimization",
+      "state": "independent popup content and exact label connector",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "state": "keyboard focus opens three panels; Escape dismisses",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "state": "outside press dismisses all three panels",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "state": "reduced motion keeps the three popups static and dismissible",
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "state": "touch opens all three stacked popups and closes the set",
+      "status": "passed",
+      "geometry": {
+        "ok": true,
+        "length": 385.7552490234375,
+        "side": "right",
+        "anchorError": 0,
+        "popupError": 0,
+        "error": 0,
+        "label": {
+          "x": 69,
+          "y": 441.046875,
+          "width": 122,
+          "height": 26
+        },
+        "popup": {
+          "x": 18.264999389648438,
+          "y": 783.6268310546875,
+          "width": 297.469970703125,
+          "height": 141.8399658203125
+        },
+        "expectedStart": {
+          "x": 191,
+          "y": 467.046875
+        },
+        "actualStart": {
+          "x": 191,
+          "y": 467.046875
+        },
+        "expectedEnd": {
+          "x": 18.264999389648438,
+          "y": 795.6268310546875
+        },
+        "actualEnd": {
+          "x": 18.264999389648438,
+          "y": 795.6268310546875
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    }
+  ],
+  "geometry": [
+    {
+      "locale": "vi",
+      "packageId": "knowledge",
+      "featureId": "private-rag",
+      "ok": true,
+      "length": 53.9518928527832,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 221,
+        "y": 657.03125,
+        "width": 98,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 12,
+        "y": 482.578125,
+        "width": 260,
+        "height": 170.890625
+      },
+      "expectedStart": {
+        "x": 221,
+        "y": 657.03125
+      },
+      "actualStart": {
+        "x": 221,
+        "y": 657.03125
+      },
+      "expectedEnd": {
+        "x": 272,
+        "y": 641.46875
+      },
+      "actualEnd": {
+        "x": 272,
+        "y": 641.46875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "packageId": "knowledge",
+      "featureId": "knowledge-documents",
+      "ok": true,
+      "length": 132.65625,
+      "side": "right",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 221,
+        "y": 696.625,
+        "width": 185,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 538.65625,
+        "y": 638.359375,
+        "width": 260,
+        "height": 153.859375
+      },
+      "expectedStart": {
+        "x": 406,
+        "y": 715.2890625
+      },
+      "actualStart": {
+        "x": 406,
+        "y": 715.2890625
+      },
+      "expectedEnd": {
+        "x": 538.65625,
+        "y": 715.2890625
+      },
+      "actualEnd": {
+        "x": 538.65625,
+        "y": 715.2890625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "packageId": "knowledge",
+      "featureId": "erp-sql-connectors",
+      "ok": true,
+      "length": 57.50217056274414,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 221,
+        "y": 736.21875,
+        "width": 115,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 12,
+        "y": 775.515625,
+        "width": 260,
+        "height": 144
+      },
+      "expectedStart": {
+        "x": 221,
+        "y": 763.8125
+      },
+      "actualStart": {
+        "x": 221,
+        "y": 763.8125
+      },
+      "expectedEnd": {
+        "x": 272,
+        "y": 787.515625
+      },
+      "actualEnd": {
+        "x": 272,
+        "y": 787.515625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "packageId": "workflow",
+      "featureId": "ocr-documents",
+      "ok": true,
+      "length": 76.90815734863281,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 599.65625,
+        "y": 685.125,
+        "width": 170,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 264.546875,
+        "y": 528.71875,
+        "width": 260,
+        "height": 153.859375
+      },
+      "expectedStart": {
+        "x": 599.65625,
+        "y": 685.125
+      },
+      "actualStart": {
+        "x": 599.65625,
+        "y": 685.125
+      },
+      "expectedEnd": {
+        "x": 524.546875,
+        "y": 670.578125
+      },
+      "actualEnd": {
+        "x": 524.546875,
+        "y": 670.578125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "packageId": "workflow",
+      "featureId": "trigger-tasks",
+      "ok": true,
+      "length": 184.671875,
+      "side": "right",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 599.65625,
+        "y": 724.71875,
+        "width": 133,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 917.328125,
+        "y": 671.921875,
+        "width": 260,
+        "height": 144
+      },
+      "expectedStart": {
+        "x": 732.65625,
+        "y": 743.921875
+      },
+      "actualStart": {
+        "x": 732.65625,
+        "y": 743.921875
+      },
+      "expectedEnd": {
+        "x": 917.328125,
+        "y": 743.921875
+      },
+      "actualEnd": {
+        "x": 917.328125,
+        "y": 743.921875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "packageId": "workflow",
+      "featureId": "event-orchestration",
+      "ok": true,
+      "length": 78.10150146484375,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 599.65625,
+        "y": 764.3125,
+        "width": 196,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 266.546875,
+        "y": 804.234375,
+        "width": 260,
+        "height": 144
+      },
+      "expectedStart": {
+        "x": 599.65625,
+        "y": 791.90625
+      },
+      "actualStart": {
+        "x": 599.65625,
+        "y": 791.90625
+      },
+      "expectedEnd": {
+        "x": 526.546875,
+        "y": 816.234375
+      },
+      "actualEnd": {
+        "x": 526.546875,
+        "y": 816.234375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "packageId": "vision",
+      "featureId": "predictive-maintenance",
+      "ok": true,
+      "length": 67.7066879272461,
+      "side": "right",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 978.328125,
+        "y": 657.03125,
+        "width": 126,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 1169.890625,
+        "y": 510.140625,
+        "width": 260,
+        "height": 144
+      },
+      "expectedStart": {
+        "x": 1104.328125,
+        "y": 657.03125
+      },
+      "actualStart": {
+        "x": 1104.328125,
+        "y": 657.03125
+      },
+      "expectedEnd": {
+        "x": 1169.890625,
+        "y": 642.140625
+      },
+      "actualEnd": {
+        "x": 1169.890625,
+        "y": 642.140625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "packageId": "vision",
+      "featureId": "aqc-ppe-vision",
+      "ok": true,
+      "length": 73.109375,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 978.328125,
+        "y": 696.625,
+        "width": 83,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 645.21875,
+        "y": 643.5625,
+        "width": 260,
+        "height": 144
+      },
+      "expectedStart": {
+        "x": 978.328125,
+        "y": 715.5625
+      },
+      "actualStart": {
+        "x": 978.328125,
+        "y": 715.5625
+      },
+      "expectedEnd": {
+        "x": 905.21875,
+        "y": 715.5625
+      },
+      "actualEnd": {
+        "x": 905.21875,
+        "y": 715.5625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "vi",
+      "packageId": "vision",
+      "featureId": "aps-tms-optimization",
+      "ok": true,
+      "length": 61.782711029052734,
+      "side": "right",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 978.328125,
+        "y": 736.21875,
+        "width": 138,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 1171.890625,
+        "y": 775.875,
+        "width": 260,
+        "height": 153.859375
+      },
+      "expectedStart": {
+        "x": 1116.328125,
+        "y": 763.8125
+      },
+      "actualStart": {
+        "x": 1116.328125,
+        "y": 763.8125
+      },
+      "expectedEnd": {
+        "x": 1171.890625,
+        "y": 787.875
+      },
+      "actualEnd": {
+        "x": 1171.890625,
+        "y": 787.875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "knowledge",
+      "featureId": "private-rag",
+      "ok": true,
+      "length": 53.940547943115234,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 221,
+        "y": 717.53125,
+        "width": 98,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 12,
+        "y": 543.109375,
+        "width": 260,
+        "height": 170.890625
+      },
+      "expectedStart": {
+        "x": 221,
+        "y": 717.53125
+      },
+      "actualStart": {
+        "x": 221,
+        "y": 717.53125
+      },
+      "expectedEnd": {
+        "x": 272,
+        "y": 702
+      },
+      "actualEnd": {
+        "x": 272,
+        "y": 702
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "knowledge",
+      "featureId": "knowledge-documents",
+      "ok": true,
+      "length": 73.65625,
+      "side": "right",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 221,
+        "y": 757.125,
+        "width": 244,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 538.65625,
+        "y": 689.390625,
+        "width": 260,
+        "height": 173.0625
+      },
+      "expectedStart": {
+        "x": 465,
+        "y": 775.921875
+      },
+      "actualStart": {
+        "x": 465,
+        "y": 775.921875
+      },
+      "expectedEnd": {
+        "x": 538.65625,
+        "y": 775.921875
+      },
+      "actualEnd": {
+        "x": 538.65625,
+        "y": 775.921875
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "knowledge",
+      "featureId": "erp-sql-connectors",
+      "ok": true,
+      "length": 57.50217056274414,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 221,
+        "y": 796.71875,
+        "width": 124,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 12,
+        "y": 836.015625,
+        "width": 260,
+        "height": 144
+      },
+      "expectedStart": {
+        "x": 221,
+        "y": 824.3125
+      },
+      "actualStart": {
+        "x": 221,
+        "y": 824.3125
+      },
+      "expectedEnd": {
+        "x": 272,
+        "y": 848.015625
+      },
+      "actualEnd": {
+        "x": 272,
+        "y": 848.015625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "workflow",
+      "featureId": "ocr-documents",
+      "ok": true,
+      "length": 76.96533203125,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 599.65625,
+        "y": 745.625,
+        "width": 231,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 264.5,
+        "y": 548.59375,
+        "width": 260,
+        "height": 194.4375
+      },
+      "expectedStart": {
+        "x": 599.65625,
+        "y": 745.625
+      },
+      "actualStart": {
+        "x": 599.65625,
+        "y": 745.625
+      },
+      "expectedEnd": {
+        "x": 524.5,
+        "y": 731.03125
+      },
+      "actualEnd": {
+        "x": 524.5,
+        "y": 731.03125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "workflow",
+      "featureId": "trigger-tasks",
+      "ok": true,
+      "length": 111.671875,
+      "side": "right",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 599.65625,
+        "y": 785.21875,
+        "width": 206,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 917.328125,
+        "y": 707.28125,
+        "width": 260,
+        "height": 194.4375
+      },
+      "expectedStart": {
+        "x": 805.65625,
+        "y": 804.5
+      },
+      "actualStart": {
+        "x": 805.65625,
+        "y": 804.5
+      },
+      "expectedEnd": {
+        "x": 917.328125,
+        "y": 804.5
+      },
+      "actualEnd": {
+        "x": 917.328125,
+        "y": 804.5
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "workflow",
+      "featureId": "event-orchestration",
+      "ok": true,
+      "length": 77.98626708984375,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 599.65625,
+        "y": 824.8125,
+        "width": 196,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 266.546875,
+        "y": 864.4375,
+        "width": 260,
+        "height": 153.859375
+      },
+      "expectedStart": {
+        "x": 599.65625,
+        "y": 852.40625
+      },
+      "actualStart": {
+        "x": 599.65625,
+        "y": 852.40625
+      },
+      "expectedEnd": {
+        "x": 526.546875,
+        "y": 876.4375
+      },
+      "actualEnd": {
+        "x": 526.546875,
+        "y": 876.4375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "vision",
+      "featureId": "predictive-maintenance",
+      "ok": true,
+      "length": 14.50878620147705,
+      "side": "right",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 978.328125,
+        "y": 710.5,
+        "width": 193,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 1170.078125,
+        "y": 535.046875,
+        "width": 260,
+        "height": 173.0625
+      },
+      "expectedStart": {
+        "x": 1171.328125,
+        "y": 710.5
+      },
+      "actualStart": {
+        "x": 1171.328125,
+        "y": 710.5
+      },
+      "expectedEnd": {
+        "x": 1170.078125,
+        "y": 696.109375
+      },
+      "actualEnd": {
+        "x": 1170.078125,
+        "y": 696.109375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "vision",
+      "featureId": "aqc-ppe-vision",
+      "ok": true,
+      "length": 73.109375,
+      "side": "left",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 978.328125,
+        "y": 750.09375,
+        "width": 83,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 645.21875,
+        "y": 697.203125,
+        "width": 260,
+        "height": 144
+      },
+      "expectedStart": {
+        "x": 978.328125,
+        "y": 769.203125
+      },
+      "actualStart": {
+        "x": 978.328125,
+        "y": 769.203125
+      },
+      "expectedEnd": {
+        "x": 905.21875,
+        "y": 769.203125
+      },
+      "actualEnd": {
+        "x": 905.21875,
+        "y": 769.203125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    },
+    {
+      "locale": "en",
+      "packageId": "vision",
+      "featureId": "aps-tms-optimization",
+      "ok": true,
+      "length": 51.25147247314453,
+      "side": "right",
+      "anchorError": 0,
+      "popupError": 0,
+      "error": 0,
+      "label": {
+        "x": 978.328125,
+        "y": 789.6875,
+        "width": 150,
+        "height": 27.59375
+      },
+      "popup": {
+        "x": 1171.890625,
+        "y": 829.515625,
+        "width": 260,
+        "height": 153.859375
+      },
+      "expectedStart": {
+        "x": 1128.328125,
+        "y": 817.28125
+      },
+      "actualStart": {
+        "x": 1128.328125,
+        "y": 817.28125
+      },
+      "expectedEnd": {
+        "x": 1171.890625,
+        "y": 841.515625
+      },
+      "actualEnd": {
+        "x": 1171.890625,
+        "y": 841.515625
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      }
+    }
+  ],
+  "responsive": [
+    {
+      "locale": "vi",
+      "viewport": 1440,
+      "document": 1440,
+      "card": {
+        "x": 538.65625,
+        "y": 311.328125,
+        "width": 362.671875,
+        "height": 599.75
+      },
+      "popups": [
+        {
+          "x": 264.234375,
+          "y": 529.203125,
+          "width": 260,
+          "height": 153.859375,
+          "position": "fixed"
+        },
+        {
+          "x": 917.328125,
+          "y": 672.59375,
+          "width": 260,
+          "height": 144,
+          "position": "fixed"
+        },
+        {
+          "x": 266.5474853515625,
+          "y": 804.9091796875,
+          "width": 259.998779296875,
+          "height": 143.999267578125,
+          "position": "fixed"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 1280,
+      "document": 1280,
+      "card": {
+        "x": 458.65625,
+        "y": 307.46875,
+        "width": 362.671875,
+        "height": 588.09375
+      },
+      "popups": [
+        {
+          "x": 184.734375,
+          "y": 522.890625,
+          "width": 260,
+          "height": 151.28125,
+          "position": "fixed"
+        },
+        {
+          "x": 837.328125,
+          "y": 661.046875,
+          "width": 260,
+          "height": 144,
+          "position": "fixed"
+        },
+        {
+          "x": 186.5491180419922,
+          "y": 790.9791870117188,
+          "width": 259.9954833984375,
+          "height": 143.99749755859375,
+          "position": "fixed"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 1024,
+      "document": 1024,
+      "card": {
+        "x": 520,
+        "y": 329.28125,
+        "width": 440,
+        "height": 561.984375
+      },
+      "popups": [
+        {
+          "x": 64,
+          "y": 907.265625,
+          "width": 896,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 64,
+          "y": 1067.265625,
+          "width": 896,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 64.00994873046875,
+          "y": 1227.279052734375,
+          "width": 895.9801025390625,
+          "height": 143.996826171875,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 768,
+      "document": 768,
+      "card": {
+        "x": 392,
+        "y": 322.984375,
+        "width": 328,
+        "height": 595.09375
+      },
+      "popups": [
+        {
+          "x": 48,
+          "y": 934.078125,
+          "width": 672,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 48,
+          "y": 1094.078125,
+          "width": 672,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 48.00946044921875,
+          "y": 1254.09521484375,
+          "width": 671.9810791015625,
+          "height": 143.995849609375,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 390,
+      "document": 390,
+      "card": {
+        "x": 16,
+        "y": 237.8125,
+        "width": 358,
+        "height": 539.140625
+      },
+      "popups": [
+        {
+          "x": 16,
+          "y": 788.953125,
+          "width": 302,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 16,
+          "y": 944.953125,
+          "width": 302,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 16.004608154296875,
+          "y": 1100.9715576171875,
+          "width": 301.99078369140625,
+          "height": 143.99560546875,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 360,
+      "document": 360,
+      "card": {
+        "x": 16,
+        "y": 183.40625,
+        "width": 328,
+        "height": 563.890625
+      },
+      "popups": [
+        {
+          "x": 16,
+          "y": 759.296875,
+          "width": 272,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 16,
+          "y": 915.296875,
+          "width": 272,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 16.002349853515625,
+          "y": 1071.307373046875,
+          "width": 271.99530029296875,
+          "height": 143.99755859375,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "viewport": 320,
+      "document": 320,
+      "card": {
+        "x": 16,
+        "y": 160.03125,
+        "width": 288,
+        "height": 575.890625
+      },
+      "popups": [
+        {
+          "x": 16,
+          "y": 747.921875,
+          "width": 232,
+          "height": 147.28125,
+          "position": "relative"
+        },
+        {
+          "x": 16,
+          "y": 907.203125,
+          "width": 232,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 16.000282287597656,
+          "y": 1063.20458984375,
+          "width": 231.99945068359375,
+          "height": 143.9996337890625,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "document": 1440,
+      "card": {
+        "x": 538.65625,
+        "y": 345.046875,
+        "width": 362.671875,
+        "height": 626.53125
+      },
+      "popups": [
+        {
+          "x": 264.859375,
+          "y": 549.828125,
+          "width": 260,
+          "height": 194.4375,
+          "position": "fixed"
+        },
+        {
+          "x": 917.328125,
+          "y": 708.25,
+          "width": 260,
+          "height": 194.4375,
+          "position": "fixed"
+        },
+        {
+          "x": 266.5474853515625,
+          "y": 865.4091796875,
+          "width": 259.998779296875,
+          "height": 153.858642578125,
+          "position": "fixed"
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 1280,
+      "document": 1280,
+      "card": {
+        "x": 458.65625,
+        "y": 307,
+        "width": 362.671875,
+        "height": 610.09375
+      },
+      "popups": [
+        {
+          "x": 184.546875,
+          "y": 505.140625,
+          "width": 260,
+          "height": 190.75,
+          "position": "fixed"
+        },
+        {
+          "x": 837.328125,
+          "y": 659.546875,
+          "width": 260,
+          "height": 190.75,
+          "position": "fixed"
+        },
+        {
+          "x": 186.5491180419922,
+          "y": 812.510498046875,
+          "width": 259.9954833984375,
+          "height": 151.27862548828125,
+          "position": "fixed"
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 1024,
+      "document": 1024,
+      "card": {
+        "x": 520,
+        "y": 328.6875,
+        "width": 440,
+        "height": 561.984375
+      },
+      "popups": [
+        {
+          "x": 64,
+          "y": 906.671875,
+          "width": 896,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 64,
+          "y": 1066.671875,
+          "width": 896,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 64.02081298828125,
+          "y": 1226.699951171875,
+          "width": 895.9583740234375,
+          "height": 143.993408203125,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 768,
+      "document": 768,
+      "card": {
+        "x": 392,
+        "y": 323.265625,
+        "width": 328,
+        "height": 602.09375
+      },
+      "popups": [
+        {
+          "x": 48,
+          "y": 941.359375,
+          "width": 672,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 48,
+          "y": 1101.359375,
+          "width": 672,
+          "height": 144,
+          "position": "relative"
+        },
+        {
+          "x": 48.0167236328125,
+          "y": 1261.3895263671875,
+          "width": 671.966552734375,
+          "height": 143.9927978515625,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "document": 390,
+      "card": {
+        "x": 16,
+        "y": 217.84375,
+        "width": 358,
+        "height": 539.140625
+      },
+      "popups": [
+        {
+          "x": 16,
+          "y": 768.984375,
+          "width": 302,
+          "height": 147.28125,
+          "position": "relative"
+        },
+        {
+          "x": 16,
+          "y": 928.265625,
+          "width": 302,
+          "height": 147.28125,
+          "position": "relative"
+        },
+        {
+          "x": 16.004241943359375,
+          "y": 1087.5638427734375,
+          "width": 301.99151611328125,
+          "height": 143.9959716796875,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 360,
+      "document": 360,
+      "card": {
+        "x": 16,
+        "y": 192.0625,
+        "width": 328,
+        "height": 585.890625
+      },
+      "popups": [
+        {
+          "x": 16,
+          "y": 789.953125,
+          "width": 272,
+          "height": 147.28125,
+          "position": "relative"
+        },
+        {
+          "x": 16,
+          "y": 949.234375,
+          "width": 272,
+          "height": 147.28125,
+          "position": "relative"
+        },
+        {
+          "x": 16.00677490234375,
+          "y": 1108.5457763671875,
+          "width": 271.9864501953125,
+          "height": 143.9927978515625,
+          "position": "relative"
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "viewport": 320,
+      "document": 320,
+      "card": {
+        "x": 16,
+        "y": 211.8125,
+        "width": 288,
+        "height": 611.890625
+      },
+      "popups": [
+        {
+          "x": 16,
+          "y": 835.703125,
+          "width": 232,
+          "height": 186.75,
+          "position": "relative"
+        },
+        {
+          "x": 16,
+          "y": 1034.453125,
+          "width": 232,
+          "height": 186.75,
+          "position": "relative"
+        },
+        {
+          "x": 16.001998901367188,
+          "y": 1233.213623046875,
+          "width": 231.99600219726562,
+          "height": 147.2786865234375,
+          "position": "relative"
+        }
+      ]
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "external": [
+      "vi: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "en: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    ]
+  }
+}

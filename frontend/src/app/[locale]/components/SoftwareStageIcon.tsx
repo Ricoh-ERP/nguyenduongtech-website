@@ -15,9 +15,10 @@ export type StageVisualKey =
 type SoftwareStageIconProps = {
   visual: StageVisualKey;
   active: boolean;
+  className?: string;
 };
 
-export function SoftwareStageIcon({ visual, active }: SoftwareStageIconProps) {
+export function SoftwareStageIcon({ visual, active, className = "h-14 w-14" }: SoftwareStageIconProps) {
   return (
     <svg
       aria-hidden="true"
@@ -28,7 +29,7 @@ export function SoftwareStageIcon({ visual, active }: SoftwareStageIconProps) {
       strokeWidth="2.4"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-14 w-14 shrink-0 overflow-visible transition-colors duration-300"
+      className={"shrink-0 overflow-visible transition-colors duration-300 " + className}
       style={{ color: active ? "#087e89" : "#718b98" }}
       data-stage-icon={visual}
       data-stage-icon-active={active ? "true" : undefined}

@@ -1,0 +1,432 @@
+{
+  "baseUrl": "https://nguyenduongtech.com",
+  "generatedAt": "2026-12-18T07:23:32.660Z",
+  "browser": "Chromium 156.0.8078.4",
+  "checks": [
+    {
+      "interaction": "alternating 5-card deck",
+      "status": "passed",
+      "cards": [
+        {
+          "index": 0,
+          "opacity": 1,
+          "rotation": 0,
+          "center": 195
+        },
+        {
+          "index": 1,
+          "opacity": 0.88,
+          "rotation": 4.0000020244108905,
+          "center": 207.00000762939453
+        },
+        {
+          "index": 2,
+          "opacity": 0.76,
+          "rotation": -3.9999963478091494,
+          "center": 183.00000953674316
+        },
+        {
+          "index": 3,
+          "opacity": 0.64,
+          "rotation": 3.999996543413435,
+          "center": 207
+        },
+        {
+          "index": 4,
+          "opacity": 0.52,
+          "rotation": -3.999996749884575,
+          "center": 183.00000381469727
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "stage": 1,
+      "title": "Barcode & QR Label",
+      "image": "/industries/traceprint-line.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 87.640625,
+          "bottom": 707.640625,
+          "height": 620
+        },
+        "card": {
+          "left": 28,
+          "right": 362,
+          "top": 133.640625,
+          "bottom": 655.640625,
+          "width": 334,
+          "height": 522
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "stage": 2,
+      "title": "RFID Print & Encode",
+      "image": "/images/traceprint/rfid-encode.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 87.640625,
+          "bottom": 707.640625,
+          "height": 620
+        },
+        "card": {
+          "left": 28,
+          "right": 362,
+          "top": 133.640625,
+          "bottom": 655.640625,
+          "width": 334,
+          "height": 522
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "stage": 3,
+      "title": "Laser DataMatrix",
+      "image": "/images/traceprint/laser-datamatrix.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 87.640625,
+          "bottom": 707.640625,
+          "height": 620
+        },
+        "card": {
+          "left": 28,
+          "right": 362,
+          "top": 133.640625,
+          "bottom": 655.640625,
+          "width": 334,
+          "height": 522
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "stage": 4,
+      "title": "OT Hardware Connector",
+      "image": "/industries/ot-integration.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 87.640625,
+          "bottom": 707.640625,
+          "height": 620
+        },
+        "card": {
+          "left": 28,
+          "right": 362,
+          "top": 133.640625,
+          "bottom": 655.640625,
+          "width": 334,
+          "height": 522
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "stage": 5,
+      "title": "Verify & Trace Log",
+      "image": "/images/traceprint/trace-verification.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 87.640625,
+          "bottom": 707.640625,
+          "height": 620
+        },
+        "card": {
+          "left": 27.979707717895508,
+          "right": 362.16308784484863,
+          "top": 133.65087890625,
+          "bottom": 655.7373657226562,
+          "width": 334.1833801269531,
+          "height": 522.0864868164062
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "interaction": "mid-scroll card handoff",
+      "status": "passed",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 87.640625,
+          "bottom": 707.640625
+        },
+        "visibleCardIndexes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "visibleCards": [
+          {
+            "index": 1,
+            "opacity": 0.7856,
+            "left": -70.72834777832031,
+            "rotation": -2.573397482586499
+          },
+          {
+            "index": 2,
+            "opacity": 0.9894,
+            "left": 27.824527740478516,
+            "rotation": 0.35329980921862875
+          },
+          {
+            "index": 3,
+            "opacity": 0.8591,
+            "left": 29.380146026611328,
+            "rotation": 2.6036981870492286
+          },
+          {
+            "index": 4,
+            "opacity": 0.7391,
+            "left": 18.22524642944336,
+            "rotation": -2.6036968549747814
+          }
+        ],
+        "activeIndex": 2,
+        "activeTitle": "Laser DataMatrix",
+        "currentLabel": "03 / 05 · Laser DataMatrix"
+      }
+    },
+    {
+      "interaction": "forward selection, reverse selection and return to origin",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "interaction": "stage navigation and localized title",
+      "status": "passed"
+    },
+    {
+      "interaction": "desktop layout preserved at 1440px",
+      "status": "passed"
+    },
+    {
+      "interaction": "reduced-motion static fallback",
+      "status": "passed",
+      "fallback": {
+        "enhanced": "false",
+        "cards": [
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          },
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          },
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          },
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          },
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          }
+        ]
+      }
+    }
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 25,
+        "right": 295,
+        "top": 133.984375,
+        "bottom": 461.984375,
+        "height": 328
+      },
+      "scene": {
+        "top": 87.984375,
+        "bottom": 513.984375,
+        "height": 426
+      }
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "documentWidth": 360,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 28,
+        "right": 332,
+        "top": 133.640625,
+        "bottom": 655.640625,
+        "height": 522
+      },
+      "scene": {
+        "top": 87.640625,
+        "bottom": 707.640625,
+        "height": 620
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 27.999666213989258,
+        "right": 361.99966621398926,
+        "top": 133.640625,
+        "bottom": 655.640625,
+        "height": 522
+      },
+      "scene": {
+        "top": 87.640625,
+        "bottom": 707.640625,
+        "height": 620
+      }
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "documentWidth": 430,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 28,
+        "right": 402,
+        "top": 133.59375,
+        "bottom": 655.59375,
+        "height": 522
+      },
+      "scene": {
+        "top": 87.59375,
+        "bottom": 707.59375,
+        "height": 620
+      }
+    },
+    {
+      "width": 659,
+      "height": 844,
+      "documentWidth": 659,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 36,
+        "right": 623,
+        "top": 133.921875,
+        "bottom": 655.921875,
+        "height": 522
+      },
+      "scene": {
+        "top": 87.921875,
+        "bottom": 707.921875,
+        "height": 620
+      }
+    },
+    {
+      "width": 1440,
+      "documentWidth": 1440,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid",
+      "desktopBounds": {
+        "x": 160,
+        "y": 2427.796875,
+        "width": 1120,
+        "height": 656.125,
+        "top": 2427.796875,
+        "right": 1280,
+        "bottom": 3083.921875,
+        "left": 160
+      }
+    },
+    {
+      "width": 660,
+      "documentWidth": 660,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    },
+    {
+      "width": 820,
+      "documentWidth": 820,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    },
+    {
+      "width": 1024,
+      "documentWidth": 1024,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    },
+    {
+      "width": 1060,
+      "documentWidth": 1060,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    },
+    {
+      "width": 1280,
+      "documentWidth": 1280,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "external": [
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "[ChatSocket] Connection timed out after 10000ms — wss://neurosus.com/socket.io/?EIO=4&transport=websocket",
+      "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection timed out\n    at https://nguyenduongtech.com/_next/static/chunks/app/%5Blocale%5D/layout-51bba0777a29da4c.js:1:36494",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    ]
+  }
+}

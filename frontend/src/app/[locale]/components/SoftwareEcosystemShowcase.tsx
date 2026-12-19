@@ -55,10 +55,10 @@ const industries: Record<IndustryId, Industry> = {
       vi: "Nối lịch sản xuất với vật tư, thực thi tại xưởng, kiểm soát chất lượng và bảo trì thiết bị.",
       en: "Connect the production schedule with materials, shop-floor execution, quality control and equipment maintenance.",
     },
-    image: "/images/software-ecosystem/industry-manufacturing.webp",
+    image: "/images/software-ecosystem/operations/manufacturing-aps-planning.webp",
     imageAlt: {
-      vi: "Công nhân vận hành dây chuyền đóng chai tại nhà máy ở Thành phố Hồ Chí Minh, ảnh minh họa",
-      en: "Workers operating a bottling line in a Ho Chi Minh City factory, illustrative image",
+      vi: "Kỹ sư xem kế hoạch bên dây chuyền cơ khí trong nhà máy hiện đại",
+      en: "Engineer reviewing a plan beside a precision manufacturing line",
     },
     imagePosition: "center 51%",
     href: "#sfactory",
@@ -74,8 +74,8 @@ const industries: Record<IndustryId, Industry> = {
           en: "Schedule against orders and the actual capacity of machines, molds and labor to balance delivery plans.",
         },
         meta: { vi: "Đơn hàng · Năng lực máy · Lịch sản xuất", en: "Orders · Machine capacity · Production schedule" },
-        image: "/images/software-ecosystem/manufacturing-aps.webp",
-        imageAlt: { vi: "Nhân viên phối hợp kiểm tra hàng hóa và chứng từ trong kho tại Việt Nam, ảnh minh họa", en: "Workers coordinating inventory and paperwork in a Vietnamese warehouse, illustrative image" },
+        image: "/images/software-ecosystem/operations/manufacturing-aps-planning.webp",
+        imageAlt: { vi: "Kỹ sư xem kế hoạch bên dây chuyền cơ khí trong nhà máy hiện đại", en: "Engineer reviewing a plan beside a precision manufacturing line" },
         imagePosition: "center 48%",
       },
       {
@@ -88,8 +88,8 @@ const industries: Record<IndustryId, Industry> = {
           en: "Issue materials by production order and track work in progress and semi-finished inventory.",
         },
         meta: { vi: "Định mức · WIP · Kitting", en: "BOM · WIP · Kitting" },
-        image: "/images/software-ecosystem/manufacturing-wms.webp",
-        imageAlt: { vi: "Nhân viên chuyển nguyên liệu giữa các thùng ủ trong cơ sở sản xuất nước mắm Việt Nam, ảnh minh họa", en: "Workers handling materials beside fermentation vats at a Vietnamese fish-sauce facility, illustrative image" },
+        image: "/images/software-ecosystem/operations/manufacturing-line-feeding.webp",
+        imageAlt: { vi: "Nhân viên cấp phát linh kiện bằng xe đẩy cạnh dây chuyền lắp ráp điện tử", en: "Operator replenishing component kits beside an electronics assembly line" },
         imagePosition: "center 54%",
       },
       {
@@ -102,8 +102,8 @@ const industries: Record<IndustryId, Industry> = {
           en: "Track output by operation, measure OEE and route Andon alerts to the relevant bottleneck.",
         },
         meta: { vi: "Lệnh sản xuất · OEE · Andon", en: "Work orders · OEE · Andon" },
-        image: "/images/software-ecosystem/manufacturing-mes.webp",
-        imageAlt: { vi: "Người thợ làm mì trên máy tại cơ sở sản xuất ở Việt Nam, ảnh minh họa", en: "Worker making noodles on a machine in a Vietnamese production workshop, illustrative image" },
+        image: "/images/software-ecosystem/operations/manufacturing-mes-execution.webp",
+        imageAlt: { vi: "Kỹ thuật viên thao tác tại trạm điều khiển của dây chuyền lắp ráp tự động", en: "Technician operating a control station beside an automated assembly line" },
         imagePosition: "center 52%",
       },
       {
@@ -116,8 +116,8 @@ const industries: Record<IndustryId, Industry> = {
           en: "Digitize IQC, IPQC and OQC, linking inspection results to serials and lots for traceability.",
         },
         meta: { vi: "IQC · IPQC · OQC · Serial/Lot", en: "IQC · IPQC · OQC · Serial/Lot" },
-        image: "/images/software-ecosystem/manufacturing-qms.webp",
-        imageAlt: { vi: "Công nhân phân loại sản phẩm tại xưởng sáp ở Bình Dương, ảnh minh họa cho khâu kiểm soát chất lượng", en: "Workers sorting products in a Bình Dương wax workshop, illustrative of quality checks" },
+        image: "/images/software-ecosystem/operations/manufacturing-quality-inspection.webp",
+        imageAlt: { vi: "Kỹ sư chất lượng kiểm tra bo mạch bằng kính hiển vi và thiết bị đo", en: "Quality engineer inspecting a circuit board with a microscope and measuring tools" },
         imagePosition: "center 51%",
       },
       {
@@ -130,8 +130,8 @@ const industries: Record<IndustryId, Industry> = {
           en: "Manage equipment lifecycle, preventive maintenance and electricity, gas and water usage by line.",
         },
         meta: { vi: "Thiết bị · Bảo trì PM · Điện/KHÍ/NƯỚC", en: "Equipment · Preventive maintenance · Utilities" },
-        image: "/images/software-ecosystem/manufacturing-maintenance.webp",
-        imageAlt: { vi: "Thợ sửa dụng cụ máy tại một xưởng cơ khí ở Phú Yên, ảnh minh họa cho công tác bảo trì", en: "Technician repairing a power tool in a Phú Yên workshop, illustrative of maintenance work" },
+        image: "/images/software-ecosystem/operations/manufacturing-preventive-maintenance.webp",
+        imageAlt: { vi: "Kỹ thuật viên dùng camera nhiệt kiểm tra động cơ trong dây chuyền tự động", en: "Technician using a thermal camera to inspect a motor on an automated line" },
         imagePosition: "center 50%",
       },
     ],
@@ -145,10 +145,10 @@ const industries: Record<IndustryId, Industry> = {
       vi: "Liên kết kho đa điểm, bến bãi, vận tải, đội xe và chứng từ trong một luồng điều phối.",
       en: "Connect multi-site warehouses, yards, transport, fleets and proof of delivery in one operating flow.",
     },
-    image: "/images/software-ecosystem/industry-logistics.webp",
+    image: "/images/software-ecosystem/operations/logistics-warehouse-control.webp",
     imageAlt: {
-      vi: "Tàu chở hàng tại cảng Thành phố Hồ Chí Minh, ảnh minh họa",
-      en: "Cargo vessel at Ho Chi Minh City harbor, illustrative image",
+      vi: "Nhân viên quét vị trí hàng trong kho phân phối hiện đại",
+      en: "Warehouse operator scanning a location in a modern distribution center",
     },
     imagePosition: "center 45%",
     href: "#nd-ai-solutions",
@@ -164,8 +164,8 @@ const industries: Record<IndustryId, Industry> = {
           en: "Locate Bin/Rack inventory, process RFID/PDA transactions, run Wave/Zone Picking and coordinate FIFO/FEFO across sites.",
         },
         meta: { vi: "RFID/PDA · FIFO/FEFO · Đa kho", en: "RFID/PDA · FIFO/FEFO · Multi-site" },
-        image: "/images/software-ecosystem/logistics-wms.webp",
-        imageAlt: { vi: "Nguyên liệu cà phê được xử lý trong kho tại Lâm Đồng, ảnh minh họa", en: "Coffee being processed in a warehouse in Lâm Đồng, illustrative image" },
+        image: "/images/software-ecosystem/operations/logistics-warehouse-control.webp",
+        imageAlt: { vi: "Nhân viên điều phối vật tư và xe tự hành trong kho phân phối", en: "Warehouse operators coordinating materials beside an autonomous tugger" },
         imagePosition: "center 50%",
       },
       {
@@ -178,9 +178,9 @@ const industries: Record<IndustryId, Industry> = {
           en: "Schedule arrivals, check vehicles in at the gate and allocate loading bays across the yard.",
         },
         meta: { vi: "Dock Booking · Cổng · Yard", en: "Dock booking · Gate · Yard" },
-        image: "/images/software-ecosystem/logistics-yms.webp",
-        imageAlt: { vi: "Công nhân bốc dỡ hàng tại một cảng ở Bình Thuận, ảnh minh họa", en: "Dock workers unloading cargo at a port in Bình Thuận, illustrative image" },
-        imagePosition: "82% center",
+        image: "/images/software-ecosystem/operations/logistics-yard-dock.webp",
+        imageAlt: { vi: "Điều phối viên kiểm tra xe đầu kéo đang lùi vào cửa kho", en: "Dock coordinator checking a tractor trailer approaching a warehouse bay" },
+        imagePosition: "center 52%",
       },
       {
         code: "03",
@@ -192,9 +192,9 @@ const industries: Record<IndustryId, Industry> = {
           en: "Optimize routes, consolidate loads and dispatch internal fleets alongside 3PL carriers.",
         },
         meta: { vi: "AI Routing · Ghép chuyến · 3PL", en: "AI routing · Consolidation · 3PL" },
-        image: "/images/software-ecosystem/logistics-tms.webp",
-        imageAlt: { vi: "Người giao hàng di chuyển bằng xe máy trên đường phố Việt Nam, ảnh minh họa", en: "Motorbike courier moving through a Vietnamese street, illustrative image" },
-        imagePosition: "center 56%",
+        image: "/images/software-ecosystem/operations/logistics-transport-dispatch.webp",
+        imageAlt: { vi: "Điều phối viên vận tải xem tuyến và chứng từ giao nhận tại trung tâm phân phối", en: "Transport dispatchers reviewing routes and paperwork beside the truck yard" },
+        imagePosition: "center 50%",
       },
       {
         code: "04",
@@ -206,9 +206,9 @@ const industries: Record<IndustryId, Industry> = {
           en: "Track GPS position, routes and fuel, with IoT temperature and humidity alerts for refrigerated containers.",
         },
         meta: { vi: "GPS · Cold Chain · Cảnh báo IoT", en: "GPS · Cold chain · IoT alerts" },
-        image: "/images/software-ecosystem/logistics-cold.webp",
-        imageAlt: { vi: "Người lao động chuyển đá tại chợ cá Đà Nẵng, ảnh minh họa cho chuỗi lạnh thủy sản", en: "Workers moving ice at a Da Nang fish market, illustrative of seafood cold-chain handling" },
-        imagePosition: "center 54%",
+        image: "/images/software-ecosystem/operations/logistics-cold-chain.webp",
+        imageAlt: { vi: "Nhân viên kiểm tra thiết bị ghi nhiệt độ bên các thùng hàng cách nhiệt", en: "Worker checking a temperature logger beside insulated cold-chain totes" },
+        imagePosition: "center 52%",
       },
       {
         code: "05",
@@ -220,8 +220,8 @@ const industries: Record<IndustryId, Industry> = {
           en: "Capture electronic proof of delivery, extract waybill data with OCR and reconcile freight and surcharges.",
         },
         meta: { vi: "e-POD · OCR vận đơn · Cước phí", en: "e-POD · Waybill OCR · Freight" },
-        image: "/images/software-ecosystem/logistics-pod.webp",
-        imageAlt: { vi: "Người giao hàng chở kiện hàng bằng xe máy tại Bắc Ninh, ảnh minh họa", en: "Courier transporting parcels by motorbike in Bắc Ninh, illustrative image" },
+        image: "/images/software-ecosystem/operations/logistics-proof-of-delivery.webp",
+        imageAlt: { vi: "Tài xế và nhân viên kho đối chiếu kiện hàng bằng thiết bị cầm tay tại cửa xuất", en: "Driver and warehouse receiver verifying cartons with a handheld device at the loading dock" },
         imagePosition: "center 52%",
       },
     ],
@@ -235,10 +235,10 @@ const industries: Record<IndustryId, Industry> = {
       vi: "Kết hợp AI Vision, IoT và bản đồ 2D để hỗ trợ giám sát rủi ro, máy móc và nhân sự.",
       en: "Combine AI Vision, IoT and a 2D site map to support safety, machinery and workforce monitoring.",
     },
-    image: "/images/software-ecosystem/industry-construction.webp",
+    image: "/images/software-ecosystem/operations/construction-site-safety.webp",
     imageAlt: {
-      vi: "Cần cẩu tại công trường xây dựng ở Vũng Tàu, ảnh minh họa",
-      en: "Tower cranes at a construction site in Vũng Tàu, illustrative image",
+      vi: "Kỹ sư an toàn theo dõi khu vực công trường có camera giám sát",
+      en: "Safety engineer monitoring a camera-equipped construction site",
     },
     imagePosition: "center 53%",
     href: "#nd-ai-solutions",
@@ -254,8 +254,8 @@ const industries: Record<IndustryId, Industry> = {
           en: "Use existing CCTV with edge processing to detect PPE, crane/excavation zones, falls, smoke/fire and ANPR/FaceID gate events.",
         },
         meta: { vi: "Edge AI · PPE · Vùng nguy hiểm · ANPR", en: "Edge AI · PPE · Hazard zones · ANPR" },
-        image: "/images/software-ecosystem/construction-vision.webp",
-        imageAlt: { vi: "Công nhân có trang bị bảo hộ làm việc trên giàn giáo tại Việt Nam, ảnh minh họa", en: "Workers in safety gear on scaffolding in Vietnam, illustrative image" },
+        image: "/images/software-ecosystem/operations/construction-site-safety.webp",
+        imageAlt: { vi: "Kỹ sư an toàn kiểm tra công trường có camera và vùng hạn chế được đánh dấu", en: "Safety engineer checking camera coverage and marked hazard zones at a construction site" },
         imagePosition: "center 52%",
       },
       {
@@ -268,17 +268,17 @@ const industries: Record<IndustryId, Industry> = {
           en: "Monitor crane load, wind and machine hours; locate personnel with BLE/RFID and display them by site zone.",
         },
         meta: { vi: "Telemetry thiết bị · BLE/RFID · Bản đồ 2D", en: "Equipment telemetry · BLE/RFID · 2D map" },
-        image: "/images/software-ecosystem/construction-map.webp",
-        imageAlt: { vi: "Góc nhìn trên cao về công trường và đường vận tải tại Thủ Đức, ảnh minh họa", en: "Aerial view of a construction site and transport road in Thủ Đức, illustrative image" },
+        image: "/images/software-ecosystem/operations/construction-site-survey.webp",
+        imageAlt: { vi: "Kỹ sư hiện trường sử dụng máy tính bảng bên thiết bị trắc địa và drone khảo sát", en: "Site engineer using a tablet beside surveying equipment and a mapping drone" },
         imagePosition: "center 48%",
       },
     ],
   },
 };
 
-const industryOrder: IndustryId[] = ["manufacturing", "logistics", "construction"];
-const AUTOPLAY_INTERVAL_MS = 7000;
-const MANUAL_PAUSE_MS = 10000;
+const industryOrder: IndustryId[] = ["manufacturing", "construction", "logistics"];
+const AUTOPLAY_INTERVAL_MS = 1500;
+const MANUAL_PAUSE_MS = 5000;
 
 function localized(value: Localized, isVi: boolean) {
   return value[isVi ? "vi" : "en"];
@@ -375,11 +375,12 @@ function animateActiveStageIcon(icon: SVGSVGElement) {
 
 export default function SoftwareEcosystemShowcase({ locale }: { locale: string }) {
   const isVi = !locale.startsWith("en");
-  const [activeIndustry, setActiveIndustry] = useState<IndustryId>("logistics");
+  const [activeIndustry, setActiveIndustry] = useState<IndustryId>("manufacturing");
   const [activeStage, setActiveStage] = useState(0);
   const [isInView, setIsInView] = useState(false);
   const [isPageVisible, setIsPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [autoplayRevision, setAutoplayRevision] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const previousIndustryRef = useRef<IndustryId | null>(null);
   const previousProgressRef = useRef(0);
@@ -394,6 +395,7 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
   const activeImagePosition = stage.imagePosition ?? industry.imagePosition;
   const stageCount = industry.steps.length;
   const stageProgress = stageCount > 1 ? activeStage / (stageCount - 1) : 1;
+  const autoplayIntervalMs = AUTOPLAY_INTERVAL_MS;
   const autoStatus = reducedMotion
     ? "reduced-motion"
     : !isPageVisible
@@ -430,19 +432,21 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
 
   useEffect(() => {
     if (!isInView || !isPageVisible || reducedMotion) return;
-    let timer = 0;
-    const advance = () => {
-      const remainingPause = manualPauseUntilRef.current - Date.now();
-      if (remainingPause > 0) {
-        timer = window.setTimeout(advance, remainingPause);
+    const remainingPause = manualPauseUntilRef.current - Date.now();
+    const delay = remainingPause > 0 ? remainingPause : autoplayIntervalMs;
+    const timer = window.setTimeout(() => {
+      if (activeStage + 1 < stageCount) {
+        setActiveStage(activeStage + 1);
         return;
       }
-      setActiveStage((current) => (current + 1) % industries[activeIndustry].steps.length);
-      timer = window.setTimeout(advance, AUTOPLAY_INTERVAL_MS);
-    };
-    timer = window.setTimeout(advance, AUTOPLAY_INTERVAL_MS);
+
+      const currentIndustryIndex = industryOrder.indexOf(activeIndustry);
+      const nextIndustry = industryOrder[(currentIndustryIndex + 1) % industryOrder.length];
+      setActiveIndustry(nextIndustry);
+      setActiveStage(0);
+    }, delay);
     return () => window.clearTimeout(timer);
-  }, [activeIndustry, isInView, isPageVisible, reducedMotion]);
+  }, [activeIndustry, activeStage, autoplayIntervalMs, autoplayRevision, isInView, isPageVisible, reducedMotion, stageCount]);
 
   useGSAP(() => {
     if (!rootRef.current) return;
@@ -470,7 +474,8 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
         },
       });
 
-      if (imageChanged && image) {
+      const isMobileViewport = window.matchMedia("(max-width: 659px)").matches;
+      if (imageChanged && image && !isMobileViewport) {
         timeline.fromTo(
           image,
           { autoAlpha: 0.65, scale: 1.035, clipPath: "inset(0 0 0 5%)" },
@@ -502,6 +507,7 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
 
   const pauseAutoplayAfterInput = () => {
     manualPauseUntilRef.current = Date.now() + MANUAL_PAUSE_MS;
+    setAutoplayRevision((revision) => revision + 1);
   };
 
   const chooseIndustry = (id: IndustryId) => {
@@ -546,15 +552,15 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
   return (
     <div
       ref={rootRef}
-      className="space-y-5"
+      className="space-y-5 max-[659px]:space-y-3"
       data-software-ecosystem
       data-active-industry={activeIndustry}
       data-active-stage={activeStage}
       data-autoplay-state={autoStatus}
-      data-autoplay-interval-ms={AUTOPLAY_INTERVAL_MS}
+      data-autoplay-interval-ms={autoplayIntervalMs}
     >
       <div
-        className="flex flex-wrap border-b border-[#cfdde5]"
+        className="flex flex-wrap justify-center border-b border-[#cfdde5]"
         role="tablist"
         aria-label={isVi ? "Chọn lĩnh vực giải pháp" : "Choose a solution industry"}
       >
@@ -575,14 +581,14 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
               onClick={() => chooseIndustry(id)}
               onKeyDown={(event) => selectIndustryWithKeyboard(event, index)}
               className={[
-                "inline-flex min-h-12 items-center gap-2 border-b-2 px-3 text-site-copy-sm font-bold transition-colors sm:px-5",
+                "inline-flex min-h-12 w-1/3 min-w-0 items-center justify-center gap-2 border-b-2 px-2 text-center text-site-copy-sm font-bold transition-colors sm:w-auto sm:px-5",
                 selected
                   ? "border-[#087e89] bg-white text-[#087e89]"
                   : "border-transparent text-[#607887] hover:border-[#bdd5dc] hover:text-[#173a54]",
               ].join(" ")}
             >
               <Icon className={"h-4 w-4 shrink-0 " + (selected ? "text-[#087e89]" : "text-[#8299a4]")} aria-hidden="true" />
-              <span>{localized(item.tabLabel, isVi)}</span>
+              <span className="min-w-0 break-words text-center leading-tight">{localized(item.tabLabel, isVi)}</span>
             </button>
           );
         })}
@@ -596,11 +602,11 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
         className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#168eae]"
       >
         <section
-          className="overflow-hidden border border-[#cfdde5] bg-white"
+          className="grid grid-cols-1 overflow-hidden border border-[#cfdde5] bg-white"
           aria-labelledby="software-industry-title"
           data-industry-suite={industry.id}
         >
-          <header className="border-b border-[#dce7ec] bg-[#edf4f7] px-4 py-4 sm:px-6 sm:py-5">
+          <header className="order-1 border-b border-[#dce7ec] bg-[#edf4f7] px-4 py-4 sm:px-6 sm:py-5">
             <div>
               <h3 id="software-industry-title" className="text-site-copy-lg font-black leading-tight text-[#102a43] sm:text-xl">
                 {localized(industry.title, isVi)}
@@ -611,29 +617,32 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
             </div>
           </header>
 
-          <div className="relative isolate min-h-[620px] overflow-hidden bg-[#1f394b] sm:min-h-[650px] lg:min-h-[540px]">
-            <figure className="absolute inset-0 m-0 overflow-hidden">
+          <div
+            className="relative isolate order-3 overflow-hidden bg-[#1f394b] min-[1060px]:order-2 min-[1060px]:min-h-[540px] max-[1059px]:flex max-[1059px]:flex-col"
+            data-software-visual
+          >
+            <figure data-software-stage-photo className="relative m-0 aspect-[1.55/1] max-h-[520px] overflow-hidden min-[1060px]:absolute min-[1060px]:inset-0 min-[1060px]:aspect-auto min-[1060px]:h-full min-[1060px]:max-h-none">
               <div data-software-image-frame className="absolute inset-0">
                 <Image
                   key={activeImage}
                   src={activeImage}
                   alt={localized(activeImageAlt, isVi)}
                   fill
-                  priority={activeIndustry === "logistics" && activeStage === 0}
+                  priority={activeIndustry === "manufacturing" && activeStage === 0}
                   sizes="(max-width: 1280px) 100vw, 1280px"
                   className="object-cover"
                   style={{ objectPosition: activeImagePosition }}
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c2437]/10 via-[#0c2437]/15 to-[#0c2437]/48" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c2437]/16 via-transparent to-transparent min-[1060px]:bg-gradient-to-r min-[1060px]:from-[#0c2437]/10 min-[1060px]:via-[#0c2437]/15 min-[1060px]:to-[#0c2437]/48" />
             </figure>
 
-            <div className="relative z-10 min-h-[620px] sm:min-h-[650px] lg:min-h-[540px]">
-              <div className="absolute right-3 top-3 w-[calc(100%-24px)] max-w-[470px] text-right sm:right-6 sm:top-6 lg:right-8 lg:top-8">
+            <div className="relative z-10 border-t border-[#dce7ec] bg-[#edf4f7] min-[1060px]:absolute min-[1060px]:inset-0 min-[1060px]:min-h-[540px] min-[1060px]:border-0 min-[1060px]:bg-transparent">
+              <div className="relative w-full px-4 py-4 text-left sm:px-6 sm:py-5 min-[1060px]:absolute min-[1060px]:right-8 min-[1060px]:top-8 min-[1060px]:w-[calc(100%-64px)] min-[1060px]:max-w-[470px] min-[1060px]:px-0 min-[1060px]:py-0 min-[1060px]:text-right">
                 <div className="relative">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-y-4 -left-16 -right-3 z-0"
+                    className="pointer-events-none absolute -inset-y-4 -left-16 -right-3 z-0 hidden min-[1060px]:block"
                     style={{ background: "linear-gradient(270deg, rgba(241,248,250,.98) 0%, rgba(241,248,250,.96) 72%, rgba(241,248,250,.82) 86%, rgba(241,248,250,0) 100%)" }}
                   />
                   <div
@@ -642,22 +651,22 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
                     aria-labelledby={"software-stage-" + activeIndustry + "-" + activeStage}
                     tabIndex={0}
                     data-software-stage-detail
-                    className="relative z-10 px-5 py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#168eae] sm:px-7 sm:py-6"
+                    className="relative z-10 pr-16 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#168eae] min-[1060px]:px-7 min-[1060px]:py-6 min-[1060px]:pr-7"
                   >
                   <h4 className="text-site-heading-sm font-black leading-tight text-[#102a43] sm:text-2xl">
                     {localized(stage.title, isVi)}
                   </h4>
-                  <p className="ml-auto mt-2 max-w-[420px] text-site-copy-sm leading-relaxed text-[#536b7d] sm:text-site-copy">
+                  <p className="mt-2 max-w-[420px] text-site-copy-sm leading-relaxed text-[#536b7d] sm:text-site-copy min-[1060px]:ml-auto">
                     {localized(stage.body, isVi)}
                   </p>
                   <a
                     href={industry.href}
-                    className="mt-3 inline-flex min-h-9 items-center justify-end gap-2 text-site-copy-sm font-bold text-[#087e89] transition-colors hover:text-[#075f68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#168eae]"
+                    className="mt-3 inline-flex min-h-9 items-center justify-start gap-2 text-site-copy-sm font-bold text-[#087e89] transition-colors hover:text-[#075f68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#168eae] min-[1060px]:justify-end"
                   >
                     {localized(industry.action, isVi)}
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-                  <ul className="mt-3 flex flex-wrap justify-end gap-2" aria-label={isVi ? "Năng lực chính" : "Core capabilities"}>
+                  <ul className="mt-3 flex flex-wrap justify-start gap-2" aria-label={isVi ? "Năng lực chính" : "Core capabilities"}>
                     {splitMeta(localized(stage.meta, isVi)).map((item) => (
                       <li key={item} className="border border-[#c7dce1]/80 bg-[#f8fcfd]/60 px-2.5 py-1.5 font-mono text-site-meta font-semibold text-[#365d70]">
                         {item}
@@ -670,26 +679,25 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
             </div>
           </div>
 
-          <div className="border-t border-[#dce7ec] bg-[#fbfdfe] px-3 py-4 sm:px-6">
-            <div className="overflow-x-auto pb-1" aria-label={isVi ? "Các công đoạn quy trình" : "Process stages"}>
+          <div data-software-stage-nav className="order-2 border-b border-[#dce7ec] bg-[#fbfdfe] px-3 py-3 sm:px-6 sm:py-4 min-[660px]:max-[1059px]:pr-16 min-[1060px]:order-3 min-[1060px]:border-b-0 min-[1060px]:border-t min-[1060px]:py-4">
+            <div className="pb-1" aria-label={isVi ? "Các công đoạn quy trình" : "Process stages"}>
               <div
-                className="relative grid gap-0 lg:min-w-0"
+                className="relative grid gap-0"
                 style={{
                   gridTemplateColumns: "repeat(" + stageCount + ", minmax(0, 1fr))",
-                  minWidth: stageCount > 3 ? "680px" : "420px",
                 }}
                 role="tablist"
                 aria-label={(isVi ? "Các bước " : "Stages for ") + localized(industry.tabLabel, isVi)}
                 data-software-stage-list
               >
                 <div
-                  className="absolute top-[60px] h-px bg-[#d4e2e7]"
+                  className="absolute top-[25px] h-px bg-[#d4e2e7] min-[660px]:top-[43px] min-[1060px]:top-[60px]"
                   style={{ left: 50 / stageCount + "%", right: 50 / stageCount + "%" }}
                   aria-hidden="true"
                 />
                 <div
                   data-software-route-progress
-                  className="absolute top-[59px] z-[1] h-[3px] origin-left bg-[#168eae]"
+                  className="absolute top-[24px] z-[1] h-[3px] origin-left bg-[#168eae] min-[660px]:top-[42px] min-[1060px]:top-[59px]"
                   style={{
                     left: 50 / stageCount + "%",
                     right: 50 / stageCount + "%",
@@ -708,17 +716,24 @@ export default function SoftwareEcosystemShowcase({ locale }: { locale: string }
                       id={"software-stage-" + activeIndustry + "-" + index}
                       aria-selected={selected}
                       aria-controls={stagePanelId}
+                      aria-label={localized(item.title, isVi)}
                       tabIndex={selected ? 0 : -1}
                       data-software-stage={index}
                       onClick={() => chooseStage(index)}
                       onKeyDown={(event) => selectStageWithKeyboard(event, index)}
-                      className="group relative z-[2] flex min-w-0 flex-col items-center px-2 py-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#168eae]"
+                      className="group relative z-[2] flex min-h-[72px] min-w-0 flex-col items-center px-0 py-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#168eae] min-[660px]:min-h-0 min-[660px]:px-1 min-[1060px]:px-2"
                     >
-                      <SoftwareStageIcon visual={item.visual} active={selected} />
-                      <span className={"mt-2 font-mono text-xs font-bold tracking-[.08em] sm:text-sm " + (selected ? "text-[#087e89]" : "text-[#718b98]")}>
+                      <span className={"relative z-[2] grid h-12 w-12 place-items-center max-[659px]:bg-[#fbfdfe] min-[660px]:h-10 min-[660px]:w-10 min-[1060px]:h-14 min-[1060px]:w-14 " + (selected ? "text-[#087e89]" : "text-[#718b98]")}>
+                        <SoftwareStageIcon
+                          visual={item.visual}
+                          active={selected}
+                          className="h-10 w-10 min-[660px]:h-10 min-[660px]:w-10 min-[1060px]:h-14 min-[1060px]:w-14"
+                        />
+                      </span>
+                      <span className={"mt-1 font-mono text-[10px] font-bold leading-none tracking-[.04em] min-[660px]:mt-2 min-[660px]:text-xs min-[1060px]:text-sm min-[1060px]:tracking-[.08em] " + (selected ? "text-[#087e89]" : "text-[#718b98]")}>
                         {item.acronym}
                       </span>
-                      <span className={"mt-1 max-w-full px-1 text-xs font-semibold leading-snug sm:text-sm " + (selected ? "text-[#173a54]" : "text-[#647d8b]")}>
+                      <span className={"mt-1 hidden max-w-full px-1 text-xs font-semibold leading-snug min-[660px]:block min-[1060px]:text-sm " + (selected ? "text-[#173a54]" : "text-[#647d8b]")}>
                         {localized(item.title, isVi)}
                       </span>
                     </button>

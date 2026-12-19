@@ -1,0 +1,142 @@
+.stageIllustration {
+  display: block;
+}
+
+.stageStepper {
+  display: none;
+}
+
+.stageButton {
+  min-height: 38px;
+  border-color: #d5e2e8;
+  background: #fff;
+  color: #587181;
+}
+
+.stageButton:hover {
+  border-color: #85b7bf;
+  background: #f5fafb;
+}
+
+.stageButton[aria-pressed="true"] {
+  border-color: #168eae;
+  background: #eaf4f5;
+  color: #0d6675;
+}
+
+.stageButtonIndicator {
+  background: #c4d4da;
+}
+
+.stageButton[aria-pressed="true"] .stageButtonIndicator {
+  width: 30px;
+  background: #168eae;
+}
+
+@media (max-width: 1059px) {
+  .stageStepper {
+    display: grid;
+  }
+
+  .stageButtonLabel {
+    display: block;
+  }
+
+  .stageGrid:global(.sfactory-stage-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    gap: 0;
+    overflow: visible;
+    padding-bottom: 0;
+    scroll-snap-type: none;
+  }
+
+  .stageCard:global(.sfactory-map-stage) {
+    display: none;
+  }
+
+  .stageCard:global(.sfactory-map-stage)[data-stage-active="true"] {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 18px;
+    padding: 14px;
+  }
+
+  .stageVisual {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    min-height: 220px;
+    margin: 0;
+    border: 1px solid #e1eaee;
+  }
+
+  .stageContent {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    align-self: center;
+    padding: 8px 0;
+  }
+
+  .verticalConnector {
+    display: none;
+  }
+}
+
+@media (max-width: 659px) {
+  .stageButton {
+    min-height: 42px;
+    padding: 7px 2px;
+  }
+
+  .stageButtonLabel {
+    display: none;
+  }
+
+  .stageButtonIndicator {
+    margin-top: 5px;
+    width: 15px;
+  }
+
+  .stageButton[aria-pressed="true"] .stageButtonIndicator {
+    width: 23px;
+  }
+
+  .stageCard:global(.sfactory-map-stage)[data-stage-active="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 10px;
+  }
+
+  .stageVisual {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    height: 190px;
+    margin-bottom: 0;
+    border: 0;
+    border-bottom: 1px solid #e8eff2;
+  }
+
+  .stageVisual > div {
+    height: 120px;
+  }
+
+  .stageContent {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: stretch;
+    padding: 13px 46px 4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageButton,
+  .stageButtonIndicator {
+    transition: none;
+  }
+}

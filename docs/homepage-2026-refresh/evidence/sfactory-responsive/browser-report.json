@@ -1,0 +1,215 @@
+{
+  "baseUrl": "http://127.0.0.1:3437",
+  "generatedAt": "2026-12-18T04:26:27.702Z",
+  "browser": "Chromium 156.0.8078.4",
+  "results": [
+    {
+      "locale": "vi",
+      "interaction": "arrow/Home/End keyboard selection, direct selection, automatic progression and wraparound",
+      "status": "passed",
+      "automaticLoopAfterSelection": [
+        2,
+        3,
+        4,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "locale": "en",
+      "interaction": "five-stage selection",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "interaction": "reduced motion with manual selection",
+      "status": "passed"
+    }
+  ],
+  "responsive": [
+    {
+      "viewport": 320,
+      "documentWidth": 320,
+      "stepperDisplay": "grid",
+      "stepperWidth": 262,
+      "stepperScrollWidth": 262,
+      "gridWidth": 262,
+      "gridClientWidth": 262,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": false,
+      "stacked": true,
+      "mapLeft": 29
+    },
+    {
+      "viewport": 360,
+      "documentWidth": 360,
+      "stepperDisplay": "grid",
+      "stepperWidth": 302,
+      "stepperScrollWidth": 302,
+      "gridWidth": 302,
+      "gridClientWidth": 302,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": false,
+      "stacked": true,
+      "mapLeft": 29
+    },
+    {
+      "viewport": 390,
+      "documentWidth": 390,
+      "stepperDisplay": "grid",
+      "stepperWidth": 332,
+      "stepperScrollWidth": 332,
+      "gridWidth": 332,
+      "gridClientWidth": 332,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": false,
+      "stacked": true,
+      "mapLeft": 29
+    },
+    {
+      "viewport": 430,
+      "documentWidth": 430,
+      "stepperDisplay": "grid",
+      "stepperWidth": 372,
+      "stepperScrollWidth": 372,
+      "gridWidth": 372,
+      "gridClientWidth": 372,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": false,
+      "stacked": true,
+      "mapLeft": 29
+    },
+    {
+      "viewport": 660,
+      "documentWidth": 660,
+      "stepperDisplay": "grid",
+      "stepperWidth": 570,
+      "stepperScrollWidth": 570,
+      "gridWidth": 570,
+      "gridClientWidth": 570,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": true,
+      "stacked": false,
+      "mapLeft": 45
+    },
+    {
+      "viewport": 768,
+      "documentWidth": 768,
+      "stepperDisplay": "grid",
+      "stepperWidth": 630,
+      "stepperScrollWidth": 630,
+      "gridWidth": 630,
+      "gridClientWidth": 630,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": true,
+      "stacked": false,
+      "mapLeft": 69
+    },
+    {
+      "viewport": 820,
+      "documentWidth": 820,
+      "stepperDisplay": "grid",
+      "stepperWidth": 682,
+      "stepperScrollWidth": 682,
+      "gridWidth": 682,
+      "gridClientWidth": 682,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": true,
+      "stacked": false,
+      "mapLeft": 69
+    },
+    {
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "stepperDisplay": "grid",
+      "stepperWidth": 846,
+      "stepperScrollWidth": 846,
+      "gridWidth": 846,
+      "gridClientWidth": 846,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": true,
+      "stacked": false,
+      "mapLeft": 89
+    },
+    {
+      "viewport": 1059,
+      "documentWidth": 1059,
+      "stepperDisplay": "grid",
+      "stepperWidth": 881,
+      "stepperScrollWidth": 881,
+      "gridWidth": 881,
+      "gridClientWidth": 881,
+      "visibleCards": 1,
+      "activeIndex": "2",
+      "sideBySide": true,
+      "stacked": false,
+      "mapLeft": 89
+    },
+    {
+      "viewport": 1060,
+      "documentWidth": 1060,
+      "stepperDisplay": "none",
+      "stepperWidth": 0,
+      "stepperScrollWidth": 0,
+      "gridWidth": 882,
+      "gridClientWidth": 882,
+      "visibleCards": 5,
+      "activeIndex": "2",
+      "sideBySide": false,
+      "stacked": true,
+      "mapLeft": 89
+    },
+    {
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "stepperDisplay": "none",
+      "stepperWidth": 0,
+      "stepperScrollWidth": 0,
+      "gridWidth": 1070,
+      "gridClientWidth": 1070,
+      "visibleCards": 5,
+      "activeIndex": "2",
+      "sideBySide": false,
+      "stacked": true,
+      "mapLeft": 105
+    },
+    {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "stepperDisplay": "none",
+      "stepperWidth": 0,
+      "stepperScrollWidth": 0,
+      "gridWidth": 1070,
+      "gridClientWidth": 1070,
+      "visibleCards": 5,
+      "activeIndex": "2",
+      "sideBySide": false,
+      "stacked": true,
+      "mapLeft": 185
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "external": [
+      {
+        "source": "console",
+        "message": "[ChatSocket] Connection timed out after 10000ms — wss://neurosus.com/socket.io/?EIO=4&transport=websocket"
+      },
+      {
+        "source": "console",
+        "message": "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection timed out\n    at http://127.0.0.1:3437/_next/static/chunks/app/%5Blocale%5D/layout-4621ff74f3997545.js:1:36494"
+      }
+    ]
+  },
+  "status": "passed"
+}

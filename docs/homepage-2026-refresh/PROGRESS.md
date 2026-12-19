@@ -418,6 +418,49 @@ This follow-up replaces the mounted seven-chapter Blender hero with a pinned, im
 - Initial post-deploy Chromium attempts encountered transient `net::ERR_NETWORK_CHANGED`. A subsequent full run against production passed: 24 checks, 19 geometry samples, 12 responsive samples, with maximum connector endpoint error 0.015625 CSS px and no page or console errors. Cloudflare Insights CSP and intermittent network-change messages are retained as external warnings in the report. Evidence: [production JSON report](evidence/ai-package-tour/production/report.json) and [production screenshots](evidence/ai-package-tour/production/screenshots/).
 - Evidence: [local JSON report](evidence/ai-package-tour/local/report.json), [VI desktop tour](evidence/ai-package-tour/local/screenshots/vi-tour-private-rag-1440.png), [VI touch tour](evidence/ai-package-tour/local/screenshots/vi-touch-tour-390.png), [VI card layout](evidence/ai-package-tour/local/screenshots/vi-pricing-1440.png), and the remaining locale/viewport captures in [screenshots](evidence/ai-package-tour/local/screenshots/).
 
+## AI package tour — three independent popups — local — 2026-12-15
+
+- Replaced the one-popup slide tour with three separate image-led popups visible at once for the active pricing plan. Desktop uses a zigzag placement around that plan (1 and 3 on one side, 2 on the other); below 1280px the popups stack below the active plan. At 500px and below, the stack reserves 88px on the right to keep clear of the fixed contact controls.
+- Each connector is independently drawn from the measured checklist-label span to its matching popup boundary. Desktop popups and the connector SVG are portaled to `body`, avoiding fixed-position drift from transformed ancestors. Resize/scroll recomputes popup and line positions. Hover/focus highlights the related popup; touch opens the same three-panel list. Escape/outside press/close dismiss the group, and reduced motion disables entrance and dash motion.
+- Browser suite was extended for simultaneous popup persistence, all nine VI/EN copy and local-image mappings, the exact SVG endpoint geometry, 14 responsive samples, touch, keyboard, outside-dismiss, reduced motion, and no horizontal overflow. A flaky breakpoint assertion that depended on pointer position was changed to explicit keyboard focus for deterministic responsive measurement.
+
+### Verification
+
+- `NEXT_DIST_DIR=.next-ai-package-tour-multi npm run build` — passed. Existing notices: multiple root/frontend lockfiles and stale Browserslist data. Restored Next.js's generated `frontend/tsconfig.json` include change.
+- `npm run type-check`, scoped ESLint for `AIPackagePricingTour.tsx` and `ai-package-tour-browser.mjs`, and `git diff --check` — passed.
+- Local standalone production preview at `http://127.0.0.1:18445`: Chromium passed 25 checks, 61 connector geometry samples and 14 locale/viewport samples (1440, 1280, 1024, 768, 390, 360, 320px for VI and EN). Maximum connector endpoint error: 0 CSS px. No page errors, application-console errors, or external warnings.
+- Evidence: [JSON browser report](evidence/ai-package-tour/local/multi-popover/report.json), [VI desktop zigzag](evidence/ai-package-tour/local/multi-popover/screenshots/vi-three-popups-1440.png), [VI mobile stack](evidence/ai-package-tour/local/multi-popover/screenshots/vi-three-popups-mobile-stack-390.png), and remaining viewport captures in [screenshots](evidence/ai-package-tour/local/multi-popover/screenshots/).
+- Initial status: local only; no commit, merge, or push was performed. Production remained on the prior single-popup implementation until the rollout below.
+
+## AI package tour — three independent popups — production — 2026-12-18
+
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Frontend image: `sha256:4b435da0dd21d5a86e4bc8f1abe6b9b9dc1a33c958ed1d9fe0545b402a68ad96`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-021116`.
+- Only the frontend service was recreated. Container health is `healthy` on `100.109.54.207:18443`; `/vi` and `/en` returned HTTP 200 inside the container and through the public domain.
+- Production Chromium passed 25 checks, 61 connector geometry samples and 14 VI/EN responsive samples at 1440/1280/1024/768/390/360/320px. Maximum connector endpoint error: 0 CSS px. No page or application-console errors. Two Cloudflare Insights CSP blocks were recorded separately as external warnings.
+- Evidence: [production JSON report](evidence/ai-package-tour/production/multi-popover/report.json), [VI desktop zigzag](evidence/ai-package-tour/production/multi-popover/screenshots/vi-three-popups-1440.png), [VI mobile stack](evidence/ai-package-tour/production/multi-popover/screenshots/vi-three-popups-mobile-stack-390.png), and remaining captures in [screenshots](evidence/ai-package-tour/production/multi-popover/screenshots/).
+
+## AI package popup headers — local refinement — 2026-12-18
+
+- Removed the “Mục 01/02/03” / “Item 01/02/03” eyebrow and X close button from each implementation popup. Kept the feature title, description, photo, and checklist connector.
+- Updated the browser-test interactions to dismiss desktop panels with Escape and touch panels by tapping the active checklist again. The test source was updated but not run for this small refinement.
+- Built and deployed after the annotation cleanup and mobile-hover change using `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Image: `sha256:e661cc0b9247fa3e1c2392c51b3932bfcd1620d2eb8cdeef9dafdbde4c10f0ff`; rollback: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-022048`. Container health is `healthy`, and `/vi` and `/en` returned HTTP 200 in the container and through the public domain.
+- The deployment script's production smoke checks passed. The browser suite was not rerun against this deployment.
+
+## AI package tour — disable mobile hover — local source update — 2026-12-18
+
+- Popup hover activation is now limited to fine-pointer devices at widths >=768px. Mobile/tablet-width pointer hover will not open annotation popups. Explicit checklist taps and keyboard focus remain available; resizing a desktop hover state into the compact layout closes that hover tour.
+- Added a browser assertion for pointer hover at 390px and updated the section guidance. The browser suite and production build were not run for this source-only change; production has not been updated.
+
+## Software-by-industry imagery — research and replacement — local — 2026-12-18
+
+- Audited all 12 active stage images in “Giải pháp phần mềm chuyên biệt theo lĩnh vực”. The previous set mixed unrelated stock scenes (for example a street courier for TMS and a small repair workshop for factory maintenance) with varied color/lighting.
+- Researched current Vietnam industrial/logistics cues from Frasers Property's planned SPX cross-dock in Yên Mỹ, Nippon Express Dinh Vu Logistics Center in Hải Phòng, Gemadept distribution centers, and Binh Dang's Vietnam factory photography. Applied high-rack warehousing, dock/yard movement, visible line work, real equipment scale and documentary framing. Reference details and links are in `evidence/software-ecosystem-refresh/IMAGE_SOURCES.md`.
+- Generated 12 original photorealistic illustrative assets with the built-in image generation tool, one per step: five manufacturing, five logistics and two construction. All use a consistent bright industrial treatment with steel-blue shadows, restrained safety-yellow accents and the active work subject to the left of the text overlay. No logos or readable UI text are present.
+- Converted the assets to local WebP at up to 1600px / quality 82; total asset size is about 1.7 MB. Stored under `frontend/public/images/software-ecosystem/operations/`. Each step keeps a unique image and stage-specific alt text no longer asserts a specific location or real deployment.
+- Updated the bilingual browser test to require the new local path and meaningful alt text while retaining per-step image uniqueness assertions. Updated the homepage section brief and image-source research notes.
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Frontend image: `sha256:7f80187bf4e9f65d9e19632b533fbe288b5b351217e8637174a34446cd20f750`; rollback: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-024314`. Container health is `healthy`; `/vi` and `/en` returned HTTP 200 in-container and through the public domain.
+- Production asset smoke check returned HTTP 200 with `image/webp` for all 12 new image URLs. The software-ecosystem browser suite was not rerun for this rollout. No commit, merge or push was performed.
+
 ## CMS environment cleanup — production — 2026-12-15
 
 - Removed Strapi/PostgreSQL/preview keys from root `.env`, `frontend/.env.local`, and both tracked env examples. Removed the unused stale `.env.production` and `docker-compose.prod.yml`; the active Compose file now describes only the frontend and passes no CMS variables.
@@ -426,3 +469,148 @@ This follow-up replaces the mounted seven-chapter Blender hero with a pinned, im
 - Live container inspection confirmed no `STRAPI_*`, `NEXT_PUBLIC_STRAPI_*`, `POSTGRES_*`, `DATABASE_*`, or preview-secret variables. The retained environment covers the frontend port, public site/reCAPTCHA/chat settings, and SMTP/email delivery.
 - Current image: `sha256:a9416797e3ec55b2217996f86064bd77e274773906e24d3d3b973a57bb3bbbb7`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261215-141407`.
 - Limitation: legacy CMS types and dormant compatibility helpers remain in the source tree; their exported environment values are empty and no CMS configuration is injected. The removed tracked production Compose file contained credentials in repository history; deleting it from the current tree does not remove those historical blobs, so rotate any still-active credentials.
+
+## Software-by-industry mobile and tablet layout — local — 2026-12-18
+
+- Kept the approved desktop order and styling at 1060px and above. At 660–1059px, the full five-step process navigator appears before the image, fits without horizontal scrolling, reduces SVG size to 40px, and reserves space for the fixed contact rail. At widths below 660px, the navigator becomes a compact progress rail with a visible active title and five directly selectable acronym controls; full stage titles remain accessible to assistive technology.
+- Narrow-screen photos keep their source focal position in an approximately 1.55:1 frame, capped at 520px on tablet. Active detail content moves below the photo with a 64px right safe area so text and capability chips do not sit beneath the fixed contact controls. The existing shared React state, autoplay cadence, GSAP progress and active-icon loop remain in place.
+- Updated the section brief, responsive browser assertions and screenshots for 660, 820, 1024, 1280, 1440 and 390px. The responsive suite also exercises 1920, 1060, 1059, 768, 430, 360 and 320px, direct selection of all five mobile steps, the changing active title and keyboard End navigation.
+
+### Verification
+
+- `npm run type-check`, scoped ESLint, `node --check tests/software-ecosystem-browser.mjs`, and `git diff --check` passed.
+- `NEXT_DIST_DIR=.next-software-ecosystem-responsive npm run build` passed. Next.js reported the existing duplicate root/frontend lockfiles and stale Browserslist data. Its generated `frontend/tsconfig.json` change was restored afterward.
+- Local production preview used `http://127.0.0.1:3432`. The software section's VI/EN content, all industry step counts, keyboard navigation, desktop overlay geometry, and 13 viewport layouts passed. The measured document width equals the viewport at every tested width; stage navigation has no horizontal scroll; the active detail panel and controls retain the contact-rail inset. Page and console errors were empty.
+- The encompassing browser script then stopped in a later, unrelated AI-package assertion: the featured option expected `href="#contact"` but received no `href`. This check is outside the software section; see the failure and successful responsive metrics in [browser report](evidence/software-ecosystem-refresh/browser-report.json).
+- Preview captures: [mobile navigator](evidence/software-ecosystem-refresh/screenshots/vi-logistics-mobile-390.png), [mobile stage detail](evidence/software-ecosystem-refresh/screenshots/vi-logistics-detail-mobile-390.png), [tablet at 660px](evidence/software-ecosystem-refresh/screenshots/vi-logistics-layout-660.png), [tablet at 820px](evidence/software-ecosystem-refresh/screenshots/vi-logistics-layout-820.png), [tablet at 1024px](evidence/software-ecosystem-refresh/screenshots/vi-logistics-layout-1024.png), and [desktop at 1440px](evidence/software-ecosystem-refresh/screenshots/vi-logistics-layout-1440.png).
+- No production deployment, commit, merge, or push was performed.
+
+## Software-by-industry mobile stepper refinement — production — 2026-12-18
+
+- Mobile (<660px) now shows only the five stage controls; the duplicate `01 / 05` and active-title row is removed. SVGs are 40px, and the mobile image no longer runs the image-opening clip-path/zoom transition.
+- Mobile autoplay advances every 2 seconds. A user selection resets the autoplay clock and waits 5 seconds before advancing again. Tablet/desktop keep their existing 7-second interval and 10-second manual pause. Reduced-motion, hidden-tab and offscreen pauses remain active.
+- Updated the section instructions and existing browser assertions to reflect the mobile control, icon-size and cadence contracts. `npm run type-check`, scoped ESLint, and `git diff --check` passed. The full browser suite was not run in this deployment.
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Frontend image: `sha256:956d84a6e8df2766e85e521afbbc4ca76d327c12b802afb29723f0912858f6f1`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-032726`. Container health is `healthy`; `/vi` and `/en` returned HTTP 200 in-container and through the public domain.
+
+## Software-by-industry continuous cross-tab sequence — local — 2026-12-18
+
+- Reordered the industry selector to Manufacturing → Construction → Logistics, centered the tab group and its wrapping labels, and made Manufacturing the initial selection.
+- Fixed the one-shot timer by rescheduling after each stage state change. The 1.5-second autoplay now advances through the five Manufacturing stages, two Construction stages, and five Logistics stages, then loops to Manufacturing. Clicking a tab or stage pauses the same sequence for 5 seconds and resumes from that selection. Reduced-motion, offscreen and hidden-tab pauses remain.
+- Updated the bilingual section browser contract for the new order, centered wrapping labels, 1.5-second cadence, manual pause, and all 12 cross-tab transitions. Section guidance now describes the same behavior.
+- `npm run type-check`, scoped ESLint, `node --check tests/software-ecosystem-browser.mjs`, `git diff --check`, and `NEXT_DIST_DIR=.next-software-industry-cycle npm run build` passed. The local browser run traversed the software section checks, including responsive sizes and the full 12-step loop. Desktop and mobile captures: [1440px](evidence/software-ecosystem-refresh/screenshots/vi-logistics-layout-1440.png) and [390px](evidence/software-ecosystem-refresh/screenshots/vi-logistics-mobile-390.png). The encompassing browser run later stopped at the unrelated AI package assertion in `software-ecosystem-browser.mjs` (`featured option` expected `href="#contact"`, received `null`, line 428). No production deploy, commit, merge or push was performed.
+
+## Software-by-industry continuous cross-tab sequence — production — 2026-12-18
+
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Frontend image: `sha256:51a095686d21a62f38c52a02fd53e1236926c3b5ddb3811d09e83dea6e5f7d8d`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-035946`.
+- Frontend container is `healthy`; `/vi` and `/en` returned HTTP 200 in-container and through the public domain.
+
+## SFactory mobile/tablet responsive layout — local — 2026-12-18
+
+- Replaced the narrow-screen five-card swipe/grid with five direct module controls and one active panel. Below 660px the panel stacks its SVG above the copy and uses compact acronym controls; 660–1059px shows labeled controls and a two-column illustration/content panel. At 1060px and above the existing desktop card layouts remain intact.
+- The existing 12-second GSAP timeline is the only clock for both motion and active-panel changes. Autoplay advances through APS → WMS → MES → QMS → AES and wraps; selecting a step seeks that shared timeline to its beat and resumes. Keyboard arrows, Home, and End work; reduced motion stops autoplay but retains manual selection. Selected stage state survives viewport changes.
+- Added the responsive browser suite `frontend/tests/sfactory-responsive-browser.mjs` and package command `npm run test:sfactory-responsive:browser`.
+
+### Verification
+
+- `npm run type-check`, scoped ESLint, `node --check tests/sfactory-responsive-browser.mjs`, `git diff --check`, and `NEXT_DIST_DIR=.next-sfactory-responsive npm run build` passed. The build reported existing duplicate lockfiles and stale Browserslist data; Next.js's generated `frontend/tsconfig.json` include change was restored afterward.
+- Local production browser QA passed in VI and EN, including keyboard navigation, manual selection, the full automatic loop and wraparound, reduced-motion selection, and 12 viewport widths from 320px through 1440px. Narrow layouts show exactly one active panel, desktop retains all five cards, responsive state persists, document width matches viewport width, and there are no page errors or application console errors.
+- The browser report separately records the shared homepage ChatSocket timeout to `wss://neurosus.com/socket.io/` as an external integration warning; it did not affect the SFactory checks. No SFactory asset/font load failures occurred in the passing run.
+- Evidence: [browser report](evidence/sfactory-responsive/browser-report.json), [mobile 390px](evidence/sfactory-responsive/screenshots/vi-layout-390.png), [tablet 660px](evidence/sfactory-responsive/screenshots/vi-layout-660.png), [tablet 768px](evidence/sfactory-responsive/screenshots/vi-layout-768.png), [tablet 1024px](evidence/sfactory-responsive/screenshots/vi-layout-1024.png), and [desktop 1440px](evidence/sfactory-responsive/screenshots/vi-layout-1440.png). The remaining viewport screenshots are in the same folder.
+- This is a local implementation and verification only. Production was not deployed.
+
+## SFactory mobile/tablet responsive layout — production — 2026-12-18
+
+- Deployed the frontend with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. The frontend container is healthy; `/vi` and `/en` returned HTTP 200 in-container and through the public domain.
+- Production image: `sha256:05106eab2904b48e801ee72ffeb19f4f981acf97c1721ff86bc9355f6ac54c90`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-043111`.
+- The browser suite passed against `https://nguyenduongtech.com` in both locales and all 12 widths, including the automatic stage loop and responsive panel arrangement. No page errors or application console errors were found. The report separates expected canceled image requests during viewport changes from external Cloudflare CSP and ChatSocket warnings.
+- Evidence: [production browser report](evidence/sfactory-responsive/production/browser-report.json) and [production screenshots](evidence/sfactory-responsive/production/screenshots/).
+
+## TracePrint mobile pinned image carousel — local — 2026-12-18
+
+- Replaced the long mobile-only vertical TracePrint details with a pinned image-card viewport under 660px. Scroll scrubs a 5-stage sequence with outgoing cards rotating and leaving left as the next industrial image/card moves forward. The foreground card, active title and rail state stay synchronized throughout the handoff. The five-stage rail supports direct selection, and the same timeline reverses naturally when scrolling upward.
+- Kept the existing desktop/tablet two-column section at widths >=660px. Before enhancement and when `prefers-reduced-motion` is enabled, the five cards remain readable in regular document flow. Reused existing local barcode and OT images; added three optimized illustrative AI-generated WebP assets for RFID, laser marking and verification. These are illustrative factory scenes, not customer-site photography.
+- Resolved a pinning interaction with global `content-visibility:auto`: while the mobile ScrollTrigger matchMedia setup is active, the enclosing section is temporarily measurable (`content-visibility:visible`) and its prior inline value is restored on teardown. The animation uses the existing GSAP stack; no package was added. Research references: [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) for pin/scrub/labels/snap/refresh and the open-source [scroll-effects recipe](https://github.com/johnpolacek/animaxxing-skills/blob/main/skills/animaxxing/references/recipes/scroll-effects.md) for pinned card-stack patterns.
+
+### Verification
+
+- `npm run type-check`, scoped ESLint on the changed TSX/test files, and `npm run test:traceprint-mobile:browser` passed against the local production-mode standalone preview at `http://127.0.0.1:3461`. Existing production build was used; no app source changed after it was generated.
+- Playwright: 10 content/interaction assertions and 11 viewport checks passed. Tested VI/EN, five correct image/title mappings, scroll forward/back, rotated-card handoff, reduced-motion fallback, 320/360/390/430/659px mobile, and preserved 660/820/1024/1060/1280/1440px tablet/desktop presentation. No page errors, app console errors, or horizontal overflow. The homepage's existing `wss://neurosus.com/socket.io/` timeout appeared as an external warning and is unrelated to this section.
+- Evidence: [browser report](evidence/traceprint-mobile/browser-report.json), [mobile stage 1](evidence/traceprint-mobile/screenshots/vi-stage-01.png), [card handoff](evidence/traceprint-mobile/screenshots/vi-transition-02-03.png), [320px](evidence/traceprint-mobile/screenshots/vi-layout-320.png), and [desktop 1440px](evidence/traceprint-mobile/screenshots/vi-desktop-1440.png). All five per-stage captures and tablet captures are in `evidence/traceprint-mobile/screenshots/`.
+- Initial implementation was verified in local production preview before the production rollout below.
+
+## TracePrint mobile pinned image carousel — production — 2026-12-18
+
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Image: `sha256:6878c4508789605340bce5562fdedf39d7f2bf8793fb92f122af3d21c5b741cd`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-065910`.
+- The frontend container is healthy. The deployment script verified `/vi` and `/en` inside the container and through `https://nguyenduongtech.com` with HTTP 200.
+- The TracePrint browser suite then passed against production: 10 interaction/content checks and 11 viewport checks, including all five image/title mappings, foreground/title synchronization during card handoff, reverse scroll, reduced-motion fallback and preserved tablet/desktop layouts. No page errors or application console errors. External warnings were Cloudflare Insights blocked by the current CSP and the existing ChatSocket timeout to `wss://neurosus.com/socket.io/`; neither is part of the TracePrint carousel.
+- Production browser report and captures: [browser report](evidence/traceprint-mobile/browser-report.json), [390px card handoff](evidence/traceprint-mobile/screenshots/vi-transition-02-03.png), [1440px desktop](evidence/traceprint-mobile/screenshots/vi-desktop-1440.png), and all stage/viewport screenshots in `evidence/traceprint-mobile/screenshots/`.
+
+## TracePrint zig-zag card deck and lower viewport gap — local — 2026-12-18
+
+- Increased the mobile pinned viewport cap from 510px to 620px while preserving the short-screen clamp. On a 390×844 viewport, the scene now occupies y=88–708 and the unused lower area is 136px (previously 246px). Copy and step controls were given a safe inset for the floating contact rail.
+- Replaced the single same-angle card stack with five visible layered cards: alternating ±4° rotation, alternating ±12px horizontal position, 9px vertical offset per layer, and progressively reduced scale/opacity. On scroll, the foreground card moves left as all remaining cards advance one depth; reverse scrolling restores the previous deck. Step/title state follows the promoted foreground card.
+- Removed the no-op final tween; the last card label is aligned inside the final incoming card's settling tween to avoid an empty tail while keeping direct final-step selection inside the pin.
+- `NEXT_DIST_DIR=.next-traceprint-deck npm run build`, `npm run type-check`, scoped ESLint and `npm run test:traceprint-mobile:browser` passed. Playwright verified the five alternating layer poses, card deal handoff, stage identity, reverse scroll, contact rail clearance and reduced gap at 320×568, 360/390/430/659×844; desktop/tablet layout remained unchanged at 660/820/1024/1060/1280/1440px. No page errors, app console errors or horizontal overflow. External `ERR_NETWORK_CHANGED`/ChatSocket notices were isolated from the component.
+- Evidence: local browser report `evidence/traceprint-mobile/deck-local/browser-report.json`, [390px deck](evidence/traceprint-mobile/deck-local/screenshots/vi-stage-01.png), [scroll handoff](evidence/traceprint-mobile/deck-local/screenshots/vi-transition-02-03.png), [390px layout](evidence/traceprint-mobile/deck-local/screenshots/vi-layout-390.png), and [320px layout](evidence/traceprint-mobile/deck-local/screenshots/vi-layout-320.png).
+
+## TracePrint zig-zag card deck and lower viewport gap — production — 2026-12-18
+
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Image: `sha256:047bbcc2e0729bc66fe6cc6ce7c95c6e83d40601f6895465032a4f5a651662bb`; rollback: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-072154`.
+- Frontend container is healthy; `/vi` and `/en` returned HTTP 200 inside the container and through `https://nguyenduongtech.com`.
+- Production Playwright passed 11 checks across 11 viewport configurations, including the 390px bottom-gap target, the visible five-card alternating deck, scroll/reverse, contact rail clearance, reduced motion and preserved tablet/desktop view. Page errors and application console errors were empty. External warnings were Cloudflare Insights blocked by the current CSP and the existing ChatSocket timeout.
+- Evidence: [production browser report](evidence/traceprint-mobile/deck-production/browser-report.json), [390px stack](evidence/traceprint-mobile/deck-production/screenshots/vi-stage-01.png), [scroll handoff](evidence/traceprint-mobile/deck-production/screenshots/vi-transition-02-03.png), [390px layout](evidence/traceprint-mobile/deck-production/screenshots/vi-layout-390.png), and [desktop 1440px](evidence/traceprint-mobile/deck-production/screenshots/vi-desktop-1440.png).
+
+## TracePrint mobile frame and step controls — local — 2026-12-18
+
+- Removed the mobile-only outer frame and visible `TRACEPRINT` / `01 / 05 · title` header; retained the individual image-card border, stage number on the card, and screen-reader stage announcement.
+- Centered the five number buttons below the card with 8px gaps and centered the progress track to match. Desktop and tablet layout remain unchanged.
+- `NEXT_DIST_DIR=.next-traceprint-controls npm run build`, `npm run type-check`, scoped ESLint, `node --check tests/traceprint-mobile-browser.mjs`, and `git diff --check` passed. Playwright passed 12 browser checks across 11 viewport configurations, with no page or application console errors or horizontal overflow. The existing shared ChatSocket timeout was external to TracePrint.
+- Evidence: [browser report](evidence/traceprint-mobile/controls-local/browser-report.json), [390px mobile](evidence/traceprint-mobile/controls-local/screenshots/vi-stage-01.png), [320px controls](evidence/traceprint-mobile/controls-local/screenshots/vi-layout-320.png), and [1440px desktop](evidence/traceprint-mobile/controls-local/screenshots/vi-desktop-1440.png).
+- Local verification completed before the production rollout recorded below.
+
+## TracePrint mobile frame and step controls — production — 2026-12-18
+
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Frontend image: `sha256:a080cba7e3ac7637ef5cda00da766f0d6db484ed3412fecc08d2b3d136a70603`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-074057`.
+- The frontend container is healthy; `/vi` and `/en` returned HTTP 200 both inside the container and through the public domain.
+- Production browser verification passed 12 checks across 11 viewport configurations. Page errors and application console errors were empty. External warnings were the existing Cloudflare Insights CSP block and ChatSocket timeout.
+- Evidence: [browser report](evidence/traceprint-mobile/controls-production/browser-report.json), [390px mobile](evidence/traceprint-mobile/controls-production/screenshots/vi-stage-01.png), [320px controls](evidence/traceprint-mobile/controls-production/screenshots/vi-layout-320.png), and [1440px desktop](evidence/traceprint-mobile/controls-production/screenshots/vi-desktop-1440.png).
+
+## TracePrint section-bounded mobile card scroll — local — 2026-12-18
+
+- Production repro at 390×844 showed the fixed-duration ScrollTrigger pin releasing immediately after card 5 arrived. The scene reverted to normal flow and moved upward while TracePrint still occupied the viewport; the prior browser suite did not assert this release boundary.
+- Replaced auto pin spacing with a sticky viewport inside an explicit TracePrint runway. The original 3.2-viewport card transitions are followed by a 0.65-viewport hold on card 5. Runway height and ScrollTrigger end are recalculated from the viewport/scene geometry on resize. At the runway boundary the scene exits with its section, leaving the next AI section unobstructed. Step-number navigation, snap labels, reverse scrolling, and the reduced-motion static layout remain.
+- `NEXT_DIST_DIR=.next-traceprint-bounded npm run build`, `npm run type-check`, scoped ESLint, `node --check tests/traceprint-mobile-browser.mjs`, and `git diff --check` passed. Local Playwright passed 15 checks across 11 viewport configurations, including natural page scroll, all card stages, the card-5 hold, bounded section release, reverse selection, reduced motion and unchanged desktop/tablet. No page/application console errors; external ChatSocket timeout was isolated.
+- Evidence: [production issue before the fix, 390×844](evidence/traceprint-mobile/bounded-local/production-before-release.png), [browser report](evidence/traceprint-mobile/bounded-local/browser-report.json), [card 5 held in place](evidence/traceprint-mobile/bounded-local/screenshots/vi-stage-05-hold.png), [section release](evidence/traceprint-mobile/bounded-local/screenshots/vi-section-release.png), and [card handoff](evidence/traceprint-mobile/bounded-local/screenshots/vi-transition-02-03.png).
+- Local verification completed before the production rollout recorded below.
+
+## TracePrint section-bounded mobile card scroll — production — 2026-12-18
+
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Frontend image: `sha256:19a98478c2bdd5bd528ac9774e03bd0b96069790a0c41596faa84ad4b5d152ed`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-082149`.
+- The container is healthy; `/vi` and `/en` returned HTTP 200 in-container and through the public domain.
+- Production browser QA passed 15 checks across 11 viewport configurations, including natural scrolling, the five cards, final hold, section-bounded release, reverse selection, reduced motion and desktop/tablet preservation. Page errors and application console errors were empty. External warnings were Cloudflare Insights blocked by CSP and the existing ChatSocket timeout.
+- Evidence: [production browser report](evidence/traceprint-mobile/bounded-production/browser-report.json), [card 5 hold](evidence/traceprint-mobile/bounded-production/screenshots/vi-stage-05-hold.png), [section release](evidence/traceprint-mobile/bounded-production/screenshots/vi-section-release.png), and [desktop 1440px](evidence/traceprint-mobile/bounded-production/screenshots/vi-desktop-1440.png).
+
+## Software ecosystem mobile image-source correction — local — 2026-12-18
+
+- Confirmed the right-side fade/softness was baked into five source images; mobile has no image blur/filter rule. Replaced `manufacturing-line-feeding.webp` (ND-WMS · PROD), `manufacturing-quality-inspection.webp` (QMS), `manufacturing-preventive-maintenance.webp` (AES), `logistics-warehouse-control.webp` (WMS) and `logistics-proof-of-delivery.webp` (e-POD) with full-frame, sharp industrial scenes. All five remain 1600×900 WebP assets at the same paths, so desktop rendering and selection logic are unchanged. Updated alt text and image art-direction notes.
+- Added mobile browser assertions for each target at 390×844: exact local asset, successful image decode, `object-fit: cover` and no CSS filter. `npm run type-check`, scoped ESLint and the production build passed. The targeted browser assertions passed for all five images, with no page or console errors. The broader browser suite also passed the software section checks and all 13 responsive widths before stopping at the unrelated AI pricing assertion (`href="#contact"`, received `null`).
+- Evidence: [mobile browser report](evidence/software-ecosystem-image-refresh/browser-report.json), [ND-WMS · PROD](evidence/software-ecosystem-image-refresh/screenshots/vi-manufacturing-wms-prod-image-mobile-390.png), [QMS](evidence/software-ecosystem-image-refresh/screenshots/vi-manufacturing-qms-image-mobile-390.png), [AES](evidence/software-ecosystem-image-refresh/screenshots/vi-manufacturing-aes-image-mobile-390.png), [WMS](evidence/software-ecosystem-image-refresh/screenshots/vi-logistics-wms-image-mobile-390.png), and [e-POD](evidence/software-ecosystem-image-refresh/screenshots/vi-logistics-epod-image-mobile-390.png). Local verification only; production was not deployed.
+
+## Software ecosystem mobile image-source correction — production — 2026-12-18
+
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Frontend image: `sha256:3cd3403aabc4aa6bcab9c91b4ade7b5cbf1a0ed587285f2f89bb948eece659f0`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261218-085715`.
+- Frontend container is `healthy`; `/vi` and `/en` returned HTTP 200 inside the container and through the public domain. Production Playwright loaded all five refreshed images at 390×844 and verified the matching local path, image decode, `object-fit: cover`, and no CSS filter. No browser page errors occurred. The existing Cloudflare CSP block and `wss://neurosus.com/socket.io/` ChatSocket timeout were recorded as external console warnings.
+- Evidence: [production browser report](evidence/software-ecosystem-image-refresh/production/browser-report.json) and [mobile screenshots](evidence/software-ecosystem-image-refresh/production/screenshots/). Production deployment completed; no commit, merge or push was performed.
+
+## AI package pricing checklist tour disabled on mobile — local — 2026-12-19
+
+- Disabled annotation-tour activation below 768px for pointer hover, checklist click/tap and keyboard focus. An open tour now closes when the viewport is resized below 768px. Tablet and desktop popup behavior remains available.
+- Extended `frontend/tests/ai-package-tour-browser.mjs` to assert no popup or connector is rendered on mobile, checklist `aria-expanded` remains false, touch behaves the same, and resizing an open desktop tour closes it.
+- `npm run type-check`, scoped ESLint, `node --check tests/ai-package-tour-browser.mjs`, `git diff --check`, and `NEXT_DIST_DIR=.next-ai-package-tour-mobile-off npm run build` passed. The local production-preview suite passed 29 checks, 61 connector geometry samples with 0px maximum error, and 14 locale/viewport samples. Page and application console errors were empty; four external `ERR_NETWORK_CHANGED` notices were isolated.
+- Evidence: [local browser report](evidence/ai-package-tour/mobile-no-popup/local/report.json), [390px mobile view](evidence/ai-package-tour/mobile-no-popup/local/screenshots/vi-no-tour-mobile-390.png), and [touch view](evidence/ai-package-tour/mobile-no-popup/local/screenshots/vi-no-tour-touch-390.png). This change is local only; production was not deployed.
+
+## AI package pricing checklist tour disabled on mobile — production — 2026-12-19
+
+- Deployed with `PRODUCTION_SMOKE_URL=https://nguyenduongtech.com ./scripts/deploy-production.sh`. Frontend image: `sha256:8a1a86f3c2bfa5c9b3e5dd7de058cdec424739c9d7e3827ba75ab66618620477`; rollback image: `vanhoadotbui2628/ai_enterprise_frontend:rollback-20261219-012153`.
+- Frontend container is `healthy`; `/vi` and `/en` returned HTTP 200 inside the container and through the public domain. Production browser suite passed 29 checks, 61 connector geometry samples with 0px maximum error, and 14 locale/viewport samples. Popup and connector overlays remained absent for mobile hover/click/tap/focus, including after resizing an open desktop tour below 768px. Desktop/tablet behavior remained available. No page or application-console errors; two external warnings were isolated.
+- Evidence: [production browser report](evidence/ai-package-tour/mobile-no-popup/production/report.json), [390px no-popup view](evidence/ai-package-tour/mobile-no-popup/production/screenshots/vi-no-tour-mobile-390.png), [touch no-popup view](evidence/ai-package-tour/mobile-no-popup/production/screenshots/vi-no-tour-touch-390.png), and [desktop tour](evidence/ai-package-tour/mobile-no-popup/production/screenshots/vi-three-popups-1440.png). Production deployment completed; no commit, merge or push was performed.

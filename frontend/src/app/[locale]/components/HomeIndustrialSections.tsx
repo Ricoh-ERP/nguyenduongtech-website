@@ -26,6 +26,7 @@ import IndustrialProcessMotion from "./IndustrialProcessMotion";
 import SoftwareEcosystemShowcase from "./SoftwareEcosystemShowcase";
 import BuildStudioExperience from "./BuildStudioExperience";
 import CustomAISolutionsShowcase from "./CustomAISolutionsShowcase";
+import TracePrintMobileExperience from "./TracePrintMobileExperience";
 import { PerformanceAnimation } from "@/src/components/ui/PerformanceAnimation";
 
 type Localized = { vi: string; en: string };
@@ -88,11 +89,11 @@ const modules = [
 ];
 
 const traceFeatures = [
-  { icon: Printer, badge: "ZPL / BarTender", title: "Barcode & QR Label", body: { vi: "In tem WO, Lot, WIP, Thùng, Pallet trực tiếp từ dữ liệu MES/WMS real-time.", en: "Prints WO, Lot, WIP, Carton, Pallet labels live from MES/WMS data streams." } },
-  { icon: Radio, badge: "UHF EPC", title: "RFID Print & Encode", body: { vi: "Sinh EPC, ghi mã RFID, verify ngay tại đầu in và lưu vết trạng thái thẻ chip.", en: "Generates EPCs, encodes RFID chips, verifies at print head, and logs tag health status." } },
-  { icon: ScanLine, badge: "DPM Laser", title: "Laser DataMatrix", body: { vi: "Khắc trực tiếp mã DPM lên bo mạch PCB/Part, Camera AI Vision đọc phản hồi OK/NG.", en: "Laser marks DPM codes directly on PCB/Parts with AI Vision feedback OK/NG." } },
-  { icon: CircuitBoard, badge: "Universal OT", title: "OT Hardware Connector", body: { vi: "Tích hợp máy in (Zebra, Honeywell, Sato), Camera Vision (Cognex, Keyence), đầu đọc QR và PLC gạt hàng Pass/Fail tự động.", en: "Integrates printers (Zebra, Honeywell, Sato), Vision cameras (Cognex, Keyence), QR scanners & PLC sorters for auto Pass/Fail routing." } },
-  { icon: Fingerprint, badge: "Closed-Loop Verify", title: "Verify & Trace Log", body: { vi: "Đọc kiểm tra mã vừa in/khắc, chống trùng lặp, chống in đè và lưu Trace Log tức thời.", en: "Verifies printed/marked codes, prevents duplicates, blocks illegal reprints, and logs audits." } },
+  { icon: Printer, badge: "ZPL / BarTender", title: "Barcode & QR Label", body: { vi: "In tem WO, Lot, WIP, Thùng, Pallet trực tiếp từ dữ liệu MES/WMS real-time.", en: "Prints WO, Lot, WIP, Carton, Pallet labels live from MES/WMS data streams." }, image: "/industries/traceprint-line.webp", alt: { vi: "Công nhân quét mã trên sản phẩm tại dây chuyền lắp ráp điện tử", en: "Operator scanning a product code on an electronics assembly line" } },
+  { icon: Radio, badge: "UHF EPC", title: "RFID Print & Encode", body: { vi: "Sinh EPC, ghi mã RFID, verify ngay tại đầu in và lưu vết trạng thái thẻ chip.", en: "Generates EPCs, encodes RFID chips, verifies at print head, and logs tag health status." }, image: "/images/traceprint/rfid-encode.webp", alt: { vi: "Kỹ thuật viên kiểm tra cuộn tem và đầu mã hóa RFID trong nhà máy điện tử", en: "Technician checking an RFID label roll and encoder in an electronics factory" } },
+  { icon: ScanLine, badge: "DPM Laser", title: "Laser DataMatrix", body: { vi: "Khắc trực tiếp mã DPM lên bo mạch PCB/Part, Camera AI Vision đọc phản hồi OK/NG.", en: "Laser marks DPM codes directly on PCB/Parts with AI Vision feedback OK/NG." }, image: "/images/traceprint/laser-datamatrix.webp", alt: { vi: "Buồng laser công nghiệp khắc mã DataMatrix trực tiếp lên linh kiện", en: "Industrial laser enclosure marking a DataMatrix on a component" } },
+  { icon: CircuitBoard, badge: "Universal OT", title: "OT Hardware Connector", body: { vi: "Tích hợp máy in (Zebra, Honeywell, Sato), Camera Vision (Cognex, Keyence), đầu đọc QR và PLC gạt hàng Pass/Fail tự động.", en: "Integrates printers (Zebra, Honeywell, Sato), Vision cameras (Cognex, Keyence), QR scanners & PLC sorters for auto Pass/Fail routing." }, image: "/industries/ot-integration.webp", alt: { vi: "Kỹ sư kết nối tủ điều khiển và thiết bị tại dây chuyền sản xuất", en: "Engineer connecting a control cabinet and devices on a production line" } },
+  { icon: Fingerprint, badge: "Closed-Loop Verify", title: "Verify & Trace Log", body: { vi: "Đọc kiểm tra mã vừa in/khắc, chống trùng lặp, chống in đè và lưu Trace Log tức thời.", en: "Verifies printed/marked codes, prevents duplicates, blocks illegal reprints, and logs audits." }, image: "/images/traceprint/trace-verification.webp", alt: { vi: "Nhân viên quét xác minh mã trên linh kiện và đối chiếu trạng thái trên màn hình", en: "Operator scanning a component code and checking its verification result" } },
 ];
 
 const stations = [
@@ -177,7 +178,7 @@ export default function HomeIndustrialSections({ locale }: { locale: string }) {
       <section id="traceprint" className={`${shell} scroll-mt-24 bg-[#f7fafc]`}>
         <div className={frame}>
           <SectionHeading isVi={isVi} kicker="Sfactory Traceability Core" title={{ vi: "Giải Pháp TracePrint & Edge Printing/Marking", en: "TracePrint & Edge Printing/Marking Solution" }} description={{ vi: "Giải pháp mã hóa truy xuất nguồn gốc Real-time cho MES/WMS — Sinh mã tập trung, in barcode/QR, encode RFID, khắc laser DataMatrix & verify khép kín.", en: "Real-time Traceability & Edge Labeling Solution for MES/WMS — Centralized code generation, RFID encoding, laser marking, and closed-loop verification." }} />
-          <Reveal><div className="grid overflow-hidden border border-[#d2e0e8] bg-white lg:grid-cols-[1.08fr_.92fr]">
+          <Reveal><div className="traceprint-desktop grid max-[659px]:!hidden overflow-hidden border border-[#d2e0e8] bg-white lg:grid-cols-[1.08fr_.92fr]">
             <div className="relative min-h-[235px] overflow-hidden bg-[#233c4e] sm:min-h-[350px] lg:min-h-[510px]">
               <Image src="/industries/traceprint-line.webp" alt={isVi ? "Công nhân quét mã tại dây chuyền lắp ráp điện tử ở Việt Nam, ảnh minh họa" : "Illustrative Vietnamese electronics assembly worker scanning a production label"} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover object-[60%_center]" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0d2639]/90 via-[#0d2639]/15 to-[#0d2639]/5" />
@@ -216,6 +217,16 @@ export default function HomeIndustrialSections({ locale }: { locale: string }) {
               </ol>
             </div>
           </div></Reveal>
+          <TracePrintMobileExperience
+            locale={locale}
+            steps={traceFeatures.map(({ badge, title, body, image, alt }) => ({
+              badge,
+              title,
+              body: text(body, isVi),
+              image,
+              alt: text(alt, isVi),
+            }))}
+          />
         </div>
       </section>
 

@@ -2,29 +2,27 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import { FloatingPortal } from "@floating-ui/react";
 import {
-  autoUpdate,
-  computePosition,
-  flip,
-  FloatingPortal,
-  offset,
-  safePolygon,
-  shift,
-  size,
-  useDismiss,
-  useFloating,
-  useFocus,
-  useHover,
-  useInteractions,
-  useRole,
-  type Placement,
-} from "@floating-ui/react";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+  Fragment,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+
+type Placement =
+  | "left"
+  | "right"
+  | "left-start"
+  | "left-end"
+  | "right-start"
+  | "right-end";
 
 type Localized = { vi: string; en: string };
 type PackageId = "knowledge" | "workflow" | "vision";
-type TourMode = "auto" | "manual" | "touch";
+type TourMode = "hover" | "focus" | "touch";
 
 type PackageFeature = {
   id: string;
@@ -44,9 +42,19 @@ type PackageItem = {
   features: PackageFeature[];
 };
 
+const canOpenPackageTourOnHover = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia(
+    "(min-width: 768px) and (hover: hover) and (pointer: fine)",
+  ).matches;
+
+const canOpenPackageTourInCurrentLayout = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(min-width: 768px)").matches;
+
 type ActiveTour = {
   packageId: PackageId;
-  featureIndex: number;
+  selectedFeatureIndex: number;
   mode: TourMode;
 };
 
@@ -72,7 +80,7 @@ const packages: PackageItem[] = [
         label: { vi: "Private RAG", en: "Private RAG" },
         detail: {
           vi: "Trợ lý tra cứu trên dữ liệu nội bộ; hỗ trợ hỏi đáp tiến độ, tồn kho và đơn hàng theo quyền người dùng.",
-          en: "A private assistant searches internal data and answers role-based questions about production progress, stock and orders.",
+          en: "Search internal data and answer role-based questions on production progress, stock and orders.",
         },
         imageSrc: "/images/cinematic/06-control-center.png",
         imageAlt: {
@@ -87,8 +95,8 @@ const packages: PackageItem[] = [
           en: "SOP · technical · maintenance",
         },
         detail: {
-          vi: "Dùng SOP, tài liệu kỹ thuật và hướng dẫn bảo trì máy làm nguồn tra cứu cho trợ lý nội bộ.",
-          en: "Use SOPs, technical manuals and machine maintenance guides as the internal assistant's retrieval sources.",
+          vi: "Dùng SOP, tài liệu kỹ thuật và hướng dẫn bảo trì làm nguồn tri thức.",
+          en: "Use SOPs, technical manuals and maintenance guides as retrieval sources.",
         },
         imageSrc: "/industries/smart-workstation.webp",
         imageAlt: {
@@ -100,8 +108,8 @@ const packages: PackageItem[] = [
         id: "erp-sql-connectors",
         label: { vi: "API ERP / SQL", en: "ERP / SQL APIs" },
         detail: {
-          vi: "Chuẩn hóa API để kết nối dữ liệu từ hệ thống ERP hoặc SQL doanh nghiệp đang sử dụng.",
-          en: "Standardize API connectors to access data from the existing ERP or SQL systems.",
+          vi: "Chuẩn hóa API kết nối dữ liệu ERP hoặc SQL hiện có.",
+          en: "Standardize APIs to connect existing ERP or SQL data.",
         },
         imageSrc: "/industries/ot-integration.webp",
         imageAlt: {
@@ -132,8 +140,8 @@ const packages: PackageItem[] = [
           en: "OCR · POs · warehouse slips",
         },
         detail: {
-          vi: "Agent đọc vận đơn bằng OCR, PO và phiếu nhập xuất kho để hỗ trợ đối soát chứng từ.",
-          en: "An agent reads waybills with OCR, purchase orders and warehouse slips to support document matching.",
+          vi: "Đọc vận đơn, PO và phiếu kho bằng OCR để hỗ trợ đối soát.",
+          en: "Read waybills, POs and warehouse slips with OCR to support matching.",
         },
         imageSrc: "/industries/traceprint-line.webp",
         imageAlt: {
@@ -145,8 +153,8 @@ const packages: PackageItem[] = [
         id: "trigger-tasks",
         label: { vi: "Kích hoạt tác vụ", en: "Trigger operational tasks" },
         detail: {
-          vi: "Khi phát hiện sai lệch, Agent kích hoạt lệnh bảo trì hoặc điều phối theo nội dung gói.",
-          en: "When a discrepancy is detected, the agent triggers a maintenance or dispatch order as described in the package scope.",
+          vi: "Phát hiện sai lệch để kích hoạt tác vụ bảo trì hoặc điều phối phù hợp.",
+          en: "Detect discrepancies and trigger the relevant maintenance or dispatch task.",
         },
         imageSrc: "/industries/ot-integration.webp",
         imageAlt: {
@@ -158,8 +166,8 @@ const packages: PackageItem[] = [
         id: "event-orchestration",
         label: { vi: "ERP · MES · WMS · TMS", en: "ERP · MES · WMS · TMS" },
         detail: {
-          vi: "Điều phối sự kiện giữa ERP, MES, WMS và TMS để hỗ trợ luồng công việc liên hệ thống.",
-          en: "Orchestrate events across ERP, MES, WMS and TMS to support cross-system workflows.",
+          vi: "Điều phối sự kiện giữa ERP, MES, WMS và TMS.",
+          en: "Orchestrate events across ERP, MES, WMS and TMS.",
         },
         imageSrc: "/industries/smart-workstation.webp",
         imageAlt: {
@@ -187,8 +195,8 @@ const packages: PackageItem[] = [
         id: "predictive-maintenance",
         label: { vi: "Bảo trì dự đoán", en: "Predictive maintenance" },
         detail: {
-          vi: "Theo dõi dữ liệu rung động và nhiệt độ để phục vụ kịch bản bảo trì dự đoán.",
-          en: "Use vibration and temperature data for predictive maintenance scenarios.",
+          vi: "Theo dõi rung động và nhiệt độ để hỗ trợ bảo trì dự đoán.",
+          en: "Use vibration and temperature signals to support predictive maintenance.",
         },
         imageSrc: "/industries/ot-integration.webp",
         imageAlt: {
@@ -200,8 +208,8 @@ const packages: PackageItem[] = [
         id: "aqc-ppe-vision",
         label: { vi: "AQC · PPE", en: "AQC · PPE" },
         detail: {
-          vi: "Dùng AI Vision để kiểm tra lỗi sản phẩm theo AQC và hỗ trợ giám sát an toàn PPE.",
-          en: "Apply AI Vision to inspect product defects for AQC and support PPE safety monitoring.",
+          vi: "AI Vision kiểm tra lỗi AQC và hỗ trợ giám sát an toàn PPE.",
+          en: "Use AI Vision for AQC defect inspection and PPE safety monitoring.",
         },
         imageSrc: "/industries/traceprint-line.webp",
         imageAlt: {
@@ -213,8 +221,8 @@ const packages: PackageItem[] = [
         id: "aps-tms-optimization",
         label: { vi: "APS · tuyến TMS", en: "APS · TMS routing" },
         detail: {
-          vi: "Tối ưu lịch sản xuất APS và tuyến giao hàng TMS theo thời gian thực.",
-          en: "Optimize APS production schedules and TMS delivery routes in real time.",
+          vi: "Tối ưu lịch APS và tuyến giao hàng TMS theo dữ liệu thời gian thực.",
+          en: "Optimize APS schedules and TMS delivery routes with real-time data.",
         },
         imageSrc: "/images/cinematic/04-warehouse.png",
         imageAlt: {
@@ -235,30 +243,28 @@ function triggerKey(packageId: PackageId, featureId: string) {
 
 export default function AIPackagePricingTour({ isVi }: { isVi: boolean }) {
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const [tourReady, setTourReady] = useState(false);
   const [activeTour, setActiveTour] = useState<ActiveTour | null>(null);
-  const [floatingPosition, setFloatingPosition] =
-    useState<FloatingPosition | null>(null);
+  const [floatingPositions, setFloatingPositions] = useState<
+    Record<string, FloatingPosition>
+  >({});
   const [hoveredPackage, setHoveredPackage] = useState<PackageId | null>(null);
   const activeTourRef = useRef(activeTour);
   const triggerRefs = useRef(new Map<string, HTMLButtonElement>());
-  const activeTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const floatingReferenceSetterRef = useRef<(node: Element | null) => void>(
-    () => {},
-  );
-  const floatingElementRef = useRef<HTMLDivElement | null>(null);
+  const labelRefs = useRef(new Map<string, HTMLSpanElement>());
+  const cardRefs = useRef(new Map<PackageId, HTMLElement>());
+  const popupRefs = useRef(new Map<string, HTMLDivElement>());
   const connectorSvgRef = useRef<SVGSVGElement | null>(null);
-  const connectorPathRef = useRef<SVGPathElement | null>(null);
-  const connectorStartRef = useRef<SVGCircleElement | null>(null);
-  const connectorEndRef = useRef<SVGCircleElement | null>(null);
   const pointerPackageRef = useRef<PackageId | null>(null);
-  const floatingPointerRef = useRef(false);
+  const hoveredPopupsRef = useRef(new Set<string>());
+  const activeTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const suppressHoverOpenRef = useRef(false);
   const suppressFocusOpenRef = useRef(false);
   const escapeDismissedTriggerRef = useRef<string | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const suppressHoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dialogId = useId();
-  const headingId = useId();
-  const detailId = useId();
 
   useEffect(() => {
     activeTourRef.current = activeTour;
@@ -266,11 +272,30 @@ export default function AIPackagePricingTour({ isVi }: { isVi: boolean }) {
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const updatePreference = () => setReducedMotion(preference.matches);
+    const updateLayout = () => setIsDesktop(desktop.matches);
     updatePreference();
+    updateLayout();
     setTourReady(true);
+    desktop.addEventListener("change", updateLayout);
     preference.addEventListener("change", updatePreference);
-    return () => preference.removeEventListener("change", updatePreference);
+    return () => {
+      desktop.removeEventListener("change", updateLayout);
+      preference.removeEventListener("change", updatePreference);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onPointerMove = () => {
+      suppressHoverOpenRef.current = false;
+      if (suppressHoverTimerRef.current) {
+        clearTimeout(suppressHoverTimerRef.current);
+        suppressHoverTimerRef.current = null;
+      }
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onPointerMove);
   }, []);
 
   const clearCloseTimer = useCallback(() => {
@@ -278,452 +303,527 @@ export default function AIPackagePricingTour({ isVi }: { isVi: boolean }) {
     closeTimerRef.current = null;
   }, []);
 
-  const updateMode = useCallback((nextTour: ActiveTour | null) => {
+  const updateTour = useCallback((nextTour: ActiveTour | null) => {
     activeTourRef.current = nextTour;
     setActiveTour(nextTour);
   }, []);
 
   const activateFeature = useCallback(
-    (packageId: PackageId, featureIndex: number, mode: TourMode) => {
+    (packageId: PackageId, selectedFeatureIndex: number, mode: TourMode) => {
       clearCloseTimer();
       const feature = packages.find((item) => item.id === packageId)?.features[
-        featureIndex
+        selectedFeatureIndex
       ];
       if (!feature) return;
-      const key = triggerKey(packageId, feature.id);
-      const trigger = triggerRefs.current.get(key) ?? null;
-      if (trigger) {
-        activeTriggerRef.current = trigger;
-        floatingReferenceSetterRef.current(trigger);
-      }
-      updateMode({ packageId, featureIndex, mode });
+      activeTriggerRef.current =
+        triggerRefs.current.get(triggerKey(packageId, feature.id)) ?? null;
+      updateTour({ packageId, selectedFeatureIndex, mode });
     },
-    [clearCloseTimer, updateMode],
+    [clearCloseTimer, updateTour],
   );
 
-  const scheduleDismiss = useCallback(
-    (reason: string, expectedKey?: string) => {
+  const closeTour = useCallback(
+    (restoreFocus = false) => {
       clearCloseTimer();
-      if (
-        reason === "escape-key" ||
-        reason === "outside-press" ||
-        reason === "click"
-      ) {
-        updateMode(null);
-        if (reason === "escape-key") {
-          escapeDismissedTriggerRef.current = expectedKey ?? null;
-          suppressFocusOpenRef.current = true;
-          window.requestAnimationFrame(() => activeTriggerRef.current?.focus());
-          window.setTimeout(() => {
-            suppressFocusOpenRef.current = false;
-          }, 120);
-        }
-        return;
+      const trigger = activeTriggerRef.current;
+      const current = activeTourRef.current;
+      if (restoreFocus) {
+        suppressHoverOpenRef.current = true;
+        if (suppressHoverTimerRef.current)
+          clearTimeout(suppressHoverTimerRef.current);
+        suppressHoverTimerRef.current = setTimeout(() => {
+          suppressHoverOpenRef.current = false;
+          suppressHoverTimerRef.current = null;
+        }, 140);
       }
-
-      closeTimerRef.current = setTimeout(() => {
-        if (floatingPointerRef.current) return;
-        const current = activeTourRef.current;
-        if (!current || current.mode === "touch") return;
-        const currentFeature = packages.find(
-          (item) => item.id === current.packageId,
-        )?.features[current.featureIndex];
-        if (
-          expectedKey &&
-          currentFeature &&
-          triggerKey(current.packageId, currentFeature.id) !== expectedKey
-        )
-          return;
-        if (
-          pointerPackageRef.current === current.packageId &&
-          current.mode === "manual"
-        ) {
-          const nextIndex = Math.min(current.featureIndex + 1, 2);
-          activateFeature(
-            current.packageId,
-            nextIndex,
-            reducedMotion ? "manual" : "auto",
-          );
-        } else {
-          updateMode(null);
-        }
-      }, 190);
+      setHoveredPackage(null);
+      pointerPackageRef.current = null;
+      hoveredPopupsRef.current.clear();
+      updateTour(null);
+      setFloatingPositions({});
+      if (!restoreFocus || !trigger) return;
+      const feature = current
+        ? packages.find((item) => item.id === current.packageId)?.features[
+            current.selectedFeatureIndex
+          ]
+        : undefined;
+      escapeDismissedTriggerRef.current =
+        current && feature
+          ? triggerKey(current.packageId, feature.id)
+          : null;
+      suppressFocusOpenRef.current = true;
+      window.requestAnimationFrame(() => trigger.focus());
+      window.setTimeout(() => {
+        suppressFocusOpenRef.current = false;
+      }, 120);
     },
-    [activateFeature, clearCloseTimer, reducedMotion, updateMode],
+    [clearCloseTimer, updateTour],
   );
 
-  const floating = useFloating({
-    open: Boolean(activeTour),
-    onOpenChange: (open, event, reason) => {
-      const target = event?.target;
-      const trigger =
-        target instanceof Element
-          ? target.closest<HTMLButtonElement>("[data-package-feature-id]")
-          : null;
-
-      if (!open && reason === "click" && trigger) {
-        const packageId = trigger.dataset.packageId as PackageId | undefined;
-        const featureIndex = Number(trigger.dataset.packageFeatureIndex);
-        const current = activeTourRef.current;
-        const currentFeature = current
-          ? packages.find((item) => item.id === current.packageId)?.features[
-              current.featureIndex
-            ]
-          : undefined;
-        if (
-          packageId &&
-          Number.isFinite(featureIndex) &&
-          current &&
-          currentFeature &&
-          triggerKey(current.packageId, currentFeature.id) !==
-            triggerKey(packageId, trigger.dataset.packageFeatureId ?? "")
-        ) {
-          const isTouch = window.matchMedia(
-            "(hover: none), (pointer: coarse)",
-          ).matches;
-          activateFeature(
-            packageId,
-            featureIndex,
-            isTouch ? "touch" : "manual",
-          );
-          return;
-        }
-      }
-
-      if (open && trigger) {
-        const packageId = trigger.dataset.packageId as PackageId | undefined;
-        const featureId = trigger.dataset.packageFeatureId;
-        const isEscapeDismissed =
-          packageId &&
-          featureId &&
-          escapeDismissedTriggerRef.current ===
-            triggerKey(packageId, featureId);
-        if (
-          reason === "focus" &&
-          (suppressFocusOpenRef.current || isEscapeDismissed)
-        ) {
-          return;
-        }
-        const featureIndex = Number(trigger.dataset.packageFeatureIndex);
-        if (packageId && Number.isFinite(featureIndex)) {
-          const current = activeTourRef.current;
-          if (current?.mode === "auto" && current.packageId === packageId) {
-            return;
-          }
-          const isTouch =
-            reason === "click" &&
-            window.matchMedia("(hover: none), (pointer: coarse)").matches;
-          activateFeature(
-            packageId,
-            featureIndex,
-            isTouch ? "touch" : "manual",
-          );
-        }
+  const scheduleDismiss = useCallback(() => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      const current = activeTourRef.current;
+      if (
+        !current ||
+        current.mode === "touch" ||
+        pointerPackageRef.current === current.packageId ||
+        hoveredPopupsRef.current.size > 0
+      )
         return;
-      }
-
-      if (!open) {
-        const current = activeTourRef.current;
-        const currentFeature = current
-          ? packages.find((item) => item.id === current.packageId)?.features[
-              current.featureIndex
-            ]
-          : undefined;
-        const expectedKey =
-          current && currentFeature
-            ? triggerKey(current.packageId, currentFeature.id)
-            : undefined;
-        scheduleDismiss(String(reason ?? "dismiss"), expectedKey);
-      }
-    },
-  });
-  floatingReferenceSetterRef.current = floating.refs.setReference;
-
-  const hover = useHover(floating.context, {
-    enabled: Boolean(activeTour),
-    handleClose: safePolygon({ buffer: 12 }),
-    delay: { open: 110, close: 140 },
-  });
-  const focus = useFocus(floating.context, {
-    enabled: true,
-    visibleOnly: false,
-  });
-  const dismiss = useDismiss(floating.context, {
-    escapeKey: true,
-    outsidePress: true,
-  });
-  const role = useRole(floating.context, { role: "dialog" });
-  const { getReferenceProps, getFloatingProps } = useInteractions([
-    hover,
-    focus,
-    dismiss,
-    role,
-  ]);
+      setHoveredPackage(null);
+      updateTour(null);
+      setFloatingPositions({});
+    }, 240);
+  }, [clearCloseTimer, updateTour]);
 
   const activePackage = activeTour
     ? (packages.find((item) => item.id === activeTour.packageId) ?? null)
     : null;
-  const activeFeature =
-    activePackage?.features[activeTour?.featureIndex ?? -1] ?? null;
-  const activeFeatureKey =
-    activePackage && activeFeature
-      ? triggerKey(activePackage.id, activeFeature.id)
-      : null;
-
-  useEffect(() => {
-    if (!activeFeatureKey) return;
-    const trigger = triggerRefs.current.get(activeFeatureKey) ?? null;
-    activeTriggerRef.current = trigger;
-    floatingReferenceSetterRef.current(trigger);
-  }, [activeFeatureKey]);
-
-  useEffect(() => {
-    if (!activeFeatureKey) return;
-    const reference = triggerRefs.current.get(activeFeatureKey);
-    const floatingElement = floatingElementRef.current;
-    if (!reference || !floatingElement) return;
-
-    let current = true;
-    const updatePosition = () => {
-      void computePosition(reference, floatingElement, {
-        placement: "right-start",
-        strategy: "fixed",
-        middleware: [
-          offset(16),
-          flip({
-            padding: 14,
-            fallbackPlacements: ["left-start", "bottom-start", "top-start"],
-          }),
-          shift({ padding: 12 }),
-          size({
-            padding: 12,
-            apply({ availableWidth, elements }) {
-              elements.floating.style.maxWidth = `${Math.max(0, availableWidth)}px`;
-            },
-          }),
-        ],
-      }).then(({ x, y, placement }) => {
-        if (!current) return;
-        setFloatingPosition((previous) =>
-          previous &&
-          previous.x === x &&
-          previous.y === y &&
-          previous.placement === placement
-            ? previous
-            : { x, y, placement },
-        );
-      });
-    };
-
-    const stopAutoUpdate = autoUpdate(
-      reference,
-      floatingElement,
-      updatePosition,
-    );
-    updatePosition();
-    return () => {
-      current = false;
-      stopAutoUpdate();
-    };
-  }, [activeFeatureKey]);
-
-  useEffect(() => {
-    if (!activeTour || activeTour.mode !== "auto" || reducedMotion) return;
-    if (activeTour.featureIndex >= 2) return;
-    const timer = setTimeout(() => {
-      setActiveTour((current) => {
-        if (
-          !current ||
-          current.mode !== "auto" ||
-          current.packageId !== activeTour.packageId
-        )
-          return current;
-        const next = Math.min(current.featureIndex + 1, 2);
-        const feature = packages.find((item) => item.id === current.packageId)
-          ?.features[next];
-        if (feature) {
-          const trigger =
-            triggerRefs.current.get(
-              triggerKey(current.packageId, feature.id),
-            ) ?? null;
-          if (trigger) {
-            activeTriggerRef.current = trigger;
-            floatingReferenceSetterRef.current(trigger);
-          }
-        }
-        const nextTour = { ...current, featureIndex: next };
-        activeTourRef.current = nextTour;
-        return nextTour;
-      });
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, [activeTour, reducedMotion]);
+  const activeFeatureIndex = activeTour?.selectedFeatureIndex ?? -1;
 
   useEffect(() => {
     if (!activeTour) return;
-    let frame = 0;
+    const dismissTourOnMobileLayout = () => {
+      if (!canOpenPackageTourInCurrentLayout()) closeTour(false);
+    };
+    dismissTourOnMobileLayout();
+    window.addEventListener("resize", dismissTourOnMobileLayout);
+    return () => window.removeEventListener("resize", dismissTourOnMobileLayout);
+  }, [activeTour, closeTour]);
 
-    const paintConnector = () => {
-      const feature = packages.find((item) => item.id === activeTour.packageId)
-        ?.features[activeTour.featureIndex];
-      const anchor = feature
-        ? triggerRefs.current.get(triggerKey(activeTour.packageId, feature.id))
-        : null;
-      const popup = floatingElementRef.current;
-      const svg = connectorSvgRef.current;
-      const path = connectorPathRef.current;
-      const startDot = connectorStartRef.current;
-      const endDot = connectorEndRef.current;
+  useEffect(() => {
+    if (!activeTour) return;
 
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
       if (
-        anchor &&
-        popup &&
-        floatingPosition &&
-        popup.getBoundingClientRect().width > 0 &&
-        popup.getBoundingClientRect().height > 0 &&
-        svg &&
-        path &&
-        startDot &&
-        endDot
-      ) {
-        const anchorRect = anchor.getBoundingClientRect();
-        const popupRect = popup.getBoundingClientRect();
-        const side = (floatingPosition?.placement ?? "right-start").split(
-          "-",
-        )[0];
-        const anchorCenterX = anchorRect.left + anchorRect.width / 2;
-        const anchorCenterY = anchorRect.top + anchorRect.height / 2;
-        const clamp = (value: number, low: number, high: number) =>
-          Math.max(low, Math.min(value, high));
-        let start = { x: anchorRect.right, y: anchorCenterY };
-        let end = {
-          x: popupRect.left,
-          y: clamp(anchorCenterY, popupRect.top + 20, popupRect.bottom - 20),
-        };
+        target.closest("[data-package-card]") ||
+        target.closest("[data-package-tour]")
+      )
+        return;
+      closeTour(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeTour(true);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeTour, closeTour]);
 
-        if (side === "left") {
-          start = { x: anchorRect.left, y: anchorCenterY };
-          end = {
-            x: popupRect.right,
-            y: clamp(anchorCenterY, popupRect.top + 20, popupRect.bottom - 20),
-          };
-        } else if (side === "bottom") {
-          start = { x: anchorCenterX, y: anchorRect.bottom };
-          end = {
-            x: clamp(anchorCenterX, popupRect.left + 20, popupRect.right - 20),
-            y: popupRect.top,
-          };
-        } else if (side === "top") {
-          start = { x: anchorCenterX, y: anchorRect.top };
-          end = {
-            x: clamp(anchorCenterX, popupRect.left + 20, popupRect.right - 20),
-            y: popupRect.bottom,
-          };
-        }
+  useEffect(() => {
+    if (!activePackage) {
+      setFloatingPositions({});
+      return;
+    }
 
-        const dx = end.x - start.x;
-        const dy = end.y - start.y;
-        const curve =
-          side === "left" || side === "right"
-            ? `C ${start.x + dx * 0.44} ${start.y}, ${end.x - dx * 0.44} ${end.y}, ${end.x} ${end.y}`
-            : `C ${start.x} ${start.y + dy * 0.44}, ${end.x} ${end.y - dy * 0.44}, ${end.x} ${end.y}`;
-        path.setAttribute("d", `M ${start.x} ${start.y} ${curve}`);
-        startDot.setAttribute("cx", String(start.x));
-        startDot.setAttribute("cy", String(start.y));
-        endDot.setAttribute("cx", String(end.x));
-        endDot.setAttribute("cy", String(end.y));
-        svg.dataset.tourAnchorX = start.x.toFixed(2);
-        svg.dataset.tourAnchorY = start.y.toFixed(2);
-        svg.dataset.tourPopupX = end.x.toFixed(2);
-        svg.dataset.tourPopupY = end.y.toFixed(2);
-        svg.dataset.tourFeatureId = feature?.id ?? "";
-        svg.style.visibility = "visible";
-      } else if (svg) {
-        svg.style.visibility = "hidden";
+    let disposed = false;
+    let frame = 0;
+    const updatePositions = () => {
+      if (disposed) return;
+      if (!isDesktop) {
+        setFloatingPositions({});
+        return;
       }
 
-      frame = window.requestAnimationFrame(paintConnector);
+      const card = cardRefs.current.get(activePackage.id);
+      if (!card) return;
+      const cardRect = card.getBoundingClientRect();
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const viewportTopInset = 92;
+      const outerSide =
+        cardRect.left + cardRect.width / 2 > viewportWidth * 0.64
+          ? "right"
+          : "left";
+      const next: Record<string, FloatingPosition> = {};
+
+      activePackage.features.forEach((feature, index) => {
+        const key = triggerKey(activePackage.id, feature.id);
+        const label = labelRefs.current.get(key);
+        const popup = popupRefs.current.get(key);
+        if (!label || !popup) return;
+
+        const labelRect = label.getBoundingClientRect();
+        const popupRect = popup.getBoundingClientRect();
+        const width = popupRect.width || Math.min(304, viewportWidth - 24);
+        const height = popupRect.height || 220;
+        const left = Math.max(
+          12,
+          Math.min(cardRect.left - width - 16, viewportWidth - width - 12),
+        );
+        const right = Math.max(
+          12,
+          Math.min(cardRect.right + 16, viewportWidth - width - 12),
+        );
+        const labelCenterY = labelRect.top + labelRect.height / 2;
+        const side =
+          index === 1
+            ? outerSide === "left"
+              ? "right"
+              : "left"
+            : outerSide;
+        let x = side === "right" ? right : left;
+        let y = labelCenterY - height / 2;
+        let placement: Placement = side;
+
+        if (index === 0) {
+          y = labelRect.top - height - 8;
+          placement = side === "left" ? "left-start" : "right-start";
+        } else if (index === 2) {
+          y = labelRect.bottom + 8;
+          placement = side === "left" ? "left-end" : "right-end";
+        }
+
+        x = Math.max(12, Math.min(x, viewportWidth - width - 12));
+        y = Math.max(
+          viewportTopInset,
+          Math.min(y, viewportHeight - height - 12),
+        );
+        next[feature.id] = { x, y, placement };
+      });
+
+      const firstFeature = activePackage.features[0];
+      const lastFeature = activePackage.features[2];
+      const firstPosition = firstFeature ? next[firstFeature.id] : undefined;
+      const lastPosition = lastFeature ? next[lastFeature.id] : undefined;
+      const firstPopup = firstFeature
+        ? popupRefs.current.get(triggerKey(activePackage.id, firstFeature.id))
+        : undefined;
+      const lastPopup = lastFeature
+        ? popupRefs.current.get(triggerKey(activePackage.id, lastFeature.id))
+        : undefined;
+      if (firstPosition && lastPosition && firstPopup && lastPopup) {
+        const firstHeight = firstPopup.getBoundingClientRect().height;
+        const lastHeight = lastPopup.getBoundingClientRect().height;
+        const horizontalOverlap =
+          firstPosition.x < lastPosition.x + lastPopup.getBoundingClientRect().width &&
+          firstPosition.x + firstPopup.getBoundingClientRect().width > lastPosition.x;
+        const verticalOverlap =
+          firstPosition.y < lastPosition.y + lastHeight &&
+          firstPosition.y + firstHeight > lastPosition.y;
+        if (horizontalOverlap && verticalOverlap) {
+          const bottomPlacement = firstPosition.y + firstHeight + 12;
+          if (bottomPlacement + lastHeight <= viewportHeight - 12) {
+            lastPosition.y = bottomPlacement;
+          } else {
+            firstPosition.y = Math.max(12, lastPosition.y - firstHeight - 12);
+          }
+        }
+      }
+
+      setFloatingPositions((previous) => {
+        const sameKeys = Object.keys(previous).length === Object.keys(next).length;
+        const unchanged =
+          sameKeys &&
+          Object.entries(next).every(([key, value]) => {
+            const old = previous[key];
+            return (
+              old &&
+              Math.abs(old.x - value.x) < 0.1 &&
+              Math.abs(old.y - value.y) < 0.1 &&
+              old.placement === value.placement
+            );
+          });
+        return unchanged ? previous : next;
+      });
+    };
+    const requestUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updatePositions);
     };
 
-    frame = window.requestAnimationFrame(paintConnector);
-    return () => window.cancelAnimationFrame(frame);
-  }, [activeTour, floatingPosition]);
+    requestUpdate();
+    const observer = new ResizeObserver(requestUpdate);
+    const card = cardRefs.current.get(activePackage.id);
+    if (card) observer.observe(card);
+    activePackage.features.forEach((feature) => {
+      const popup = popupRefs.current.get(triggerKey(activePackage.id, feature.id));
+      if (popup) observer.observe(popup);
+    });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("scroll", requestUpdate, true);
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", requestUpdate);
+      window.removeEventListener("scroll", requestUpdate, true);
+    };
+  }, [activePackage, isDesktop]);
+
+  useEffect(() => {
+    if (!activePackage) return;
+    let frame = 0;
+    const paintConnectors = () => {
+      const svg = connectorSvgRef.current;
+      if (svg) {
+        svg.setAttribute("width", String(window.innerWidth));
+        svg.setAttribute("height", String(window.innerHeight));
+        activePackage.features.forEach((feature) => {
+          const key = triggerKey(activePackage.id, feature.id);
+          const label = labelRefs.current.get(key);
+          const popup = popupRefs.current.get(key);
+          const path = svg.querySelector<SVGPathElement>(
+            `[data-tour-connector-path="${feature.id}"]`,
+          );
+          const group = svg.querySelector<SVGGElement>(
+            `[data-tour-connector-dots="${feature.id}"]`,
+          );
+          if (!label || !popup || !path || !group) return;
+
+          const labelRect = label.getBoundingClientRect();
+          const popupRect = popup.getBoundingClientRect();
+          const hidden =
+            popupRect.width === 0 ||
+            popupRect.height === 0 ||
+            getComputedStyle(popup).visibility === "hidden";
+          if (hidden) {
+            path.setAttribute("d", "");
+            return;
+          }
+
+          const labelCenter = {
+            x: labelRect.left + labelRect.width / 2,
+            y: labelRect.top + labelRect.height / 2,
+          };
+          const popupCenter = {
+            x: popupRect.left + popupRect.width / 2,
+            y: popupRect.top + popupRect.height / 2,
+          };
+          let side: "left" | "right" | "top" | "bottom";
+          let start: { x: number; y: number };
+          let end: { x: number; y: number };
+          const clamp = (value: number, low: number, high: number) =>
+            Math.max(low, Math.min(value, high));
+
+          if (popupRect.right <= labelRect.left || popupCenter.x < labelCenter.x - 4) {
+            side = "left";
+            start = {
+              x: labelRect.left,
+              y: clamp(popupCenter.y, labelRect.top, labelRect.bottom),
+            };
+            end = {
+              x: popupRect.right,
+              y: clamp(start.y, popupRect.top + 12, popupRect.bottom - 12),
+            };
+          } else if (
+            popupRect.left >= labelRect.right ||
+            popupCenter.x > labelCenter.x + 4
+          ) {
+            side = "right";
+            start = {
+              x: labelRect.right,
+              y: clamp(popupCenter.y, labelRect.top, labelRect.bottom),
+            };
+            end = {
+              x: popupRect.left,
+              y: clamp(start.y, popupRect.top + 12, popupRect.bottom - 12),
+            };
+          } else if (popupCenter.y < labelCenter.y) {
+            side = "top";
+            start = { x: labelCenter.x, y: labelRect.top };
+            end = {
+              x: clamp(labelCenter.x, popupRect.left + 12, popupRect.right - 12),
+              y: popupRect.bottom,
+            };
+          } else {
+            side = "bottom";
+            start = { x: labelCenter.x, y: labelRect.bottom };
+            end = {
+              x: clamp(labelCenter.x, popupRect.left + 12, popupRect.right - 12),
+              y: popupRect.top,
+            };
+          }
+
+          const dx = end.x - start.x;
+          const dy = end.y - start.y;
+          const curve =
+            side === "left" || side === "right"
+              ? `C ${start.x + dx * 0.42} ${start.y}, ${end.x - dx * 0.42} ${end.y}, ${end.x} ${end.y}`
+              : `C ${start.x} ${start.y + dy * 0.42}, ${end.x} ${end.y - dy * 0.42}, ${end.x} ${end.y}`;
+          path.setAttribute("d", `M ${start.x} ${start.y} ${curve}`);
+          path.dataset.tourSide = side;
+          path.dataset.tourFeatureId = feature.id;
+          path.dataset.tourAnchorX = start.x.toFixed(3);
+          path.dataset.tourAnchorY = start.y.toFixed(3);
+          path.dataset.tourPopupX = end.x.toFixed(3);
+          path.dataset.tourPopupY = end.y.toFixed(3);
+          group.setAttribute("data-selected", String(
+            activePackage.features[activeFeatureIndex]?.id === feature.id,
+          ));
+          group.querySelector("circle[data-tour-anchor]")?.setAttribute(
+            "cx",
+            String(start.x),
+          );
+          group.querySelector("circle[data-tour-anchor]")?.setAttribute(
+            "cy",
+            String(start.y),
+          );
+          group.querySelector("circle[data-tour-popup]")?.setAttribute(
+            "cx",
+            String(end.x),
+          );
+          group.querySelector("circle[data-tour-popup]")?.setAttribute(
+            "cy",
+            String(end.y),
+          );
+        });
+        svg.dataset.tourPackageId = activePackage.id;
+        svg.dataset.tourSelectedFeatureId =
+          activePackage.features[activeFeatureIndex]?.id ?? "";
+        svg.style.visibility = "visible";
+      }
+      frame = requestAnimationFrame(paintConnectors);
+    };
+    frame = requestAnimationFrame(paintConnectors);
+    return () => cancelAnimationFrame(frame);
+  }, [activePackage, activeFeatureIndex]);
 
   useEffect(
     () => () => {
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+      if (suppressHoverTimerRef.current)
+        clearTimeout(suppressHoverTimerRef.current);
     },
     [],
   );
 
   const startPackageTour = (item: PackageItem) => {
+    if (!canOpenPackageTourOnHover()) return;
     clearCloseTimer();
     escapeDismissedTriggerRef.current = null;
+    if (suppressHoverOpenRef.current) return;
     pointerPackageRef.current = item.id;
     setHoveredPackage(item.id);
-    const currentTour = activeTourRef.current;
-    if (
-      currentTour?.packageId === item.id &&
-      (currentTour.mode === "manual" || currentTour.mode === "touch")
-    )
-      return;
-    activateFeature(item.id, 0, reducedMotion ? "manual" : "auto");
+    const current = activeTourRef.current;
+    if (current?.packageId === item.id) return;
+    activateFeature(item.id, 0, "hover");
   };
 
   const endPackageHover = (item: PackageItem) => {
-    clearCloseTimer();
-    pointerPackageRef.current = null;
-    closeTimerRef.current = setTimeout(() => {
-      const current = activeTourRef.current;
-      if (
-        current?.packageId !== item.id ||
-        current.mode === "touch" ||
-        pointerPackageRef.current
-      )
-        return;
-      setHoveredPackage(null);
-      if (floatingPointerRef.current) return;
-      updateMode(null);
-    }, 220);
+    if (!canOpenPackageTourOnHover()) return;
+    if (pointerPackageRef.current === item.id) pointerPackageRef.current = null;
+    scheduleDismiss();
   };
 
-  const scheduleManualResume = (packageId: PackageId, featureId: string) => {
-    scheduleDismiss("hover", triggerKey(packageId, featureId));
+  const activateChecklist = (
+    packageId: PackageId,
+    featureIndex: number,
+    mode: TourMode,
+  ) => {
+    if (!canOpenPackageTourInCurrentLayout()) return;
+    const feature = packages.find((item) => item.id === packageId)?.features[
+      featureIndex
+    ];
+    const key = feature ? triggerKey(packageId, feature.id) : null;
+    if (!feature || !key) return;
+    escapeDismissedTriggerRef.current = null;
+    activateFeature(packageId, featureIndex, mode);
   };
 
-  const moveTour = (direction: -1 | 1) => {
-    if (!activeTour || !activePackage) return;
-    const nextIndex =
-      (activeTour.featureIndex + direction + activePackage.features.length) %
-      activePackage.features.length;
-    activateFeature(
-      activePackage.id,
-      nextIndex,
-      activeTour.mode === "auto" ? "manual" : activeTour.mode,
+  const renderPopup = (
+    item: PackageItem,
+    feature: PackageFeature,
+    featureIndex: number,
+    desktop: boolean,
+  ) => {
+    const key = triggerKey(item.id, feature.id);
+    const position = floatingPositions[feature.id];
+    const popupId = `${dialogId}-${feature.id}`;
+    const detailId = `${popupId}-detail`;
+    return (
+      <AnimatePresence key={`${item.id}-${feature.id}`}>
+        <motion.div
+          ref={(element) => {
+            if (element) popupRefs.current.set(key, element);
+            else popupRefs.current.delete(key);
+          }}
+          id={popupId}
+          role="group"
+          aria-labelledby={`${popupId}-heading`}
+          aria-describedby={detailId}
+          data-package-tour={item.id}
+          data-tour-feature-id={feature.id}
+          data-tour-feature-index={featureIndex}
+          data-tour-selected={String(activeFeatureIndex === featureIndex)}
+          data-tour-source="nd-system-2026-html"
+          data-tour-placement={position?.placement ?? (featureIndex === 1 ? "right" : "left")}
+          onPointerEnter={() => {
+            clearCloseTimer();
+            hoveredPopupsRef.current.add(key);
+          }}
+          onPointerLeave={() => {
+            hoveredPopupsRef.current.delete(key);
+            scheduleDismiss();
+          }}
+          onFocus={() => clearCloseTimer()}
+          onBlur={(event) => {
+            if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+            scheduleDismiss();
+          }}
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.99 }}
+          transition={
+            reducedMotion
+              ? { duration: 0 }
+              : { duration: 0.2, delay: featureIndex * 0.06, ease: [0.22, 1, 0.36, 1] }
+          }
+          className={
+            desktop
+              ? "fixed z-[41] w-[min(16.25rem,calc(100vw-24px))] overflow-hidden border border-[#7daab6] bg-[#f8fbfc] text-[#102a43] shadow-[0_20px_48px_rgba(16,42,67,0.22)]"
+              : "relative z-[41] col-span-full w-full overflow-hidden border border-[#7daab6] bg-[#f8fbfc] text-[#102a43] shadow-[0_16px_36px_rgba(16,42,67,0.14)] max-[500px]:w-[calc(100vw-88px)] max-[500px]:justify-self-start"
+          }
+          style={
+            desktop
+              ? {
+                  left: position?.x ?? 0,
+                  top: position?.y ?? 0,
+                  visibility: position ? "visible" : "hidden",
+                  maxHeight: "min(62vh, 420px)",
+                }
+              : undefined
+          }
+        >
+          <div className="absolute inset-x-0 top-0 z-10 h-[2px] bg-gradient-to-r from-[#087e89] via-[#36b6c2] to-transparent" />
+          <div className="flex min-h-[142px]">
+            <div className="relative w-[22%] shrink-0 overflow-hidden bg-[#18394c] xl:w-[72px]">
+              <Image
+                src={feature.imageSrc}
+                alt={localized(feature.imageAlt, isVi)}
+                fill
+                sizes="(max-width: 1279px) 22vw, 72px"
+                className="object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#102a43]/55 to-transparent" />
+            </div>
+            <div className="min-w-0 flex-1 p-3 sm:p-3.5">
+              <div className="min-w-0">
+                <h4
+                  id={`${popupId}-heading`}
+                  className="text-sm font-extrabold leading-snug text-[#102a43]"
+                >
+                  {localized(feature.label, isVi)}
+                </h4>
+              </div>
+              <p id={detailId} className="mt-1.5 text-xs leading-[1.45] text-[#536b7d]">
+                {localized(feature.detail, isVi)}
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
     );
-  };
-
-  const closeTour = (restoreFocus = false) => {
-    clearCloseTimer();
-    const trigger = activeTriggerRef.current;
-    updateMode(null);
-    if (restoreFocus) {
-      const current = activeTourRef.current;
-      const currentFeature = current
-        ? packages.find((item) => item.id === current.packageId)?.features[
-            current.featureIndex
-          ]
-        : undefined;
-      escapeDismissedTriggerRef.current =
-        current && currentFeature
-          ? triggerKey(current.packageId, currentFeature.id)
-          : null;
-      suppressFocusOpenRef.current = true;
-      window.requestAnimationFrame(() => trigger?.focus());
-      window.setTimeout(() => {
-        suppressFocusOpenRef.current = false;
-      }, 120);
-    }
   };
 
   return (
@@ -760,437 +860,285 @@ export default function AIPackagePricingTour({ isVi }: { isVi: boolean }) {
           const featured = item.id === "workflow";
           const isActiveCard = activeTour?.packageId === item.id;
           return (
-            <motion.article
-              key={item.id}
-              data-package-card={item.id}
-              data-package-featured={featured ? "true" : "false"}
-              onHoverStart={() => startPackageTour(item)}
-              onHoverEnd={() => endPackageHover(item)}
-              whileHover={reducedMotion ? undefined : { y: -5 }}
-              transition={
-                reducedMotion
-                  ? { duration: 0 }
-                  : { type: "spring", stiffness: 280, damping: 25 }
-              }
-              className={
-                "group relative isolate flex h-full min-h-[470px] flex-col overflow-hidden border p-5 outline-none transition-[border-color,box-shadow,background-color] duration-200 sm:min-h-[490px] sm:p-6 lg:p-7 " +
-                (featured
-                  ? "border-[#168eae] bg-[#eff8f9] shadow-[0_12px_36px_rgba(8,126,137,0.12)] "
-                  : "border-[#d5e2eb] bg-white hover:border-[#91bac7] hover:bg-[#fbfdfe] ") +
-                (isActiveCard ? "ring-1 ring-[#168eae]/35 " : "") +
-                (packageIndex === packages.length - 1
-                  ? "md:col-span-2 xl:col-span-1"
-                  : "")
-              }
-            >
-              <div className="relative z-10 flex h-full flex-col">
-                <div className="mb-4 flex min-h-8 items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[.12em] text-[#168eae] sm:text-xs">
-                    {localized(item.code, isVi)}
-                  </span>
-                  {featured && (
-                    <span className="border border-[#8bc1c8] bg-[#e5f4f5] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[.08em] text-[#087e89] sm:text-[11px]">
-                      {isVi ? "GÓI NỔI BẬT" : "FEATURED"}
+            <Fragment key={item.id}>
+              <motion.article
+                ref={(element) => {
+                  if (element) cardRefs.current.set(item.id, element);
+                  else cardRefs.current.delete(item.id);
+                }}
+                data-package-card={item.id}
+                data-package-featured={featured ? "true" : "false"}
+                onHoverStart={() => startPackageTour(item)}
+                onHoverEnd={() => endPackageHover(item)}
+                whileHover={reducedMotion ? undefined : { y: -5 }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0 }
+                    : { type: "spring", stiffness: 280, damping: 25 }
+                }
+                className={
+                  "group relative isolate flex h-full min-h-[470px] flex-col overflow-hidden border p-5 outline-none transition-[border-color,box-shadow,background-color] duration-200 sm:min-h-[490px] sm:p-6 lg:p-7 " +
+                  (featured
+                    ? "border-[#168eae] bg-[#eff8f9] shadow-[0_12px_36px_rgba(8,126,137,0.12)] "
+                    : "border-[#d5e2eb] bg-white hover:border-[#91bac7] hover:bg-[#fbfdfe] ") +
+                  (isActiveCard ? "ring-1 ring-[#168eae]/35 " : "") +
+                  (packageIndex === packages.length - 1
+                    ? "md:col-span-2 xl:col-span-1"
+                    : "")
+                }
+              >
+                <div className="relative z-10 flex h-full flex-col">
+                  <div className="mb-4 flex min-h-8 items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[.12em] text-[#168eae] sm:text-xs">
+                      {localized(item.code, isVi)}
                     </span>
-                  )}
-                </div>
-                <h4 className="text-lg font-extrabold leading-snug text-[#102a43] sm:text-xl">
-                  {packageName}
-                </h4>
-                <p className="mt-2 min-h-[56px] text-base leading-relaxed text-[#536b7d]">
-                  {localized(item.body, isVi)}
-                </p>
+                    {featured && (
+                      <span className="border border-[#8bc1c8] bg-[#e5f4f5] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[.08em] text-[#087e89] sm:text-[11px]">
+                        {isVi ? "GÓI NỔI BẬT" : "FEATURED"}
+                      </span>
+                    )}
+                  </div>
+                  <h4 className="text-lg font-extrabold leading-snug text-[#102a43] sm:text-xl">
+                    {packageName}
+                  </h4>
+                  <p className="mt-2 min-h-[56px] text-base leading-relaxed text-[#536b7d]">
+                    {localized(item.body, isVi)}
+                  </p>
 
-                <div className="mt-5 grid gap-1 border-y border-[#dbe8ed] py-3">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[.1em] text-[#708995] sm:text-[11px]">
-                    {isVi ? "MỨC ĐẦU TƯ" : "INVESTMENT"}
-                  </span>
-                  <span
-                    className={
-                      "font-extrabold text-[#102a43] " +
-                      (featured ? "text-lg sm:text-xl" : "text-base sm:text-lg")
-                    }
-                  >
-                    {isVi ? "Báo giá theo phạm vi" : "Quoted by scope"}
-                  </span>
-                </div>
-                <div className="mt-3 min-h-[32px]">
-                  <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 border border-[#cfe0e5] bg-[#f7fbfc] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#087e89] sm:text-xs">
-                    <span className="font-bold tracking-[.08em] text-[#708995]">
-                      {localized(item.timingLabel, isVi)}
+                  <div className="mt-5 grid gap-1 border-y border-[#dbe8ed] py-3">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[.1em] text-[#708995] sm:text-[11px]">
+                      {isVi ? "MỨC ĐẦU TƯ" : "INVESTMENT"}
                     </span>
-                    <span>{localized(item.timing, isVi)}</span>
-                  </span>
-                </div>
+                    <span
+                      className={
+                        "font-extrabold text-[#102a43] " +
+                        (featured ? "text-lg sm:text-xl" : "text-base sm:text-lg")
+                      }
+                    >
+                      {isVi ? "Báo giá theo phạm vi" : "Quoted by scope"}
+                    </span>
+                  </div>
+                  <div className="mt-3 min-h-[32px]">
+                    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 border border-[#cfe0e5] bg-[#f7fbfc] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#087e89] sm:text-xs">
+                      <span className="font-bold tracking-[.08em] text-[#708995]">
+                        {localized(item.timingLabel, isVi)}
+                      </span>
+                      <span>{localized(item.timing, isVi)}</span>
+                    </span>
+                  </div>
 
-                <ul className="mt-5 grid gap-3 border-t border-[#e7eef1] pt-5">
-                  {item.features.map((feature, featureIndex) => {
-                    const isCurrent =
-                      activeTour?.packageId === item.id &&
-                      activeTour.featureIndex === featureIndex;
-                    const featureId = triggerKey(item.id, feature.id);
-                    const referenceProps = getReferenceProps({
-                      onPointerEnter: (event) => {
-                        if (event.pointerType !== "mouse") return;
-                        escapeDismissedTriggerRef.current = null;
-                        activateFeature(item.id, featureIndex, "manual");
-                      },
-                      onFocus: () => {
-                        if (
-                          suppressFocusOpenRef.current ||
-                          escapeDismissedTriggerRef.current === featureId
-                        )
-                          return;
-                        activateFeature(item.id, featureIndex, "manual");
-                      },
-                      onBlur: (event) => {
-                        if (
-                          !event.currentTarget.contains(
-                            event.relatedTarget as Node | null,
-                          ) &&
-                          escapeDismissedTriggerRef.current === featureId
-                        ) {
-                          escapeDismissedTriggerRef.current = null;
-                        }
-                      },
-                      onClick: () => {
-                        if (
-                          !window.matchMedia("(hover: none), (pointer: coarse)")
-                            .matches
-                        ) {
-                          if (escapeDismissedTriggerRef.current === featureId) {
-                            escapeDismissedTriggerRef.current = null;
-                            activateFeature(item.id, featureIndex, "manual");
-                          }
-                          return;
-                        }
-                        const current = activeTourRef.current;
-                        const isSameTouchStep =
-                          current?.packageId === item.id &&
-                          current.featureIndex === featureIndex &&
-                          current.mode === "touch";
-                        if (isSameTouchStep) closeTour();
-                        else activateFeature(item.id, featureIndex, "touch");
-                      },
-                    });
-
-                    return (
-                      <li key={feature.id}>
-                        <button
-                          {...referenceProps}
-                          ref={(element) => {
-                            if (element)
-                              triggerRefs.current.set(featureId, element);
-                            else triggerRefs.current.delete(featureId);
-                          }}
-                          type="button"
-                          data-package-feature-id={feature.id}
-                          data-package-id={item.id}
-                          data-package-feature-index={featureIndex}
-                          aria-label={localized(feature.label, isVi)}
-                          aria-expanded={isCurrent}
-                          aria-controls={isCurrent ? dialogId : undefined}
-                          aria-describedby={isCurrent ? detailId : undefined}
-                          className="group/feature flex w-full items-start gap-3 rounded-sm text-left text-base font-medium leading-relaxed text-[#536b7d] outline-none transition-colors hover:text-[#102a43] focus-visible:ring-2 focus-visible:ring-[#168eae] focus-visible:ring-offset-2 motion-reduce:transition-none"
-                        >
-                          <span
-                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#b7dce0] bg-white text-[#168eae] transition-colors duration-200 group-hover:border-[#72bdc5] group-hover:bg-[#e9f6f6] motion-reduce:transition-none"
-                            aria-hidden="true"
+                  <ul className="mt-5 grid gap-3 border-t border-[#e7eef1] pt-5">
+                    {item.features.map((feature, featureIndex) => {
+                      const key = triggerKey(item.id, feature.id);
+                      const isSelected =
+                        activeTour?.packageId === item.id &&
+                        activeFeatureIndex === featureIndex;
+                      const isOpen = activeTour?.packageId === item.id;
+                      return (
+                        <li key={feature.id}>
+                          <button
+                            ref={(element) => {
+                              if (element) triggerRefs.current.set(key, element);
+                              else triggerRefs.current.delete(key);
+                            }}
+                            type="button"
+                            data-package-feature-id={feature.id}
+                            data-package-id={item.id}
+                            data-package-feature-index={featureIndex}
+                            aria-label={localized(feature.label, isVi)}
+                            aria-expanded={isOpen}
+                            aria-controls={`${dialogId}-${feature.id}`}
+                            aria-describedby={`${dialogId}-${feature.id}-detail`}
+                            onPointerEnter={(event) => {
+                              if (
+                                event.pointerType === "mouse" &&
+                                canOpenPackageTourOnHover()
+                              )
+                                activateChecklist(item.id, featureIndex, "hover");
+                            }}
+                            onFocus={() => {
+                              if (
+                                !canOpenPackageTourInCurrentLayout() ||
+                                suppressFocusOpenRef.current ||
+                                escapeDismissedTriggerRef.current === key
+                              )
+                                return;
+                              activateChecklist(item.id, featureIndex, "focus");
+                            }}
+                            onBlur={(event) => {
+                              const target = event.relatedTarget;
+                              if (
+                                target instanceof Element &&
+                                (target.closest("[data-package-card]") ||
+                                  target.closest("[data-package-tour]"))
+                              )
+                                return;
+                              if (escapeDismissedTriggerRef.current === key)
+                                escapeDismissedTriggerRef.current = null;
+                              scheduleDismiss();
+                            }}
+                            onClick={() => {
+                              if (!canOpenPackageTourInCurrentLayout()) {
+                                if (activeTourRef.current) closeTour(false);
+                                return;
+                              }
+                              if (!window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+                                if (escapeDismissedTriggerRef.current === key) {
+                                  escapeDismissedTriggerRef.current = null;
+                                  activateChecklist(item.id, featureIndex, "focus");
+                                }
+                                return;
+                              }
+                              const current = activeTourRef.current;
+                              if (
+                                current?.packageId === item.id &&
+                                current.mode === "touch" &&
+                                current.selectedFeatureIndex === featureIndex
+                              ) {
+                                closeTour();
+                              } else {
+                                activateChecklist(item.id, featureIndex, "touch");
+                              }
+                            }}
+                            className={
+                              "group/feature flex w-full items-start gap-3 rounded-sm text-left text-base font-medium leading-relaxed outline-none transition-colors hover:text-[#102a43] focus-visible:ring-2 focus-visible:ring-[#168eae] focus-visible:ring-offset-2 motion-reduce:transition-none " +
+                              (isSelected ? "text-[#087e89] " : "text-[#536b7d]")
+                            }
                           >
-                            <svg
-                              viewBox="0 0 24 24"
-                              className="h-4 w-4 overflow-visible"
+                            <span
+                              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#b7dce0] bg-white text-[#168eae] transition-colors duration-200 group-hover:border-[#72bdc5] group-hover:bg-[#e9f6f6] motion-reduce:transition-none"
                               aria-hidden="true"
                             >
-                              <path
-                                d="m5 12 4 4L19 6"
-                                fill="none"
-                                stroke="#a9cdd2"
-                                strokeWidth="1.7"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                              <motion.path
-                                data-package-check
-                                d="m5 12 4 4L19 6"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.9"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                initial={false}
-                                animate={{
-                                  pathLength:
-                                    hoveredPackage === item.id ? 1 : 0,
-                                  opacity: hoveredPackage === item.id ? 1 : 0,
-                                }}
-                                transition={{
-                                  duration: reducedMotion ? 0 : 0.28,
-                                  delay: reducedMotion
-                                    ? 0
-                                    : featureIndex * 0.12,
-                                  ease: "easeOut",
-                                }}
-                              />
-                            </svg>
-                          </span>
-                          <span>{localized(feature.label, isVi)}</span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
+                              <svg
+                                viewBox="0 0 24 24"
+                                className="h-4 w-4 overflow-visible"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="m5 12 4 4L19 6"
+                                  fill="none"
+                                  stroke="#a9cdd2"
+                                  strokeWidth="1.7"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                                <motion.path
+                                  data-package-check
+                                  d="m5 12 4 4L19 6"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.9"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  initial={false}
+                                  animate={{
+                                    pathLength: hoveredPackage === item.id ? 1 : 0,
+                                    opacity: hoveredPackage === item.id ? 1 : 0,
+                                  }}
+                                  transition={{
+                                    duration: reducedMotion ? 0 : 0.28,
+                                    delay: reducedMotion ? 0 : featureIndex * 0.12,
+                                    ease: "easeOut",
+                                  }}
+                                />
+                              </svg>
+                            </span>
+                            <span
+                              ref={(element) => {
+                                if (element) labelRefs.current.set(key, element);
+                                else labelRefs.current.delete(key);
+                              }}
+                              data-package-feature-label={feature.id}
+                              className="min-w-0"
+                            >
+                              {localized(feature.label, isVi)}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
 
-                <div className="mt-auto pt-8">
-                  <a
-                    data-package-action
-                    href="#contact"
-                    className={
-                      "flex min-h-12 items-center justify-center border px-4 py-3 text-sm font-bold uppercase tracking-[.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168eae] focus-visible:ring-offset-2 sm:text-base " +
-                      (featured
-                        ? "border-[#087e89] bg-[#087e89] text-white hover:bg-[#066e78]"
-                        : "border-[#b7cfd8] bg-white text-[#087e89] hover:border-[#087e89] hover:bg-[#f2f9fa]")
-                    }
-                  >
-                    {isVi ? "Trao đổi gói này" : "Discuss this package"}
-                  </a>
+                  <div className="mt-auto pt-8">
+                    <a
+                      data-package-action
+                      href="#contact"
+                      className={
+                        "flex min-h-12 items-center justify-center border px-4 py-3 text-sm font-bold uppercase tracking-[.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168eae] focus-visible:ring-offset-2 sm:text-base " +
+                        (featured
+                          ? "border-[#087e89] bg-[#087e89] text-white hover:bg-[#066e78]"
+                          : "border-[#b7cfd8] bg-white text-[#087e89] hover:border-[#087e89] hover:bg-[#f2f9fa]")
+                      }
+                    >
+                      {isVi ? "Trao đổi gói này" : "Discuss this package"}
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </motion.article>
+              </motion.article>
+
+              {!isDesktop && isActiveCard &&
+                item.features.map((feature, featureIndex) =>
+                  renderPopup(item, feature, featureIndex, false),
+                )}
+            </Fragment>
           );
         })}
       </div>
 
-      <FloatingPortal>
-        {activeTour && activePackage && activeFeature && (
+      {activePackage && (
+        <FloatingPortal>
           <svg
             ref={connectorSvgRef}
-            data-tour-connector
-            data-tour-feature-id={activeFeature.id}
-            data-tour-placement={floatingPosition?.placement ?? "right-start"}
+            data-tour-connector={activePackage.id}
             className="pointer-events-none fixed inset-0 z-[40] h-screen w-screen overflow-visible"
             aria-hidden="true"
-            style={{ visibility: "hidden" }}
+            style={{ visibility: "visible" }}
           >
-            <path
-              ref={connectorPathRef}
-              d=""
-              fill="none"
-              stroke="#087e89"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeDasharray="5 7"
-              className="opacity-80"
-              style={
-                reducedMotion
-                  ? undefined
-                  : { animation: "ai-package-tour-dash 1.1s linear infinite" }
-              }
-            />
-            <circle
-              ref={connectorStartRef}
-              cx="0"
-              cy="0"
-              r="4"
-              fill="#087e89"
-              stroke="#e7f6f5"
-              strokeWidth="2"
-            />
-            <circle
-              ref={connectorEndRef}
-              cx="0"
-              cy="0"
-              r="3"
-              fill="#e7f6f5"
-              stroke="#087e89"
-              strokeWidth="1.5"
-            />
-          </svg>
-        )}
-
-        <AnimatePresence>
-          {activeTour && activePackage && activeFeature && (
-            <motion.div
-              ref={(element) => {
-                floating.refs.setFloating(element);
-                floatingElementRef.current = element;
-              }}
-              {...getFloatingProps({
-                onPointerEnter: () => {
-                  clearCloseTimer();
-                  floatingPointerRef.current = true;
-                  if (activeTourRef.current?.mode === "auto") {
-                    updateMode({ ...activeTourRef.current, mode: "manual" });
-                  }
-                },
-                onPointerLeave: () => {
-                  floatingPointerRef.current = false;
-                  const current = activeTourRef.current;
-                  const feature = current
-                    ? packages.find((item) => item.id === current.packageId)
-                        ?.features[current.featureIndex]
-                    : undefined;
-                  if (current && feature)
-                    scheduleManualResume(current.packageId, feature.id);
-                },
-                onFocus: () => clearCloseTimer(),
-                onBlur: (event) => {
-                  if (
-                    event.currentTarget.contains(
-                      event.relatedTarget as Node | null,
-                    )
-                  )
-                    return;
-                  const current = activeTourRef.current;
-                  const feature = current
-                    ? packages.find((item) => item.id === current.packageId)
-                        ?.features[current.featureIndex]
-                    : undefined;
-                  if (current && feature)
-                    scheduleManualResume(current.packageId, feature.id);
-                },
-              })}
-              id={dialogId}
-              aria-modal="false"
-              aria-labelledby={headingId}
-              aria-describedby={detailId}
-              data-package-tour={activePackage.id}
-              data-tour-feature-id={activeFeature.id}
-              data-tour-mode={activeTour.mode}
-              data-tour-placement={floatingPosition?.placement ?? "right-start"}
-              data-tour-source="nd-system-2026-html"
-              className="fixed z-[41] w-[min(22rem,calc(100vw-24px))] overflow-hidden border border-[#7daab6] bg-[#f8fbfc] text-[#102a43] shadow-[0_24px_72px_rgba(16,42,67,0.28)]"
-              style={{
-                position: "fixed",
-                left: floatingPosition?.x ?? 0,
-                top: floatingPosition?.y ?? 0,
-                visibility: floatingPosition ? "visible" : "hidden",
-                maxHeight: "min(78vh, 560px)",
-              }}
-              initial={
-                reducedMotion
-                  ? { opacity: 1 }
-                  : { opacity: 0, y: 8, scale: 0.985 }
-              }
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={
-                reducedMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: 6, scale: 0.99 }
-              }
-              transition={
-                reducedMotion
-                  ? { duration: 0 }
-                  : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
-              }
-            >
-              <div className="absolute inset-x-0 top-0 z-10 h-[2px] bg-gradient-to-r from-[#087e89] via-[#36b6c2] to-transparent" />
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeFeature.id}
-                  data-tour-step-index={activeTour.featureIndex}
-                  initial={
-                    reducedMotion ? { opacity: 1 } : { opacity: 0, x: 8 }
-                  }
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -5 }}
-                  transition={
+            {activePackage.features.map((feature, index) => (
+              <g key={feature.id} data-tour-connector-dots={feature.id}>
+                <path
+                  data-tour-connector-path={feature.id}
+                  data-tour-feature-index={index}
+                  d=""
+                  fill="none"
+                  stroke={index === activeFeatureIndex ? "#087e89" : "#4c929b"}
+                  strokeWidth={index === activeFeatureIndex ? "2" : "1.5"}
+                  strokeLinecap="round"
+                  strokeDasharray={index === activeFeatureIndex ? "5 6" : "4 7"}
+                  className="opacity-85"
+                  style={
                     reducedMotion
-                      ? { duration: 0 }
-                      : { duration: 0.16, ease: "easeOut" }
+                      ? undefined
+                      : { animation: "ai-package-tour-dash 1.1s linear infinite" }
                   }
-                >
-                  <div className="relative aspect-[16/8.2] overflow-hidden bg-[#18394c]">
-                    <Image
-                      src={activeFeature.imageSrc}
-                      alt={localized(activeFeature.imageAlt, isVi)}
-                      fill
-                      sizes="(max-width: 767px) calc(100vw - 40px), 352px"
-                      className="object-cover"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102a43]/75 via-transparent to-[#102a43]/10" />
-                    <span className="absolute bottom-3 left-4 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-white/90">
-                      {isVi
-                        ? "PHƯƠNG THỨC TRIỂN KHAI"
-                        : "IMPLEMENTATION APPROACH"}
-                    </span>
-                    <span className="absolute right-3 top-3 border border-white/35 bg-[#102a43]/55 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[.1em] text-white backdrop-blur-sm">
-                      {localized(activePackage.code, isVi)}
-                    </span>
-                  </div>
-                  <div className="p-4 sm:p-5">
-                    <h4
-                      id={headingId}
-                      className="text-base font-extrabold leading-snug text-[#102a43] sm:text-lg"
-                    >
-                      {localized(activeFeature.label, isVi)}
-                    </h4>
-                    <p
-                      id={detailId}
-                      className="mt-2 min-h-[3.5rem] text-sm leading-relaxed text-[#536b7d]"
-                    >
-                      {localized(activeFeature.detail, isVi)}
-                    </p>
-                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#d9e6e9] pt-3">
-                      <div
-                        className="flex items-center gap-1.5"
-                        aria-label={
-                          isVi
-                            ? `Bước ${activeTour.featureIndex + 1} trên 3`
-                            : `Step ${activeTour.featureIndex + 1} of 3`
-                        }
-                      >
-                        {activePackage.features.map((feature, index) => (
-                          <span
-                            key={feature.id}
-                            data-tour-progress-step={index}
-                            className={
-                              "h-[3px] w-7 transition-colors duration-200 " +
-                              (index === activeTour.featureIndex
-                                ? "bg-[#087e89]"
-                                : "bg-[#c6dadd]")
-                            }
-                          />
-                        ))}
-                        <span className="ml-1 font-mono text-[10px] font-bold tracking-[.08em] text-[#708995]">
-                          0{activeTour.featureIndex + 1} / 03
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          aria-label={isVi ? "Bước trước" : "Previous step"}
-                          onClick={() => moveTour(-1)}
-                          className="inline-flex h-8 w-8 items-center justify-center border border-[#c4d9de] bg-white text-[#087e89] transition-colors hover:bg-[#e8f4f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168eae]"
-                        >
-                          <ArrowLeft size={15} aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label={isVi ? "Bước tiếp theo" : "Next step"}
-                          onClick={() => moveTour(1)}
-                          className="inline-flex h-8 w-8 items-center justify-center border border-[#c4d9de] bg-white text-[#087e89] transition-colors hover:bg-[#e8f4f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168eae]"
-                        >
-                          <ArrowRight size={15} aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label={isVi ? "Đóng hướng dẫn" : "Close guide"}
-                          onClick={() => closeTour(true)}
-                          className="ml-1 inline-flex h-8 w-8 items-center justify-center border border-transparent text-[#6b8491] transition-colors hover:bg-[#edf4f5] hover:text-[#102a43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168eae]"
-                        >
-                          <X size={15} aria-hidden="true" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </FloatingPortal>
+                />
+                <circle
+                  data-tour-anchor
+                  cx="0"
+                  cy="0"
+                  r={index === activeFeatureIndex ? "4" : "3.5"}
+                  fill="#087e89"
+                  stroke="#e7f6f5"
+                  strokeWidth="2"
+                />
+                <circle
+                  data-tour-popup
+                  cx="0"
+                  cy="0"
+                  r="3"
+                  fill="#e7f6f5"
+                  stroke="#087e89"
+                  strokeWidth="1.5"
+                />
+              </g>
+            ))}
+          </svg>
+          {isDesktop &&
+            activePackage.features.map((feature, index) =>
+              renderPopup(activePackage, feature, index, true),
+            )}
+        </FloatingPortal>
+      )}
 
       <style jsx global>{`
         @keyframes ai-package-tour-dash {

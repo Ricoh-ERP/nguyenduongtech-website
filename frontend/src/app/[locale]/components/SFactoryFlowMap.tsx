@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Activity } from "lucide-react";
+import styles from "./SFactoryFlowMap.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -50,6 +51,9 @@ const stages: Record<string, Stage> = {
   },
 };
 
+const flowCycleSeconds = 12;
+const stageBeats = [0.2, 2.5, 4.9, 7.3, 9.7];
+
 function StageIllustration({ code }: { code: string }) {
   const prefix = `sfactory-${code.toLowerCase()}`;
 
@@ -57,7 +61,7 @@ function StageIllustration({ code }: { code: string }) {
     <svg
       viewBox="0 0 240 112"
       preserveAspectRatio="xMidYMid meet"
-      className={`sfactory-scene sfactory-scene-${code.toLowerCase()} h-full w-full`}
+      className={`${styles.stageIllustration} sfactory-scene sfactory-scene-${code.toLowerCase()} h-full w-full`}
       fill="none"
       aria-hidden="true"
     >
@@ -383,13 +387,37 @@ export default function SFactoryFlowMap({
   modules: FlowModule[];
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const flowRef = useRef<gsap.core.Timeline | null>(null);
+  const stageButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [activeStage, setActiveStage] = useState(0);
   const isVi = !locale.startsWith("en");
+
+  const selectStage = (index: number) => {
+    setActiveStage(index);
+    const flow = flowRef.current;
+    if (!flow) return;
+    flow.pause();
+    flow.time(stageBeats[index], true);
+    flow.play();
+  };
+
+  const handleStageKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (currentIndex + 1) % modules.length;
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (currentIndex - 1 + modules.length) % modules.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = modules.length - 1;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    selectStage(nextIndex);
+    stageButtonRefs.current[nextIndex]?.focus();
+  };
 
   useGSAP(() => {
     const root = rootRef.current;
     if (!root) return;
-      const stageGrid = root.querySelector<HTMLElement>(".sfactory-stage-grid");
-      if (!stageGrid) return;
+    const stageGrid = root.querySelector<HTMLElement>(".sfactory-stage-grid");
+    if (!stageGrid) return;
 
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -424,14 +452,14 @@ export default function SFactoryFlowMap({
       const reading = root.querySelector<SVGPathElement>(".scene-aes-reading");
       if (!packet || !route || !feedback || cards.length !== 5) return;
 
-      const cycleSeconds = 12;
+      const cycleSeconds = flowCycleSeconds;
       const motionLoops: gsap.core.Animation[] = [];
       const addMotionLoop = (animation: gsap.core.Animation) => {
         motionLoops.push(animation);
       };
 
       const flow = gsap.timeline({ paused: true, repeat: -1 });
-      const stageBeats = [0.2, 2.5, 4.9, 7.3, 9.7];
+      flowRef.current = flow;
       flow.to(packet, { attr: { cx: 1080, cy: 18 }, duration: 5.6, ease: "none" }, 0);
       flow.to(packet, { attr: { cx: 1080, cy: 37 }, duration: 0.3, ease: "none" }, 5.6);
       flow.to(packet, { attr: { cx: 120, cy: 37 }, duration: 5.8, ease: "none" }, 5.9);
@@ -439,6 +467,9 @@ export default function SFactoryFlowMap({
       flow.to(route, { strokeDashoffset: -72, duration: cycleSeconds, ease: "none" }, 0);
       flow.to(feedback, { strokeDashoffset: -48, duration: cycleSeconds, ease: "none" }, 0);
       if (photoRoute) flow.to(photoRoute, { strokeDashoffset: -64, duration: cycleSeconds, ease: "none" }, 0);
+      stageBeats.forEach((beat, index) => {
+        flow.call(() => setActiveStage(index), [], beat);
+      });
       cards.forEach((card, index) => {
         flow.to(card, {
           boxShadow: "0 5px 22px rgba(27,90,110,.13)",
@@ -648,6 +679,7 @@ export default function SFactoryFlowMap({
       if (bounds.bottom > 0 && bounds.top < window.innerHeight) playMotion();
       return () => {
         flow.kill();
+        if (flowRef.current === flow) flowRef.current = null;
         motionLoops.forEach((animation) => animation.kill());
       };
     });
@@ -687,7 +719,7 @@ export default function SFactoryFlowMap({
           <span className="text-site-meta font-bold uppercase tracking-[.12em] text-[#526f80] sm:text-site-meta sm:tracking-[.16em]">{isVi ? "Luồng giải pháp" : "Solution flow"}</span>
         </div>
         <div className="relative">
-          <div className="pointer-events-none absolute left-[18px] top-5 bottom-8 z-0 w-px bg-[#bfd3db] xl:hidden" aria-hidden="true" />
+          <div className={`${styles.verticalConnector} pointer-events-none absolute left-[18px] top-5 bottom-8 z-0 w-px bg-[#bfd3db] xl:hidden`} aria-hidden="true" />
           <svg className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[48px] w-full xl:block" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <marker id="sfactory-arrow-primary" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7z" fill="#2c90a0" /></marker>
@@ -700,21 +732,45 @@ export default function SFactoryFlowMap({
             {[120, 360, 600, 840, 1080].map((cx) => <circle key={cx} cx={cx} cy="18" r="5" fill="#fff" stroke="#278fa0" strokeWidth="2" />)}
             <circle className="sfactory-flow-packet" cx="120" cy="18" r="3.5" fill="#087e89" />
           </svg>
-          <p className="mb-2 text-site-meta font-medium text-[#8297a3] md:hidden">{isVi ? "Vuốt ngang để xem 5 phân hệ →" : "Swipe to explore all 5 modules →"}</p>
-          <div className="sfactory-stage-grid relative z-10 grid auto-cols-[84%] grid-flow-col snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:auto-cols-auto md:grid-flow-row md:grid-cols-2 md:gap-2.5 md:overflow-visible md:pb-0 xl:grid-cols-5 xl:gap-3">
+          <div className={`${styles.stageStepper} mb-3 grid grid-cols-5 gap-1.5 sm:gap-2`} role="group" aria-label={isVi ? "Chọn phân hệ nhà máy" : "Choose a factory module"}>
+            {modules.map((module, index) => {
+              const stage = stages[module.code];
+              if (!stage) return null;
+              const label = `${module.code} · ${stage.action[isVi ? "vi" : "en"]}`;
+              return (
+                <button
+                  key={module.code}
+                  ref={(element) => { stageButtonRefs.current[index] = element; }}
+                  type="button"
+                  aria-label={label}
+                  aria-controls={`sfactory-stage-${module.code.toLowerCase()}`}
+                  aria-pressed={activeStage === index}
+                  tabIndex={activeStage === index ? 0 : -1}
+                  onClick={() => selectStage(index)}
+                  onKeyDown={(event) => handleStageKeyDown(event, index)}
+                  className={`${styles.stageButton} group flex min-w-0 flex-col items-center justify-center border px-1.5 py-2 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#168eae]`}
+                >
+                  <span className="font-mono text-[10px] font-black tracking-[.06em] sm:text-[11px]">{module.code}</span>
+                  <span className={`${styles.stageButtonLabel} mt-1 text-[10px] font-semibold leading-tight sm:text-[11px]`}>{stage.action[isVi ? "vi" : "en"]}</span>
+                  <span className={`${styles.stageButtonIndicator} mt-1.5 h-0.5 w-5 transition-all`} aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+          <div className={`${styles.stageGrid} sfactory-stage-grid relative z-10 grid auto-cols-[84%] grid-flow-col snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:auto-cols-auto md:grid-flow-row md:grid-cols-2 md:gap-2.5 md:overflow-visible md:pb-0 xl:grid-cols-5 xl:gap-3`}>
             {modules.map((module, index) => {
               const stage = stages[module.code];
               if (!stage) return null;
               return (
-                <article key={module.code} className="sfactory-map-stage group relative grid min-w-0 snap-start grid-cols-[42px_1fr] gap-x-3 border border-[#d5e2e8] bg-white px-3.5 py-3 transition-colors duration-200 hover:border-[#78aab3] md:min-h-[340px] xl:flex xl:min-h-[356px] xl:flex-col xl:px-3.5 xl:pb-4 xl:pt-[54px]">
-                  <div className="relative col-span-2 -mx-1.5 mb-1 flex h-[148px] flex-col items-center justify-center overflow-hidden border-b border-[#e8eff2] bg-[linear-gradient(135deg,#f8fbfc,#edf4f6)] px-2 xl:mx-0 xl:mb-3 xl:h-[156px] xl:border xl:border-[#e1eaee]">
+                <article key={module.code} id={`sfactory-stage-${module.code.toLowerCase()}`} data-stage-index={index} data-stage-active={activeStage === index ? "true" : "false"} className={`${styles.stageCard} sfactory-map-stage group relative grid min-w-0 snap-start grid-cols-[42px_1fr] gap-x-3 border border-[#d5e2e8] bg-white px-3.5 py-3 transition-colors duration-200 hover:border-[#78aab3] md:min-h-[340px] xl:flex xl:min-h-[356px] xl:flex-col xl:px-3.5 xl:pb-4 xl:pt-[54px]`}>
+                  <div className={`${styles.stageVisual} relative col-span-2 -mx-1.5 mb-1 flex h-[148px] flex-col items-center justify-center overflow-hidden border-b border-[#e8eff2] bg-[linear-gradient(135deg,#f8fbfc,#edf4f6)] px-2 xl:mx-0 xl:mb-3 xl:h-[156px] xl:border xl:border-[#e1eaee]`}>
                     <span className="shrink-0 text-center font-mono text-site-meta font-bold tracking-[.12em] text-[#718999]">{String(index + 1).padStart(2, "0")} <span className="text-[#b5c6cd]">/</span> {module.code}</span>
                     <div className="h-[98px] w-full shrink-0 xl:h-[112px]">
                       <StageIllustration code={module.code} />
                     </div>
                     <span className="relative z-10 -mt-0.5 text-center font-mono text-site-meta font-bold uppercase tracking-[.12em]" style={{ color: stage.accent }}>{stage.name[isVi ? "vi" : "en"]}</span>
                   </div>
-                  <div className="col-start-2 min-w-0 flex h-full flex-col xl:flex-1">
+                  <div className={`${styles.stageContent} col-start-2 min-w-0 flex h-full flex-col xl:flex-1`}>
                     <h3 className="text-site-copy font-black uppercase tracking-wide text-[#173a54] lg:text-site-copy">{module.code} <span className="font-semibold text-[#486579]">· {stage.action[isVi ? "vi" : "en"]}</span></h3>
                     <p className="mb-1 mt-1 text-site-copy-sm font-semibold text-[#168eae] lg:text-site-copy-sm">{module.label}</p>
                     <p className="mb-2 flex-1 text-site-copy-sm leading-relaxed text-[#536b7d] lg:text-site-copy-sm">{module.body}</p>

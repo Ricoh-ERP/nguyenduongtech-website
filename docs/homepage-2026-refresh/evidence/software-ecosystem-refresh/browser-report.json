@@ -1,7 +1,7 @@
 {
-  "baseUrl": "https://nguyenduongtech.com",
+  "baseUrl": "http://127.0.0.1:3435",
   "browser": "Chromium 156.0.8078.4",
-  "generatedAt": "2026-12-14T15:52:23.224Z",
+  "generatedAt": "2026-12-18T03:41:27.179Z",
   "notes": [
     "Cloudflare Insights CSP-block messages are recorded separately from application console errors."
   ],
@@ -12,7 +12,7 @@
       "status": "passed",
       "overlayMetrics": {
         "textAlign": "right",
-        "topOffset": 33.20098876953125,
+        "topOffset": 38.4791259765625,
         "rightOffset": 32,
         "background": "linear-gradient(270deg, rgba(241, 248, 250, 0.98) 0%, rgba(241, 248, 250, 0.96) 72%, rgba(241, 248, 250, 0.82) 86%, rgba(241, 248, 250, 0) 100%)"
       },
@@ -24,8 +24,13 @@
     },
     {
       "locale": "vi",
-      "state": "default logistics",
+      "state": "manufacturing default and reordered industry tabs",
       "status": "passed",
+      "order": [
+        "manufacturing",
+        "construction",
+        "logistics"
+      ],
       "stages": 5
     },
     {
@@ -37,16 +42,16 @@
     },
     {
       "locale": "vi",
-      "industry": "logistics",
+      "industry": "construction",
       "status": "passed",
-      "stages": 5,
+      "stages": 2,
       "keyboard": "Home/End"
     },
     {
       "locale": "vi",
-      "industry": "construction",
+      "industry": "logistics",
       "status": "passed",
-      "stages": 2,
+      "stages": 5,
       "keyboard": "Home/End"
     },
     {
@@ -63,12 +68,12 @@
         "selectedStage": "0",
         "bounds": {
           "x": 292,
-          "y": 1136.234375,
+          "y": 1113.234375,
           "width": 0,
           "height": 3,
-          "top": 1136.234375,
+          "top": 1113.234375,
           "right": 292,
-          "bottom": 1139.234375,
+          "bottom": 1116.234375,
           "left": 292
         }
       }
@@ -81,9 +86,12 @@
         1920,
         1440,
         1280,
+        1060,
+        1059,
         1024,
         820,
         768,
+        660,
         430,
         390,
         360,
@@ -96,39 +104,6 @@
       "status": "passed",
       "logisticsStages": 5,
       "constructionStages": 2
-    },
-    {
-      "locale": "vi",
-      "state": "legacy ND-IoT anchor",
-      "status": "passed"
-    },
-    {
-      "locale": "vi",
-      "state": "combined IT-OT-ND-IoT section",
-      "status": "passed",
-      "stages": 3
-    },
-    {
-      "locale": "vi",
-      "state": "compact equipment summary",
-      "status": "passed",
-      "categories": 4
-    },
-    {
-      "locale": "vi",
-      "state": "autoplay lifecycle",
-      "status": "passed",
-      "intervalMs": 7000,
-      "manualPauseMs": 10000,
-      "hiddenTab": "paused",
-      "offscreen": "paused"
-    },
-    {
-      "locale": "vi",
-      "state": "reduced motion",
-      "status": "passed",
-      "autoplay": "disabled",
-      "userSelection": "preserved"
     }
   ],
   "responsive": [
@@ -139,7 +114,29 @@
       "section": 1920,
       "panel": 1120,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": false
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 1180.046875,
+      "visualTop": 640.046875,
+      "photoHeight": 540,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 56,
+      "stageNavigationRightPadding": 24,
+      "detailRightPadding": 28,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 1440,
@@ -148,7 +145,29 @@
       "section": 1440,
       "panel": 1120,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": false
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 1165.234375,
+      "visualTop": 625.234375,
+      "photoHeight": 540,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 56,
+      "stageNavigationRightPadding": 24,
+      "detailRightPadding": 28,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 1280,
@@ -157,7 +176,91 @@
       "section": 1280,
       "panel": 1120,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": false
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 1093.09375,
+      "visualTop": 553.09375,
+      "photoHeight": 540,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 56,
+      "stageNavigationRightPadding": 24,
+      "detailRightPadding": 28,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
+    },
+    {
+      "width": 1060,
+      "viewport": 1060,
+      "document": 1060,
+      "section": 1060,
+      "panel": 932,
+      "selectedIndustry": "logistics",
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 1091.625,
+      "visualTop": 551.625,
+      "photoHeight": 540,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 56,
+      "stageNavigationRightPadding": 24,
+      "detailRightPadding": 28,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
+    },
+    {
+      "width": 1059,
+      "viewport": 1059,
+      "document": 1059,
+      "section": 1059,
+      "panel": 931,
+      "selectedIndustry": "logistics",
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 551.625,
+      "visualTop": 701.921875,
+      "photoHeight": 520,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 64,
+      "detailRightPadding": 64,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 1024,
@@ -166,7 +269,29 @@
       "section": 1024,
       "panel": 896,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": false
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 551.625,
+      "visualTop": 701.921875,
+      "photoHeight": 520,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 64,
+      "detailRightPadding": 64,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 820,
@@ -175,7 +300,29 @@
       "section": 820,
       "panel": 724,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": true
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 631.984375,
+      "visualTop": 782.28125,
+      "photoHeight": 465.796875,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 64,
+      "detailRightPadding": 64,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 768,
@@ -184,7 +331,60 @@
       "section": 768,
       "panel": 672,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": true
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 564.578125,
+      "visualTop": 732.75,
+      "photoHeight": 432.25,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 64,
+      "detailRightPadding": 64,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
+    },
+    {
+      "width": 660,
+      "viewport": 660,
+      "document": 660,
+      "section": 660,
+      "panel": 612,
+      "selectedIndustry": "logistics",
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 502.984375,
+      "visualTop": 671.15625,
+      "photoHeight": 393.546875,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 64,
+      "detailRightPadding": 64,
+      "visibleStageTitles": true,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 430,
@@ -193,7 +393,29 @@
       "section": 430,
       "panel": 398,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": true
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 600.796875,
+      "visualTop": 701.796875,
+      "photoHeight": 255.46875,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 12,
+      "detailRightPadding": 64,
+      "visibleStageTitles": false,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 390,
@@ -202,7 +424,29 @@
       "section": 390,
       "panel": 358,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": true
+      "industryMenuCenterOffset": 0.0078125,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 600.796875,
+      "visualTop": 701.796875,
+      "photoHeight": 229.671875,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 12,
+      "detailRightPadding": 64,
+      "visibleStageTitles": false,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 360,
@@ -211,7 +455,29 @@
       "section": 360,
       "panel": 328,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": true
+      "industryMenuCenterOffset": 0.0078125,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 630.421875,
+      "visualTop": 731.421875,
+      "photoHeight": 210.3125,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 12,
+      "detailRightPadding": 64,
+      "visibleStageTitles": false,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     },
     {
       "width": 320,
@@ -220,48 +486,66 @@
       "section": 320,
       "panel": 288,
       "selectedIndustry": "logistics",
-      "stageNavigationScrolls": true
+      "industryMenuCenterOffset": 0,
+      "industryTabOrder": [
+        "Sản xuất",
+        "Xây dựng",
+        "Kho vận & Logistics"
+      ],
+      "stageNavigationScrolls": false,
+      "stageNavigationTop": 700.171875,
+      "visualTop": 801.171875,
+      "photoHeight": 184.515625,
+      "mobileCurrentTitleVisible": false,
+      "autoplayIntervalMs": 1500,
+      "mobileStageIconWidth": 40,
+      "stageNavigationRightPadding": 12,
+      "detailRightPadding": 64,
+      "visibleStageTitles": false,
+      "stageLabels": [
+        "Quản lý kho đa điểm",
+        "Điều phối bến bãi & cửa kho",
+        "Lập tuyến & điều phối vận tải",
+        "Đội xe & chuỗi lạnh",
+        "Xác nhận giao & đối soát"
+      ]
     }
   ],
+  "aiResponsive": [],
   "assets": [
     {
       "industry": "logistics",
-      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Findustry-logistics.webp&w=1920&q=75",
-      "naturalWidth": 1200,
-      "naturalHeight": 800,
-      "alt": "Nhân viên dùng máy quét mã trong kho hàng có hệ thống kệ cao, ảnh minh họa"
+      "src": "http://127.0.0.1:3435/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Flogistics-warehouse-control.webp&w=1920&q=75",
+      "naturalWidth": 1066,
+      "naturalHeight": 600,
+      "alt": "Nhân viên quét vị trí hàng giữa các kệ cao trong trung tâm phân phối"
     },
     {
       "industry": "manufacturing",
-      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Fmanufacturing-aps.webp&w=1920&q=75",
-      "naturalWidth": 1200,
-      "naturalHeight": 798,
-      "alt": "Kỹ sư nhà máy xem kế hoạch sản xuất trên máy tính bảng, ảnh minh họa"
-    },
-    {
-      "industry": "logistics",
-      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Findustry-logistics.webp&w=1920&q=75",
-      "naturalWidth": 1200,
-      "naturalHeight": 800,
-      "alt": "Nhân viên dùng máy quét mã trong kho hàng có hệ thống kệ cao, ảnh minh họa"
+      "src": "http://127.0.0.1:3435/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Fmanufacturing-aps-planning.webp&w=1920&q=75",
+      "naturalWidth": 1066,
+      "naturalHeight": 600,
+      "alt": "Kỹ sư xem kế hoạch bên dây chuyền cơ khí trong nhà máy hiện đại"
     },
     {
       "industry": "construction",
-      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Fconstruction-vision.webp&w=1920&q=75",
-      "naturalWidth": 1200,
-      "naturalHeight": 800,
-      "alt": "Hai kỹ sư mang trang bị bảo hộ trao đổi trên công trường, ảnh minh họa"
+      "src": "http://127.0.0.1:3435/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Fconstruction-site-safety.webp&w=1920&q=75",
+      "naturalWidth": 1066,
+      "naturalHeight": 600,
+      "alt": "Kỹ sư an toàn kiểm tra công trường có camera và vùng hạn chế được đánh dấu"
+    },
+    {
+      "industry": "logistics",
+      "src": "http://127.0.0.1:3435/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Flogistics-warehouse-control.webp&w=1920&q=75",
+      "naturalWidth": 1066,
+      "naturalHeight": 600,
+      "alt": "Nhân viên quét vị trí hàng giữa các kệ cao trong trung tâm phân phối"
     }
   ],
   "errors": {
     "page": [],
     "console": [],
-    "external": [
-      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
-      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
-      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
-      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
-      "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
-    ]
-  }
+    "external": []
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: the featured option should retain the consultation route\n\nnull !== '#contact'\n\n    at file:///home/neurosus/hoabui/nd-system-website/frontend/tests/software-ecosystem-browser.mjs:428:10"
 }

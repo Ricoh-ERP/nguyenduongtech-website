@@ -1,0 +1,506 @@
+{
+  "baseUrl": "http://127.0.0.1:3465",
+  "generatedAt": "2026-12-18T08:10:37.282Z",
+  "browser": "Chromium 156.0.8078.4",
+  "checks": [
+    {
+      "interaction": "outer header removal and centered step-number buttons",
+      "status": "passed",
+      "geometry": {
+        "headerCount": 0,
+        "wrapperBorderTop": "0px",
+        "wrapperBorderRight": "0px",
+        "sceneCenter": 195,
+        "buttonCenters": [
+          118.99999237060547,
+          157,
+          195,
+          233,
+          271
+        ],
+        "liveLabelExists": true
+      }
+    },
+    {
+      "interaction": "alternating 5-card deck",
+      "status": "passed",
+      "cards": [
+        {
+          "index": 0,
+          "opacity": 1,
+          "rotation": 0,
+          "center": 195
+        },
+        {
+          "index": 1,
+          "opacity": 0.88,
+          "rotation": 4.0000020244108905,
+          "center": 206.9999942779541
+        },
+        {
+          "index": 2,
+          "opacity": 0.76,
+          "rotation": -3.9999963478091494,
+          "center": 182.99999046325684
+        },
+        {
+          "index": 3,
+          "opacity": 0.64,
+          "rotation": 3.999996543413435,
+          "center": 207.00000762939453
+        },
+        {
+          "index": 4,
+          "opacity": 0.52,
+          "rotation": -3.999996749884575,
+          "center": 183.00000381469727
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "stage": 1,
+      "title": "Barcode & QR Label",
+      "image": "/industries/traceprint-line.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 212.03125,
+          "bottom": 832.03125,
+          "height": 620
+        },
+        "card": {
+          "left": 27,
+          "right": 363,
+          "top": 223.03125,
+          "bottom": 781.03125,
+          "width": 336,
+          "height": 558
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "stage": 2,
+      "title": "RFID Print & Encode",
+      "image": "/images/traceprint/rfid-encode.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 88,
+          "bottom": 708,
+          "height": 620
+        },
+        "card": {
+          "left": 27,
+          "right": 363,
+          "top": 99,
+          "bottom": 657,
+          "width": 336,
+          "height": 558
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "stage": 3,
+      "title": "Laser DataMatrix",
+      "image": "/images/traceprint/laser-datamatrix.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 88,
+          "bottom": 708,
+          "height": 620
+        },
+        "card": {
+          "left": 27,
+          "right": 363,
+          "top": 99,
+          "bottom": 657,
+          "width": 336,
+          "height": 558
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "stage": 4,
+      "title": "OT Hardware Connector",
+      "image": "/industries/ot-integration.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 88,
+          "bottom": 708,
+          "height": 620
+        },
+        "card": {
+          "left": 27,
+          "right": 363,
+          "top": 99,
+          "bottom": 657,
+          "width": 336,
+          "height": 558
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "locale": "vi",
+      "stage": 5,
+      "title": "Verify & Trace Log",
+      "image": "/images/traceprint/trace-verification.webp",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 88,
+          "bottom": 708,
+          "height": 620
+        },
+        "card": {
+          "left": 27,
+          "right": 363,
+          "top": 99,
+          "bottom": 657,
+          "width": 336,
+          "height": 558
+        },
+        "imageLoaded": true,
+        "descriptionVisible": true,
+        "activeCount": 1,
+        "contactRailClear": true
+      },
+      "status": "passed"
+    },
+    {
+      "interaction": "section-owned sticky runway and final hold",
+      "status": "passed",
+      "geometry": {
+        "scrollDistance": 3250,
+        "holdDistance": 549,
+        "runwayHeight": 3870,
+        "sceneHeight": 620,
+        "position": "sticky",
+        "pinSpacerCount": 0
+      }
+    },
+    {
+      "interaction": "card five remains pinned through final hold",
+      "status": "passed",
+      "geometry": {
+        "scrollY": 11955,
+        "activeIndex": "4",
+        "scene": {
+          "top": 88,
+          "bottom": 708,
+          "position": "sticky"
+        },
+        "card": {
+          "top": 99,
+          "bottom": 657,
+          "opacity": 1
+        },
+        "section": {
+          "x": 0,
+          "y": -2712.765625,
+          "width": 390,
+          "height": 4185.796875,
+          "top": -2712.765625,
+          "right": 390,
+          "bottom": 1473.03125,
+          "left": 0
+        }
+      }
+    },
+    {
+      "interaction": "section-bounded release before following section",
+      "status": "passed",
+      "geometry": {
+        "scrollY": 13171,
+        "scene": {
+          "top": -411.96875,
+          "bottom": 208.03125
+        },
+        "section": {
+          "top": -3928.765625,
+          "bottom": 257.03125
+        },
+        "nextSection": {
+          "top": 257.03125,
+          "bottom": 3510.953125
+        },
+        "activeIndex": "4"
+      }
+    },
+    {
+      "interaction": "mid-scroll card handoff",
+      "status": "passed",
+      "geometry": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scene": {
+          "top": 88,
+          "bottom": 708
+        },
+        "visibleCardIndexes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "visibleCards": [
+          {
+            "index": 1,
+            "opacity": 0.7459,
+            "left": -91.48554229736328,
+            "rotation": -3.0495015460401613
+          },
+          {
+            "index": 2,
+            "opacity": 0.9918,
+            "left": 26.778186798095703,
+            "rotation": 0.2735996174853836
+          },
+          {
+            "index": 3,
+            "opacity": 0.8632,
+            "left": 27.019201278686523,
+            "rotation": 2.877599262883581
+          },
+          {
+            "index": 4,
+            "opacity": 0.7432,
+            "left": 14.298652648925781,
+            "rotation": -2.877601548458272
+          }
+        ],
+        "activeIndex": 2,
+        "activeTitle": "Laser DataMatrix",
+        "currentLabel": "03 / 05 · Laser DataMatrix"
+      }
+    },
+    {
+      "interaction": "forward selection, reverse selection and return to origin",
+      "status": "passed"
+    },
+    {
+      "locale": "en",
+      "interaction": "stage navigation and localized title",
+      "status": "passed"
+    },
+    {
+      "interaction": "desktop layout preserved at 1440px",
+      "status": "passed"
+    },
+    {
+      "interaction": "reduced-motion static fallback",
+      "status": "passed",
+      "fallback": {
+        "enhanced": "false",
+        "cards": [
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          },
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          },
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          },
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          },
+          {
+            "display": "grid",
+            "position": "relative",
+            "height": 392
+          }
+        ]
+      }
+    }
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 24,
+        "right": 296,
+        "top": 99,
+        "bottom": 463,
+        "height": 364
+      },
+      "scene": {
+        "top": 88,
+        "bottom": 514,
+        "height": 426
+      }
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "documentWidth": 360,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 27,
+        "right": 333,
+        "top": 99,
+        "bottom": 657,
+        "height": 558
+      },
+      "scene": {
+        "top": 88,
+        "bottom": 708,
+        "height": 620
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 27,
+        "right": 363,
+        "top": 99,
+        "bottom": 657,
+        "height": 558
+      },
+      "scene": {
+        "top": 88,
+        "bottom": 708,
+        "height": 620
+      }
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "documentWidth": 430,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 27,
+        "right": 403,
+        "top": 99,
+        "bottom": 657,
+        "height": 558
+      },
+      "scene": {
+        "top": 88,
+        "bottom": 708,
+        "height": 620
+      }
+    },
+    {
+      "width": 659,
+      "height": 844,
+      "documentWidth": 659,
+      "mobileVisible": true,
+      "enhanced": "true",
+      "card": {
+        "left": 35,
+        "right": 624,
+        "top": 99,
+        "bottom": 657,
+        "height": 558
+      },
+      "scene": {
+        "top": 88,
+        "bottom": 708,
+        "height": 620
+      }
+    },
+    {
+      "width": 1440,
+      "documentWidth": 1440,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid",
+      "desktopBounds": {
+        "x": 160,
+        "y": 1501.073486328125,
+        "width": 1120,
+        "height": 656.125,
+        "top": 1501.073486328125,
+        "right": 1280,
+        "bottom": 2157.198486328125,
+        "left": 160
+      }
+    },
+    {
+      "width": 660,
+      "documentWidth": 660,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    },
+    {
+      "width": 820,
+      "documentWidth": 820,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    },
+    {
+      "width": 1024,
+      "documentWidth": 1024,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    },
+    {
+      "width": 1060,
+      "documentWidth": 1060,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    },
+    {
+      "width": 1280,
+      "documentWidth": 1280,
+      "mobileDisplay": "none",
+      "desktopDisplay": "grid"
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "external": [
+      "[ChatSocket] Connection timed out after 10000ms — wss://neurosus.com/socket.io/?EIO=4&transport=websocket",
+      "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection timed out\n    at http://127.0.0.1:3465/_next/static/chunks/app/%5Blocale%5D/layout-41b3b00bb20d5a06.js:1:36494"
+    ]
+  }
+}

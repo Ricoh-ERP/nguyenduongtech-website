@@ -1,0 +1,73 @@
+{
+  "base": "https://nguyenduongtech.com",
+  "generatedAt": "2026-12-18T08:59:50.040Z",
+  "browser": "Chromium 156.0.8078.4",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "homepageStatus": 200,
+  "assets": [
+    {
+      "industry": "manufacturing",
+      "stageIndex": 1,
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Fmanufacturing-line-feeding.webp&w=640&q=75",
+      "assetPath": "/images/software-ecosystem/operations/manufacturing-line-feeding.webp",
+      "width": 390,
+      "height": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Nhân viên cấp phát linh kiện bằng xe đẩy cạnh dây chuyền lắp ráp điện tử"
+    },
+    {
+      "industry": "manufacturing",
+      "stageIndex": 3,
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Fmanufacturing-quality-inspection.webp&w=640&q=75",
+      "assetPath": "/images/software-ecosystem/operations/manufacturing-quality-inspection.webp",
+      "width": 390,
+      "height": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Kỹ sư chất lượng kiểm tra bo mạch bằng kính hiển vi và thiết bị đo"
+    },
+    {
+      "industry": "manufacturing",
+      "stageIndex": 4,
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Fmanufacturing-preventive-maintenance.webp&w=640&q=75",
+      "assetPath": "/images/software-ecosystem/operations/manufacturing-preventive-maintenance.webp",
+      "width": 390,
+      "height": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Kỹ thuật viên dùng camera nhiệt kiểm tra động cơ trong dây chuyền tự động"
+    },
+    {
+      "industry": "logistics",
+      "stageIndex": 0,
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Flogistics-warehouse-control.webp&w=640&q=75",
+      "assetPath": "/images/software-ecosystem/operations/logistics-warehouse-control.webp",
+      "width": 390,
+      "height": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Nhân viên điều phối vật tư và xe tự hành trong kho phân phối"
+    },
+    {
+      "industry": "logistics",
+      "stageIndex": 4,
+      "src": "https://nguyenduongtech.com/_next/image?url=%2Fimages%2Fsoftware-ecosystem%2Foperations%2Flogistics-proof-of-delivery.webp&w=640&q=75",
+      "assetPath": "/images/software-ecosystem/operations/logistics-proof-of-delivery.webp",
+      "width": 390,
+      "height": 219,
+      "filter": "none",
+      "objectFit": "cover",
+      "alt": "Tài xế và nhân viên kho đối chiếu kiện hàng bằng thiết bị cầm tay tại cửa xuất"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "[ChatSocket] Connection timed out after 10000ms — wss://neurosus.com/socket.io/?EIO=4&transport=websocket",
+    "[useChatSocket] Initial connect failed: Error: [ChatSocket] Connection timed out\n    at https://nguyenduongtech.com/_next/static/chunks/app/%5Blocale%5D/layout-51bba0777a29da4c.js:1:36494"
+  ]
+}
